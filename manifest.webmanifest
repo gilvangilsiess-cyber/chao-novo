@@ -1,0 +1,20 @@
+{
+  "name": "Chão Novo",
+  "short_name": "Chão Novo",
+  "description": "Uma vida na Serra da Oliveira: plante, pesque, faça amigos e construa o seu sítio.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#06040a",
+  "theme_color": "#06040a",
+  "categories": ["games"],
+  "icons": [
+    {"src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
