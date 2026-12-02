@@ -336,6 +336,11 @@ button:active,.slot:active,#act:active,.ibtn:active{transform:scale(.92);transit
 </style>
 </head>
 <body>
+<div id="splash31" style="position:fixed;inset:0;z-index:99999;background:#06040a;display:flex;flex-direction:column;align-items:center;padding-top:9vh;pointer-events:none;transition:opacity .5s">
+<b style="display:block;font:700 clamp(44px,10vh,76px)/1 Serra,sans-serif;color:#fff1d0;letter-spacing:2px;text-shadow:0 3px 0 #8a4a1a,0 6px 0 #4a2208,0 0 24px rgba(255,190,110,.55)">Chão Novo</b>
+<span style="display:block;margin-top:6px;font:italic 400 clamp(14px,3.2vh,19px) Georgia,serif;color:#fff3dc;letter-spacing:.5px">uma vida na Serra da Oliveira</span>
+<i id="splash31b" style="position:absolute;bottom:12vh;width:120px;height:3px;border-radius:2px;background:rgba(255,240,210,.15);overflow:hidden"><i style="position:absolute;inset:0;width:40%;background:#f6c65a;animation:spl31 1.1s ease-in-out infinite"></i></i>
+<style>@keyframes spl31{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}</style></div>
 <canvas id="cv"></canvas>
 
 <div id="hud">
@@ -1214,7 +1219,7 @@ function atualizarDica(){const el=$('hint');if(!el||paused()||P.moving||P.place)
   if(it&&ITEMS[it.id]&&ITEMS[it.id].adubo&&MAP===S&&MAP.g[i]==='t'&&!cr)txt=(S.adubo&&S.adubo[i]?'Terra já adubada':'Adubar esta terra');
   if(!txt&&MAP.g[i]==='w')txt=it&&it.id==='rod'?'Lago · lance a vara':it&&it.id==='can'?'Lago · encher o regador':'Lago';
   if(!txt&&MAP===S&&MAP.g[i]==='t'&&!cr)txt=MAP.wet[i]?'Terra arada e molhada':'Terra arada · pronta pra semente';
-  if(!txt){const b=buildingAt(tx,ty);if(b)txt={barraca:'Barraca do Sítio · arrumar e ver vendas',obra:'Obra do Tião · ver andamento',casa:'Sua casa · entrar pela porta',caixa:'Caixa de venda',banca:'Banca de sementes',gal:'Galinheiro',loja:'Armazém do Antônio · entrar',casaR:'Casa da Dona Rosa · entrar',casaL:'Biblioteca da Lia · entrar',ferraria:'Ferraria do Bento · entrar',feira:'Feira do Seu Zé · comprar e vender',coreto:'Coreto da praça',obra_coreto:'Obra do coreto',marcenaria:'Marcenaria do Tião · entrar',fonte:'Chafariz',gruta:'Gruta da Serra',capela:'Capela de Santo Antônio',pousada:'Pousada da Serra',casaV:'Casa à venda',trilha_serra:'Trilha da Serra',trilha_rio:'Estrada do Rio e da Praia'}[b.id]||''}
+  if(!txt){const b=buildingAt(tx,ty);if(b)txt={barraca:'Barraca do Sítio · arrumar e ver vendas',obra:'Obra do Tião · ver andamento',casa:'Sua casa · entrar pela porta',caixa:'Caixote da cooperativa',banca:'Banca de sementes',gal:'Galinheiro',loja:'Armazém do Antônio · entrar',casaR:'Casa da Dona Rosa · entrar',casaL:'Biblioteca da Lia · entrar',ferraria:'Ferraria do Bento · entrar',feira:'Feira do Seu Zé · comprar e vender',coreto:'Coreto da praça',obra_coreto:'Obra do coreto',marcenaria:'Marcenaria do Tião · entrar',fonte:'Chafariz',gruta:'Gruta da Serra',capela:'Capela de Santo Antônio',pousada:'Pousada da Serra',casaV:'Casa à venda',trilha_serra:'Trilha da Serra',trilha_rio:'Estrada do Rio e da Praia'}[b.id]||''}
   if(!txt){el.classList.remove('show');return}
   el.innerHTML=(ic?`<img src="${iconURL(ic)}" alt="">`:'')+`<span>${txt}</span>`+(pb>=0?`<span class="pb"><i style="width:${Math.round(pb*100)}%"></i></span>`:'');el.classList.add('show')}
 
@@ -1756,7 +1761,7 @@ function usarAgora(tx,ty){
   {const ia=S.inv[S.sel];if(ia&&ARMAS[ia.id]&&!MAP.mina&&!npcAt(tx,ty)&&!buildingAt(tx,ty)){atacar(ia.id);return}}
   if(MAP===S){const e=ovoAt(tx,ty);if(e>=0){if(addItem('ovo',1)){S.ovos.splice(e,1);addFx(tx,ty,'+1 Ovo','#fff');crouch();segurar('ovo');busy=400;burst(tx*TS+8,ty*TS+10,6,['#fffaf0','#f2c030'],{life:350});bar()}else toast('Mochila cheia!');return}
     const c=chAt(tx,ty);if(c>=0){const g=S.galinhas[c];CH[c].dir=S.px<CH[c].x?'left':'right';cacarejo();if(!g.afagou){g.afagou=true;g.afeto=Math.min(1000,(g.afeto||0)+15);CH[c].flap=650;addFx(tx,ty,'♥','#ff7a8a');toast(g.nome+' adorou o carinho! '+'♥'.repeat(Math.max(1,Math.round(g.afeto/200))));CH[c].wait=1600;crouch();busy=300;burst(CH[c].x,CH[c].y-6,5,['#ff7a8a','#ffb0bc'],{sp:.05,up:.05,g:0,life:600})}else{CH[c].flap=300;CH[c].wait=900;toast([`${g.nome} cisca do seu lado, toda contente.`,`${g.nome} inclina a cabeça e te olha com um olho só.`,`${g.nome} já ganhou carinho hoje, mas não reclama de mais um.`][Math.random()*3|0]+' '+'♥'.repeat(Math.max(1,Math.round(g.afeto/200))))}return}
-    const b0=buildingAt(tx,ty);if(b0&&b0.id==='gal'){toast(`Galinheiro: ${S.galinhas.length} galinha(s). Compre mais no armazém da vila.`);return}}
+    const b0=buildingAt(tx,ty);if(b0&&b0.id==='gal'){toast(`Galinheiro: ${S.galinhas.length} galinha(s). Compre mais com o Rafael, o veterinário.`);return}}
   {const it0=S.inv[S.sel];if(it0&&it0.id==='rod'){if(MAP.g[idx(tx,ty)]==='w'||MAP.g[idx(tx,ty)]==='q')lancar(tx,ty);else toast('Mire na água pra pescar.');return}}
   if(MAP.mina){const i=idx(tx,ty),o=MAP.o[i];
     if(o==='U'){irPara(MAP.cav?'serra_cav':'mata_mina');return}
@@ -3857,7 +3862,7 @@ function interagirAnimal(A){const a=A.a,hoje=diaAbs(),E=ESP[a.tipo];
       if(S.animais.length&&!anFora()){const hoje=diaAbs();if(it&&it.id==='balde'){let n=0;for(const a of S.animais)if(a.pronto===hoje&&(a.tipo==='vaca'||a.tipo==='cabra')&&!criaJ(a)){const pr=prodAnimal(a);if(addItem(pr.id,pr.n)){a.pronto=0;n+=pr.n}}
           if(n){bar();sfx('pop');toast(`Lá dentro, no quentinho do curral, você tirou ${n} balde(s) de leite.`);return}}
         const sem=S.animais.filter(a=>a.nome&&a.dia!==hoje);if(sem.length){for(const a of sem){a.dia=hoje;a.afeto=Math.min(1000,(a.afeto||0)+15)}sfx('tap');toast(`Você entra no curral e faz carinho em ${sem.map(a=>a.nome).join(', ')}. Lá fora, ${S.chuva?'a chuva':'o frio'}; aqui dentro, cheiro de feno.`);return}}
-      toast(`Curral: ${S.animais.length}/${CAP12()} bichos · cocho com ${S.cocho||0} de fibra. ${S.animais.length?'Em dia de chuva e no inverno eles ficam aqui dentro, comendo do cocho.':'O Antônio encomenda vaca e cabra com o criador.'}`);return}}
+      toast(`Curral: ${S.animais.length}/${CAP12()} bichos · cocho com ${S.cocho||0} de fibra. ${S.animais.length?'Em dia de chuva e no inverno eles ficam aqui dentro, comendo do cocho.':'O Rafael, o veterinário, encomenda vaca e cabra com o criador.'}`);return}}
   return _us(tx,ty)}}
 {const _ia=irAte;irAte=function(wx,wy,tx,ty){const A=!P.montado&&anEm(tx,ty);if(A){const[px,py]=ptile(),pth=acharCaminho(px,py,tx,ty,true);if(pth){P.path=pth.length?pth:[[S.px,S.py]];const f=P.path[P.path.length-1];P.target={x:f[0],y:f[1]};P.act={tx,ty,an:A}}return}_ia(wx,wy,tx,ty)}}
 {const _au=autoUsarExtra;autoUsarExtra=function(tx,ty){return _au(tx,ty)||!!anEm(tx,ty)}}
@@ -4099,7 +4104,7 @@ function entrarFaz(id){entrar(id);setTimeout(()=>{if(MAP.interior&&MAP.id===id)a
 function aoEntrarFaz(id){const c=S.cavalo;EBAIA.t=0;
   if(id==='estabulo'){if(c&&eguaNaBaia()){relincho();toast(`${c.nome||'A égua'} vira a cabeça quando a porta range. Cheiro de feno e couro.`)}else toast(c&&c.nome?`A baia da ${c.nome} está vazia: ${P.montado?'ela está aí fora, com você':'ela está pastando lá fora'}.`:'Cheiro de feno novo e madeira.');}
   if(id==='curral'){if(!S.animais.length)toast('O curral está pronto e vazio. O Antônio encomenda bicho com o criador.');else if(anFora())toast('Tudo quieto: os bichos estão no pasto. Volte de noite, na chuva ou no inverno.');else{mugido();toast(`${S.animais.map(a=>a.nome||'sem nome').join(', ')}: todo mundo aqui dentro, no quentinho.`)}}
-  if(id==='galinheiro'){const n=S.galinhas.filter(g=>g.ninho).length;if(galDentro())cacarejo();toast(n?`${n} ovo(s) morno(s) esperando nos ninhos.`:S.galinhas.length?'Os ninhos estão vazios por enquanto.':'Galinheiro novinho. Compre galinhas no armazém.')}}
+  if(id==='galinheiro'){const n=S.galinhas.filter(g=>g.ninho).length;if(galDentro())cacarejo();toast(n?`${n} ovo(s) morno(s) esperando nos ninhos.`:S.galinhas.length?'Os ninhos estão vazios por enquanto.':'Galinheiro novinho. Compre galinhas com o Rafael, o veterinário.')}}
 /* ---------- a égua na baia ---------- */
 const eguaNaBaia=()=>!!(S.cavalo&&S.cavalo.mapa!=='vila'&&!P.montado&&cavDormindo());
 const EBAIA={st:'olha',t:0,dir:'right'};
@@ -5251,7 +5256,7 @@ function sincObra(){const i=BUILD.findIndex(b=>b.id==='obra');if(i>=0)BUILD.spli
 function tocarObra(){const o=obraAtual();if(!o)return;const p=obraProg(o),falta=Math.max(1,o.last+1-diaAbs()),aqui=!!tiaoObra();
   toast(`Obra do ${o.nome}: ${Math.round(p*100)}% feito. ${aqui?'O Tião está aqui trabalhando.':diaAbs()<o.ini?'O Tião começa amanhã às 8h.':'O Tião trabalha aqui das 8h às 17h.'} Fica pronto em ${falta} dia(s).`);sfx('tap')}
 function erguerCoop(){const c=S.obraCoop;S.obraCoop=null;S.coop={x:c.x,y:c.y};S.flags.coop43=1;for(let y=c.y;y<c.y+3;y++)for(let x=c.x;x<c.x+4;x++){const j=idx(x,y);if(!MAQ[S.o[j]])S.o[j]='';delete S.crops[j]}
-  chInit();S.flags.obraAviso='O Tião terminou o galinheiro! Telha nova, poleiro firme. Agora compre galinhas no armazém.'}
+  chInit();S.flags.obraAviso='O Tião terminou o galinheiro! Telha nova, poleiro firme. Agora compre galinhas com o Rafael, o veterinário.'}
 {const _fd=fimDoDia;fimDoDia=function(d){if(S.obraCoop&&diaAbs()>=S.obraCoop.fim)erguerCoop();return _fd.apply(this,arguments)}}
 {const _u=update;update=function(dt){_u.apply(this,arguments);sincObra();if(S.flags.obraAviso&&S.min>=375&&!document.querySelector('.modal:not(.hide)')){toast(S.flags.obraAviso);S.flags.obraAviso=null}}}
 /* o Tião informa no balcão quando o galinheiro está em obra */
@@ -5492,7 +5497,7 @@ NPCS.push(
  {id:'iris',nome:'Íris',prof:'Espeleóloga',casa:{x:2,y:2},sched:[[0,'casa']],regiao:1,
   ama:['ametista','bagre_cego'],gosta:['cristal','cogumelo','cafe','ouro'],odeia:['abobora'],
   intro:['Ah! Desculpa, achei que era um morcego chegando. Brincadeira.','Íris. Espeleóloga: eu estudo cavernas. Vim da capital por três meses, e lá se vão dois anos.','Atrás dessa cachoeira tem a caverna mais bonita que eu já vi. E a mais esquisita. Se quiser saber como entrar, me pergunta.'],
-  l0:['Sabia que essa caverna foi cavada pela água, gota por gota?','Meu capacete tem três lanternas. Paranoia? Experiência.','Desci de novo ontem. Cada andar tem um cheiro diferente.','O Bento faz as melhores lanternas que eu já usei. Não conta pra ele.'],
+  l0:['Sabia que essa caverna foi cavada pela água, gota por gota?','Meu capacete tem três lanternas. Paranoia? Experiência.','Desci de novo ontem. Cada andar tem um cheiro diferente.','Lanterna boa eu mesma monto. Aprendi com o Bento, mas não conta pra ele.'],
   l1:['Você é a primeira pessoa daqui que pergunta da caverna sem medo.','Anoto tudo nesse caderno. Um dia vira livro. Ou um aviso.'],
   l2:['Tem noites que eu escuto um som vindo lá de baixo. Como alguém batendo em pedra. Deve ser a água... deve.','Obrigada por me ouvir. Pesquisa é uma coisa solitária.'],
   chuva:'Chuva lá fora é rio novo lá embaixo. A caverna respira diferente hoje.',inverno:'Dentro da caverna a temperatura é a mesma o ano inteiro. Inverno lá é verão.',
@@ -5598,7 +5603,7 @@ const MISS={
     fim:['Erva boa, verdinha! Esse inverno eu passo tranquilo.','Isso aqui é pra você. Meu mapa velho da serra, desenhado à mão. Pendura na parede.'],premio:{itens:{mapa_serra:1},din:1200}},
   {t:'O caminho da cachoeira',h:4,pede:['A Íris vive dizendo que a caverna vai fundo. Eu guio todo mundo pela serra, mas lá embaixo nunca desci.','Quando você chegar no andar 8 da caverna, volta e me conta o que viu?'],ok:()=>(S.cavFundo||0)>=8,falta:'Ainda não chegou no andar 8 da caverna? Vai com calma, e com lanterna.',
     fim:['Oito andares! E voltou inteiro. Você é guia agora, sabia?','Tó, pra caminhada. E se um dia descer mais, me conta. Prometo não contar pra Íris que fiquei com medo.'],premio:{itens:{cha_mate:5},din:3000}}],
- iris:[{t:'Luz no escuro',h:0,pede:['Regra número um da caverna: sem lanterna, ninguém entra. Nem eu.','O Bento faz uma boa, com ferro e cristal. Arruma uma e me mostra.'],ok:()=>contar('lanterna')>0,falta:'Ainda sem lanterna? Fala com o Bento, na ferraria.',
+ iris:[{t:'Luz no escuro',h:0,pede:['Regra número um da caverna: sem lanterna, ninguém entra. Nem eu.','Eu monto uma pra você, com o seu ferro e um cristal. É só me procurar na base, lá na serra.'],ok:()=>contar('lanterna')>0,falta:'Ainda sem lanterna? Me traz ferro e cristal que eu monto, aqui na base.',
     fim:['Essa é das boas! Agora sim você pode descer.','Toma dois cristais. Lá embaixo eles valem mais que ouro, pode acreditar.'],premio:{itens:{cristal:2},din:400}},
   {t:'Pedra roxa',h:2,pede:['Tô montando uma coleção de ametistas pra mandar pro museu da capital.','Me traz 3? Elas aparecem nas paredes da caverna, mais pro fundo.'],itens:{ametista:3},falta:'Ainda faltam ametistas. Elas brilham roxas nas paredes da caverna.',
     fim:['Que cor! Essas aqui vão pra vitrine com seu nome na etiqueta.','E esse geodo é seu. Achei no andar 6. Fica lindo numa estante.'],premio:{itens:{geodo:1},din:1500}},
@@ -12536,13 +12541,14 @@ function loop31(now){if(!T31.modo)return;const t=(now-T31.t0)/1000;g31.imageSmoo
 let TXT31=null;function texto31(s){const el=$('t31txt');clearInterval(TXT31);el.textContent='';let n=0;setTimeout(()=>{TXT31=setInterval(()=>{n++;el.textContent=s.slice(0,n);if(n>=s.length)clearInterval(TXT31)},38)},700)}
 function temSave31(){try{return !!localStorage.getItem(KEY)}catch(e){return false}}
 function textoSave31(){try{const d=JSON.parse(localStorage.getItem(KEY));const est=['Primavera','Verão','Outono','Inverno'][d.est||0];return`${d.nomeFazenda||'Seu sítio'} · ${est}, dia ${d.dia||1} · Ano ${d.ano||1}`}catch(e){return''}}
-function menu31(){T31.modo='menu';T31.t0=performance.now()-0;$('tela31').classList.remove('hide');$('tela31').classList.add('menu');$('t31txt').textContent='';$('t31pular').style.display='none';
+function tiraSplash31(){const sp=document.getElementById('splash31');if(sp){sp.style.opacity=0;setTimeout(()=>sp.remove(),520)}}
+function menu31(){tiraSplash31();T31.modo='menu';T31.t0=performance.now()-0;$('tela31').classList.remove('hide');$('tela31').classList.add('menu');$('t31txt').textContent='';$('t31pular').style.display='none';
   $('t31logo').style.opacity=1;$('t31logo').style.transform='none';$('t31fade').style.transition='opacity 1.6s';requestAnimationFrame(()=>$('t31fade').style.opacity=0);
   const m=$('t31menu'),salvo=temSave31()&&!primeira31;m.innerHTML=salvo?`<button class="pri" id="t31cont">Continuar<small>${textoSave31()}</small></button><button id="t31novo">Novo jogo</button><button id="t31aj">Ajustes</button>`:`<button class="pri" id="t31comecar">Começar</button><button id="t31aj">Ajustes</button>`;
   m.style.opacity=0;m.style.pointerEvents='none';$('t31toque').style.display='block';cancelAnimationFrame(T31.raf);T31.raf=requestAnimationFrame(loop31);
-  const ativa=()=>{if(T31.toque)return;T31.toque=true;audio31();$('t31toque').style.display='none';m.style.opacity=1;m.style.pointerEvents='auto';sfx('abrir')};
-  $('tela31').addEventListener('pointerdown',ativa,{once:true});
-  const on=(id,fn)=>{const b=$(id);if(b)b.addEventListener('click',e=>{e.stopPropagation();audio31();sfx('tap');fn()})};
+  const ativa=()=>{if(T31.toque)return;T31.toque=true;T31.ativou=performance.now();audio31();$('t31toque').style.display='none';m.style.opacity=1;m.style.pointerEvents='auto';sfx('abrir')};
+  $('tela31').addEventListener('click',ativa,{once:true});
+  const on=(id,fn)=>{const b=$(id);if(b)b.addEventListener('click',e=>{e.stopPropagation();if(!T31.toque||performance.now()-(T31.ativou||0)<450)return;audio31();sfx('tap');fn()})};
   on('t31cont',()=>sair31());on('t31comecar',()=>cine31(T31.fim));on('t31aj',()=>{abrir('mAjustes');$('mAjustes').style.zIndex=80;setTimeout(()=>{const o=new MutationObserver(()=>{if($('mAjustes').classList.contains('hide')){$('mAjustes').style.zIndex='';o.disconnect()}});o.observe($('mAjustes'),{attributes:true})},50)});
   on('t31novo',()=>{$('t31conf').style.display='flex'})}
 $('t31nao').addEventListener('click',e=>{e.stopPropagation();$('t31conf').style.display='none'});
@@ -12558,7 +12564,7 @@ function fimCine31(){if(T31.modo!=='cine')return;T31.modo='fim';cancelAnimationF
 const primeira31=(()=>{try{return typeof primeira!=='undefined'&&primeira}catch(e){return false}})();
 abertura=function(fim){if(!T31.modo){cine31(fim);return}T31.fim=fim||T31.fim};
 {const _sv=salvar;salvar=function(){if(window.__semSalvar31)return;return _sv.apply(this,arguments)}}
-if(!window.NOINTRO)setTimeout(()=>menu31(),0);
+if(!window.NOINTRO)setTimeout(()=>menu31(),0);else tiraSplash31();
 /* tela de título também tem música */
 SONGS30.abertura={nome:'Chão Novo',onde:'A tela de abertura',bpm:76,bpb:4,acomp:'arpejo',lead:['flauta'],pad:1,
   sec:{A:{ch:'G D Em C G Bm C D',m:'B4:1.5 D5:.5 G5:2 | F#5:1 E5:1 D5:2 | E5:1.5 F#5:.5 G5:1 B5:1 | A5:3 r:1 | B5:1.5 A5:.5 G5:2 | F#5:1 D5:1 B4:2 | C5:1 E5:1 G5:1 E5:1 | D5:3 r:1'},
@@ -12646,7 +12652,7 @@ html body #mDay .card.panel h2::before{content:"";display:inline-block!important
 @media (max-height:430px){#mDay .card.panel{padding:12px 16px!important}#dNews31 li{font-size:13px;padding:5px 8px}}
 </style>`);
 {const m=$('mDay'),card=m.querySelector('.card'),c=document.createElement('canvas');c.className='noite31';c.width=PW;c.height=PH;m.insertBefore(c,card);
-  $('dList').insertAdjacentHTML('beforebegin','<span class="sub31" style="grid-column:1;grid-row:2">A caixa de venda</span>');
+  $('dList').insertAdjacentHTML('beforebegin','<span class="sub31" style="grid-column:1;grid-row:2">O caixote da cooperativa</span>');
   $('dMsg').insertAdjacentHTML('afterend','<ul id="dNews31"></ul>');card.insertBefore(document.querySelector('#mDay .sub31'),$('dList'));
   const nh=document.createElement('span');nh.className='sub31';nh.style.cssText='grid-column:2;grid-row:2;display:none';
   const icone=t=>{t=t.toLowerCase();return /energia|conforto|desmai|resgate/.test(t)?'raio':/chuva|chov|tempestade|garoa|regad/.test(t)?'chuva':/neve|geada/.test(t)?'neve':/sol|nublado|tempo/.test(t)?'sol':/ouro|mercado|barraca|pagou|vend/.test(t)?'moeda':/diário|pedido|caderno|carta/.test(t)?'livro':/chegou o|primavera|verão|outono|inverno|festa/.test(t)?'sol':/♥|carinho|casa|família|filh|amor/.test(t)?'coracao':'livro'};
@@ -12675,6 +12681,237 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* ================= VERSÃO DE VERDADE =================
    O menu de teste some. Só volta abrindo o jogo com ?teste no fim do endereço. */
 {const teste=/[?&]teste\b/.test(location.search)||window.NOINTRO;if(!teste){document.head.insertAdjacentHTML('beforeend','<style>#testeBtn{display:none!important}</style>')}}
+/* ================= CADA UM VENDE O QUE É DO SEU OFÍCIO =================
+   O armazém do Antônio era um "vende-tudo": semente, porco, ovelha, papel de parede, mochila, rádio.
+   Agora cada morador vende o que faz:
+   · Antônio (armazém): sementes, despensa e adubo.
+   · Rafael (veterinário): bichos, balde e tesoura.
+   · Tião (marceneiro): móveis, obras, papel de parede e piso.
+   · Dona Luzia (costureira): tapetes e a mochila maior.
+   · Gael (motorista): encomendas da cidade, inclusive o rádio.
+   · Seu Nonato (pescador): iscas, chumbada, anzol e covo.
+   · Íris (espeleóloga): lanterna, corda de descida, mapa do andar. E compra pedras raras.
+   · Lá no fundo da Mina Velha, de vinte em vinte andares: o Homem do Candeeiro, que só troca por pedra que brilha.
+   O sítio não tem mais "banca de sementes" própria: semente se compra no armazém. */
+{const k=BUILD.findIndex(b=>b.id==='banca');if(k>=0)BUILD.splice(k,1)}
+
+/* ---------- itens novos da caverna ---------- */
+Object.assign(ITEMS,{corda31:{nome:'Corda de descida',venda:60},mapa31:{nome:'Mapa do andar',venda:80},bussola31:{nome:'Bússola do Candeeiro',venda:0,tool:1}});
+Object.assign(DESC,{corda31:'Na Mina Velha, segure e toque em qualquer lugar: você desce um andar na hora.',mapa31:'Na Mina Velha, segure e toque: mostra onde está a escada deste andar.',
+  bussola31:'Presente do Homem do Candeeiro. Em todo andar da Mina Velha, a escada já aparece.'});
+ART.ic_corda31=finish(mk(16,16,(g,p)=>{ell(p,8,9,6,5,'#b8894a');g.clearRect(5,7,6,4);for(let k=0;k<10;k++)p(3+((k*5)%10),5+((k*3)%8),1,1,'#8a6030');p(12,11,2,4,'#b8894a');p(12,14,2,1,'#e0b870')}));
+ART.ic_mapa31=finish(mk(16,16,(g,p)=>{p(2,3,12,10,'#e8d8a8');p(2,3,12,1,'#f6ecd0');p(5,3,1,10,'#c8b480');p(10,3,1,10,'#c8b480');p(3,6,3,1,'#7a5a3a');p(6,8,4,1,'#7a5a3a');p(9,9,1,2,'#7a5a3a');p(11,10,2,2,'#c83a2a')}));
+ART.ic_bussola31=finish(mk(16,16,(g,p)=>{disc(p,8,8,6,'#8a6a2a');disc(p,8,8,5,'#f0e6c8');p(8,4,1,4,'#c83a2a');p(8,8,1,4,'#3a3a48');p(7,7,3,3,'#c8a040');p(8,1,1,2,'#8a6a2a')}));
+
+/* ---------- utilitários das lojas ---------- */
+let LOJA31=null;
+{const _fc=fechar;fechar=function(id){if(id==='mShop')LOJA31=null;return _fc.apply(this,arguments)}}
+new MutationObserver(()=>{if($('mShop').classList.contains('hide'))LOJA31=null}).observe($('mShop'),{attributes:true,attributeFilter:['class']});
+function secoes31(){const out=[];let cur={t:'',nodes:[]};out.push(cur);
+  for(const el of [...$('shopList').children]){const cab=el.tagName==='P'&&el.classList.contains('muted')&&!/^Nada /.test(el.textContent.trim());
+    if(cab){cur={t:el.textContent.trim(),nodes:[el]};out.push(cur)}else cur.nodes.push(el)}return out}
+function tiraSecoes31(nomes){for(const s of secoes31())if(nomes.includes(s.t))s.nodes.forEach(n=>n.remove())}
+function addSecao31(titulo,rows,onde){if(!rows.length)return;$('shopList').insertAdjacentHTML(onde||'beforeend',`<p class="muted" style="margin-top:10px">${titulo}</p>`+linhasVenda(rows))}
+const temGrana31=()=>`Você tem ${S.dinheiro.toLocaleString('pt-BR')} de ouro.`;
+
+/* ---------- Antônio: o armazém fica sendo armazém; Rafael: os bichos ---------- */
+{const _al=abrirLoja;abrirLoja=function(full){const r=_al.apply(this,arguments);if(!full)return r;try{
+  const modo=LOJA31||'antonio',S2=secoes31();
+  if(modo==='antonio'){tiraSecoes31(['Armazém do Antônio','Pra casa','Bichos e ordenha']);
+    addSecao31('Pra roça',[{id:'adubo',nome:'Adubo de folhas ×3',p:90,d:'Espalhe na terra arada antes de plantar: a colheita sai melhor.',fn:compraItem('adubo',3)}]);
+    $('mShop').querySelector('h2').textContent='Armazém do Antônio';$('shopInfo').textContent=temGrana31()+' "Semente boa, preço justo. Fiado, só pra quem eu conheço."'}
+  else{const gal=[];for(const s of S2)if(s.t==='Armazém do Antônio')for(const n of s.nodes){const b=n.querySelector&&n.querySelector('button[data-x]');if(b&&b.dataset.x!=='bag'&&!b.dataset.x.startsWith('up_'))gal.push(n)}
+    for(const s of S2)if(s.t!=='Bichos e ordenha')s.nodes.forEach(n=>{if(!gal.includes(n))n.remove()});
+    if(gal.length)$('shopList').insertAdjacentHTML('beforeend','<p class="muted" style="margin-top:10px" id="galTit31">Galinheiro</p>'),gal.forEach(n=>$('shopList').appendChild(n));
+    if(!$('shopList').children.length)$('shopList').innerHTML='<p class="muted">Primeiro construa um curral ou um galinheiro com o Tião. Depois eu arrumo os bichos.</p>';
+    $('mShop').querySelector('h2').textContent='Consultório do Rafael';$('shopInfo').textContent=temGrana31()+' "Bicho bem cuidado devolve em dobro. Encomenda chega amanhã cedo."'}}catch(e){avisoFalha('loja31: '+e.message)}return r}}
+OFICIO.rafael={aberto:()=>(typeof rafaelChegou!=='function'||rafaelChegou())&&entre(480,1080),b:'Ver os bichos à venda',abrir:()=>{LOJA31='rafael';abrirLoja(true);LOJA31='rafael'}};
+
+/* ---------- Tião: papel de parede e piso vêm da marcenaria ---------- */
+{const _lt=lojaTiao;lojaTiao=function(){const r=_lt.apply(this,arguments);try{
+  addSecao31('Papel de parede e piso',[['papel_floral',600],['papel_verde',550],['papel_azul',500],['piso_ladrilho',1200]].filter(([id])=>ITEMS[id]).map(([id,p])=>({id,p,d:'Pra aplicar no modo Decorar.',fn:compraItem(id)})))}catch(e){}return r}}
+
+/* ---------- Dona Luzia: a mochila maior é costura dela ---------- */
+{const _lz=OFICIO.luzia.abrir;OFICIO.luzia.abrir=function(){const r=_lz.apply(this,arguments);try{const bl=S.bagLvl||0,rows=[];
+  if(bl<2){const p=bl?10000:2000,m=bl?{ouro:5}:{};rows.push({id:'madeira',ic:UIC.mochila,nome:bl?'Mochila grande (costurada sob medida)':'Mochila média (lona reforçada)',p,m,d:`Mais 9 espaços (${S.inv.length+9} no total). Ela costura na hora.`,
+    fn:()=>{S.bagLvl=bl+1;for(let k=0;k<9;k++)S.inv.push(null);toast('"Pronto, cabe a roça inteira aí dentro." Agora cabem '+S.inv.length+' itens.');vib([20,40,20])}})}
+  addSecao31('Feito sob medida',rows);VENDA_REF=OFICIO.luzia.abrir}catch(e){}return r}}
+
+/* ---------- Gael: o rádio vem da cidade ---------- */
+{const _ga=OFICIO.gael.abrir;OFICIO.gael.abrir=function(){const r=_ga.apply(this,arguments);try{if(ITEMS.radio)addSecao31('Da cidade',[rowEstoque('gael','radio',1,1500,{},'Rádio de válvula, revisado na oficina da rodoviária.')]);VENDA_REF=OFICIO.gael.abrir}catch(e){}return r}}
+
+/* ---------- Bento: ferreiro é ferreiro (pesca vai pro Nonato, caverna pra Íris) ---------- */
+{const _lb=lojaBento;lojaBento=function(){const r=_lb.apply(this,arguments);try{tiraSecoes31(['Tralha de pesca','Pra caverna'])}catch(e){}return r}}
+
+/* ---------- Seu Nonato: tudo de pesca ---------- */
+function lojaNonato31(){const T=tralha(),np=nivel('pesca');
+  const iscas=rowsLimitadas([{id:'massa_isca',k:'massa31',nome:'Massa de isca ×6',p:40,max:4,d:'Fubá com queijo ralado. Peixe miúdo não resiste.',fn:()=>{if(!addItem('massa_isca',6)){toast('Mochila cheia!');return false}vendeu('massa31');bar()}},
+    {id:'minhoca',k:'minh31',nome:'Minhocas ×10',p:50,max:3,d:'Do canteiro dele, gordas. Serve pra quase tudo de rio.',fn:()=>{if(!addItem('minhoca',10)){toast('Mochila cheia!');return false}vendeu('minh31');bar()}}]);
+  const tralhaR=[{id:'chumbada',p:900,m:{ferro:3},d:'A isca desce até o fundo, onde mora peixe grande. Ele amarra na sua linha na hora.',bloq:T.chumbada?'Já tem':np<3?'Precisa de Pesca nível 3':'',btn:'Amarrar',fn:()=>{T.chumbada=1;toast('"Pronto. Agora sua isca vai beijar o fundo."')}},
+    {id:'anzol_aco',p:1800,m:{ferro:4,ouro:1},d:'Não abre nem com surubim. Ele troca o seu anzol de ferro.',bloq:T.anzol?'Já tem':np<5?'Precisa de Pesca nível 5':'',btn:'Trocar',fn:()=>{T.anzol=1;toast('"Esse não abre nem com surubim." Anzol de aço na vara.')}}];
+  if(ITEMS.covo)tralhaR.push(...rowsLimitadas([{id:'covo',p:900,max:1,d:'Armadilha de taquara. Ponha na água com isca e volte no dia seguinte.'}]));
+  abrirVenda('Rancho de pesca do Seu Nonato',temGrana31()+' "Peixe não morde anzol de quem tem pressa."',[['Iscas',iscas],['Tralha',tralhaR]],lojaNonato31)}
+OFICIO.nonato={aberto:()=>entre(300,1080),b:'Ver a tralha de pesca',abrir:lojaNonato31};
+
+/* ---------- Íris: tudo pra caverna, e ela compra pedra rara ---------- */
+function lojaIris31(){const rows=[];
+  if(!contar('lanterna')&&!S.flags.lanternaFeita)rows.push({id:'lanterna',nome:'Lanterna de carbureto',p:1500,m:{ferro:6,cristal:1},d:'Ela monta com o seu ferro e o seu cristal. "Lá dentro, sem luz, nem eu."',btn:'Montar',
+    fn:()=>{if(!addItem('lanterna',1)){toast('Mochila cheia!');return false}S.flags.lanternaFeita=1;toast('Lanterna na mochila! "Cuidado com os morcegos."')}});
+  const desce=rowsLimitadas([{id:'corda31',p:350,max:3},{id:'mapa31',p:500,max:2,d:'Ela desenha de memória os andares que já viu. '+DESC.mapa31}]);
+  const come=rowsLimitadas([{id:'rapadura',k:'rap31',nome:'Rapadura ×3',p:30,max:3,d:'Energia rápida pra quem está lá embaixo.',fn:()=>{if(!addItem('rapadura',3)){toast('Mochila cheia!');return false}vendeu('rap31');bar()}}]);
+  const compra=['cristal','agua_marinha','topazio','diamante'].filter(k=>ITEMS[k]&&contar(k)>0).map(k=>{const pr=Math.round((ITEMS[k].venda||50)*1.3),n=resta('iris_'+k,3);
+    return{id:k,p:0,nome:`${ITEMS[k].nome} (você tem ${contar(k)})`,d:`Ela paga ${pr} de ouro cada, pra coleção do laboratório. Ainda compra ${n} hoje.`,btn:'Vender 1',bloq:n<=0?'Já chega por hoje':'',
+      fn:()=>{tirar(k,1);S.dinheiro+=pr;vendeu('iris_'+k);hud();bar();toast(`+${pr} de ouro. "Essa vai pra vitrine, com o seu nome."`)}}});
+  abrirVenda('Equipamento de caverna da Íris',temGrana31()+' "Caverna não perdoa quem entra sem luz e sem corda."',[['Pra enxergar',rows],['Pra descer',desce],['Pra aguentar',come],['Ela compra pedra rara',compra]].filter(([,r])=>r.length),lojaIris31);if(!compra.length)$('shopList').insertAdjacentHTML('beforeend','<p class="muted" style="margin-top:10px">Ela compra cristal, água-marinha, topázio e diamante, pra coleção do laboratório.</p>')}
+OFICIO.iris={aberto:()=>entre(480,1080),b:'Ver o equipamento de caverna',abrir:lojaIris31};
+
+
+/* ---------- corda, mapa e bússola dentro da Mina Velha ---------- */
+const naMina31=()=>MAP&&MAP.mina&&!MAP.cav;
+function mostraEscada31(M){if(!M||M.escada==null||M.escada<0)return false;if(M.o[M.escada]==='H')return false;M.o[M.escada]='H';delete M.hp[M.escada];M.revelada=true;return true}
+{const _in=intencao;intencao=function(tx,ty){try{if(naMina31()&&busy<=0){const s=segura();if(s==='corda31')return{v:'Descer pela corda',p:10};if(s==='mapa31'&&!MAP.revelada)return{v:'Ler o mapa',p:10}}}catch(e){}return _in.apply(this,arguments)}}
+{const _ua=usarAgora;usarAgora=function(tx,ty){try{if(naMina31()&&busy<=0){const s=segura();
+    if(s==='corda31'){tirar('corda31',1);bar();sfx('pop');toast('Você amarra a corda numa ponta de pedra e desce...');setTimeout(()=>entrarAndar(MAP.andar+1),300);return}
+    if(s==='mapa31'&&!MAP.revelada){if(mostraEscada31(MAP)){tirar('mapa31',1);bar();sfx('nivel');const e=MAP.escada;burst((e%MW)*TS+8,(e/MW|0)*TS+8,14,['#fff0a0','#ffe066'],{sp:.08,life:600});toast('O mapa bate com as paredes: a escada está ali, marcada com um X.')}return}}}catch(e){}return _ua.apply(this,arguments)}}
+{const _ga=gerarAndar;gerarAndar=function(n,cav){const M=_ga.apply(this,arguments);try{if(!cav&&M&&contar('bussola31'))mostraEscada31(M);
+  if(!cav&&M&&n>0&&n%20===0&&n%25!==0){const st=M.start||[17,16],L=[];for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){const i=idx(x,y),d=Math.abs(x-st[0])+Math.abs(y-st[1]);if(d>=3&&d<=6&&M.g[i]==='m'&&!M.o[i]&&i!==M.escada)L.push([x,y])}
+    if(L.length){const[x,y]=L[(n*7)%L.length];M.cand31={x,y}}}}catch(e){}return M}}
+
+/* ---------- o Homem do Candeeiro ---------- */
+DOLLPAL.cand31=Object.assign({},DOLLPAL.mineiro29||DOLLPAL.eu,{skin:'#c8b4a0',skinS:'#a8907c',shirt:'#2e2a36',shirtS:'#1e1a26',pants:'#2a2630',pantsD:'#1a161e',hair:'#d8d4cc',hairD:'#a8a49c',hairL:'#f0ece4',hat:'hat'});
+const FALA31=['Ouro? Ouro não me serve aqui embaixo. Pedra que brilha, essa sim.','Já vi muito mineiro descer. Poucos voltam pra contar. Você volta.','A luz da vela mostra o que a lanterna esconde.','Vinte andares por vez. É assim que eu ando. Não me pergunte por quê.','Quando a terra treme, não é a terra. Você sabe do que eu tô falando.'];
+function lojaCand31(){const C=MAP.cand31;if(!C)return;const F=S.flags;F.cand31=(F.cand31||0);
+  const rows=[{id:'bussola31',p:0,m:{diamante:1,topazio:2},d:DESC.bussola31,btn:'Trocar',bloq:contar('bussola31')||F.bussola31?'Já é sua':'',fn:()=>{if(!addItem('bussola31',1)){toast('Mochila cheia!');return false}F.bussola31=1;toast('"Ela aponta pra baixo. Sempre pra baixo."')}},
+    {id:'corda31',nome:'Corda de descida ×3',p:0,m:{agua_marinha:2},d:DESC.corda31,btn:'Trocar',fn:()=>{if(!addItem('corda31',3)){toast('Mochila cheia!');return false}}}];
+  const moeda=['agua_marinha','topazio','diamante'].filter(k=>ITEMS[k]&&contar(k)>0).map(k=>{const pr=Math.round(ITEMS[k].venda*1.6),n=resta('cand_'+k,2);
+    return{id:k,p:0,nome:`${ITEMS[k].nome} (você tem ${contar(k)})`,d:`Ele paga ${pr} em moedas de ouro antigas, de um tempo que ninguém lembra. Ainda troca ${n} hoje.`,btn:'Trocar 1',bloq:n<=0?'"Por hoje basta."':'',
+      fn:()=>{tirar(k,1);S.dinheiro+=pr;vendeu('cand_'+k);hud();bar();toast(`+${pr} de ouro antigo. As moedas ainda estão frias.`)}}});
+  abrirVenda('O Homem do Candeeiro',`"${FALA31[F.cand31%FALA31.length]}"`,[['Trocas',rows],['Moedas antigas por pedra',moeda]],lojaCand31)}
+function falaCand31(){const F=S.flags;F.cand31=(F.cand31||0)+1;
+  if(F.cand31===1)recado('No meio do escuro, um velho sentado numa pedra, com um candeeiro aceso no colo. "Demorou, hein? Senta. Eu não vendo nada por dinheiro. Mas troco."',true);
+  setTimeout(lojaCand31,F.cand31===1?900:0)}
+const emC31=(o,tx,ty)=>o&&o.x===tx&&(ty===o.y||ty===o.y-1);
+{const _in=intencao;intencao=function(tx,ty){try{if(naMina31()&&emC31(MAP.cand31,tx,ty))return{v:'Falar',p:11}}catch(e){}return _in.apply(this,arguments)}}
+{const _ua=usarAgora;usarAgora=function(tx,ty){try{if(naMina31()&&busy<=0&&emC31(MAP.cand31,tx,ty)){falaCand31();return}}catch(e){}return _ua.apply(this,arguments)}}
+{const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);try{const C=naMina31()&&MAP.cand31;if(C){const X=C.x*TS+8,Y=C.y*TS+13;
+  list.push({b:Y,d:()=>{ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(X,Y,7,2.4,0,0,7);ctx.fill();ctx.fillStyle='#5a5258';ctx.fillRect(X-7,Y-5,14,5);ctx.fillStyle='#6e666c';ctx.fillRect(X-7,Y-5,14,1);
+    try{drawDoll('cand31',X,Y-4,{dir:'down',fase:0,mov:0,t:now,pisca:(now%4200)<160,olha:0,idle:0})}catch(e){}
+    const fl=.8+.2*Math.sin(now/90)*Math.sin(now/37);ctx.fillStyle='#8a6a2a';ctx.fillRect(X+5,Y-12,4,4);ctx.fillStyle='#c8a040';ctx.fillRect(X+5,Y-12,4,1);ctx.fillStyle=`rgba(255,${190+fl*50|0},90,${fl})`;ctx.beginPath();ctx.ellipse(X+7,Y-15,1.6,2.6*fl,0,0,7);ctx.fill();ctx.fillStyle='#fff8d0';ctx.fillRect(X+6.6,Y-15,1,1.4);
+    if(!S.flags.cand31){const bb=Math.sin(now/250);ctx.fillStyle='#ffe8b0';ctx.font='700 7px "Serra",sans-serif';ctx.textAlign='center';ctx.fillText('…',X,Y-30+bb)}}})}}catch(e){}return r}}
+{const _ll=lightsList;lightsList=function(){const L=_ll.apply(this,arguments);try{const C=naMina31()&&MAP.cand31;if(C)L.push([(C.x*TS+15)*AR,(C.y*TS-2)*AR,70*AR,.95,[1.3,.95,.55]])}catch(e){}return L}}
+{const _ea=entrarAndar;entrarAndar=function(n){const r=_ea.apply(this,arguments);setTimeout(()=>{try{if(!naMina31())return;if(MAP.cand31)toast('Lá adiante, uma luz amarela, parada. Alguém acendeu um candeeiro.');else if(contar('bussola31')&&MAP.revelada)toast('A bússola gira e para: a escada já está à vista.')}catch(e){}},1900);return r}}
+
+/* ================= O CAIXOTE DA COOPERATIVA =================
+   A lógica continua a mesma (você põe, dorme, e o dinheiro chega de manhã), mas agora a venda é uma decisão:
+   · um painel de verdade: a mochila de um lado, o caixote do outro, o preço de cada coisa e o total subindo enquanto você enche;
+   · o mercado aparece na hora: o que está em alta (▲) e o que está saturado (▼) porque você já mandou demais;
+   · a variedade conta: 3, 4 e 6 tipos diferentes rendem bônus, e o painel mostra quanto falta pro próximo;
+   · todo dia a cooperativa faz um pedido: tantas unidades de uma coisa, com bônus se você mandar;
+   · dá pra tirar do caixote antes de dormir;
+   · de manhã, a conta chega item por item, com moeda tilintando, o pedido cumprido e o recorde do sítio. */
+document.head.insertAdjacentHTML('beforeend',`<style>
+#mCaixa31 .card.panel{max-width:min(800px,96vw)!important;width:96vw;max-height:92vh;padding:12px 14px!important;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr auto;gap:8px 14px;overflow:hidden}
+#mCaixa31 header{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#mCaixa31 header h2{margin:0!important;padding:0!important;border:0!important}
+#mCaixa31 header small{font:13px "Fira",sans-serif;opacity:.8}
+#cxMoch31{overflow:auto;min-height:0;align-content:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;padding:2px}
+.cxIt31{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:5px 2px 4px;text-align:center;color:inherit;font:600 11px "Fira",sans-serif;min-height:66px}
+.cxIt31 img{width:30px;height:30px;image-rendering:pixelated;display:block;margin:0 auto 2px}
+.cxIt31 .q{position:absolute;top:2px;right:4px;font:700 11px "Fira",sans-serif;text-shadow:0 1px 2px #000}
+.cxIt31 .pr{display:block;color:#ffe08a}.cxIt31 .mk{position:absolute;top:2px;left:4px;font-size:10px}
+.cxIt31.sel{border-color:#ffd27a;background:rgba(255,210,122,.16);box-shadow:0 0 0 2px rgba(255,210,122,.35)}
+.cxIt31 .mk.up{color:#7ef07e}.cxIt31 .mk.dn{color:#ff8a7a}
+#cxDir31{display:flex;flex-direction:column;min-height:0;gap:7px}
+#cxCaixa31{flex:1;min-height:70px;overflow:auto;border-radius:8px;padding:7px 8px;background:repeating-linear-gradient(0deg,#8a5a2e 0 15px,#7a4e24 15px 17px);box-shadow:inset 0 0 0 3px #5a3418,inset 0 6px 12px rgba(0,0,0,.35)}
+#cxCaixa31 .vz{color:#f6e2b8;opacity:.85;font:italic 13px Georgia,serif;text-align:center;margin:14px 6px}
+.cxLin31{display:flex;align-items:center;gap:7px;background:rgba(246,230,198,.94);color:#3a2414;border-radius:6px;padding:4px 7px;margin-bottom:5px;font:600 13px "Fira",sans-serif;animation:cxEnt31 .3s both}
+.cxLin31 img{width:22px;height:22px;image-rendering:pixelated}.cxLin31 span{flex:1}.cxLin31 b{color:#6a3a12}.cxLin31 i{font-style:normal;opacity:.55;font-size:11px;margin-left:4px}
+@keyframes cxEnt31{from{opacity:0;transform:translateY(-6px) scale(.96)}}
+#cxTot31{display:flex;justify-content:space-between;align-items:baseline;font:700 15px "Fira",sans-serif}
+#cxTot31 b{font:700 22px "Serra","Fira",sans-serif;color:#ffe08a}
+#cxVar31{display:flex;gap:4px;align-items:center;font:12px "Fira",sans-serif;opacity:.95}
+#cxVar31 i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}#cxVar31 i u{position:absolute;inset:0;background:linear-gradient(90deg,#7ec850,#ffd27a);transform-origin:left}
+#cxPed31{border-radius:9px;padding:7px 9px;background:rgba(255,210,122,.1);border:1px dashed rgba(255,210,122,.45);font:13px/1.35 "Fira",sans-serif}
+#cxPed31.ok{background:rgba(126,200,80,.16);border-style:solid;border-color:#7ec850}
+#cxPed31 img{width:20px;height:20px;image-rendering:pixelated;vertical-align:-5px;margin-right:4px}
+#cxPed31 .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:5px;overflow:hidden}#cxPed31 .bar u{display:block;height:100%;background:#ffd27a}
+#cxAcao31{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+#cxAcao31 .info{flex:1;font:13px "Fira",sans-serif;opacity:.9;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cxAcao31 button{min-height:42px;padding:0 14px;border-radius:10px;font:700 14px "Fira",sans-serif}
+#mDay .li.cx31{display:flex;align-items:center;gap:8px;animation:cxEnt31 .35s both}#mDay .li.cx31 img{width:20px;height:20px;image-rendering:pixelated}#mDay .li.cx31 span:first-of-type{flex:1}
+#mDay .li.ped31{color:#2e6a1e!important;font-weight:700}
+#mDay .rec31{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;background:#c83a2a;color:#fff;font:700 11px "Fira",sans-serif;animation:cxEnt31 .4s both}
+@media (max-height:400px){.cxIt31{min-height:58px}.cxIt31 img{width:26px;height:26px}}
+</style>`);
+document.body.insertAdjacentHTML('beforeend',`<div class="modal hide" id="mCaixa31"><div class="card panel">
+  <header><h2>Caixote da cooperativa</h2><small>A carroça do Antônio passa de madrugada. O dinheiro chega quando você acordar.</small></header>
+  <div id="cxMoch31"></div>
+  <div id="cxDir31"><div id="cxPed31"></div><div id="cxCaixa31"></div><div id="cxVar31"></div><div id="cxTot31"><span>Vai render amanhã</span><b>0</b></div></div>
+  <div id="cxAcao31"><span class="info" id="cxInfo31">Toque num item da mochila.</span><button class="btn" id="cx1">Pôr 1</button><button class="btn" id="cx5">Pôr 5</button><button class="btn go" id="cxT">Pôr tudo</button><button class="btn no" id="cxF">Fechar</button></div>
+</div></div>`);
+const vende31=id=>ITEMS[id]&&ITEMS[id].venda>0&&!ITEMS[id].tool&&!ITEMS[id].movel;
+/* ---------- o pedido do dia ---------- */
+function pedido31(){const d=diaAbs();if(S.ped31&&S.ped31.d===d)return S.ped31;const r=rng(d*7349+S.ano*13+5);
+  let L=Object.keys(CROPS).filter(k=>CROPS[k].est.includes(S.est)&&ITEMS[k]&&!CROPS[k].trava);if(S.est===3||!L.length)L=Object.keys(FISHD).filter(k=>ITEMS[k]&&FISHD[k].est&&FISHD[k].est.includes(S.est)&&k!=='dourado');
+  if(!L.length)return S.ped31=null;const id=L[(r()*L.length)|0],v=ITEMS[id].venda||20,q=Math.max(3,Math.min(15,Math.round(260/v)));return S.ped31={d,id,q,pago:false}}
+const noCaixote31=base=>S.caixa.reduce((a,c)=>a+(QBASE(c.id)===base?c.q:0),0);
+const bonusPed31=P=>Math.round((ITEMS[P.id].venda||20)*P.q*.5);
+/* ---------- painel ---------- */
+let CX31=null;
+function vVar31(t){return t>=6?.15:t>=4?.1:t>=3?.05:0}
+function abrirCaixa31(pre){if(S.inv[S.sel]&&vende31(S.inv[S.sel].id)&&pre!==false)CX31=S.sel;else CX31=null;pintaCaixa31();abrir('mCaixa31')}
+function pintaCaixa31(){const M=$('cxMoch31');const slots=S.inv.map((s,k)=>[s,k]).filter(([s])=>s&&vende31(s.id));
+  M.innerHTML=slots.length?slots.map(([s,k])=>{const b=QBASE(s.id),m=(S.mercado&&S.mercado[b])||1,mk=S.alta===b?'<span class="mk up">▲</span>':m<.97?'<span class="mk dn">▼</span>':'';
+    return`<button class="cxIt31${CX31===k?' sel':''}" data-k="${k}">${mk}<span class="q">${s.q}</span><img src="${iconURL(s.id)}" alt=""><span class="pr">${preco(s.id)}</span></button>`}).join('')
+    :'<p class="muted" style="grid-column:1/-1;margin:10px 4px">Nada pra vender na mochila. Colheita, peixe, ovo, leite, mel, minério: tudo isso a cooperativa compra.</p>';
+  const C=$('cxCaixa31');C.innerHTML=S.caixa.length?S.caixa.map((c,i)=>`<div class="cxLin31" data-i="${i}"><img src="${iconURL(c.id)}" alt=""><span>${ITEMS[c.id].nome} ×${c.q}<i>tocar pra tirar</i></span><b>${c.v}</b></div>`).join('')
+    :'<p class="vz">O caixote está vazio. Escolha na mochila o que vai pra cidade.</p>';
+  const tipos=new Set(S.caixa.map(c=>c.id)).size,sub=S.caixa.reduce((a,c)=>a+c.v,0),bv=vVar31(tipos),prox=tipos<3?3:tipos<4?4:tipos<6?6:0;
+  $('cxVar31').innerHTML=`<span>${tipos} tipo${tipos===1?'':'s'}${bv?` · +${Math.round(bv*100)}%`:''}</span><i><u style="transform:scaleX(${Math.min(1,tipos/6)})"></u></i><span>${prox?`${prox-tipos} a mais: +${Math.round(vVar31(prox)*100)}%`:'variedade máxima!'}</span>`;
+  const P=pedido31();let pb=0;if(P){const tem=noCaixote31(P.id),ok=tem>=P.q;pb=ok&&!P.pago?bonusPed31(P):0;
+    $('cxPed31').className=ok?'ok':'';$('cxPed31').innerHTML=P.pago?`<img src="${iconURL(P.id)}" alt="">Pedido de hoje já foi pago. Amanhã tem outro.`:
+      `<img src="${iconURL(P.id)}" alt=""><b>Pedido da cooperativa:</b> ${P.q} × ${ITEMS[P.id].nome} · bônus de <b>${bonusPed31(P)}</b> de ouro${ok?' ✓':` (falta ${P.q-tem})`}<div class="bar"><u style="width:${Math.min(100,tem/P.q*100)}%"></u></div>`}else $('cxPed31').style.display='none';
+  const tot=sub+Math.round(sub*bv)+pb;animaNum31($('cxTot31').querySelector('b'),tot);
+  const s=CX31!=null&&S.inv[CX31];['cx1','cx5','cxT'].forEach(id=>$(id).disabled=!s);if(s&&!vende31(s.id))CX31=null;
+  $('cx5').style.display=s&&s.q>=5?'':'none';
+  $('cxInfo31').innerHTML=s?`<b>${ITEMS[s.id].nome}</b> · ${preco(s.id)} cada${S.alta===QBASE(s.id)?' · <span style="color:#7ef07e">em alta hoje</span>':((S.mercado[QBASE(s.id)]||1)<.97?' · <span style="color:#ff8a7a">mercado cheio, preço caindo</span>':'')}`:'Toque num item da mochila.'}
+function animaNum31(el,v){const de=+el.dataset.v||0;el.dataset.v=v;const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/380);el.textContent=Math.round(de+(v-de)*(1-(1-k)*(1-k))).toLocaleString('pt-BR');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function por31(q){const k=CX31,it=k!=null&&S.inv[k];if(!it||!vende31(it.id))return;q=Math.min(q,it.q);const QB=QBASE(it.id);let v=0;
+  for(let u=0;u<q;u++){v+=preco(it.id);S.mercado[QB]=Math.max(.75,((S.mercado[QB])||1)*.992)}
+  const ja=S.caixa.find(c=>c.id===it.id);if(ja){ja.q+=q;ja.v+=v}else S.caixa.push({id:it.id,q,v});it.q-=q;if(it.q<=0){S.inv[k]=null;CX31=null}
+  sfx('moeda');vib(12);bar();pintaCaixa31();const P=S.ped31;if(P&&!P.pago&&QB===P.id&&noCaixote31(P.id)>=P.q&&noCaixote31(P.id)-q<P.q)toast('Pedido da cooperativa completo! O bônus vem junto amanhã.')}
+function tira31(i){const c=S.caixa[i];if(!c)return;if(!addItem(c.id,c.q)){toast('Mochila cheia!');return}const QB=QBASE(c.id);
+  S.mercado[QB]=Math.min(1,((S.mercado[QB])||1)/Math.pow(.992,c.q));if(S.mercado[QB]>.99)delete S.mercado[QB];S.caixa.splice(i,1);sfx('pop');bar();pintaCaixa31()}
+$('cxMoch31').addEventListener('click',e=>{const b=e.target.closest('.cxIt31');if(!b)return;const k=+b.dataset.k;CX31=CX31===k?null:k;sfx('tap');pintaCaixa31()});
+$('cxCaixa31').addEventListener('click',e=>{const l=e.target.closest('.cxLin31');if(l)tira31(+l.dataset.i)});
+$('cx1').addEventListener('click',()=>por31(1));$('cx5').addEventListener('click',()=>por31(5));$('cxT').addEventListener('click',()=>por31(1e9));
+$('cxF').addEventListener('click',()=>{fechar('mCaixa31');salvar();hud()});
+/* tocar no caixote abre o painel */
+vender=function(tx,ty){abrirCaixa31()};
+{const _in=intencao;intencao=function(tx,ty){const r=_in.apply(this,arguments);try{if(r&&r.v==='Vender'&&MAP===S){const b=buildingAt(tx,ty);if(b&&b.id==='caixa')return Object.assign({},r,{v:'Caixote'})}}catch(e){}return r}}
+/* um caixote com coisa dentro mostra o que tem */
+const ICX31={};
+{const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);try{if(MAP===S&&!MAP.interior&&S.caixa.length){const b=BUILD.find(x=>x.id==='caixa');if(b){const X=b.x*TS,Y=b.y*TS;
+  const ids=[...new Set(S.caixa.map(c=>c.id))].slice(0,3);list.push({b:Y+15,d:()=>{ids.forEach((id,k)=>{let im=ICX31[id];if(!im){im=ICX31[id]=new Image();im.src=iconURL(id)}if(im.complete&&im.naturalWidth)ctx.drawImage(im,X+1+k*4,Y-5-(k%2)*2,10,10)});
+    const k=.5+.5*Math.sin(now/400);ctx.fillStyle=`rgba(255,224,138,${.35+.3*k})`;ctx.fillRect(X+7,Y-9-k*2,2,2)}})}}}catch(e){}return r}}
+/* ---------- a noite: paga o pedido e guarda o retrato do caixote ---------- */
+{const _fd=fimDoDia;fimDoDia=function(desm){let snap=null;try{const P=S.ped31;let bonus=0;
+    if(P&&!P.pago&&P.d===diaAbs()&&noCaixote31(P.id)>=P.q){bonus=bonusPed31(P);P.pago=true;S.dinheiro+=bonus;S.stats=S.stats||{};S.stats.vendas=(S.stats.vendas||0)+bonus;S.stats.pedidos31=(S.stats.pedidos31||0)+1}
+    snap={caixa:S.caixa.map(c=>Object.assign({},c)),bonus,ped:P&&bonus?{id:P.id,q:P.q}:null}}catch(e){}window.__cx31=snap;return _fd.apply(this,arguments)}}
+/* ---------- de manhã: a conta chega item por item ---------- */
+new MutationObserver(()=>{const sn=window.__cx31;if(!sn||!$('dList').querySelector('.li'))return;window.__cx31=null;try{
+  const lin={},val={};for(const it of sn.caixa){const v=it.v!=null?it.v:ITEMS[it.id].venda*it.q;lin[it.id]=(lin[it.id]||0)+it.q;val[it.id]=(val[it.id]||0)+v}
+  const ks=Object.keys(lin),sub=ks.reduce((a,k)=>a+val[k],0),tipos=ks.length,bv=vVar31(tipos),ex=Math.round(sub*bv),tot=sub+ex+sn.bonus;
+  const S2=S.stats||(S.stats={}),prev=S2.recorde31||0,rec=prev>0&&tot>prev;S2.recorde31=Math.max(prev,tot);
+  const L=ks.sort((a,b)=>val[b]-val[a]).map(id=>`<div class="li cx31"><img src="${iconURL(id)}" alt=""><span>${ITEMS[id].nome} ×${lin[id]}</span><span>${val[id].toLocaleString('pt-BR')}</span></div>`);
+  if(ex)L.push(`<div class="li cx31"><img src="${UIC.sol||''}" alt=""><span>Variedade (${tipos} tipos, +${Math.round(bv*100)}%)</span><span>${ex.toLocaleString('pt-BR')}</span></div>`);
+  if(sn.ped)L.push(`<div class="li cx31 ped31"><img src="${iconURL(sn.ped.id)}" alt=""><span>Pedido da cooperativa (${sn.ped.q} × ${ITEMS[sn.ped.id].nome})</span><span>${sn.bonus.toLocaleString('pt-BR')}</span></div>`);
+  if(!L.length)L.push('<div class="li"><span>O caixote foi vazio. Hoje a carroça passou direto.</span></div>');
+  const D=$('dList');D.innerHTML=L.join('')+`<div class="li tot"><span>Total${rec?'<em class="rec31">recorde do sítio!</em>':''}</span><span id="dTot31">0 de ouro</span></div>`;
+  [...D.querySelectorAll('.li.cx31')].forEach((el,i)=>{el.style.animationDelay=(.25+i*.22)+'s';setTimeout(()=>{try{if(!$('mDay').classList.contains('hide'))sfx('moeda')}catch(e){}},250+i*220)});
+  const t0=performance.now()+250+L.length*220,el=$('dTot31');const f=now=>{const k=Math.max(0,Math.min(1,(now-t0)/700));el.textContent=Math.round(tot*(1-(1-k)*(1-k))).toLocaleString('pt-BR')+' de ouro';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}catch(e){avisoFalha('conta31: '+e.message)}
+}).observe($('dList'),{childList:true});
+
 const atlas2Img={complete:true,naturalWidth:1};
 function aplicarArte2(){const ok=k=>{const r=ATLAS2_R[k];return r&&ATL2[r[0]]&&ATL2[r[0]].complete&&ATL2[r[0]].naturalWidth>0};for(const k in ATLAS2_R){if(!ok(k))continue;const[p,x,y,w,h]=ATLAS2_R[k];try{ART[k]=mk(w,h,g=>g.drawImage(ATL2[p],x,y,w,h,0,0,w,h))}catch(e){avisoFalha('sprite '+k+': '+e.message)}};const troca=(cv,k)=>{const r=ATLAS2_R[k];if(!cv||!r||!ok(k))return;try{const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(ATL2[r[0]],r[1],r[2],r[3],r[4],0,0,cv.width,cv.height)}catch(e){avisoFalha('troca '+k)}};troca(SPR_EST,'b_est');troca(SPR_CURRAL,'b_curral');troca(ART.coop2,'b_coop');[0,1].forEach(v=>{troca(SPR_CLIFF[v],'r_cliff'+v);troca(SPR_CLIFF2[v],'r_cliff2_'+v);troca(SPR_ARAUC[v],'r_arauc'+v)});troca(SPR_ESCADA,'r_escada');troca(SPR_ESCADA2,'r_escada2');for(const k of'JKDYE')troca(SPR_MAQ[k],'r_maq_'+k);troca(SPR_GALHO,'r_galho');troca(SPR_TOCO,'r_toco');troca(SPR_PEDREG,'r_pedreg');troca(SPR_TORA,'r_tora');for(const k in ATLAS2_R){const v=ART[k];if(!v)continue;if(k.startsWith('mo_')){const id=k.slice(3);if(MOV[id]){SPRM[id]=v;if(ART['ic_'+id]){delete ART['ic_'+id];delete ICON[id];iconeMovel(id)}}}else if(k.startsWith('pi_')){SPRP[k.slice(3)]=v;const q='piso_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}else if(k.startsWith('pa_')){SPRW[k.slice(3)]=v;const q='papel_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}}
 troca(SPR_CORETO,'v_coreto');if(ART.morcego0)GSPR[4]=[ART.morcego0,ART.morcego1];for(const id in ITEMS){const m=/^(doce|suco|licor|seco)_(.+?)(_[12])?$/.exec(id);if(m&&ART['ip_'+m[1]+'_'+m[2]])ART['ic_'+id]=ART['ip_'+m[1]+'_'+m[2]]}for(const k in ICON)delete ICON[k];GSPR.forEach((a,t)=>a.forEach((c,f)=>troca(c,'g_'+t+'_'+f)));troca(BAIA_PORTA,'e_porta_baia');troca(SPR_MESA,'v_mesa');troca(SPR_BANCA,'v_banca');troca(SPR_CARRO,'v_carro');troca(SPR_ANDAIME,'v_andaime');troca(SPR_CESTO,'r_cesto');troca(SPR_PLACA,'r_placa')}
