@@ -79,7 +79,7 @@ jobs:
           cd ../..
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" build.gradle
       - name: Compilar
-        run: cd build/android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+        run: cd build/android && chmod +x gradlew && (./gradlew assembleRelease --no-daemon || (sleep 90 && ./gradlew assembleRelease --no-daemon))
       - name: Assinar
         env:
           KS: ${{ secrets.APK_KEYSTORE }}

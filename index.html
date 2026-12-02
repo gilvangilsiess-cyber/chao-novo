@@ -4724,7 +4724,7 @@ function drawWorld2(now,dt){
     const cr=MAP.crops[i];if(cr){const st=stage(cr),img=ART[`crop_${cr.tipo}_${st}`];list.push({b:Y+14,d:()=>{if(st===0)D(img,X,Y-4);else sway(img,X,Y-4,Y+15,st===4?.07:.05,x*.9+y,now,X+8);
       if(st===4&&((now/300+i)|0)%9===0){ctx.fillStyle='#fff8c0';fr(X+12.5,Y+1,.5,.5);fr(X+12,Y+1.5,1.5,.5)}}})}}
   const lit=S.min>=1080;
-  if(MAP===S){sunSh.push([SH.house,5*TS,7*TS-80,7*TS],[SH.stall,15*TS,7*TS-40,7*TS],[SH.bin,11*TS,7*TS-15,7*TS]);contact.push([5*TS+40,7*TS-1,40],[11*TS+8,7*TS-1,9],[15*TS+16,7*TS-1,16]);
+  if(MAP===S){sunSh.push([SH.house,5*TS,7*TS-80,7*TS],[SH.bin,11*TS,7*TS-15,7*TS]);contact.push([5*TS+40,7*TS-1,40],[11*TS+8,7*TS-1,9]);
     {const cb=coopB();if(cb){const bx=cb.x*TS,by=(cb.y+cb.h)*TS;sunSh.push([SH.coop,bx,by-82,by]);contact.push([bx+32,by-1,32]);list.push({b:by,d:()=>D(ART.coop2,bx,by-82)})}}
     if(P.place&&P.place.tipo==='estufa'){const p=P.place,w=EST_W*TS,h=EST_H*TS,bx=p.x*TS,by=p.y*TS;list.push({b:9999,d:()=>{ctx.fillStyle=p.ok?'rgba(90,220,90,.3)':'rgba(230,60,50,.35)';ctx.fillRect(bx,by,w,h);ctx.strokeStyle=p.ok?'#8cf08c':'#ff6a5a';ctx.lineWidth=.6;ctx.strokeRect(bx+.3,by+.3,w-.6,h-.6);ctx.fillStyle='rgba(235,250,255,.5)';ctx.fillRect(bx+4*TS,by+h-3,2*TS,3)}})}
     else if(P.place&&P.place.tipo==='barraca'){const p=P.place,bx=p.x*TS,by=p.y*TS;list.push({b:9999,d:()=>{ctx.globalAlpha=.6;if(ART.barraca_base)D(ART.barraca_base,bx,by+32-30);ctx.globalAlpha=1;ctx.fillStyle=p.ok?'rgba(90,220,90,.3)':'rgba(230,60,50,.35)';ctx.fillRect(bx,by,48,32);ctx.strokeStyle=p.ok?'#8cf08c':'#ff6a5a';ctx.lineWidth=.6;ctx.strokeRect(bx+.3,by+.3,47.4,31.4)}})}
@@ -4734,7 +4734,7 @@ function drawWorld2(now,dt){
     if(galFora())CH.forEach((c,k)=>list.push({b:c.y,d:()=>desenharGalinha(c,k,now)}));if(false)for(const c of CH)list.push({b:c.y,d:()=>{ctx.fillStyle='rgba(20,30,20,.28)';ctx.beginPath();ctx.ellipse(c.x,c.y-.5,3.5,1.2,0,0,7);ctx.fill();
       const f=c.moving?((c.anim/140|0)%2):c.peck>0?2:0,img=ART['chick'+f];ctx.save();ctx.translate(q2(c.x),q2(c.y-8));if(c.dir==='left')ctx.scale(-1,1);ctx.drawImage(img,-4,0,8,8);ctx.restore()}});
     for(const o of S.ovos||[])list.push({b:o.y*TS+10,d:()=>{const X=o.x*TS+4.5,Y=o.y*TS+6;ctx.fillStyle='rgba(20,30,20,.25)';ctx.beginPath();ctx.ellipse(X+3.5,Y+6.5,3,1,0,0,7);ctx.fill();D(ART.ovo_chao,X,Y)}});
-    list.push({b:7*TS,d:()=>D(ART['house'+(lit?1:0)],5*TS,7*TS-80)},{b:7*TS,d:()=>remendosTelhado()},{b:7*TS,d:()=>D(ART.crate,11*TS,7*TS-15)},{b:7*TS,d:()=>D(ART.stall,15*TS,7*TS-40)})}
+    list.push({b:7*TS,d:()=>D(ART['house'+(lit?1:0)],5*TS,7*TS-80)},{b:7*TS,d:()=>remendosTelhado()},{b:7*TS,d:()=>D(ART.crate,11*TS,7*TS-15)})}
   else if(MAP===VILA){for(const b of VILA.build){const bx=b.x*TS,by=(b.y+b.h)*TS;
       if(b.spr==='gruta'){contact.push([bx+24,by-1,24]);list.push({b:by,d:()=>D(ART.gruta,bx,by-48)})}
       else if(b.spr==='fountain'){sunSh.push([SH.fountain,bx,by-32,by]);list.push({b:by,d:()=>{D(ART.fountain,bx,by-32);const k=(now/120|0)%4;ctx.fillStyle='rgba(220,240,255,.8)';fr(bx+15.5+(k%2),by-30+k,.5,.5);fr(bx+16.5-(k%2),by-29+k,.5,.5)}})}
