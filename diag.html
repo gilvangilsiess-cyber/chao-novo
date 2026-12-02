@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chão Novo · diagnóstico</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0a10;color:#f0e8d8;font:14px/1.45 -apple-system,system-ui,sans-serif}
+#jogo{position:fixed;inset:0;width:100%;height:100%;border:0}
+#log{position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));max-height:62vh;overflow:auto;background:rgba(10,8,14,.93);border:2px solid #f6c65a;border-radius:10px;padding:10px 12px;z-index:9;font:12.5px/1.4 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+#log b{color:#f6c65a}#log .e{color:#ff9a8a}#log .ok{color:#8ae08a}
+#bt{position:fixed;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:10;display:flex;gap:8px}
+#bt button{font:700 14px system-ui;padding:10px 14px;border-radius:10px;border:0;background:#f6c65a;color:#2a1a06}
+</style></head><body>
+<iframe id="jogo" src="index.html?diag=1"></iframe>
+<div id="log"><b>Diagnóstico do Chão Novo</b>
+Espere 20 segundos com o celular deitado e tire um print desta caixa.
+</div>
+<div id="bt"><button id="esc">Esconder caixa</button><button id="cop">Copiar texto</button></div>
+<script>
+const L=document.getElementById('log');const linhas=[];
+function add(t,c){linhas.push(t);const d=document.createElement('div');if(c)d.className=c;d.textContent=t;L.appendChild(d)}
+function vIOS(){const m=navigator.userAgent.match(/OS (\d+)_(\d+)(?:_(\d+))? like Mac/);return m?m[1]+'.'+m[2]+(m[3]?'.'+m[3]:''):'não é iPhone'}
+add('iOS: '+vIOS());
+add('Navegador: '+navigator.userAgent);
+add('Tela: '+screen.width+'×'+screen.height+' · janela '+innerWidth+'×'+innerHeight+' · densidade '+devicePixelRatio);
+add('Modo app (tela de início): '+(navigator.standalone||matchMedia('(display-mode: standalone)').matches?'sim':'não'));
+function testaCanvas(w,h){try{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');if(!g)return false;g.fillStyle='#f00';g.fillRect(w-1,h-1,1,1);const ok=g.getImageData(w-1,h-1,1,1).data[0]===255;c.width=c.height=0;return ok}catch(e){return false}}
+add('Canvas 4096×4096: '+(testaCanvas(4096,4096)?'ok':'FALHOU'),testaCanvas(4096,4096)?'ok':'e');
+add('Canvas 8192×4096: '+(testaCanvas(8192,4096)?'ok':'FALHOU'));
+add('Áudio: '+(window.AudioContext||window.webkitAudioContext?'ok':'não tem'));
+add('Arredondado no canvas (roundRect): '+(CanvasRenderingContext2D.prototype.roundRect?'nativo':'não tem (o jogo completa)'));
+try{new RegExp('(?<=a)b');add('Regex moderna: ok')}catch(e){add('Regex moderna: não tem')}
+try{localStorage.setItem('__t','1');localStorage.removeItem('__t');add('Salvar jogo (localStorage): ok','ok')}catch(e){add('Salvar jogo: FALHOU '+e.message,'e')}
+const f=document.getElementById('jogo');let vistos=0,t0=Date.now(),fim=false;
+f.addEventListener('load',()=>add('Página do jogo carregou em '+((Date.now()-t0)/1000).toFixed(1)+'s'));
+function olha(){let w;try{w=f.contentWindow;const d=w.document;
+  const er=w.__erros31||[];for(;vistos<er.length;vistos++)add('ERRO: '+er[vistos],'e');
+  const sp=!!d.getElementById('splash31'),tl=d.getElementById('tela31');
+  const st='['+((Date.now()-t0)/1000|0)+'s] página: '+d.readyState+' · tela de carregamento: '+(sp?'ainda lá':'saiu')+' · título: '+(tl?(tl.classList.contains('hide')?'escondido':'aparecendo'):'não criado')+' · canvas: '+d.querySelectorAll('canvas').length+' · classes: '+d.body.className;
+  const ult=L.querySelector('.st');if(ult)ult.textContent=st;else add(st);L.lastChild.className='st';
+}catch(e){add('Não consegui ler o jogo: '+e.message,'e')}
+  if(Date.now()-t0<60000)setTimeout(olha,1000)}
+setTimeout(olha,800);
+document.getElementById('esc').onclick=()=>{L.style.display=L.style.display==='none'?'':'none'};
+document.getElementById('cop').onclick=()=>{const t=[...L.querySelectorAll('div')].map(x=>x.textContent).join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('Copiado! Cole no WhatsApp.'),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();alert('Copiado! Cole no WhatsApp.')})};
+</script></body></html>
