@@ -1,0 +1,101 @@
+# Monta o APK do Chão Novo sozinho a cada mudança e publica em "Releases".
+# A chave de assinatura fica nos segredos do repositório (APK_KEYSTORE e APK_SENHA), nunca no código.
+name: Gerar APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: android-actions/setup-android@v3
+      - name: Projeto Capacitor
+        run: |
+          mkdir build && cd build
+          npm init -y >/dev/null
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          mkdir www && cp ../index.html ../manifest.webmanifest www/ && cp -r ../icones www/
+          echo '{"appId":"io.github.gilvangilsiess.chaonovo","appName":"Chão Novo","webDir":"www","android":{"backgroundColor":"#06040a"}}' > capacitor.config.json
+          npx cap add android
+          npx cap sync android
+      - name: Deitado, tela cheia, ícone e abertura escura
+        run: |
+          cd build/android/app/src/main
+          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' AndroidManifest.xml
+          cat > java/io/github/gilvangilsiess/chaonovo/MainActivity.java <<'FIM'
+          package io.github.gilvangilsiess.chaonovo;
+
+          import android.os.Bundle;
+          import android.view.View;
+          import android.view.WindowManager;
+          import com.getcapacitor.BridgeActivity;
+
+          /* Tela cheia de verdade (sem barra de cima nem botões de baixo) e tela sempre acesa enquanto joga. */
+          public class MainActivity extends BridgeActivity {
+            @Override
+            public void onCreate(Bundle b) {
+              super.onCreate(b);
+              getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+              esconde();
+            }
+
+            @Override
+            public void onWindowFocusChanged(boolean foco) {
+              super.onWindowFocusChanged(foco);
+              if (foco) esconde();
+            }
+
+            private void esconde() {
+              getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+            }
+          }
+          FIM
+          rm -rf res/mipmap-anydpi-v26
+          ORIG=$GITHUB_WORKSPACE/icones/icone-512.png
+          for par in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d=${par%%:*}; n=${par##*:}; mkdir -p res/mipmap-$d
+            convert "$ORIG" -resize ${n}x${n} res/mipmap-$d/ic_launcher.png
+            convert "$ORIG" -resize ${n}x${n} \( +clone -alpha extract -fill black -colorize 100 -fill white -draw "circle $((n/2)),$((n/2)) $((n/2)),0" \) -alpha off -compose CopyOpacity -composite res/mipmap-$d/ic_launcher_round.png
+          done
+          find res -name 'splash.png' -delete
+          mkdir -p res/drawable
+          cat > res/drawable/splash.xml <<'FIM'
+          <?xml version="1.0" encoding="utf-8"?>
+          <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+            <item><color android:color="#06040a"/></item>
+            <item android:gravity="center" android:width="144dp" android:height="144dp" android:drawable="@mipmap/ic_launcher"/>
+          </layer-list>
+          FIM
+          cd ../..
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" build.gradle
+      - name: Compilar
+        run: cd build/android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+      - name: Assinar
+        env:
+          KS: ${{ secrets.APK_KEYSTORE }}
+          SENHA: ${{ secrets.APK_SENHA }}
+        run: |
+          BT=$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
+          IN=$(ls build/android/app/build/outputs/apk/release/*.apk | head -1)
+          $BT/zipalign -f -p 4 "$IN" alinhado.apk
+          if [ -z "$KS" ]; then echo "::error::Falta o segredo APK_KEYSTORE nas configurações do repositório."; exit 1; fi
+          echo "$KS" | base64 -d > chave.keystore
+          $BT/apksigner sign --ks chave.keystore --ks-pass env:SENHA --key-pass env:SENHA --ks-key-alias chaonovo --out chao-novo.apk alinhado.apk
+          rm -f chave.keystore
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          name: Chão Novo 1.${{ github.run_number }}
+          body: "Baixe o arquivo **chao-novo.apk** abaixo e toque nele pra instalar."
+          files: chao-novo.apk
+          make_latest: true
