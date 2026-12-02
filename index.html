@@ -12680,6 +12680,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>
   if(instalado()&&podeTravar)try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
   if(!podeTravar&&ehRetrato())document.body.classList.add('avisoGiro');
   const muda=()=>{if(!ehRetrato())document.body.classList.remove('avisoGiro')};addEventListener('resize',muda);addEventListener('orientationchange',()=>setTimeout(muda,300))}
+/* no iPhone a tela só gira se o cadeado de rotação estiver desligado: explica isso no próprio aviso */
+{const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios){const g=$('girar');if(g){g.querySelector('small').insertAdjacentHTML('afterend','<p style="margin:14px auto 0;max-width:300px;padding:10px 12px;border-radius:10px;background:rgba(246,198,90,.14);border:1px solid rgba(246,198,90,.45);color:#ffe8b0;font:600 13.5px/1.45 system-ui,sans-serif">Deitou e a tela não girou? Deslize o dedo do canto de cima, à direita, pra baixo e toque no <b style="font:inherit;color:#fff;text-decoration:underline">cadeado com a setinha</b> pra desligar o bloqueio de rotação. Depois é só deitar o celular.</p>')}}}
 
 /* ================= VERSÃO DE VERDADE =================
    O menu de teste some. Só volta abrindo o jogo com ?teste no fim do endereço. */
