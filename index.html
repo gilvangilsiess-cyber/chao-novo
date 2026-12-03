@@ -1787,7 +1787,7 @@ function usarAgora(tx,ty){
   if(MAP===VILA){const n=npcAt(tx,ty);if(n){falar(n);return}
     const vb=buildingAt(tx,ty);if(vb){interagirVila(vb,tx,ty);return}
     if(MAP.o[idx(tx,ty)]==='S'){toast('← Sítio   ·   '+NOME_VILA);return}
-    const it=S.inv[S.sel];if(it&&ITEMS[it.id].tool)toast('Na vila não dá pra mexer na terra. Ferramenta é na fazenda!');return}
+    return}
   const b=buildingAt(tx,ty);
   if(b){if(b.id==='casa'){if(tx===7&&ty===6)entrar('minha');else toast('Sua casa. A porta fica no meio.')}
     else if(b.id==='obra')tocarObra();else if(b.id==='barraca')abrirBarraca();else if(b.id==='caixa')vender(tx,ty);else abrirLoja(LOJA_FULL);return}
@@ -12948,6 +12948,59 @@ perfTick=function(dt,now){if(document.hidden||dt>=60)return;PERF.ema+=(dt-PERF.e
 {const iv=[];let lim=0,ult=0,lt=0;const _f=frame;
   frame=function(now){if(lt){const d=now-lt;if(d>0&&d<40&&iv.length<90){iv.push(d);if(iv.length===90){const o=iv.slice().sort((a,b)=>a-b),med=o[45];lim=med<10.5?Math.max(13,med*1.6):0}}}lt=now;
     if(lim&&ult&&now-ult<lim){requestAnimationFrame(frame);return}ult=now;return _f.apply(this,arguments)}}
+/* ================= PEQUENOS CAPRICHOS DE CONTROLE (32) =================
+   · Na vila, com enxada/regador/machado/picareta/foice na mão, o botão não promete "Cortar" nem "Arar": ali não tem o que fazer com eles.
+     E andar pela vila não dispara mais aviso nenhum. */
+{const _vv=verboVazio,FERR=new Set(['hoe','can','axe','pick','scythe']);verboVazio=function(){if(MAP===VILA&&FERR.has(segura()))return'Olhar';return _vv.apply(this,arguments)}}
+/* · Visitas que chegam e vão embora andando. Antes, quem passeava pela fazenda, mata, serra ou praia aparecia do nada no lugar,
+     ficava parado como estátua e sumia de uma vez. Agora entra pela estrada, caminha até o lugar dele, fica um tempo
+     e, perto da hora de ir, despede-se andando até a saída do mapa. */
+const ENTRADA32=()=>MAP===S?[S.W-2,8]:MAP===MATA?[12,1]:MAP===LIT?[17,1]:MAP===SERRA?[1,36]:null;
+function rota32(sx,sy,gx,gy){if(sx===gx&&sy===gy)return[[gx,gy]];const W=MW,H=MH,from=new Int32Array(W*H).fill(-2),q=[sy*W+sx];from[sy*W+sx]=-1;let ach=-1,it=0;
+  while(q.length&&it++<6000){const c=q.shift(),cx=c%W,cy=c/W|0;if(cx===gx&&cy===gy){ach=c;break}
+    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const x=cx+dx,y=cy+dy;if(x<0||y<0||x>=W||y>=H)continue;const j=y*W+x;if(from[j]!==-2)continue;if(solid(x,y)&&!(x===gx&&y===gy))continue;from[j]=c;q.push(j)}}
+  if(ach<0)return null;const L=[];for(let c=ach;c>=0;c=from[c])L.unshift([c%W,c/W|0]);
+  /* tira os degraus: só guarda as curvas */const out=[L[0]];for(let k=1;k<L.length-1;k++){const a=L[k-1],b=L[k],c=L[k+1];if((b[0]-a[0])!==(c[0]-b[0])||(b[1]-a[1])!==(c[1]-b[1]))out.push(b)}out.push(L[L.length-1]);return out}
+const VIS32={};
+function anda32(V,dt){/* move ao longo da rota; devolve true quando chega */let rest=dt*.052;while(rest>0&&V.k<V.pts.length){const[tx,ty]=V.pts[V.k];const dx=tx-V.x,dy=ty-V.y,d=Math.hypot(dx,dy);
+    if(d<=rest){V.x=tx;V.y=ty;V.k++;rest-=d}else{V.x+=dx/d*rest;V.y+=dy/d*rest;rest=0}if(Math.abs(dx)>Math.abs(dy))V.dir=dx>0?'right':'left';else if(d>0)V.dir=dy>0?'down':'up'}return V.k>=V.pts.length}
+function pxRota32(t){return t.map(([x,y])=>[x*TS+8,y*TS+12])}
+{const _nu=npcUpdate;npcUpdate=function(dt){const r=_nu.apply(this,arguments);try{const E=!MAP.interior&&ENTRADA32();
+  for(const n of NPCS){const st=NST[n.id];if(!st)continue;const p=st.fora&&passeioDe(n);let V=VIS32[n.id];
+    if(V&&V.mapa!==MAP){delete VIS32[n.id];V=null}
+    if(p&&E&&p.mapa()===MAP&&!p.luau&&!p.custom&&p.h){const sx=Math.round((st.px-8)/TS),sy=Math.round((st.py-12)/TS);
+      if(!V){/* acabou de começar a visita com você aqui: vem andando da estrada. Se você chegou depois, ele já está lá */
+        if(S.min-p.h[0]<=10){const t=rota32(E[0],E[1],sx,sy);if(t){V=VIS32[n.id]={mapa:MAP,fase:'chega',pts:pxRota32(t),k:0,x:E[0]*TS+8,y:E[1]*TS+12,dir:'down',spot:[st.px,st.py]}}}
+        if(!V)V=VIS32[n.id]={mapa:MAP,fase:'fica',pts:[],k:0,x:st.px,y:st.py,dir:p.dir,spot:[st.px,st.py]}}
+      if(V.fase==='fica'&&p.h[1]-S.min<=10&&!st.talking){const t=rota32(sx,sy,E[0],E[1]);if(t){V.fase='vai';V.pts=pxRota32(t);V.k=0;V.x=st.px;V.y=st.py}}}
+    if(V){if(st.talking){}else if(V.fase==='chega'){if(anda32(V,dt)){V.fase='fica';V.x=V.spot[0];V.y=V.spot[1]}}
+      else if(V.fase==='vai'){if(anda32(V,dt)){delete VIS32[n.id];continue}}
+      if(V.fase!=='fica'&&p){st.px=V.x;st.py=V.y}
+      if(!p&&V.fase!=='vai'){/* o horário acabou antes de ele chegar ou sair: vai embora andando de onde está */const t=E&&V.mapa===MAP&&rota32(Math.round((V.x-8)/TS),Math.round((V.y-12)/TS),E[0],E[1]);
+        if(t){V.fase='vai';V.pts=pxRota32(t);V.k=0}else delete VIS32[n.id]}}}}catch(e){}return r}}
+/* quem está andando é desenhado andando (e quem já passou do horário mas ainda não chegou na saída continua aparecendo) */
+{const _dp=desenharPasseios;desenharPasseios=function(now,list){const esc=[];try{for(const id in VIS32){const V=VIS32[id],st=NST[id];if(V.fase!=='fica'&&st&&st.fora){st.fora=false;esc.push(st)}}}catch(e){}
+  let r;try{r=_dp.apply(this,arguments)}finally{for(const st of esc)st.fora=true}
+  try{if(!MAP||MAP.interior)return r;for(const id in VIS32){const V=VIS32[id],st=NST[id];if(V.fase==='fica'||V.mapa!==MAP)continue;const X=V.x,Y=V.y,talk=st&&st.talking,dir=talk?(st.pdir||V.dir):V.dir;
+    list.push({b:Y,d:()=>{ctx.fillStyle='rgba(20,30,20,.3)';ctx.beginPath();ctx.ellipse(X,Y-.5,5.5*DK,1.8*DK,0,0,7);ctx.fill();
+      try{drawDoll(id,X,Y,{dir,fase:talk?0:now/140,mov:talk?0:1,t:now+id.length*977,pisca:(now+id.length*1300)%4100<140,olha:0})}catch(e){}}})}}catch(e){}return r}}
+/* dá pra conversar com quem está chegando ou saindo, e ele fica parado enquanto conversa */
+{const _np=npcPasseioAt;npcPasseioAt=function(tx,ty){const r=_np.apply(this,arguments);if(r)return r;try{for(const id in VIS32){const V=VIS32[id];if(V.mapa!==MAP||V.fase==='fica')continue;if(Math.abs(V.x-(tx*TS+8))<12&&Math.abs(V.y-7-(ty*TS+8))<14){const n=NPCS.find(q=>q.id===id);if(n&&NST[id].fora)return n}}}catch(e){}return null}}
+/* · Regador com mira esperta. Antes a mira olhava o quadrado da frente e, se ele já estivesse molhado (ou fosse um canteiro
+     sem planta), o regador "não pegava" e o canteiro seco da diagonal ficava de fora. Agora, com o regador na mão, a mira
+     procura o canteiro seco mais perto: o da frente primeiro, depois os dos lados, depois as diagonais, preferindo os que têm planta.
+     Terra arada sem planta também pode ser regada (a semente que cair ali já nasce molhada). */
+const secoRega32=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&MAP.g[idx(x,y)]==='t'&&!MAP.wet[idx(x,y)];
+{const _in=intencao;intencao=function(tx,ty){const r=_in.apply(this,arguments);try{if(!r&&MAP===S&&!MAP.interior&&segura()==='can'&&S.agua>0&&secoRega32(tx,ty))return{v:'Regar',t:'can',p:4}}catch(e){}return r}}
+{const _al=alvo;alvo=function(){const f=_al.apply(this,arguments);try{if(MAP!==S||MAP.interior||P.montado||segura()!=='can')return f;
+  const[px,py]=ptile(),fr=_alvoFrente(),d=DIRS[S.dir];let best=null;
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const x=px+dx,y=py+dy;if(!secoRega32(x,y))continue;
+    let sc=(x===fr[0]&&y===fr[1])?10:(dx&&dy)?5:7;if(MAP.crops[idx(x,y)])sc+=1.5;sc+=(dx*d[0]+dy*d[1])*.8;if(!best||sc>best[1])best=[[x,y],sc]}
+  if(best&&S.agua>0)return best[0];
+  if(S.agua<=0||!best){/* regador vazio perto da água: mira a água pra encher */for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=px+dx,y=py+dy;if(x>=0&&y>=0&&x<MW&&y<MH&&MAP.g[idx(x,y)]==='w'&&S.agua<capAgua())return[x,y]}}}catch(e){}return f}}
+/* o Toninho fica um pouco mais na porteira: dá tempo de chegar andando, dar o bom-dia e ir embora sem pressa */
+try{const t=PASSEIOS15.toninho&&PASSEIOS15.toninho.find(p=>p.mapa()===S);if(t)t.h=[540,630]}catch(e){}
+
 const atlas2Img={complete:true,naturalWidth:1};
 function aplicarArte2(){const ok=k=>{const r=ATLAS2_R[k];return r&&ATL2[r[0]]&&ATL2[r[0]].complete&&ATL2[r[0]].naturalWidth>0};for(const k in ATLAS2_R){if(!ok(k))continue;const[p,x,y,w,h]=ATLAS2_R[k];try{ART[k]=mk(w,h,g=>g.drawImage(ATL2[p],x,y,w,h,0,0,w,h))}catch(e){avisoFalha('sprite '+k+': '+e.message)}};const troca=(cv,k)=>{const r=ATLAS2_R[k];if(!cv||!r||!ok(k))return;try{const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(ATL2[r[0]],r[1],r[2],r[3],r[4],0,0,cv.width,cv.height)}catch(e){avisoFalha('troca '+k)}};troca(SPR_EST,'b_est');troca(SPR_CURRAL,'b_curral');troca(ART.coop2,'b_coop');[0,1].forEach(v=>{troca(SPR_CLIFF[v],'r_cliff'+v);troca(SPR_CLIFF2[v],'r_cliff2_'+v);troca(SPR_ARAUC[v],'r_arauc'+v)});troca(SPR_ESCADA,'r_escada');troca(SPR_ESCADA2,'r_escada2');for(const k of'JKDYE')troca(SPR_MAQ[k],'r_maq_'+k);troca(SPR_GALHO,'r_galho');troca(SPR_TOCO,'r_toco');troca(SPR_PEDREG,'r_pedreg');troca(SPR_TORA,'r_tora');for(const k in ATLAS2_R){const v=ART[k];if(!v)continue;if(k.startsWith('mo_')){const id=k.slice(3);if(MOV[id]){SPRM[id]=v;if(ART['ic_'+id]){delete ART['ic_'+id];delete ICON[id];iconeMovel(id)}}}else if(k.startsWith('pi_')){SPRP[k.slice(3)]=v;const q='piso_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}else if(k.startsWith('pa_')){SPRW[k.slice(3)]=v;const q='papel_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}}
 troca(SPR_CORETO,'v_coreto');if(ART.morcego0)GSPR[4]=[ART.morcego0,ART.morcego1];for(const id in ITEMS){const m=/^(doce|suco|licor|seco)_(.+?)(_[12])?$/.exec(id);if(m&&ART['ip_'+m[1]+'_'+m[2]])ART['ic_'+id]=ART['ip_'+m[1]+'_'+m[2]]}for(const k in ICON)delete ICON[k];GSPR.forEach((a,t)=>a.forEach((c,f)=>troca(c,'g_'+t+'_'+f)));troca(BAIA_PORTA,'e_porta_baia');troca(SPR_MESA,'v_mesa');troca(SPR_BANCA,'v_banca');troca(SPR_CARRO,'v_carro');troca(SPR_ANDAIME,'v_andaime');troca(SPR_CESTO,'r_cesto');troca(SPR_PLACA,'r_placa')}
