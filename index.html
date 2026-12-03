@@ -665,7 +665,7 @@ function gerarSerra(){const W=SER_W,H=SER_H,g=Array(MW*MH).fill('g'),o=Array(MW*
     for(let s=0;s<=n;s++){const x=Math.round(a+(c-a)*s/n),y=Math.round(b+(d-b)*s/n);if(px!==null&&x!==px&&y!==py&&g[idx(x,py)]!=='z'&&g[idx(x,py)]!=='s')g[idx(x,py)]=t;if(g[idx(x,y)]!=='s')g[idx(x,y)]=t;px=x;py=y}}};
   linha([[0,36],[12,36],[12,26]],'p');linha([[12,23],[12,19],[21,16],[30,12],[30,11]],'p');linha([[30,8],[30,6],[34,4]],'p');
   const rio=(pts,lg)=>{for(let k=0;k<pts.length-1;k++){const[a,b]=pts[k],[c,d]=pts[k+1],n=Math.max(Math.abs(c-a),Math.abs(d-b))*3;for(let s=0;s<=n;s++){const x=a+(c-a)*s/n,y=b+(d-b)*s/n;
-    for(let dx=0;dx<lg;dx++){const i=idx(Math.round(x)+dx,Math.round(y));if(g[i]!=='p'&&g[i]!=='s')g[i]='w';else if(g[i]==='p')g[i]='n'}}}};
+    for(let dx=0;dx<lg;dx++){const i=idx(Math.round(x)+dx,Math.round(y));if(g[i]!=='p'&&g[i]!=='s'&&g[i]!=='n')g[i]='w';else if(g[i]==='p')g[i]='n'}}}};
   rio([[14,0],[16,4],[18,8]],2);for(const y of [9,10])for(const x of [18,19])g[idx(x,y)]='w';
   for(let y=11;y<=14;y++)for(let x=15;x<=23;x++)if(((x-19)/3.6)**2+((y-12.6)/2)**2<1)g[idx(x,y)]='w';
   rio([[18,14],[15,18],[11,21],[8,23]],2);for(const y of [24,25])for(const x of [8,9])g[idx(x,y)]='w';
@@ -762,8 +762,8 @@ function interagirVila(b,tx,ty){
   if(b.id==='capela'){const dom=(S.dia-1)%7===6;toast(dom?'Domingo: a capela está aberta e cheira a vela e flor. O sino toca ao meio-dia.':'Capela de Santo Antônio. Quieta durante a semana; o sino toca ao meio-dia.');sfx('tap');return}
   if(b.id==='pousada'){toast('Pousada da Serra. Sem hóspedes faz meses: com a estrada do rio interditada, ninguém chega. A dona cuida de tudo sozinha e espera a estrada abrir.');return}
   if(b.id==='casaV'){toast('Casa azul, fechada faz tempo. Na placa: \u201cVende-se. Tratar no armazém.\u201d');return}
-  if(b.id==='trilha_serra'){toast('Trilha da Serra. Fechada: a ponte velha caiu na última chuva. O Bento quer fazer uma nova: veja o projeto no quadro de pedidos da praça.');return}
-  if(b.id==='trilha_rio'){toast('Estrada do Rio e da Praia. Interditada: desceu barranco na curva. O Tião tem um projeto pra abrir de novo: veja no quadro de pedidos da praça.');return}
+  if(b.id==='trilha_serra'){toast(projOk('ponte')?'Trilha da Serra, com a ponte nova do Bento. Siga em frente pra subir.':'Trilha da Serra. A ponte velha caiu, mas dá pra passar a pé pela pinguela. O Bento quer fazer uma ponte de verdade: com ela, a vila inteira volta a subir a serra (veja o quadro de pedidos).');return}
+  if(b.id==='trilha_rio'){toast(projOk('estrada')?'Estrada do Rio e da Praia, escorada pelo Tião. Desça por aqui até o mar.':'Estrada do Rio e da Praia. Desceu barranco na curva: carro não passa, mas a pé dá pra contornar. Com o projeto do Tião (quadro de pedidos), a estrada volta e a praia enche de gente.');return}
   if(b.id==='feira'){lojaFeira();return}
   if(b.id==='coreto'){toast(seresta()?'Seresta no coreto! Viola, sanfona e a vila toda cantando. Conversar agora vale o dobro de amizade.':'O coreto da praça. Toda noite, das 19h às 21h, tem seresta.');return}
   if(b.id.startsWith('placa_')||b.id==='obra_coreto'){toast('Obra da vila em andamento. Falta pouco!');return}
@@ -2345,10 +2345,10 @@ function htmlSaber(){const D=diario(),ests=a=>a.map(e=>EST[e]).join(', '),liaSab
 /* ================= PROJETOS DA VILA: o seu progresso muda o mapa ================= */
 const PROJ=[
  {id:'ponte',nome:'Ponte da Serra',lider:'bento',dias:3,req:{madeira:80,ferro:20},din:3500,
-  d:'Uma ponte nova de madeira com amarras de ferro no lugar da que caiu. Abre a trilha da serra: mirante, cachoeira e trutas.',
+  d:'Uma ponte nova de madeira com amarras de ferro no lugar da pinguela. A pé você já sobe; com a ponte, a vila inteira volta a subir: passeios, o apiário da Júlia, a Lia pintando no mirante.',
   fala:'Ponte firme, rebitada a quente! Sobe a trilha até o mirante. E olha bem a cachoeira grande... dizem que tem coisa atrás dela.'},
  {id:'estrada',nome:'Estrada do Rio',lider:'tiao',dias:3,req:{madeira:120,pedra:80},din:3000,
-  d:'Tirar o barranco que desceu na curva e escorar a estrada com madeira. Abre o caminho pro rio e pra praia.',
+  d:'Tirar o barranco que desceu na curva e escorar a estrada. A pé você já desce; com a estrada, voltam o ônibus, os turistas, o luau de verão e os moradores na praia.',
   fala:'Estrada liberada! Desce até o rio, atravessa a ponte e lá embaixo é praia. Leva a vara de pesca, que no mar o peixe é outro.'},
  {id:'jardim',nome:'Jardim da Praça',lider:'rosa',dias:2,req:{cenoura:15,morango:5,fibra:40},din:1200,
   d:'Canteiros e flores por toda a praça. Vila bonita atrai visitante: preços sobem um pouco.',
@@ -4917,7 +4917,7 @@ if(!S.coletLit)espalharLitoral();
   setTimeout(()=>{if(m==='litoral'){MAP=LIT;S.mapa='litoral';S.px=17*TS+8;S.py=1*TS+12;S.dir='down';if(!S.flags.litVisto){S.flags.litVisto=1;setTimeout(()=>recado('Cheiro de rio, depois cheiro de mar. A estrada desce até a ponte, e lá embaixo a praia abre inteira. Tem um quiosque no deck e um píer comprido pra pescar.',1),700)}}
     else{MAP=VILA;S.mapa='vila';S.px=17*TS+8;S.py=(VLH-2)*TS+12;S.dir='up'}P.target=null;snapCam=true;hud();setTimeout(()=>f.classList.remove('show'),120)},280)}}
 {const _u=update;update=function(dt){_u.apply(this,arguments);if(paused&&paused())return;
-  if(MAP===VILA&&S.py>=(VLH-1)*TS&&Math.abs(S.px/TS-17.5)<2&&projOk('estrada'))irPara('litoral');else if(MAP===LIT&&S.py<TS*.9)irPara('vila_sul');if(MAP===LIT)atualizarLitoral(dt)}}
+  if(MAP===VILA&&S.py>=(VLH-1)*TS&&Math.abs(S.px/TS-17.5)<2)irPara('litoral');else if(MAP===LIT&&S.py<TS*.9)irPara('vila_sul');if(MAP===LIT)atualizarLitoral(dt)}}
 function lojaQuiosque(){const mar=Object.keys(FISHD).filter(k=>FISHD[k].mar&&contar(k)>0).map(k=>{const q=contar(k),v=Math.round(FISHD[k].venda*1.2);return{id:k,nome:`Vender ${q}× ${FISHD[k].nome}`,d:`Paga ${v} de ouro cada (20% a mais).`,btn:'Vender',fn:()=>{tirar(k,q);S.dinheiro+=v*q;S.stats.vendas=(S.stats.vendas||0)+v*q;toast(`Vendeu ${q}× ${FISHD[k].nome} por ${v*q} de ouro!`)}}});
   const praia=['concha','estrela_mar'].filter(k=>contar(k)>0).map(k=>{const q=contar(k),v=Math.round(ITEMS[k].venda*1.1);return{id:k,nome:`Vender ${q}× ${ITEMS[k].nome}`,d:`${v} de ouro cada.`,btn:'Vender',fn:()=>{tirar(k,q);S.dinheiro+=v*q;toast(`Vendeu ${q}× ${ITEMS[k].nome} por ${v*q} de ouro!`)}}});
   abrirVenda('Quiosque da Praia',`Você tem ${S.dinheiro} de ouro. "Senta aí, a água de coco tá trincando de gelada!"`,[['Pra comer e beber',[{id:'agua_coco',nome:'Água de coco',p:30,d:'Recupera 30 de energia.',fn:compraItem('agua_coco')},{id:'peixe_frito',nome:'Peixe frito com limão',p:110,d:'Recupera 70 de energia.',fn:compraItem('peixe_frito')}]],['O quiosque compra peixe do mar',mar],['Coisas da praia',praia]],lojaQuiosque)}
@@ -4956,7 +4956,7 @@ if(!S.coletSerra)espalharSerra();
   setTimeout(()=>{if(m==='serra'){MAP=SERRA;S.mapa='serra';S.px=1*TS+8;S.py=36*TS+12;S.dir='right';if(!S.flags.serraVista){S.flags.serraVista=1;setTimeout(()=>recado('A Serra. O ar fica fino e gelado, e o cheiro é de araucária molhada. Lá em cima, dá pra ouvir a cachoeira.',1),700)}}
     else{MAP=VILA;S.mapa='vila';S.px=(VLW-2)*TS+8;S.py=16*TS+12;S.dir='left'}P.target=null;snapCam=true;hud();setTimeout(()=>f.classList.remove('show'),120)},280)}}
 {const _u=update;update=function(dt){_u.apply(this,arguments);if(paused&&paused())return;
-  if(MAP===VILA&&S.px>=(VLW-1)*TS&&Math.abs(S.py/TS-16.5)<2&&projOk('ponte'))irPara('serra');else if(MAP===SERRA&&S.px<TS*.9)irPara('vila_leste');if(MAP===SERRA)atualizarSerra(dt)}}
+  if(MAP===VILA&&S.px>=(VLW-1)*TS&&Math.abs(S.py/TS-16.5)<2)irPara('serra');else if(MAP===SERRA&&S.px<TS*.9)irPara('vila_leste');if(MAP===SERRA)atualizarSerra(dt)}}
 function ehQueda(x,y){return MAP===SERRA&&SERRA.quedas.some(([a,b])=>a===x&&b===y)}
 function luneta(){const F=S.flags;let extra='';if(F.mirDia!==S.dia){F.mirDia=S.dia;S.energia=Math.max(S.energia,energiaMax());hud();extra='<p style="margin-top:8px;color:#6e4e2c">O ar da serra renova: sua energia encheu.</p>'}
   nota('Mirante da Serra',`<img src="${ART.vista_serra.toDataURL()}" alt="" style="width:100%;image-rendering:pixelated;border-radius:6px;display:block"><p style="margin-top:10px">Lá embaixo, a vila inteira cabe na mão: a torre branca da capela, os telhados, a fumaça das chaminés. Mais longe, a serra azul se repete até sumir na névoa.</p>`+extra)}
@@ -5004,7 +5004,7 @@ function entrarCav(n){MINA=n>=CAV_FUNDO?gerarSalao():gerarCaverna(n);const f=$('
     if(n>=CAV_FUNDO)setTimeout(()=>recado(S.flags.bauTropeiro?'O Salão do Lago. Os cristais refletem na água parada como um céu de estrelas.':'O fundo da caverna. Um salão enorme, com um lago parado no meio e cristais por toda a volta, brilhando como estrelas. Do outro lado da água... um baú.',1),600);
     else if(n%4===0&&n>(S.cavMax||0)){S.cavMax=n;toast(`Caverna · andar ${n}! Agora você pode voltar direto pra cá.`)}else toast(`Caverna da Cachoeira · andar ${n}`);
     if(n>(S.cavFundo||0))S.cavFundo=n;hud();salvar();setTimeout(()=>f.classList.remove('show'),120)},280)}
-function abrirCaverna(){if(contar('lanterna')<1){toast('Atrás da água tem um vão escuro que desce pra dentro da pedra. Escuro demais pra entrar sem uma lanterna... o Bento sabe fazer uma.');return}
+function abrirCaverna(){if(contar('lanterna')<1){toast('Atrás da água tem um vão escuro que desce pra dentro da pedra. Escuro demais pra entrar sem uma lanterna... a Íris, na base dela aqui na serra, monta uma.');return}
   if(!S.flags.cavEntrou){S.flags.cavEntrou=1;recado('Você atravessa a cortina de água, encharcado, e acende a lanterna. Do outro lado, um túnel desce em espiral. Nas paredes, cristais pequenos respondem à luz. Tem marcas antigas de ferradura no chão.',1)}
   const marcos=[1];for(let k=4;k<=Math.min(S.cavMax||0,CAV_FUNDO-1);k+=4)marcos.push(k);if(marcos.length===1){entrarCav(1);return}
   $('mnList').innerHTML=marcos.map(k=>`<button class="btn" data-c="${k}">Andar ${k}</button>`).join('');$('mMina').querySelector('h2').textContent='Caverna da Cachoeira';abrir('mMina')}
@@ -13000,6 +13000,118 @@ const secoRega32=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&MAP.g[idx(x,y)]==='t'&&!MAP.wet[
   if(S.agua<=0||!best){/* regador vazio perto da água: mira a água pra encher */for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=px+dx,y=py+dy;if(x>=0&&y>=0&&x<MW&&y<MH&&MAP.g[idx(x,y)]==='w'&&S.agua<capAgua())return[x,y]}}}catch(e){}return f}}
 /* o Toninho fica um pouco mais na porteira: dá tempo de chegar andando, dar o bom-dia e ir embora sem pressa */
 try{const t=PASSEIOS15.toninho&&PASSEIOS15.toninho.find(p=>p.mapa()===S);if(t)t.h=[540,630]}catch(e){}
+
+/* ================= O MUNDO ABERTO (32) =================
+   Ir é livre: a serra e a praia se alcançam a pé desde o primeiro dia (pinguela e trilha contornando o barranco).
+   O que os projetos da ponte e da estrada trazem agora é vida: passeios dos moradores, turistas, luau, o apiário da Júlia.
+   Só fica "trancado" o que é recompensa de verdade: a caverna atrás da cachoeira (precisa de lanterna) e os andares fundos da mina. */
+function abreSaidas32(){try{const W=VLW,H=VLH,G=VILA.g,O=VILA.o,I=(x,y)=>y*W+x;
+  for(const y of[15,16,17])for(let x=W-4;x<W;x++){if(O[I(x,y)]==='F'||O[I(x,y)]==='T'||O[I(x,y)]==='G'||O[I(x,y)]==='L')O[I(x,y)]='';if(G[I(x,y)]!=='c'&&G[I(x,y)]!=='p')G[I(x,y)]='p'}
+  for(const x of[16,17,18])for(let y=H-4;y<H;y++){if(O[I(x,y)]==='F'||O[I(x,y)]==='T'||O[I(x,y)]==='G'||O[I(x,y)]==='P'||O[I(x,y)]==='L')O[I(x,y)]='';if(G[I(x,y)]!=='c'&&G[I(x,y)]!=='p')G[I(x,y)]='p'}}catch(e){}}
+abreSaidas32();
+{const _av=aplicarVila;aplicarVila=function(){const r=_av.apply(this,arguments);abreSaidas32();return r}}
+/* trilha que encontra o rio ganha pinguela: em alguns mapas o caminho morria na beira d'água e o resto do mapa
+   (a gruta da mata, a cachoeira grande da serra) ficava inalcançável */
+function pinguelas32(M){try{if(!M||!M.g)return;const W=M.W||MW,H=M.H||MH,G=M.g,ehT=c=>c==='p'||c==='n',ehA=c=>c==='w';
+  const passa=(lst)=>{for(const i of lst){G[i]='n';if(M.o)M.o[i]=''}};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!ehT(G[idx(x,y)]))continue;
+    for(const[dx,dy]of[[1,0],[0,1]]){const lst=[];let k=1;while(k<=5){const X=x+dx*k,Y=y+dy*k;if(X>=W||Y>=H)break;const c=G[idx(X,Y)];if(ehA(c)){lst.push(idx(X,Y));k++;continue}if(ehT(c)&&lst.length)passa(lst);break}}}}catch(e){}}
+for(const M of[MATA,SERRA,LIT])pinguelas32(M);
+/* passarela de tábuas até o pé da cachoeira grande: é por ali que se entra na caverna (com lanterna) */
+try{for(const[x,y]of[[17,11],[18,11]])SERRA.g[idx(x,y)]='n'}catch(e){}
+
+/* ---------- saídas bem marcadas: estrada até a borda e placa com seta e nome ---------- */
+const SAIDAS32=()=>[
+  {m:S,x:S.W-1,y:8,dx:-1,dy:0,nome:'Vila da Oliveira',seta:'→'},{m:S,x:12,y:S.H-1,dx:0,dy:-1,nome:'Mata',seta:'↓'},
+  {m:VILA,x:0,y:8,dx:1,dy:0,nome:'Seu sítio',seta:'←'},{m:VILA,x:VLW-1,y:16,dx:-1,dy:0,nome:'Serra',seta:'→'},{m:VILA,x:17,y:VLH-1,dx:0,dy:-1,nome:'Rio e Praia',seta:'↓'},
+  {m:MATA,x:12,y:0,dx:0,dy:1,nome:'Seu sítio',seta:'↑'},{m:SERRA,x:0,y:36,dx:1,dy:0,nome:'Vila',seta:'←'},{m:LIT,x:17,y:0,dx:0,dy:1,nome:'Vila',seta:'↑'}];
+function estradaSaida32(){for(const e of SAIDAS32()){try{const M=e.m,G=M.g,O=M.o,piso=M===VILA?'c':'p';
+  for(let k=0;k<14;k++){const x=e.x+e.dx*k,y=e.y+e.dy*k,i=idx(x,y);const c=G[i];if(k>2&&(c==='p'||c==='c'||c==='n'))break;
+    if(c==='w'||c==='q'){G[i]='n'}else if(c!=='n')G[i]=piso;if(O[i]&&O[i]!=='Q')O[i]='';if(M.hp)delete M.hp[i];
+    /* a estrada da saída tem 3 de largura nas últimas casas, pra não ter dúvida */if(k<3)for(const s of[-1,1]){const xx=x+(e.dy?s:0),yy=y+(e.dx?s:0),j=idx(xx,yy);if(G[j]!=='w'&&G[j]!=='q'&&!(M.build||[]).some(b=>xx>=b.x&&xx<b.x+b.w&&yy>=b.y&&yy<b.y+b.h)){if(G[j]!=='n')G[j]=piso;if(O[j]&&O[j]!=='Q')O[j]=''}}}}catch(x){}}}
+estradaSaida32();{const _av=aplicarVila;aplicarVila=function(){const r=_av.apply(this,arguments);estradaSaida32();return r}}
+{const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);try{if(MAP.interior||MAP.mina)return r;
+  for(const e of SAIDAS32()){if(e.m!==MAP)continue;const k=3,tx=e.x+e.dx*k+(e.dy?2:0),ty=e.y+e.dy*k+(e.dx?-1:0)+(e.dy?0:0),X=tx*TS+8,Y=ty*TS+14;
+    list.push({b:Y,d:()=>{ctx.fillStyle='rgba(20,15,10,.3)';ctx.beginPath();ctx.ellipse(X,Y,4,1.3,0,0,7);ctx.fill();ctx.fillStyle='#5a3a1e';ctx.fillRect(X-1,Y-16,2,16);
+      ctx.font='700 5px "Fira",sans-serif';const t=e.seta+' '+e.nome,w=Math.max(18,ctx.measureText(t).width+6);ctx.fillStyle='#8a5a2e';ctx.fillRect(X-w/2,Y-21,w,8);ctx.fillStyle='#a8743e';ctx.fillRect(X-w/2,Y-21,w,1.2);ctx.fillStyle='#4a2c14';ctx.fillRect(X-w/2,Y-13.6,w,.8);
+      ctx.fillStyle='#fff1d6';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,X,Y-16.8);ctx.textBaseline='alphabetic'}});
+    /* setinhas no chão da saída, piscando devagar */const a=.35+.3*Math.sin(now/500);for(let q=0;q<2;q++){const gx=(e.x+e.dx*(q+1))*TS+8,gy=(e.y+e.dy*(q+1))*TS+9;
+      list.push({b:gy-20,d:()=>{ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#fff4c8';ctx.translate(gx,gy);ctx.rotate(Math.atan2(-e.dy,-e.dx));ctx.beginPath();ctx.moveTo(4,0);ctx.lineTo(-2,-3.5);ctx.lineTo(-2,3.5);ctx.fill();ctx.restore()}})}}}catch(x){}return r}}
+
+/* ---------- o mapa (botão no topo, a qualquer hora) ---------- */
+const REG32={
+  sitio:{nome:'Seu sítio',x:.2,y:.42,cor:'#6a9a3e',d:'Sua casa, a lavoura, os bichos e o caixote da cooperativa.',como:'Pela estrada a leste você chega à vila. Pela trilha ao sul, à mata.',m:()=>S},
+  vila:{nome:'Vila da Oliveira',x:.5,y:.4,cor:'#c88a5a',d:'Armazém do Antônio, padaria da Dona Rosa, ferraria do Bento, marcenaria do Tião, biblioteca da Lia, consultório do Rafael, pousada, capela, escola, praça com o quadro de pedidos.',como:'Do sítio, siga a estrada pro leste. Da vila: oeste volta pro sítio, leste sobe a serra, sul desce pra praia.',m:()=>VILA},
+  mata:{nome:'A Mata',x:.2,y:.78,cor:'#3e6e34',d:'Trilhas, bichos, frutas e cogumelos do chão, a figueira velha e a boca da Mina Velha.',como:'Saída sul do sítio, pela trilha.',m:()=>MATA},
+  mina:{nome:'Mina Velha',x:.33,y:.86,cor:'#5a5048',d:()=>`Minério, pedras preciosas e os bichos da escuridão. A cada 5 andares você pode voltar direto.${S.minaFundo?` Você já desceu até o andar ${S.minaFundo}.`:' Você ainda não entrou.'}`,como:'Na mata, siga a trilha até o fundo, do lado direito: a boca da gruta.',sub:1},
+  serra:{nome:'A Serra',x:.8,y:.28,cor:'#7a8a9a',d:'Mirante com luneta, trutas no rio, araucárias, a base da Íris (equipamento de caverna) e a cachoeira grande.',como:()=>`Saída leste da vila.${projOk('ponte')?' A ponte nova do Bento está firme.':' Passa a pé pela pinguela; a ponte nova é projeto do Bento.'}`,m:()=>SERRA},
+  caverna:{nome:'Caverna da Cachoeira',x:.9,y:.1,cor:'#4a5a6a',d:()=>contar('lanterna')?`Atrás da cachoeira grande. Com a sua lanterna dá pra entrar.${S.cavFundo?` Andar mais fundo: ${S.cavFundo}.`:''}`:'Atrás da cachoeira grande. Escuro demais sem lanterna: a Íris monta uma na base dela, na serra.',como:'Na serra, suba até o lago da cachoeira e vá pela passarela de tábuas até o pé da queda.',sub:1},
+  praia:{nome:'Rio e Praia',x:.55,y:.84,cor:'#d8c27a',d:'Ponte sobre o rio, quiosque no deck, píer comprido, peixe de mar. O Seu Nonato vende a tralha de pesca.',como:()=>`Saída sul da vila.${projOk('estrada')?' A estrada nova do Tião está aberta.':' Carro não passa, mas a pé dá pra contornar o barranco; a estrada nova é projeto do Tião.'}`,m:()=>LIT}};
+const LIG32=[['sitio','vila'],['sitio','mata'],['vila','serra'],['vila','praia'],['mata','mina'],['serra','caverna']];
+document.head.insertAdjacentHTML('beforeend',`<style>
+#mMapa32 .card.panel{max-width:min(860px,97vw)!important;width:97vw;height:min(92vh,520px);padding:10px 12px!important;display:grid;grid-template-columns:1fr minmax(190px,32%);grid-template-rows:auto 1fr;gap:8px 12px}
+#mMapa32 header{grid-column:1/-1;display:flex;align-items:center;gap:10px}#mMapa32 .tabs32{display:flex;gap:6px}#mMapa32 header button{width:auto!important;flex:none!important;margin:0!important;min-height:36px}
+#mMapa32 header h2{margin:0!important;padding:0!important;border:0!important;flex:1;white-space:nowrap}
+#mMapa32 .tabs32 button{padding:6px 12px;border-radius:9px;font:700 13px "Fira",sans-serif;background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(255,255,255,.15)}
+#mMapa32 .tabs32 button.on{background:#f6c65a;color:#2a1a06;border-color:#f6c65a}
+#mp32w{position:relative;min-height:0;border-radius:10px;overflow:hidden;background:#e8d9b4;box-shadow:inset 0 0 0 2px rgba(90,60,30,.5)}
+#mp32{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#mp32i{overflow:auto;min-height:0;font:14px/1.45 "Fira",sans-serif}
+#mp32i h3{margin:2px 0 4px;font:700 17px "Serra","Fira",sans-serif;color:#ffe6b0}
+#mp32i .como{margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(246,198,90,.12);border:1px solid rgba(246,198,90,.35)}
+#mp32i .aqui{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;background:#c83a2a;color:#fff;font:700 11px "Fira",sans-serif;vertical-align:2px}
+</style>`);
+document.body.insertAdjacentHTML('beforeend',`<div class="modal hide" id="mMapa32"><div class="card panel"><header><h2>Mapa</h2><div class="tabs32"><button data-t="aqui">Aqui</button><button data-t="regiao">Região</button></div><button class="btn no" id="mp32f">Fechar</button></header>
+  <div id="mp32w"><canvas id="mp32"></canvas></div><div id="mp32i"></div></div></div>`);
+const MP32={aba:'aqui',sel:null,hit:[]};
+function regiaoAtual32(){if(MAP.mina)return MAP.cav?'caverna':'mina';const P0=MAP.interior?(MAP.pai||null):MAP;const M=MAP.interior?(S.mapa==='vila'?VILA:S.mapa==='fazenda'?S:null):MAP;
+  return M===S?'sitio':M===VILA?'vila':M===MATA?'mata':M===SERRA?'serra':M===LIT?'praia':S.mapa==='vila'?'vila':'sitio'}
+const NOME32={casa:'Sua casa',caixa:'Caixote',gal:'Galinheiro',estabulo:'Curral',barraca:'Barraca',estufa:'Estufa',loja:'Armazém',casaR:'Padaria',casaL:'Biblioteca',ferraria:'Ferraria',marcenaria:'Marcenaria',feira:'Feira do Zé',fonte:'Chafariz',capela:'Capela',pousada:'Pousada',escola:'Escola',clinica:'Veterinário',atelie:'Ateliê',estacao:'Estação',coreto:'Coreto',gruta:'Mina Velha',luneta:'Mirante',quiosque:'Quiosque',base_iris:'Base da Íris'};
+function corTile32(g,o){if(o==='F')return'#2c4a24';if(o==='T')return'#355e2a';if(o==='Q')return'#c8a050';
+  return{g:'#6a9a46',h:'#4a7a3a',p:'#d2b07a',c:'#a8a8b0',n:'#9a6a36',w:'#4f8fc8',q:'#3a72b8',z:'#7a6450',s:'#c8a870',t:'#8a5a34',a:'#ead7a0',d:'#9a6a36',m:'#5a5048',r:'#6a6058'}[g]||'#6a9a46'}
+function pintaAqui32(cv,g,W,H){const M=MAP.interior?null:MAP;if(!M||M.mina){g.fillStyle='#2a2a2e';g.fillRect(0,0,W,H);g.fillStyle='#fff1d6';g.font='600 15px Fira,sans-serif';g.textAlign='center';g.fillText(M&&M.mina?'Lá embaixo o mapa é você que faz. Procure a escada!':'Aqui dentro não precisa de mapa :)',W/2,H/2);return}
+  const MWx=M.W||(M===S?S.W:M===VILA?VLW:MW),MHx=M.H||(M===S?S.H:M===VILA?VLH:MH),k=Math.min(W/MWx,H/MHx),ox=(W-MWx*k)/2,oy=(H-MHx*k)/2;
+  g.fillStyle='#24361e';g.fillRect(0,0,W,H);
+  for(let y=0;y<MHx;y++)for(let x=0;x<MWx;x++){const i=idx(x,y);g.fillStyle=corTile32(M.g[i],M.o[i]);g.fillRect(ox+x*k,oy+y*k,Math.ceil(k),Math.ceil(k))}
+  const blds=(M===S?BUILD:M.build)||[];MP32.hit=[];
+  for(const b of blds){if(!b.w||b.id.startsWith('placa'))continue;const nm=NOME32[b.id]||(b.nome)||'';g.fillStyle='rgba(120,60,30,.9)';g.fillRect(ox+b.x*k,oy+b.y*k,b.w*k,b.h*k);g.strokeStyle='#3a1e0c';g.lineWidth=1;g.strokeRect(ox+b.x*k+.5,oy+b.y*k+.5,b.w*k-1,b.h*k-1);
+    if(nm&&b.w>=2){g.font=`700 ${Math.max(9,Math.min(12,k*1.2))}px Fira,sans-serif`;g.textAlign='center';g.lineWidth=3;g.strokeStyle='rgba(20,10,5,.85)';const cx=ox+(b.x+b.w/2)*k,cy=oy+b.y*k-3;g.strokeText(nm,cx,cy);g.fillStyle='#fff1d6';g.fillText(nm,cx,cy)}}
+  for(const e of SAIDAS32()){if(e.m!==M)continue;const cx=ox+(e.x+.5)*k,cy=oy+(e.y+.5)*k;g.fillStyle='#f6c65a';g.beginPath();g.arc(cx,cy,Math.max(5,k*.8),0,7);g.fill();
+    g.font='700 12px Fira,sans-serif';const t=e.seta+' '+e.nome;const tw=g.measureText(t).width;let lx=cx+(e.dx>0?10:e.dx<0?-10-tw:-tw/2),ly=cy+(e.dy>0?16:e.dy<0?-10:4);lx=Math.max(4,Math.min(W-tw-4,lx));ly=Math.max(14,Math.min(H-4,ly));
+    g.lineWidth=3;g.strokeStyle='rgba(20,10,5,.9)';g.textAlign='left';g.strokeText(t,lx,ly);g.fillStyle='#ffe08a';g.fillText(t,lx,ly)}
+  try{if(M===VILA)for(const n of NPCS){const st=NST[n.id];if(!st||st.inside||st.fora)continue;g.fillStyle='#ffffff';g.beginPath();g.arc(ox+st.x/TS*k,oy+st.y/TS*k,Math.max(2,k*.35),0,7);g.fill()}}catch(e){}
+  const t=performance.now(),px=ox+S.px/TS*k,py=oy+(S.py-6)/TS*k,pu=4+2*Math.sin(t/220);g.fillStyle='rgba(200,58,42,.35)';g.beginPath();g.arc(px,py,pu*2,0,7);g.fill();g.fillStyle='#c83a2a';g.beginPath();g.arc(px,py,Math.max(4,k*.55),0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}
+function pintaRegiao32(cv,g,W,H){const t=performance.now();g.fillStyle='#e8d9b4';g.fillRect(0,0,W,H);
+  for(let i=0;i<70;i++){g.fillStyle=`rgba(120,90,50,${.04+((i*37)%5)*.01})`;g.beginPath();g.arc((i*97)%W,(i*53)%H,8+(i%7)*5,0,7);g.fill()}
+  g.fillStyle='#8fc0e0';g.beginPath();g.moveTo(0,H*.93);for(let x=0;x<=W;x+=10)g.lineTo(x,H*.93+Math.sin(x*.05+t/900)*3);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+  const P=k=>[REG32[k].x*W,REG32[k].y*H],aqui=regiaoAtual32();
+  g.lineCap='round';for(const[a,b]of LIG32){const[x1,y1]=P(a),[x2,y2]=P(b),sub=REG32[b].sub;g.strokeStyle=sub?'rgba(90,70,50,.6)':'#b08a5a';g.lineWidth=sub?3:7;g.setLineDash(sub?[5,6]:[]);g.beginPath();g.moveTo(x1,y1);g.quadraticCurveTo((x1+x2)/2,(y1+y2)/2-18,x2,y2);g.stroke();g.setLineDash([])}
+  MP32.hit=[];const R=Math.min(W,H)*.11;
+  for(const k in REG32){const r=REG32[k],[x,y]=P(k),rr=r.sub?R*.55:R;g.fillStyle=r.cor;g.beginPath();g.ellipse(x,y,rr*1.25,rr,0,0,7);g.fill();g.strokeStyle=MP32.sel===k?'#fff4c8':'rgba(40,25,10,.55)';g.lineWidth=MP32.sel===k?4:2;g.stroke();
+    /* desenhinho de cada lugar */g.save();g.translate(x,y);if(k==='vila'||k==='sitio'){for(let q=0;q<(k==='vila'?3:1);q++){const hx=(q-1)*rr*.5*(k==='vila'?1:0),s=rr*.28;g.fillStyle='#f4ead0';g.fillRect(hx-s,-s*.3,s*2,s*1.3);g.fillStyle='#a83a24';g.beginPath();g.moveTo(hx-s*1.2,-s*.3);g.lineTo(hx,-s*1.3);g.lineTo(hx+s*1.2,-s*.3);g.fill()}}
+    else if(k==='mata'){for(let q=0;q<4;q++){g.fillStyle=q%2?'#2a5a24':'#356a2c';g.beginPath();g.arc((q-1.5)*rr*.4,-(q%2)*rr*.2,rr*.32,0,7);g.fill()}}
+    else if(k==='serra'){g.fillStyle='#55657a';g.beginPath();g.moveTo(-rr,rr*.4);g.lineTo(-rr*.3,-rr*.6);g.lineTo(rr*.1,rr*.1);g.lineTo(rr*.5,-rr*.8);g.lineTo(rr,rr*.4);g.fill();g.fillStyle='#f4f4f8';g.beginPath();g.moveTo(rr*.38,-rr*.56);g.lineTo(rr*.5,-rr*.8);g.lineTo(rr*.62,-rr*.56);g.fill()}
+    else if(k==='praia'){g.fillStyle='#4f8fc8';g.fillRect(-rr,rr*.15,rr*2,rr*.5);g.strokeStyle='#e8f4ff';g.lineWidth=2;g.beginPath();for(let q=-rr;q<rr;q+=8)g.arc(q+4,rr*.15,4,Math.PI,0);g.stroke();g.fillStyle='#8a5a2e';g.fillRect(rr*.2,-rr*.1,rr*.6,rr*.25)}
+    else{g.fillStyle='#1a1614';g.beginPath();g.ellipse(0,rr*.1,rr*.55,rr*.45,0,Math.PI,0);g.fill();g.fillRect(-rr*.55,rr*.1,rr*1.1,rr*.25)}g.restore();
+    g.font=`700 ${r.sub?11:13}px Fira,sans-serif`;g.textAlign='center';g.lineWidth=4;g.strokeStyle='rgba(30,18,8,.9)';g.strokeText(r.nome,x,y+rr+14);g.fillStyle='#fff6e0';g.fillText(r.nome,x,y+rr+14);
+    if(k==='caverna'&&!contar('lanterna')){g.font='14px sans-serif';g.fillText('🔒',x+rr,y-rr*.6)}
+    if(k===aqui){const b=Math.sin(t/250)*3;g.fillStyle='#c83a2a';g.beginPath();g.arc(x,y-rr-16+b,8,0,7);g.fill();g.beginPath();g.moveTo(x-6,y-rr-12+b);g.lineTo(x,y-rr-2+b);g.lineTo(x+6,y-rr-12+b);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x,y-rr-16+b,3,0,7);g.fill()}
+    MP32.hit.push([k,x,y,rr*1.3])}}
+function info32(k){const r=REG32[k],v=f=>typeof f==='function'?f():f;$('mp32i').innerHTML=r?`<h3>${r.nome}${k===regiaoAtual32()?'<span class="aqui">você está aqui</span>':''}</h3><div>${v(r.d)}</div><div class="como"><b>Como chegar:</b> ${v(r.como)}</div>`:''}
+function infoAqui32(){const k=regiaoAtual32(),r=REG32[k];const sa=SAIDAS32().filter(e=>e.m===MAP).map(e=>`<li>${e.seta} <b>${e.nome}</b></li>`).join('');
+  $('mp32i').innerHTML=`<h3>${r?r.nome:'Aqui'}<span class="aqui">você</span></h3><div>O ponto vermelho é você. Os amarelos são as saídas, com placa e setinha no chão.</div>${sa?`<div class="como"><b>Saídas daqui:</b><ul style="margin:4px 0 0;padding-left:18px">${sa}</ul></div>`:''}`}
+let RAF32=0;function laco32(){if($('mMapa32').classList.contains('hide')){RAF32=0;return}const cv=$('mp32'),d=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*d||cv.height!==H*d){cv.width=W*d;cv.height=H*d}
+  const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);if(MP32.aba==='aqui')pintaAqui32(cv,g,W,H);else pintaRegiao32(cv,g,W,H);RAF32=requestAnimationFrame(laco32)}
+function abrirMapa32(aba){MP32.aba=aba||(MAP.interior||MAP.mina?'regiao':'aqui');MP32.sel=null;document.querySelectorAll('#mMapa32 .tabs32 button').forEach(b=>b.classList.toggle('on',b.dataset.t===MP32.aba));
+  if(MP32.aba==='aqui')infoAqui32();else info32(MP32.sel=regiaoAtual32());abrir('mMapa32');sfx('abrir');if(!RAF32)RAF32=requestAnimationFrame(laco32)}
+document.querySelector('#mMapa32 .tabs32').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;abrirMapa32(b.dataset.t)});
+$('mp32f').addEventListener('click',()=>fechar('mMapa32'));
+$('mp32').addEventListener('pointerdown',e=>{if(MP32.aba!=='regiao')return;const r=e.target.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null;for(const[k,hx,hy,hr]of MP32.hit){const d=Math.hypot(x-hx,y-hy);if(d<hr+10&&(!best||d<best[1]))best=[k,d]}if(best){MP32.sel=best[0];info32(best[0]);sfx('tap')}});
+/* botão Mapa no topo, ao lado do Caderno */
+{const ic=document.createElement('canvas');ic.width=ic.height=32;const g=ic.getContext('2d');g.fillStyle='#e8d9b4';g.beginPath();g.moveTo(3,7);g.lineTo(11,4);g.lineTo(21,8);g.lineTo(29,5);g.lineTo(29,25);g.lineTo(21,28);g.lineTo(11,24);g.lineTo(3,27);g.closePath();g.fill();
+  g.fillStyle='#cbb88e';g.beginPath();g.moveTo(11,4);g.lineTo(21,8);g.lineTo(21,28);g.lineTo(11,24);g.fill();g.strokeStyle='#5a3a1e';g.lineWidth=1.6;g.stroke();g.strokeStyle='#c83a2a';g.lineWidth=1.8;g.setLineDash([2,2]);g.beginPath();g.moveTo(6,22);g.quadraticCurveTo(14,10,24,14);g.stroke();g.setLineDash([]);
+  g.fillStyle='#c83a2a';g.beginPath();g.arc(24,13,3,0,7);g.fill();g.fillStyle='#4f8fc8';g.fillRect(5,10,4,3);
+  const b=document.createElement('button');b.id='mapaBtn';b.className='panel ibtn';b.setAttribute('aria-label','Mapa');b.innerHTML=`<img alt="" src="${ic.toDataURL()}"><span class="l3">Mapa</span>`;$('amBtn').parentNode.insertBefore(b,$('amBtn'));b.addEventListener('click',()=>abrirMapa32())}
 
 const atlas2Img={complete:true,naturalWidth:1};
 function aplicarArte2(){const ok=k=>{const r=ATLAS2_R[k];return r&&ATL2[r[0]]&&ATL2[r[0]].complete&&ATL2[r[0]].naturalWidth>0};for(const k in ATLAS2_R){if(!ok(k))continue;const[p,x,y,w,h]=ATLAS2_R[k];try{ART[k]=mk(w,h,g=>g.drawImage(ATL2[p],x,y,w,h,0,0,w,h))}catch(e){avisoFalha('sprite '+k+': '+e.message)}};const troca=(cv,k)=>{const r=ATLAS2_R[k];if(!cv||!r||!ok(k))return;try{const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(ATL2[r[0]],r[1],r[2],r[3],r[4],0,0,cv.width,cv.height)}catch(e){avisoFalha('troca '+k)}};troca(SPR_EST,'b_est');troca(SPR_CURRAL,'b_curral');troca(ART.coop2,'b_coop');[0,1].forEach(v=>{troca(SPR_CLIFF[v],'r_cliff'+v);troca(SPR_CLIFF2[v],'r_cliff2_'+v);troca(SPR_ARAUC[v],'r_arauc'+v)});troca(SPR_ESCADA,'r_escada');troca(SPR_ESCADA2,'r_escada2');for(const k of'JKDYE')troca(SPR_MAQ[k],'r_maq_'+k);troca(SPR_GALHO,'r_galho');troca(SPR_TOCO,'r_toco');troca(SPR_PEDREG,'r_pedreg');troca(SPR_TORA,'r_tora');for(const k in ATLAS2_R){const v=ART[k];if(!v)continue;if(k.startsWith('mo_')){const id=k.slice(3);if(MOV[id]){SPRM[id]=v;if(ART['ic_'+id]){delete ART['ic_'+id];delete ICON[id];iconeMovel(id)}}}else if(k.startsWith('pi_')){SPRP[k.slice(3)]=v;const q='piso_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}else if(k.startsWith('pa_')){SPRW[k.slice(3)]=v;const q='papel_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}}
