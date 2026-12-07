@@ -13471,10 +13471,24 @@ function telaMundo(e){if(!ISOATIVA)return[(e.clientX*dpr+offX)/scale,(e.clientY*
     const gx=x*16+8,gy=y*16+15-ISOFF,X=isoX(gx,gy),Y=isoY(gx,gy);if(Math.abs(ix-X)<W&&iy<Y+3&&iy>Y-H&&Y>bk){bk=Y;best=[gx,y*16+8]}}
   if(best)return best;return[wx,wy]}
 /* controles: o analógico, o dedo e o teclado andam na direção da TELA (a conversão pra grade fica dentro do update base) */
-function jvMundo(vx,vy){if(!(vx||vy)||!isoOn())return[vx,vy];const m=Math.min(1,Math.hypot(vx,vy)),a=vx/2+vy,b=vy-vx/2,n=Math.hypot(a,b)||1;JVTELA[0]=vx;JVTELA[1]=vy;JVTELA[2]=performance.now();return[a/n*m,b/n*m]}
+/* se ele empaca numa parede enquanto você segura o dedo/analógico, ele contorna sozinho até onde você aponta */
+const CONT33={path:null,alvo:null,t:0,hist:[],calc:0};
+function jvMundo(vx,vy){if(!(vx||vy)||!isoOn())return[vx,vy];const m=Math.min(1,Math.hypot(vx,vy)),a=vx/2+vy,b=vy-vx/2,n=Math.hypot(a,b)||1;JVTELA[0]=vx;JVTELA[1]=vy;JVTELA[2]=performance.now();
+  const C=CONT33;if(C.path){while(C.path.length&&Math.hypot(C.path[0][0]-S.px,C.path[0][1]-S.py)<2.2)C.path.shift();
+    if(!C.path.length)C.path=null;else{const w=C.path[0],dx=w[0]-S.px,dy=w[1]-S.py,d=Math.hypot(dx,dy)||1;return[dx/d*Math.max(.8,m),dy/d*Math.max(.8,m)]}}
+  return[a/n*m,b/n*m]}
+function alvoDoGesto33(){if(CTRL==='dedo'&&GUIA&&GUIA.segue){const[wx,wy]=telaMundo({clientX:GUIA.x,clientY:GUIA.y});return[Math.floor(wx/TS),Math.floor(wy/TS)]}
+  const vx=JVTELA[0],vy=JVTELA[1],a=vx/2+vy,b=vy-vx/2,n=Math.hypot(a,b)||1;return[Math.floor((S.px+a/n*56)/TS),Math.floor((S.py-3+b/n*56)/TS)]}
 const JVTELA=[0,0,0];
-{const _u=update;update=function(dt){if(!isoOn())return _u.apply(this,arguments);const p0x=S.px,p0y=S.py;_u.apply(this,arguments);
-  const dx=S.px-p0x,dy=S.py-p0y;if(P.moving&&(dx||dy)){const tela=performance.now()-JVTELA[2]<60,a=tela?JVTELA[0]:dx-dy,b=tela?JVTELA[1]:(dx+dy)/2;S.dir=Math.abs(a)>Math.abs(b)?(a>0?'right':'left'):(b>0?'down':'up')}}}
+{const _u=update;update=function(dt){if(!isoOn()){CONT33.path=null;return _u.apply(this,arguments)}const p0x=S.px,p0y=S.py;_u.apply(this,arguments);
+  const now=performance.now(),dx=S.px-p0x,dy=S.py-p0y,C=CONT33,ativo=now-JVTELA[2]<260&&Math.hypot(JVTELA[0],JVTELA[1])>.3;
+  if(!ativo){C.path=null;C.hist.length=0}
+  else{C.hist.push([now,S.px,S.py]);while(C.hist.length>2&&now-C.hist[1][0]>300)C.hist.shift();
+    const h0=C.hist[0],preso=C.hist.length>=2&&now-h0[0]>260&&Math.hypot(S.px-h0[1],S.py-h0[2])<2.5;
+    const mudou=C.path&&CTRL==='dedo'&&now-C.calc>450;
+    if((preso&&!C.path)||mudou){const[tx,ty]=alvoDoGesto33(),[px,py]=ptile();if(tx!==px||ty!==py){let np=acharCaminho(px,py,tx,ty,false);if(!np)np=acharCaminho(px,py,tx,ty,true);
+        if(np&&np.length&&!(PARCIAL&&np.length<2)){C.path=np.slice();C.calc=now;C.hist.length=0}else if(preso)C.hist.length=0}}}
+  if(P.moving&&(dx||dy)){const tela=now-JVTELA[2]<60&&!C.path,a=tela?JVTELA[0]:dx-dy,b=tela?JVTELA[1]:(dx+dy)/2;S.dir=Math.abs(a)>Math.abs(b)?(a>0?'right':'left'):(b>0?'down':'up')}}}
 /* ajuste: ligar e desligar a visão */
 {const sec=document.querySelector('#ajBody .sec[data-s="graf"]');if(sec){sec.insertAdjacentHTML('afterbegin',`<div class="cfgRow"><span>Visão do sítio<br><small>Diagonal é a visão nova. Clássica é a de cima, como antes.</small></span><button class="btnPapel" id="cIso"></button></div>`);
   const b=$('cIso'),pinta=()=>{b.textContent=ISO33?'Diagonal':'Clássica'};pinta();b.addEventListener('click',()=>{ISO33=!ISO33;try{localStorage.setItem('cn_iso',ISO33?'1':'0')}catch(e){}isoSnap=true;snapCam=true;pinta();sfx('tap')})}}
