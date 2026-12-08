@@ -29,18 +29,22 @@ jobs:
         run: |
           cd build/android/app/src/main
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' AndroidManifest.xml
+          grep -q 'screenOrientation="sensorLandscape"' AndroidManifest.xml || { echo "::error::Não consegui travar o app deitado no AndroidManifest"; exit 1; }
+          grep -n 'screenOrientation' AndroidManifest.xml
           cat > java/io/github/gilvangilsiess/chaonovo/MainActivity.java <<'FIM'
           package io.github.gilvangilsiess.chaonovo;
 
+          import android.content.pm.ActivityInfo;
           import android.os.Bundle;
           import android.view.View;
           import android.view.WindowManager;
           import com.getcapacitor.BridgeActivity;
 
-          /* Tela cheia de verdade (sem barra de cima nem botões de baixo) e tela sempre acesa enquanto joga. */
+          /* Deitado desde o primeiro instante, tela cheia de verdade (sem barra de cima nem botões de baixo) e tela sempre acesa enquanto joga. */
           public class MainActivity extends BridgeActivity {
             @Override
             public void onCreate(Bundle b) {
+              setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
               super.onCreate(b);
               getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
               esconde();
