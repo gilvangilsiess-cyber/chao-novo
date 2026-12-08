@@ -5640,7 +5640,7 @@ function abrirEsp(n){const A=S.amigos[n.id],st=NST[n.id],E=S.flags.esp[n.id];con
     txt=ctxl&&ctxl!==n.repete&&R()<.5?ctxl:S.chuva&&R()<.4?n.chuva:S.est===3&&R()<.4?n.inverno:pool[R()*pool.length|0];A.pts=Math.min(1000,A.pts+ganho)}
   else txt=['Diga lá.','Pois não?','Fala, que eu tô ouvindo.'][R()*3|0];
   ESPM={n,ganho};st.talking=true;TK=null;retratoDoll($('tkP'),n.id);$('tkN').textContent=n.nome;$('tkH').innerHTML=coracoes(A.pts);abrir('mTalk');menuEsp(n,txt)}
-function menuEsp(n,txt){const m=missaoEsp(n.id),ops=[['top','Quer me explicar uma coisa?']];
+function menuEsp(n,txt){const m=missaoEsp(n.id),ops=(TOPICOS[n.id]||[]).length?[['top','Quer me explicar uma coisa?']]:[];
   if(m&&m.st==='oferta')ops.push(['mis','★ Precisa de alguma ajuda?']);else if(m&&m.st==='pronta')ops.push(['ent','★ Entregar: '+m.M.t]);else if(m&&m.st==='ativa')ops.push(['prog','Sobre o pedido: '+m.M.t]);
   {const it=S.inv[S.sel],A=S.amigos[n.id];if(it&&ITEMS[it.id].venda&&!A.presente)ops.push(['pres','Dar de presente: '+ITEMS[it.id].nome])}
   ops.push(['tch','Até mais!']);falaEsp(n,txt,ops)}
@@ -9322,7 +9322,7 @@ const OFICIO={
   toninho:{aberto:()=>naRua('toninho')&&(entre(540,900)||entre(1020,1200)),b:'Mandar presente pelo correio (20 de ouro)',abrir:()=>correio15()}};
 
 /* botão do ofício na conversa */
-{const _f=falar;falar=function(n){const r=_f.apply(this,arguments);try{const O=OFICIO[n.id],el=$('tkOpt');if(!CENA&&el){el.innerHTML='';if(O&&O.aberto()){const t=typeof O.b==='function'?O.b():O.b;if(t)el.innerHTML=`<button class="btn tk15" data-of="${n.id}">${t}</button>`}}}catch(e){avisoFalha('ofício: '+e.message)}return r}}
+{const _f=falar;falar=function(n){const r=_f.apply(this,arguments);try{const O=OFICIO[n.id],el=$('tkOpt');if(!CENA&&el){if(ESPM){if(O&&O.aberto()&&!el.querySelector('.tk15')){const t=typeof O.b==='function'?O.b():O.b;if(t)el.insertAdjacentHTML('afterbegin',`<button class="btn tk15" data-of="${n.id}">${t}</button>`)}}else{el.innerHTML='';if(O&&O.aberto()){const t=typeof O.b==='function'?O.b():O.b;if(t)el.innerHTML=`<button class="btn tk15" data-of="${n.id}">${t}</button>`}}}}catch(e){avisoFalha('ofício: '+e.message)}return r}}
 $('tkOpt').addEventListener('click',e=>{const b=e.target.closest('.tk15');if(!b||CENA)return;e.stopPropagation();const id=b.dataset.of;fechar('mTalk');const st=NST[id];if(st)st.talking=false;TK=null;$('tkOpt').innerHTML='';setTimeout(()=>OFICIO[id].abrir(),120)});
 {const st=document.createElement('style');st.textContent=`#tkOpt .tk15{margin-top:8px;width:100%;min-height:44px;background:linear-gradient(180deg,#ffd27a,#f0b94a);color:#2b1a05;border:1px solid #ffe2a0;font-weight:700}`;document.head.appendChild(st)}
 
