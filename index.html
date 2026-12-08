@@ -13585,6 +13585,72 @@ function planta33(tipo,st,v){const key=tipo+st+v;if(PLA33[key])return PLA33[key]
       else if(st===3&&tipo==='morango'){set(x,y,[250,250,250]);set(x+1,y,[250,240,120])}else{const p=st===4?[cor33(fr,.75),cor33(fr),cor33(lz)]:[[90,140,60],[130,180,80],[170,210,110]];elip(x,y,1,tipo==='pimenta'?2:1,p)}}}}
   return PLA33[key]=blit33(tela33(W,H),W,H,buf)}
 
+/* ================= PERSONAGEM NOVO (estilo da imagem de referência) =================
+   Um bonequinho 3D de peças arredondadas é "fotografado" em pixel art: 8 direções, caminhada e poses,
+   com luz, pontilhado e contorno. Os quadros ficam guardados; o criador continua mudando cor de pele, cabelo e roupa. */
+const CHB={cache:new Map(),fac:0,ult:[0,1]};
+const CHB_PITCH=.42;
+function tons33(hex){const c=hx3(hex),f=(k)=>c.map(v=>Math.max(0,Math.min(255,Math.round(v*k))));return[f(.52),f(.74),c,f(1.16).map((v,i)=>Math.min(255,v+10))]}
+function paleta33(){const p=DOLLPAL.eu||{},e=(S.eu||S.visual||{});const menina=e.estilo==='menina';
+  return{key:JSON.stringify(p)+e.estilo,menina,pele:tons33(p.skin||'#ffcfaa'),cab:tons33(p.hair||'#8a4c26'),cam:tons33('#efe6d2'),col:tons33(p.shirt||'#d84a44'),
+    calca:tons33(p.pants||'#4a7cc8'),bota:tons33(p.boot||'#8a5232'),chap:tons33('#b07a40'),fita:tons33('#5a3418'),moch:tons33('#8a5a30'),rolo:tons33('#6a7a5a'),olho:hx3(p.eye||'#2a1810')}}
+/* peças: [cx,cy,cz, rx,ry,rz, material] no espaço do boneco (pés em y=0, frente em +z) */
+function pecas33(pal,fase,pose,k){const sn=Math.sin(fase),cs=Math.cos(fase),and=pose==='andar';
+  const L=and?sn*2.6:0,Lf=and?Math.max(0,-cs)*1.1:0,Rf=and?Math.max(0,cs)*1.1:0,bob=and?Math.abs(cs)*.7:0,A=and?-sn*2:0,P=[];
+  /* pernas e botas */P.push([-2.1,4.4+Lf*.5,L*.6,1.9,3.6,1.9,'calca'],[2.1,4.4+Rf*.5,-L*.6,1.9,3.6,1.9,'calca']);
+  P.push([-2.1,1.3+Lf,L+.7,2.1,1.4,2.7,'bota'],[2.1,1.3+Rf,-L+.7,2.1,1.4,2.7,'bota']);
+  const y0=bob;
+  /* tronco: camisa na frente, colete por cima nas costas e laterais */P.push([0,10.6+y0,.2,4.1,4.4,3.0,'cam'],[0,10.4+y0,-.3,4.75,4.5,3.05,'col'],[0,7.6+y0,0,4.4,1.1,3.2,'fita']);
+  /* braços */let ax=5.1,ay=10.2+y0,hz1=A,hz2=-A,hy1=6.9+y0,hy2=6.9+y0,hx1=-5.3,hx2=5.3;
+  if(pose==='ferramenta'){const t=Math.max(0,Math.min(1,k||0)),up=t<.45?t/.45:1-(t-.45)/.55;hy1=hy2=8+up*9+y0;hz1=hz2=3.2+up*.6;hx1=-2.2;hx2=2.2}
+  else if(pose==='segurar'){hy1=hy2=19+y0;hz1=hz2=1;hx1=-3.6;hx2=3.6}
+  else if(pose==='pesca'){hy1=hy2=10+y0;hz1=hz2=4.5;hx1=-1.8;hx2=1.8}
+  const braco=(sx,hx,hy,hz)=>{const mx=(sx+hx)/2,my=(ay+hy)/2,mz=hz/2;P.push([mx,my,mz,1.55,Math.max(2.2,Math.hypot(sx-hx,ay-hy,hz)/2+.4),1.55,'cam']);P.push([hx,hy,hz,1.45,1.45,1.45,'pele'])};
+  braco(-ax,hx1,hy1,hz1);braco(ax,hx2,hy2,hz2);
+  /* mochila com saco de dormir */P.push([0,11.4+y0,-3.9,3.7,4.3,2.1,'moch'],[0,15.7+y0,-3.6,4.4,1.5,1.5,'rolo'],[-3.6,11.5+y0,-1.2,.7,4.2,.7,'fita'],[3.6,11.5+y0,-1.2,.7,4.2,.7,'fita']);
+  /* cabeça, cabelo e franja */const hy=19.2+y0;P.push([0,hy,0,5.4,5.2,5.0,'pele'],[0,hy+.9,-.9,5.75,5.25,5.2,'cab'],[0,hy+2.8,2.8,4.6,1.7,2.1,'cab']);
+  if(pal.menina)P.push([0,hy-3.2,-2.6,5.2,4.6,2.6,'cab'],[0,hy-6,-3.4,3.4,3.4,1.8,'cab']);
+  /* chapéu de aba larga */P.push([0,hy+4.9,-.6,7.4,.8,7.0,'chap'],[0,hy+6.9,-.8,4.5,2.5,4.4,'chap'],[0,hy+5.7,-.8,4.65,.7,4.55,'fita']);
+  return P}
+function quadro33(pal,yi,fi,pose,ki,pisca){const key=pal.key+'|'+yi+'|'+fi+'|'+pose+'|'+ki+'|'+(pisca?1:0);let q=CHB.cache.get(key);if(q)return q;
+  const W=26,H=38,ox=13,oy=H-3,yaw=yi*Math.PI/4,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(CHB_PITCH),sp=Math.sin(CHB_PITCH);
+  const fase=fi*Math.PI/4,P=pecas33(pal,fase,fi>=0&&pose!=='ferramenta'&&pose!=='segurar'&&pose!=='pesca'?'andar':pose,ki/8);
+  /* luz vinda de cima, da direita e da frente (espaço da câmera) -> espaço do boneco */
+  const Lc=[.55,.62,.56],ly=Lc[1]*cp+Lc[2]*sp,lz1=-Lc[1]*sp+Lc[2]*cp,lx=Lc[0]*cy-lz1*sy,lz=Lc[0]*sy+lz1*cy;
+  const B=[-cp*sy,sp,cp*cy];/* direção do raio no espaço do boneco */
+  const buf=new Array(W*H).fill(null),dep=new Float32Array(W*H).fill(-1e9),matB=new Array(W*H).fill(null);
+  for(let py=0;py<H;py++)for(let px=0;px<W;px++){const u=px-ox+.5,v=oy-py-.5;
+    /* ponto na câmera (u,v,d=0) -> boneco */const y=v*cp,z1=-v*sp,x=u*cy-z1*sy,z=u*sy+z1*cy;
+    for(const p of P){const ax=(x-p[0])/p[3],ay2=(y-p[1])/p[4],az=(z-p[2])/p[5],bx=B[0]/p[3],by=B[1]/p[4],bz=B[2]/p[5];
+      const a=bx*bx+by*by+bz*bz,b=2*(ax*bx+ay2*by+az*bz),c=ax*ax+ay2*ay2+az*az-1,D=b*b-4*a*c;if(D<0)continue;const t=(-b+Math.sqrt(D))/(2*a);
+      if(t<=dep[py*W+px])continue;const qx=x+B[0]*t,qy=y+B[1]*t,qz=z+B[2]*t;let nx=(qx-p[0])/(p[3]*p[3]),ny=(qy-p[1])/(p[4]*p[4]),nz2=(qz-p[2])/(p[5]*p[5]);const nl=Math.hypot(nx,ny,nz2)||1;nx/=nl;ny/=nl;nz2/=nl;
+      let l=nx*lx+ny*ly+nz2*lz;const tn=pal[p[6]];let s=.45+l*.55;if(((px+py)&1)&&Math.abs((s*4)%1-.5)<.12)s+=.08;const i=Math.max(0,Math.min(3,Math.floor(s*4)));
+      dep[py*W+px]=t;buf[py*W+px]=tn[i];matB[py*W+px]=p[6]}}
+  /* olhos: aparecem quando o rosto está virado pra tela */
+  for(const s of[-1,1]){const ex=s*2,ey=19.2+(fi>=0&&pose==='andar'?0:0)-.3,ez=4.9;const xx=ex*cy+ez*sy,zz1=-ex*sy+ez*cy;if(zz1<.6)continue;const v=ey*cp-zz1*sp,u=xx,px=Math.floor(u+ox),py=Math.floor(oy-v);
+    const i=py*W+px;if(px<0||py<0||px>=W||py>=H-1||matB[i]!=='pele')continue;if(pisca){buf[i]=pal.olho}else{buf[i]=pal.olho;buf[i-W]=pal.olho}}
+  /* contorno escuro: tom mais escuro do vizinho, com um castanho bem escuro na borda de fora */
+  const cp2=buf.slice();for(let py=0;py<H;py++)for(let px=0;px<W;px++){const i=py*W+px;if(cp2[i])continue;let viz=null;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const x=px+dx,y=py+dy;if(x>=0&&y>=0&&x<W&&y<H&&cp2[y*W+x]){viz=matB[y*W+x];break}}
+    if(viz)buf[i]=[42,26,20]}
+  /* sombra interna entre materiais (dá leitura às peças) */
+  for(let py=1;py<H;py++)for(let px=0;px<W;px++){const i=py*W+px,j=i-W;if(cp2[i]&&cp2[j]&&matB[i]!==matB[j]&&dep[j]>dep[i]+.8)buf[i]=pal[matB[i]][0]}
+  q=blit33(tela33(W,H),W,H,buf);q.ox=ox;q.oy=oy;if(CHB.cache.size>600)CHB.cache.clear();CHB.cache.set(key,q);return q}
+/* direção do olhar: na diagonal vem do movimento na tela; na visão de cima, das 4 direções */
+function yawEu33(st){const dirs={down:0,right:2,up:4,left:6};if(!(ISOATIVA_&&isoOn()))return dirs[st.dir]??0;
+  let vx=0,vy=0;if(st.mov&&CHB.mv&&Math.hypot(CHB.mv[0],CHB.mv[1])>.01){vx=CHB.mv[0];vy=CHB.mv[1]}else{const d=DIRS[st.dir]||[0,1];vx=d[0]-d[1];vy=(d[0]+d[1])/2}
+  return((Math.round(Math.atan2(vx,vy)/(Math.PI/4))%8)+8)%8}
+{const _dd=drawDoll;drawDoll=function(id,X,Y,st){if(id!=='eu'||window.SEM_CHIBI||(st&&st.pose==='desmaio')||(st&&st.pose&&!['ferramenta','segurar','pesca',''].includes(st.pose)))return _dd.apply(this,arguments);
+  try{const pal=paleta33(),C=st.g||ctx,U=st.u||AR,yi=yawEu33(st),mov=st.mov,fi=mov?((Math.floor((st.fase||0)/(Math.PI/4))%8)+8)%8:-1,pose=st.pose||'',ki=pose==='ferramenta'?Math.round((st.k||0)*8):0;
+    const q=quadro33(pal,yi,fi,pose,ki,!!st.pisca);C.save();C.translate(Math.round(X*U)/U,Math.round(Y*U)/U);if(st.sy&&st.sy!==1)C.scale(1,st.sy);
+    const k=(AR/U)*(st.esc||1)*(!st.g&&!st.noK?Math.min(1.1,Math.max(.85,DK)):1),ferr=false,costas=yi>=3&&yi<=5;
+    const fx=yi===0||yi===4?(yi===0?1:-1):(yi<4?1:-1);
+    const tool=()=>{const id=P.swingItem,ic=ART['ic_'+id],t=Math.max(0,Math.min(1,st.k||0));C.save();C.translate(fx*3.5,-12.5);
+      if(id==='can'){C.rotate(fx*(.15+Math.min(1,t*2.2)*.75));C.scale(fx,1);C.drawImage(ic,-2,-7,11,11)}
+      else{const a=t<.42?-2.5+t/.42*.6:Math.min(1.05,-1.9+(t-.42)/.18*2.95);C.rotate(fx*a);C.scale(fx,1);C.drawImage(ic,-2.5,-12,11,11)}C.restore()};
+    if(ferr&&costas)tool();C.drawImage(q,-q.ox*k,-q.oy*k,q.width/AR*k,q.height/AR*k);if(ferr&&!costas)tool();C.restore()}catch(e){console.error(e);window.SEM_CHIBI=1;return _dd.apply(this,arguments)}}}
+/* movimento real na tela (pra virar certo andando pelo toque) */
+{const _u=update;update=function(dt){const a=S.px,b=S.py;_u.apply(this,arguments);const dx=S.px-a,dy=S.py-b;if(dx||dy){CHB.mv=(ISOATIVA_&&isoOn())?[dx-dy,(dx+dy)/2]:[dx,dy]}}}
+
 const atlas2Img={complete:true,naturalWidth:1};
 function aplicarArte2(){const ok=k=>{const r=ATLAS2_R[k];return r&&ATL2[r[0]]&&ATL2[r[0]].complete&&ATL2[r[0]].naturalWidth>0};for(const k in ATLAS2_R){if(!ok(k))continue;const[p,x,y,w,h]=ATLAS2_R[k];try{ART[k]=mk(w,h,g=>g.drawImage(ATL2[p],x,y,w,h,0,0,w,h))}catch(e){avisoFalha('sprite '+k+': '+e.message)}};const troca=(cv,k)=>{const r=ATLAS2_R[k];if(!cv||!r||!ok(k))return;try{const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(ATL2[r[0]],r[1],r[2],r[3],r[4],0,0,cv.width,cv.height)}catch(e){avisoFalha('troca '+k)}};troca(SPR_EST,'b_est');troca(SPR_CURRAL,'b_curral');troca(ART.coop2,'b_coop');[0,1].forEach(v=>{troca(SPR_CLIFF[v],'r_cliff'+v);troca(SPR_CLIFF2[v],'r_cliff2_'+v);troca(SPR_ARAUC[v],'r_arauc'+v)});troca(SPR_ESCADA,'r_escada');troca(SPR_ESCADA2,'r_escada2');for(const k of'JKDYE')troca(SPR_MAQ[k],'r_maq_'+k);troca(SPR_GALHO,'r_galho');troca(SPR_TOCO,'r_toco');troca(SPR_PEDREG,'r_pedreg');troca(SPR_TORA,'r_tora');for(const k in ATLAS2_R){const v=ART[k];if(!v)continue;if(k.startsWith('mo_')){const id=k.slice(3);if(MOV[id]){SPRM[id]=v;if(ART['ic_'+id]){delete ART['ic_'+id];delete ICON[id];iconeMovel(id)}}}else if(k.startsWith('pi_')){SPRP[k.slice(3)]=v;const q='piso_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}else if(k.startsWith('pa_')){SPRW[k.slice(3)]=v;const q='papel_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}}
 troca(SPR_CORETO,'v_coreto');if(ART.morcego0)GSPR[4]=[ART.morcego0,ART.morcego1];for(const id in ITEMS){const m=/^(doce|suco|licor|seco)_(.+?)(_[12])?$/.exec(id);if(m&&ART['ip_'+m[1]+'_'+m[2]])ART['ic_'+id]=ART['ip_'+m[1]+'_'+m[2]]}for(const k in ICON)delete ICON[k];GSPR.forEach((a,t)=>a.forEach((c,f)=>troca(c,'g_'+t+'_'+f)));troca(BAIA_PORTA,'e_porta_baia');troca(SPR_MESA,'v_mesa');troca(SPR_BANCA,'v_banca');troca(SPR_CARRO,'v_carro');troca(SPR_ANDAIME,'v_andaime');troca(SPR_CESTO,'r_cesto');troca(SPR_PLACA,'r_placa')}
