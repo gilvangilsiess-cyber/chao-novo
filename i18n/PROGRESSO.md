@@ -4,4 +4,4 @@
 - Blocos de 480: imprimir com python (L[a:b]) em /tmp/i18n/cN.txt, ler, escrever NN.tsv.
 - Montar: python3 /tmp/i18n/monta.py (cópia em i18n/monta.py) gera /tmp/vida/lang/en.js; idioma só aparece com ≥99,5%.
 - Depois: bash /tmp/rebuild.sh, testes, publicar.
-- Inglês: feito até 5659 (blocos 00-11). Próximo: 5660.
+- Inglês: feito até 6139 (blocos 00-12). Próximo: 6140.
