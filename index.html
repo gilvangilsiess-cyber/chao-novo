@@ -14398,6 +14398,91 @@ let PETSKIP39=false;
   PETSKIP39=true;let r2;try{r2=_al()}finally{PETSKIP39=false}
   return intencao(r2[0],r2[1])?r2:r}}
 
+/* ================= intro39: cenas 2 e 3 refeitas — o passageiro precisa ser visto, o banco precisa ser banco ================= */
+function velho39(px,py,l){/* o senhor do retrovisor, grande: chapéu, sobrancelha e bigode brancos, olhar que acende quando a luz passa */
+  const pele=lerpC('#4a3428','#d09a70',l),som=lerpC('#2a1c16','#9a6a48',l);
+  R38(px-30,py+26,60,30,'#1e1a18');R38(px-30,py+26,60,2,'#3a302a');R38(px-6,py+26,12,10,'#d8d0c0');R38(px-2,py+27,4,12,'#6a1a18');/* casaco, camisa, gravata */
+  R38(px-8,py+18,16,9,som);/* pescoço */
+  R38(px-15,py-8,30,30,pele);R38(px-15,py-8,4,30,som);R38(px+11,py-8,4,30,lerpC(pele,'#ffffff',.08));R38(px-13,py+18,26,4,som);
+  R38(px-18,py+2,4,8,som);R38(px+14,py+2,4,8,som);/* orelhas */
+  R38(px-10,py+1,7,2,'#e8e4da');R38(px+3,py+1,7,2,'#e8e4da');/* sobrancelhas brancas */
+  const o=l>.35;R38(px-9,py+4,5,3,o?'#fff6e0':'#120c0a');R38(px+4,py+4,5,3,o?'#fff6e0':'#120c0a');if(o){R38(px-7,py+5,2,2,'#2a1a10');R38(px+6,py+5,2,2,'#2a1a10');luz38(px,py+5,16,'rgba(255,240,200,A)',.25*l)}
+  R38(px-2,py+6,4,8,som);R38(px-1,py+6,2,7,lerpC(pele,'#ffffff',.12));/* nariz */
+  R38(px-11,py+14,22,5,'#ece8de');R38(px-12,py+17,4,3,'#d8d4ca');R38(px+8,py+17,4,3,'#d8d4ca');R38(px-4,py+19,8,1,'#5a2a20');/* bigode */
+  R38(px-26,py-12,52,5,'#1a1410');R38(px-26,py-12,52,1,'#3a2e24');R38(px-16,py-30,32,19,'#241c14');R38(px-16,py-16,32,3,'#6a3a1e');R38(px-14,py-30,4,19,'#2e241a');/* chapéu */
+  /* o envelope que ele segura */R38(px+18,py+30,24,16,'#e8dcc0');R38(px+18,py+30,24,1,'#f6eedc');R38(px+27,py+35,6,6,'#a82a22')}
+function motorista39(t,l,azul){const g=g31,col=(typeof DOLLPAL!=='undefined'&&DOLLPAL.eu)||{};
+  const pele=col.skin||'#e0a880',cab=col.hair||'#4a2a14',cam=col.shirt||'#c83a2a';
+  const esc=c=>lerpC(c,'#05060c',.72-l*.25);
+  /* ombro e costas */g.fillStyle=esc(cam);g.beginPath();g.ellipse(70,222,78,46,0,0,7);g.fill();
+  /* braço até o volante */g.strokeStyle=esc(cam);g.lineWidth=16;g.lineCap='round';g.beginPath();g.moveTo(96,196);g.quadraticCurveTo(140,190,176,170+Math.sin(t*1.3)*1.5);g.stroke();
+  g.fillStyle=esc(pele);g.beginPath();g.ellipse(180,168+Math.sin(t*1.3)*1.5,9,7,-.3,0,7);g.fill();
+  /* pescoço e cabeça de perfil, olhando a estrada */g.fillStyle=esc(pele);g.fillRect(74,150,20,30);g.beginPath();g.ellipse(86,128,21,25,0,0,7);g.fill();
+  g.beginPath();g.moveTo(104,118);g.lineTo(112,130);g.lineTo(104,134);g.fill();/* nariz */g.fillRect(96,140,9,8);/* queixo */
+  g.fillStyle=esc(cab);g.beginPath();g.ellipse(80,116,23,19,-.25,Math.PI*.95,Math.PI*2.15);g.fill();g.fillRect(60,112,14,30);
+  g.fillStyle=esc(lerpC(pele,'#000',.25));g.fillRect(76,126,7,10);/* orelha */
+  /* luz azul do celular contornando o rosto, luz âmbar do poste passando */
+  g.fillStyle=`rgba(110,190,255,${.55*azul})`;g.fillRect(106,121,2,10);g.fillRect(104,133,2,8);g.fillRect(100,141,4,2);g.fillRect(101,104,3,14);
+  g.fillStyle=`rgba(255,200,120,${.5*l})`;g.fillRect(70,104,18,2);g.fillRect(64,108,6,2);
+  R38(95,128,2,2,l>.3||azul>.5?'#f0f4ff':'#1a1a20')/* olho */}
+function i39carro(t){res38(IW38,IH38);const g=g31,band=(t*.62)%1,l=Math.max(0,1-Math.abs(band-.5)*3.2);
+  /* a estrada pelo para-brisa, em perspectiva */ceu38(['#05060e','#0e1228','#231a30'],0,100);
+  const VX=300,VY=92;R38(0,VY,IW38,60,'#0a0b12');
+  g.fillStyle='#14151e';g.beginPath();g.moveTo(VX-6,VY);g.lineTo(VX+6,VY);g.lineTo(IW38+260,150);g.lineTo(-120,150);g.fill();
+  for(let k=0;k<7;k++){const z=((k/7+t*.22)%1),p=z*z,y=VY+p*58,w=1+p*10;R38(VX-w/4+p*20,y,w/2,1+p*3,`rgba(240,220,160,${.25+p*.5})`)}/* faixa */
+  for(let k=0;k<5;k++){const z=((k/5+t*.16)%1),p=z*z*z;for(const lado of[-1,1]){const x=VX+lado*(14+p*420),y=VY-p*120,h=6+p*150;g.fillStyle='rgba(20,20,28,1)';g.fillRect(x,y,1+p*4,h);
+    luz38(x,y,4+p*40,'rgba(255,190,110,A)',.35+p*.3);g.fillStyle=`rgba(255,200,120,${.12+p*.2})`;g.fillRect(x-p*6,VY+p*30,2+p*10,4+p*20)}}/* postes e reflexo no asfalto molhado */
+  for(let i=0;i<18;i++){const x=(i*61)%IW38,y=VY-6-(i*13)%26;luz38(x,y,6+(i%4)*3,`rgba(${['255,190,110','170,200,255','255,120,90'][i%3]},A)`,.3)}/* prédios ao longe, desfocados */
+  /* chuva no vidro */for(let i=0;i<70;i++){const x=(i*53)%IW38,y=((i*31+t*(6+i%5*7))%140);g.fillStyle='rgba(200,220,255,.28)';g.fillRect(x,y,1,3);g.fillStyle='rgba(255,255,255,.45)';g.fillRect(x,y+2,1,1)}
+  const per=1.7,f=(t%per)/per,ang=-Math.PI*.96+Math.sin(f*Math.PI)*Math.PI*.78;g.strokeStyle='#06060a';g.lineWidth=4;g.beginPath();g.moveTo(250,150);g.lineTo(250+Math.cos(ang)*190,150+Math.sin(ang)*190);g.stroke();
+  /* moldura e teto */R38(0,0,IW38,6,'#040406');g.fillStyle='#050508';g.beginPath();g.moveTo(0,0);g.lineTo(34,0);g.lineTo(6,150);g.lineTo(0,150);g.fill();g.beginPath();g.moveTo(IW38,0);g.lineTo(IW38-34,0);g.lineTo(IW38-6,150);g.lineTo(IW38,150);g.fill();
+  /* o retrovisor, grande, com o senhor de chapéu */{const X=196,Y=10,W=150,H=64;R38(X+W/2-3,0,6,Y,'#08080c');R38(X-3,Y-3,W+6,H+6,'#08080c');R38(X-3,Y-3,W+6,1,'#2a2a34');
+    g.save();g.beginPath();g.rect(X,Y,W,H);g.clip();R38(X,Y,W,H,lerpC('#0e0f18','#2e2834',l*.9));
+    for(let i=0;i<8;i++){const x=X+((i*37+t*60)%(W+40))-20;luz38(x,Y+18+(i%3)*12,8,'rgba(255,190,110,A)',.18)}/* luzes pelo vidro de trás */
+    velho39(X+W/2-6,Y+30,l);
+    g.fillStyle='rgba(255,255,255,.06)';g.beginPath();g.moveTo(X,Y);g.lineTo(X+40,Y);g.lineTo(X+10,Y+H);g.lineTo(X,Y+H);g.fill();g.restore()}
+  /* painel */g.fillStyle='#08080c';g.beginPath();g.moveTo(0,150);g.quadraticCurveTo(IW38/2,128,IW38,148);g.lineTo(IW38,IH38);g.lineTo(0,IH38);g.fill();R38(0,144,IW38,1,'rgba(255,255,255,.05)');
+  g.strokeStyle='#121218';g.lineWidth=10;g.beginPath();g.arc(186,250,70,Math.PI*1.12,Math.PI*1.88);g.stroke();g.strokeStyle='#22222a';g.lineWidth=2;g.beginPath();g.arc(186,250,75,Math.PI*1.14,Math.PI*1.86);g.stroke();
+  /* celular com a rota até a rodoviária */const azul=.75+.25*Math.sin(t*2.2);{const X=372,Y=148;R38(X-2,Y-2,44,66,'#040405');R38(X,Y,40,62,'#0c1828');luz38(X+20,Y+30,70,'rgba(80,170,255,A)',.28*azul);
+    g.strokeStyle='#1e3450';g.lineWidth=1;for(let k=0;k<6;k++){g.beginPath();g.moveTo(X,Y+8+k*10);g.lineTo(X+40,Y+4+k*10);g.stroke()}
+    g.strokeStyle='#4ab0ff';g.lineWidth=2;g.beginPath();g.moveTo(X+8,Y+54);g.lineTo(X+16,Y+36);g.lineTo(X+27,Y+32);g.lineTo(X+31,Y+12);g.stroke();
+    R38(X+28,Y+8,6,6,'#ff5a5a');R38(X+5,Y+52,5,5,'#ffffff');R38(X+3,Y+2,34,4,'#22405e');R38(X+5,Y+3,18,2,'#9ad0ff')}
+  motorista39(t,l,azul);
+  /* luz do poste varrendo o carro inteiro */g.fillStyle=`rgba(255,196,120,${.10*l})`;g.fillRect(0,0,IW38,IH38);luz38(IW38/2,IH38/2,300,'rgba(0,0,0,A)',0);
+  const v=g.createRadialGradient(IW38/2,IH38/2,IH38*.4,IW38/2,IH38/2,IW38*.62);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=v;g.fillRect(0,0,IW38,IH38)}
+function banco39(g,X){/* banco de trás de couro: encosto em gomos e assento claro na frente */
+  const enc=118;for(let x=0;x<X;x+=38){const gr=g.createLinearGradient(x,0,x+38,0);gr.addColorStop(0,'#1c1412');gr.addColorStop(.5,'#4a3228');gr.addColorStop(1,'#1c1412');g.fillStyle=gr;g.fillRect(x,0,38,enc);
+    g.fillStyle='rgba(255,220,180,.06)';g.fillRect(x+14,6,4,enc-14);for(let y=6;y<enc;y+=7)R38(x+1,y,1,3,'rgba(0,0,0,.35)')}
+  const gr=g.createLinearGradient(0,enc,0,enc+14);gr.addColorStop(0,'#120c0a');gr.addColorStop(1,'#3a2820');g.fillStyle=gr;g.fillRect(0,enc,X,14);/* a dobra */
+  const as=g.createLinearGradient(0,enc+14,0,IH38);as.addColorStop(0,'#5a3e30');as.addColorStop(.3,'#4a3226');as.addColorStop(1,'#24180f');g.fillStyle=as;g.fillRect(0,enc+14,X,IH38-enc-14);
+  for(let x=19;x<X;x+=38){g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.moveTo(x,enc+14);g.lineTo(x-(x-X*.5)*.4,IH38);g.lineTo(x-(x-X*.5)*.4+1,IH38);g.lineTo(x+1,enc+14);g.fill()}
+  for(let i=0;i<90;i++)R38(hz38(i,3)*X,hz38(3,i)*IH38,2,1,'rgba(255,230,200,.04)');/* gasto */
+  R38(0,enc+14,X,1,'rgba(255,220,180,.18)')}
+function i39banco(t){res38(IW38,IH38);const g=g31,z=1+ease38(t/9.6)*.1;g.save();g.translate(IW38*.42,IH38*.55);g.scale(z,z);g.translate(-IW38*.42,-IH38*.55);
+  const X=338;banco39(g,X);
+  /* a porta aberta: a chuva, o poste e ele indo embora */g.save();g.beginPath();g.rect(X,0,IW38-X,IH38);g.clip();ceu38(['#05060c','#10142a','#1c1a30'],0,IH38);
+    R38(X,160,IW38-X,62,'#0a0b12');for(let k=0;k<9;k++)R38(X+8+k*16,168+(k%3)*6,10,1,'rgba(232,184,96,.22)');
+    const LX=X+100;R38(LX,40,3,122,'#12121a');R38(LX-10,38,14,4,'#1a1a22');luz38(LX-6,44,60,'rgba(255,200,120,A)',.4);g.fillStyle='rgba(255,210,140,.10)';g.beginPath();g.moveTo(LX-10,42);g.lineTo(LX-40,162);g.lineTo(LX+26,162);g.fill();
+    const a=Math.max(0,1-t/6.5);if(a>0){const s=1-t*.07,px=X+40+t*7,py=162;g.globalAlpha=a;g.fillStyle='#0c0b10';
+      g.beginPath();g.moveTo(px-8*s,py-36*s);g.lineTo(px+8*s,py-36*s);g.lineTo(px+11*s,py-4*s);g.lineTo(px-11*s,py-4*s);g.fill();/* sobretudo */
+      g.fillRect(px-5*s,py-46*s,10*s,10*s);g.fillRect(px-11*s,py-47*s,22*s,3*s);g.fillRect(px-6*s,py-53*s,12*s,6*s);/* cabeça e chapéu */
+      const pa=Math.sin(t*5)*3*s;g.fillRect(px-6*s+pa,py-4*s,4*s,6*s);g.fillRect(px+2*s-pa,py-4*s,4*s,6*s);
+      g.fillStyle='rgba(255,210,140,.35)';g.fillRect(px+7*s,py-36*s,1,30*s);/* a luz pegando na beira do casaco */g.globalAlpha=1}
+    chuva38(t,.9,1);g.restore();
+  R38(X-8,0,10,IH38,'#0a0708');R38(X-8,0,2,IH38,'#3a2c28');R38(X+2,0,6,IH38,'#16141a');/* batente */
+  /* luz da rua atravessando o banco */const b=(t*.5)%1;g.fillStyle=`rgba(255,210,140,${.07+.05*Math.sin(t*1.7)})`;g.beginPath();g.moveTo(X-b*520,0);g.lineTo(X+60-b*520,0);g.lineTo(X-40-b*520,IH38);g.lineTo(X-120-b*520,IH38);g.fill();
+  /* em cima do assento: o envelope, a chave e o pinhão */const sh=(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.fill()};
+  const E=[170,150];sh(E[0]+4,E[1]+20,54,10);g.save();g.translate(E[0],E[1]);g.rotate(-.08);g.transform(1,0,-.18,.62,0,0);
+  R38(-50,-34,100,66,'#e8dcc0');R38(-50,-34,100,2,'#fbf4e4');R38(-50,30,100,2,'#c8b890');g.fillStyle='#d8caa8';g.beginPath();g.moveTo(-50,-34);g.lineTo(0,4);g.lineTo(50,-34);g.fill();g.strokeStyle='#bfae88';g.lineWidth=1;g.stroke();
+  g.fillStyle='#8a1a18';g.beginPath();g.arc(0,4,10,0,7);g.fill();g.fillStyle='#b42c26';g.beginPath();g.arc(-1,3,8,0,7);g.fill();R38(-.5,-3,1,10,'#5a0e0c');R38(-4,-1,8,1,'#5a0e0c');R38(-3,1,6,1,'#5a0e0c');R38(-2,3,4,1,'#5a0e0c');
+  g.strokeStyle='#3a2a1a';g.beginPath();for(let k=0;k<26;k++){const x=-30+k*2.4,y=20+Math.sin(k*1.7)*1.6;k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.restore();
+  {const K=[262,160];sh(K[0]+14,K[1]+6,22,4);g.strokeStyle='#4a4a52';g.lineWidth=3;g.beginPath();g.ellipse(K[0],K[1],7,5,0,0,7);g.stroke();g.strokeStyle='#9a9aa4';g.lineWidth=1;g.beginPath();g.ellipse(K[0],K[1],7,5,0,3.4,5.6);g.stroke();
+    R38(K[0]+7,K[1]-1,26,3,'#5a5a64');R38(K[0]+7,K[1]-1,26,1,'#9a9aa4');R38(K[0]+26,K[1]+2,3,5,'#5a5a64');R38(K[0]+31,K[1]+2,2,4,'#5a5a64')}
+  {const P=[96,168];sh(P[0]+2,P[1]+4,10,3);g.fillStyle='#6a3216';g.beginPath();g.ellipse(P[0],P[1],10,5,.25,0,7);g.fill();g.fillStyle='#a8582a';g.beginPath();g.ellipse(P[0]-2,P[1]-1.5,6,2,.25,0,7);g.fill();R38(P[0]+7,P[1]-3,4,3,'#ecd098')}
+  g.restore();luz38(IW38*.36,IH38*.7,200,'rgba(255,200,140,A)',.08);
+  const v=g.createRadialGradient(IW38*.4,IH38*.6,IH38*.35,IW38*.4,IH38*.6,IW38*.6);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=v;g.fillRect(0,0,IW38,IH38)}
+ROT38[1].f=i39carro;ROT38[2].f=i39banco;
+
 const atlas2Img={complete:true,naturalWidth:1};
 function aplicarArte2(){const ok=k=>{const r=ATLAS2_R[k];return r&&ATL2[r[0]]&&ATL2[r[0]].complete&&ATL2[r[0]].naturalWidth>0};for(const k in ATLAS2_R){if(!ok(k))continue;const[p,x,y,w,h]=ATLAS2_R[k];try{ART[k]=mk(w,h,g=>g.drawImage(ATL2[p],x,y,w,h,0,0,w,h))}catch(e){avisoFalha('sprite '+k+': '+e.message)}};const troca=(cv,k)=>{const r=ATLAS2_R[k];if(!cv||!r||!ok(k))return;try{const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(ATL2[r[0]],r[1],r[2],r[3],r[4],0,0,cv.width,cv.height)}catch(e){avisoFalha('troca '+k)}};troca(SPR_EST,'b_est');troca(SPR_CURRAL,'b_curral');troca(ART.coop2,'b_coop');[0,1].forEach(v=>{troca(SPR_CLIFF[v],'r_cliff'+v);troca(SPR_CLIFF2[v],'r_cliff2_'+v);troca(SPR_ARAUC[v],'r_arauc'+v)});troca(SPR_ESCADA,'r_escada');troca(SPR_ESCADA2,'r_escada2');for(const k of'JKDYE')troca(SPR_MAQ[k],'r_maq_'+k);troca(SPR_GALHO,'r_galho');troca(SPR_TOCO,'r_toco');troca(SPR_PEDREG,'r_pedreg');troca(SPR_TORA,'r_tora');for(const k in ATLAS2_R){const v=ART[k];if(!v)continue;if(k.startsWith('mo_')){const id=k.slice(3);if(MOV[id]){SPRM[id]=v;if(ART['ic_'+id]){delete ART['ic_'+id];delete ICON[id];iconeMovel(id)}}}else if(k.startsWith('pi_')){SPRP[k.slice(3)]=v;const q='piso_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}else if(k.startsWith('pa_')){SPRW[k.slice(3)]=v;const q='papel_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}}
 troca(SPR_CORETO,'v_coreto');if(ART.morcego0)GSPR[4]=[ART.morcego0,ART.morcego1];for(const id in ITEMS){const m=/^(doce|suco|licor|seco)_(.+?)(_[12])?$/.exec(id);if(m&&ART['ip_'+m[1]+'_'+m[2]])ART['ic_'+id]=ART['ip_'+m[1]+'_'+m[2]]}for(const k in ICON)delete ICON[k];GSPR.forEach((a,t)=>a.forEach((c,f)=>troca(c,'g_'+t+'_'+f)));troca(BAIA_PORTA,'e_porta_baia');troca(SPR_MESA,'v_mesa');troca(SPR_BANCA,'v_banca');troca(SPR_CARRO,'v_carro');troca(SPR_ANDAIME,'v_andaime');troca(SPR_CESTO,'r_cesto');troca(SPR_PLACA,'r_placa')}
