@@ -1,0 +1,304 @@
+7100	One who knows the mountains
+7101	found all six drover's cairns
+7102	Drover's cairns found: {0} of 6.
+7103	Drover's trail: 5 cairns found
+7104	The sixth cairn is missing, in the north of the Peak.
+7105	Foggy day on the Peak (morning)
+7106	Talk to the villagers about the spring before the town meeting (in {0} day(s), at 6 PM, in the chapel square).
+7107	find the evidence ({0}/3)
+7108	destroy the nests ({0}/3)
+7109	silence the drill in the back chamber (20 stone, 10 wood, 3 iron)
+7110	Beneath Bell Rock
+7111	In the tunnel in the mountain rock wall, near the lookout: {0}.
+7112	Take the evidence to Father Inácio, in the village, in the late afternoon (after 5 PM).
+7113	The deadline passed, but it can still be reversed.
+7114	Climb to the Mountain Peak by the rope ladder at the back of the gallery and dig through the ranch rubble with the pickaxe ({0}/3).{1}
+7115	Take the will to Father Inácio, in the village, in the late afternoon.
+7116	The next day, climb to the Peak lookout in the late afternoon: the village is throwing a party.
+7117	The drover's ranch
+7118	Rebuild the ranch on the Peak: 40 wood, 30 stone, 5 iron and 3,000 gold.
+7119	The drover's trail
+7120	Find the drover's 6 stone cairns, scattered across the mountains, the forest and the Peak ({0}/6).
+7121	Harvest {0} times
+7122	Catch {0} fish
+7123	Talk to {0} different villagers
+7124	Break {0} ore rocks
+7125	Forage {0} things in the Peak grassland
+7126	Give {0} gifts
+7127	Weekly challenge:
+7128	Weekly challenge complete! The cooperative sent {0} gold and a crystal through Toninho.
+7129	Week complete
+7130	The cooperative wrote your name on the board.
+7131	· complete ✓
+7132	Weekly challenge · cooperative{0}
+7133	Reward: {0} gold and a crystal. There's a new challenge every Monday.
+7134	New cooperative challenge in Notebook › Requests
+7135	Weekly challenge
+7136	Almost complete this week's challenge
+7137	1 of each left. Check Notebook › Requests.
+7138	Open Notebook › Requests
+7139	DEED OF GIFT
+7140	Oliveira Village Registry Office · Mountains
+7141	Four in the morning. Last ride of the night.
+7142	— Bus station, please. And when I get out... don't forget to check the back seat.
+7143	He vanished into the rain without looking back. On the seat was an envelope with my name, an iron key... and a pine nut.
+7144	"For someone who spent their life taking others where they needed to go: now it's your turn to arrive." No signature. Just an address in the mountains.
+7145	Thirty-two curves up the mountains. With each one, the city got smaller, and the sky, bigger.
+7146	An old gate, weeds up to your knees and the whole morning ahead.
+7147	=
+7148	=
+7149	=
+7150	=
+7151	=
+7152	=
+7153	=
+7154	Green thumb
+7155	+10 max energy
+7156	Farm stamina
+7157	10% chance for tools not to use energy
+7158	Bumper crop
+7159	8% chance to harvest double
+7160	Broad shoulders
+7161	+15 max energy
+7162	Good hands
+7163	+7% double harvest
+7164	Sun on your back
+7165	+10% chance not to use energy
+7166	Deep roots
+7167	+20 max energy
+7168	Land that knows its owner
+7169	Farmer's eye
+7170	+25% Farmer experience
+7171	Tireless
+7172	Mountain Legend (farming)
+7173	+8% double harvest and +30 max energy
+7174	Steady arm
+7175	+10% damage
+7176	Thick hide
+7177	-10% damage taken
+7178	Heavy blow
+7179	Hunter's eye
+7180	10% critical hit chance (double damage)
+7181	Stone skin
+7182	Mine fury
+7183	+15% damage
+7184	Weak spot
+7185	+8% critical chance
+7186	Beetle shell
+7187	Hot blood
+7188	each creature defeated gives back 3 energy
+7189	Iron fist
+7190	Mountain Legend (weapons)
+7191	+7% crit and -10% damage taken
+7192	Ribbon bow
+7193	+5% Farmer exp.
+7194	Farmer level 5
+7195	Cat ears
+7196	+6 max energy
+7197	Farmer level 12
+7198	Daisy crown
+7199	+3% double harvest
+7200	Harvest 150 plants ({0}/150)
+7201	Strawberry hat
+7202	+10 max energy
+7203	Harvest 500 plants ({0}/500)
+7204	Heart glasses
+7205	+5% exp. on both paths
+7206	Farmer level 25
+7207	Knit scarf
+7208	+5% chance not to use energy
+7209	Catch 50 fish ({0}/50)
+7210	Teddy bear backpack
+7211	+8 max energy
+7212	Own the Leather backpack (40 slots)
+7213	Butterfly wings
+7214	+10% Farmer exp.
+7215	Farmer level 40
+7216	Goat horns
+7217	+8% damage
+7218	Warrior level 5
+7219	Wolf-head hood
+7220	-8% damage taken
+7221	Reach floor 35 of the Old Mine ({0}/35)
+7222	Skull mask
+7223	+12% damage
+7224	Defeat 100 creatures ({0}/100)
+7225	Patched eye patch
+7226	+5% critical chance
+7227	Warrior level 12
+7228	Great Worm tooth necklace
+7229	+10% damage, +3% crit
+7230	Defeat the Great Worm on floor 25
+7231	Bat wings
+7232	+6% critical chance
+7233	Defeat 300 creatures ({0}/300)
+7234	Great Worm scale cape
+7235	-12% damage taken
+7236	Defeat the Great Worm on floor 50
+7237	Pet slime
+7238	+8% Warrior exp.
+7239	Warrior level 25
+7240	Head
+7241	Face
+7242	Back
+7243	Farmer
+7244	Warrior
+7245	{0} level {1}! New passive: {2} — {3}.
+7246	{0} level {1}!
+7247	Accessory earned: {0} ({1}). Wear it in Status.
+7248	+1 double!
+7249	Critical!
+7250	Cloth satchel
+7251	Canvas backpack
+7252	Leather backpack
+7253	Great Worm scale backpack
+7254	Your backpack is already the biggest there is.
+7255	level {0} on one of the paths
+7256	Missing:
+7257	{0}! Now your backpack holds {1} things.
+7258	=
+7259	Status
+7260	Accessories
+7261	Current totals
+7262	Max energy {0} · Damage +{1}% · Crit {2}% · Damage taken -{3}%
+7263	Double harvest {0}% · Save energy {1}% · Exp. +{2}% / +{3}%
+7264	Planting, harvesting, fishing and foraging level up Farmer. Defeating creatures and going down the mine level up Warrior. Mining gives a bit to both.
+7265	Creatures defeated: {0} · Plants harvested: {1} · Fish: {2} · Deepest floor: {3}
+7266	wearing — tap to remove
+7267	tap to wear
+7268	— {0} slots.
+7269	— {0} gold, {1}{2}
+7270	=
+7271	You have everything for the next one.
+7272	The biggest backpack in the mountains is yours.
+7273	Not yet earned.
+7274	Calico dress
+7275	+5 energy, +2% double harvest
+7276	Harvest 80 plants ({0}/80)
+7277	Lilac overalls
+7278	+6% Farmer exp.
+7279	Farmer level 20
+7280	Cloud pajamas
+7281	+4% chance not to use energy
+7282	Catch 25 fish ({0}/25)
+7283	Teddy bear hoodie
+7284	+12 max energy
+7285	Farmer level 50
+7286	Beetle armor
+7287	-6% damage taken
+7288	Defeat 50 creatures ({0}/50)
+7289	Haunted rags
+7290	+6% Warrior exp.
+7291	Warrior level 20
+7292	Drover's leather jerkin
+7293	+6% damage, +6 energy
+7294	Reach the bottom of the Waterfall Cave
+7295	Bone armor
+7296	-8% damage taken, +5% damage
+7297	Reach the Crystal Abyss, floor 60 ({0}/60)
+7298	Little star tiara
+7299	+4% Farmer exp.
+7300	Farmer level 8
+7301	Pom-pom beanie
+7302	+5 max energy
+7303	Spend a winter in the mountains
+7304	Hibiscus flower
+7305	Harvest 300 plants ({0}/300)
+7306	Glitter cheeks
+7307	+5% / +3% exp.
+7308	Farmer level 30
+7309	Big fake mustache
+7310	Catch 100 fish ({0}/100)
+7311	Heart balloon
+7312	Farmer level 60
+7313	Fox tail
+7314	+8% Farmer exp., +3% save energy
+7315	Farmer level 75
+7316	Miner's helmet
+7317	+5% Warrior exp.
+7318	Reach floor 15 ({0}/15)
+7319	Crown of thorns
+7320	Defeat 200 creatures ({0}/200)
+7321	Ox skull
+7322	+10% damage, -5% damage taken
+7323	Warrior level 50
+7324	Furnace gas mask
+7325	Reach floor 45 ({0}/45)
+7326	Stitched scar
+7327	Warrior level 35
+7328	Bone quiver
+7329	+5% crit, +4% damage
+7330	Warrior level 60
+7331	Tattered crow wings
+7332	+7% critical chance
+7333	Warrior level 75
+7334	Spiked beetle shell
+7335	Defeat 600 creatures ({0}/600)
+7336	I found the Drovers' Trail, which climbs from the farm to the Peak.
+7337	The Drovers' Trail. Stone polished by a hundred years of mule hooves, climbing the mountains in terraces. Up high, a path nobody uses anymore.
+7338	I found Thrush Marsh, where the Forest river becomes wetland before the beach.
+7339	Thrush Marsh. The river spreads out slowly among cattails and water hyacinths. A plank walkway crosses the wetland, and at the far end, on stilts, a crooked little house.
+7340	Back to the farm, through the north gate.
+7341	Mountain Peak, by the old trail.
+7342	The Forest.
+7343	River and Beach.
+7344	Zé Bento, drover. Fell off the ravine with his mule and a load of salt. 1851.
+7345	Anastácio. Died of fever at the rest stop. Nobody knew his last name. 1856.
+7346	Star the mule. Carried more than many men. 1859.
+7347	No name. Found in the fog, in new boots and with empty pockets. 1860.
+7348	Maria of the Trains, the convoy's cook. The best drover's beans in the mountains. 1862.
+7349	Father Gaudêncio, who prayed for those who climbed. 1864.
+7350	(An open grave, empty. Carved on the cross: "Reserved for Joaquim Bastos". Beside it, wildflowers. Fresh.)
+7351	Bridge
+7352	Rest
+7353	Repair
+7354	The Drovers' Bridge has collapsed. To rebuild it:
+7355	Rebuild the Drovers' Bridge? Costs 20 wood and 10 fiber.
+7356	I rebuilt the Drovers' Bridge on the trail.
+7357	The bridge stands. On the other side, the trail disappears into the brush and climbs to a stone stairway. Something big is lying across it.
+7358	A centuries-old araucaria fell across the stone stairway. Only the axe will do.
+7359	I cut the araucaria that blocked the trail stairway.
+7360	The trunk gives way and rolls down the ravine. The stone stairway is clear. Up above, wooden crosses in the middle of the grass.
+7361	This axe barely scratches it. A better axe would do more.
+7362	The rest stop embers are still warm. Tomorrow you can rest again.
+7363	You sit on the rest stop stone and light the fire where the drovers used to. The stars come down until they almost touch the mountains. Your energy returns.
+7364	You sit on the rest stop stone, take off your boots, splash your face at the spout. The drovers stopped here before the last climb. Your energy returns.
+7365	From the trail lookout you can see everything: your tiny farm, the smoke from the village chimneys, the river shining all the way to the sea. From here the world seems to fit in your hand.
+7366	I read every cross in the drovers' cemetery. Bastos's grave is empty, with fresh flowers.
+7367	Who leaves fresh flowers on an empty grave, at the top of a trail nobody uses? Down below, at the bottom of the cave, someone is still waiting to come home.
+7368	Broken walkway. To fix this stretch: 6 wood ({0}).
+7369	Walkway stretch repaired ({0} of 3).
+7370	Walkway complete! Now you can cross the wetland to the beach.
+7371	I repaired the Thrush Marsh walkway.
+7372	I found Ms. Sabiá's diary in the marsh stilt house.
+7373	Ms. Sabiá's diary
+7374	The stilt house creaks in the wind. Inside, jars of dried herbs, a rotted hammock and, in a cookie tin, a soft-cover notebook.
+7375	"Bastos came again today, with Star loaded with salt. Said the mountains belong to the people and nobody will fence the water while he still has breath. I blessed the mule, he likes her more than people. He laughed."
+7376	"Star died on the ravine. Bastos climbed alone, grim-faced. Said when the time comes he wants to be buried beside her, up at the top of the trail. I prayed."
+7377	"Three winters now and he hasn't come back. They say he went into the cave behind the waterfall and never came out. I keep leaving flowers on his cross, so he can find his way."
+7378	Ms. Sabiá, folk healer
+7379	Ms. Sabiá's stilt house. Smell of dried rosemary and wet wood. On the wall, charcoal tally marks counting the days of a long winter.
+7380	A wicker chest under the stilt house. Locked with a healer's knot. Maybe there's a clue inside the house.
+7381	The wicker chest is empty. Every week someone leaves things here. Who?
+7382	In the wicker chest: dried herbs, a jar of honey and mushrooms. Someone still looks after Ms. Sabiá's things.
+7383	=
+7384	The trail lookout
+7385	From up there, the whole world fits in your hand.
+7386	The drovers' crosses
+7387	An empty grave, with fresh flowers.
+7388	The full walkway
+7389	Plank by plank, from one side of the wetland to the other.
+7390	The healer's diary
+7391	Ms. Sabiá knew Bastos and Star the mule.
+7392	Drovers' Trail
+7393	Climbs from the farm's north gate to the Mountain Peak, in three terraces.
+7394	The middle bridge has collapsed.
+7395	The stone stairway is clear.
+7396	A fallen araucaria blocks the upper stairway.
+7397	There's a rest stop and a drovers' cemetery up top.
+7398	Thrush Marsh
+7399	The Forest river becomes wetland before the beach. Herons, capybaras and fireflies.
+7400	The walkway has {0} broken stretch(es).
+7401	The walkway is complete, connecting the Forest to the beach.
+7402	In the stilt house, Ms. Sabiá's diary.
+7403	At the far end, a little house on stilts.

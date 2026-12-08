@@ -6,22 +6,26 @@ const LANGS43=[['pt','Português','br'],['en','English','us'],['es','Español','
 const I18N=window.I18N||{};
 const PRONTOS43=['pt'].concat(Object.keys(I18N).filter(k=>I18N[k]&&I18N[k].__pronto));
 let LANG=(()=>{try{const l=localStorage.getItem('cn_lang');return l&&PRONTOS43.includes(l)?l:'pt'}catch(e){return'pt'}})();
-let DIC43=null,MOL43=null,CACHE43=new Map();
+let DIC43=null,MOL43=null,CACHE43=new Map(),VAL43=null;
 function prepara43(){DIC43=null;MOL43=null;CACHE43=new Map();if(LANG==='pt')return;const D=I18N[LANG];if(!D)return;DIC43=new Map();const mol=[];
   for(const k in D){if(k==='__pronto')continue;const v=D[k];if(/\{\w+\}/.test(k)){const partes=k.split(/(\{\w+\})/),nomes=[];let re='^';
       for(const p of partes){const m=/^\{(\w+)\}$/.exec(p);if(m){nomes.push(m[1]);re+='([\\s\\S]+?)'}else re+=p.replace(/[.*+?^$()|[\]\\]/g,'\\$&')}
-      const lit=partes.filter(p=>!/^\{\w+\}$/.test(p)).join('');if(lit.trim().length<2)continue;
+      const lit=partes.filter(p=>!/^\{\w+\}$/.test(p)).join('');if(lit.trim().length<1)continue;
       mol.push({re:new RegExp(re+'$'),nomes,v,lit:lit.length,ini:/^\{/.test(k)?'':k.slice(0,3)})}else DIC43.set(k,v)}
   mol.sort((a,b)=>b.lit-a.lit);MOL43={por:new Map(),livres:[]};for(const m of mol){if(m.ini){(MOL43.por.get(m.ini)||MOL43.por.set(m.ini,[]).get(m.ini)).push(m)}else MOL43.livres.push(m)}}
 function T(s,fundo){if(LANG==='pt'||!DIC43||typeof s!=='string')return s;const c=CACHE43.get(s);if(c!==undefined)return c;
   const ini=s.match(/^\s*/)[0],fim=s.match(/\s*$/)[0],t=s.trim();let r=null;
   if(!t||!/[A-Za-zÀ-ú]/.test(t))r=s;else{const d=DIC43.get(t);if(d!==undefined)r=ini+d+fim;
-    else if((fundo||0)<3){const lista=(MOL43.por.get(t.slice(0,3))||[]).concat(MOL43.livres);
-      for(const m of lista){const mm=m.re.exec(t);if(!mm)continue;let v=m.v;m.nomes.forEach((n,i)=>{v=v.split('{'+n+'}').join(T(mm[i+1],(fundo||0)+1))});r=ini+v+fim;break}}}
-  if(r===null){r=s;if(window.FALTA43)FALTA43.add(t)}if(CACHE43.size>20000)CACHE43.clear();CACHE43.set(s,r);return r}
+    else if(/^["“”·:—→←↑↓♪📖🎂\s]/u.test(t)&&/[A-Za-zÀ-ú]/.test(t.replace(/^["“”·:—→←↑↓♪📖🎂\s]+/u,''))&&(fundo||0)<8){const p=t.match(/^["“”·:—→←↑↓♪📖🎂\s]+/u)[0],q=t.slice(p.length),q2=q.replace(/["“”]+$/,''),fq=q.slice(q2.length),tr=T43ok(q2,(fundo||0)+1);if(tr!==null)r=ini+p+tr+fq+fim}
+    if(r===null&&d===undefined&&(fundo||0)<8){const lista=(MOL43.por.get(t.slice(0,3))||[]).concat(MOL43.livres);
+      for(const m of lista){const mm=m.re.exec(t);if(!mm)continue;if(m.lit<6&&mm.slice(1).some(g=>/\s\S+\s/.test(g.trim())&&!DIC43.has(g.trim())&&!/,/.test(g)))continue;let v=m.v,ok=1;for(let i=0;i<m.nomes.length&&ok;i++){const g=mm[i+1],tr=T43ok(g,(fundo||0)+1);if(tr===null)ok=0;else v=v.split('{'+m.nomes[i]+'}').join(tr)}if(!ok)continue;r=ini+v+fim;break}}}
+  if(r===null){r=s;if(window.FALTA43)FALTA43.F=1}if(window.FALTA43&&!fundo){if(FALTA43.F&&!(VAL43||(VAL43=new Set(Object.values(I18N[LANG])))).has(t))FALTA43.add(t);FALTA43.F=0}if(CACHE43.size>20000)CACHE43.clear();CACHE43.set(s,r);return r}
+function T43ok(g,f){const t=g.trim();if(!t||!/[A-Za-zÀ-ú]/.test(t))return g;if(DIC43.has(t))return T(g,f);if(f>=8)return null;const ff=window.FALTA43,F0=ff&&ff.F;const c=CACHE43.get(g);if(c!==undefined)return c===g&&!VAL43ok(t)?null:c;
+  const sv=window.FALTA43;window.FALTA43={add(){},F:0};let r;try{r=T(g,f)}finally{const bad=window.FALTA43.F;window.FALTA43=sv;if(bad){CACHE43.delete(g);r=null}}return r}
+function VAL43ok(t){return(VAL43||(VAL43=new Set(Object.values(I18N[LANG]||{})))).has(t)}
 /* ---------- onde o texto aparece ---------- */
-const VISTO43=new WeakMap();
-function trNo43(n){if(n.nodeType===3){const p=n.parentNode;if(p&&(p.nodeName==='SCRIPT'||p.nodeName==='STYLE'))return;const v=n.nodeValue;if(VISTO43.get(n)===v)return;const t=T(v);VISTO43.set(n,t);if(t!==v)n.nodeValue=t;return}
+const VISTO43=new WeakMap(),PULA43=new Set(['tkT','t31txt']);window.T43=s=>LANG==='pt'?s:T(s);
+function trNo43(n){if(n.nodeType===3){const p=n.parentNode;if(p&&(p.nodeName==='SCRIPT'||p.nodeName==='STYLE'||PULA43.has(p.id)))return;const v=n.nodeValue;if(VISTO43.get(n)===v)return;const t=T(v);VISTO43.set(n,t);if(t!==v)n.nodeValue=t;return}
   if(n.nodeType!==1)return;if(n.nodeName==='SCRIPT'||n.nodeName==='STYLE')return;
   for(const a of['placeholder','title','aria-label'])if(n.hasAttribute&&n.hasAttribute(a)){const v=n.getAttribute(a),t=T(v);if(t!==v)n.setAttribute(a,t)}
   if((n.nodeName==='INPUT'&&/^(button|submit)$/i.test(n.type))&&n.value){const t=T(n.value);if(t!==n.value)n.value=t}

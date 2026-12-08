@@ -9,7 +9,7 @@ for l in ['en','es','zh','ja','ko','de','fr','ru']:
             ln=ln.rstrip('\n')
             if '\t' not in ln: continue
             i,t=ln.split('\t',1)
-            if i.strip().isdigit() and int(i)<len(cat): D[cat[int(i)]]=t.replace('⏎','\n')
+            if i.strip().isdigit() and int(i)<len(cat): D[cat[int(i)]]=cat[int(i)] if t=='=' else t.replace('⏎','\n')
     if not D: continue
     cob=len(D)/len(cat)
     if cob>=0.995: D['__pronto']=1
