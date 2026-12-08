@@ -1,0 +1,480 @@
+860	A new wooden bridge with iron lashings in place of the old log. On foot you can already climb; with the bridge, the whole village goes back up: day trips, Júlia's apiary, Lia painting at the lookout.
+861	Solid bridge, hot-riveted! Take the trail up to the lookout. And take a good look at the big waterfall... they say there's something behind it.
+862	River Road
+863	Clear the bank that slid at the bend and shore up the road. On foot you can already get down; with the road, the bus comes back, the tourists, the summer beach party and the folks at the beach.
+864	Road cleared! Head down to the river, cross the bridge, and down there it's the beach. Bring your fishing rod, the fish in the sea are a whole different story.
+865	Square Garden
+866	Flowerbeds all over the square. A pretty village attracts visitors: prices go up a little.
+867	Look at the flowers! The square hasn't looked like this since the 1979 festival. Thank you, sweetheart.
+868	Street Paving
+869	Swaps the dirt streets for stone. No more mud, and you can walk faster in the village.
+870	Paved street! Now the cart from Petrópolis gets here without getting stuck. That's progress, kid.
+871	Village Lighting
+872	Iron lampposts forged by Bento along the new streets. The village comes alive at night.
+873	Forged them one by one. Now nobody trips walking home.
+874	Saturday Market
+875	Stalls in the square every Saturday morning, with Mr. Zé the peddler: rare goods and fish bought at a better price.
+876	Saturdays have a market now! Zé comes from far away, with something different every week.
+877	Square Bandstand
+878	The bandstand Tião always dreamed of. Every night, from 7 to 9 PM, the village gathers there for a serenade.
+879	The bandstand is done! I can't even believe it... Tonight there's a serenade, you HAVE to come.
+880	You don't have any of what's still needed.
+881	{0}: everything collected! Construction starts tomorrow and takes {1} days.
+882	Donation made to the {0}. {1} says thanks!
+883	Village Projects
+884	· Prosperity {0}/{1} (prices +{2}%)
+885	✓ Done! The village has changed.
+886	Under construction: ready in {0} day(s).
+887	After: {0}
+888	Donate
+889	Organized by: {0}
+890	Market price. Today only.
+891	Brought from far away by Zé.
+892	{0}× {1} in your backpack!
+893	Sell {0}× {1}
+894	Zé pays {0} gold each (25% more).
+895	Sell
+896	Sold {0}× {1} for {2} gold!
+897	Saturday Market · Mr. Zé
+898	You have {0} gold. "Something new every Saturday, friend! What's here today won't be here next week."
+899	Deals of the week
+900	Materials
+901	Zé buys fish
+902	The village woke up different: {0} is done!
+903	Machete
+904	Fast and in an arc: hits whoever's in front. Also cuts weeds.
+905	Sledgehammer
+906	Slow and heavy. Stuns and knocks back far. Interrupts lunges.
+907	Slingshot
+908	Shoots stones from afar (uses 1 stone). Auto-aims at the closest one.
+909	No stones for the slingshot!
+910	Counterattack! -{0}
+911	You passed out in the cave...
+912	=
+913	Wild mint
+914	Forest mushroom
+915	Blackberry
+916	Chamomile
+917	Pine nut
+918	Stump's too tough. You need a copper axe or better (Bento).
+919	Huge boulder. Only with an iron pickaxe or better (Bento).
+920	{0} Jam
+921	{0} Juice
+922	{0} Liqueur
+923	Dried {0}
+924	Wildflower honey
+925	Hydrangea honey
+926	Leaf compost
+927	Strong fertilizer
+928	Spread it on tilled soil before planting: better chance of silver and gold crops.
+929	Homemade jam from any crop. Ready in 2 days and worth double.
+930	Dries 5 matching mushrooms, berries or fruits in 1 day. Worth 7 times more.
+931	Honey every 4 days (except in winter). Hydrangeas nearby make special honey.
+932	Strong fertilizer: a much better chance of silver and gold crops.
+933	Juice in 3 days. Fruit becomes liqueur in 5 days, and it's worth 3 times more.
+934	{0} day{1}{2}
+935	ready!
+936	The bees are quiet in winter.
+937	Honey in {0}.
+938	{0} will be ready in {1}.
+939	Put a crop in the pot to make jam.
+940	Put a crop in the barrel. Fruit becomes liqueur.
+941	Add 5 matching mushrooms, berries or fruits.
+942	That doesn't work here.
+943	Needs {0} matching.
+944	{0} in {1}.
+945	=
+946	=
+947	=
+948	=
+949	Monday
+950	Tuesday
+951	Wednesday
+952	Thursday
+953	Friday
+954	Saturday
+955	Sunday
+956	{0} of {1} · Year {2}
+957	Homemade potato bread
+958	Dough that rested just the right time. Restores 45 energy.
+959	Vegetable soup
+960	Hot, simple, lick-the-bowl good. Restores 60 energy.
+961	Cornbread
+962	Crispy crust, soft inside. Restores 55 energy.
+963	Country omelet
+964	Farm eggs and vine tomatoes. Restores 65 energy.
+965	Pumpkin pie
+966	To bring whole and share. Restores 110 energy.
+967	Homemade: giving it to a villager creates a special bond.
+968	A worn keychain
+969	Keys to doors you opened for others for years. Now you only need to keep one.
+970	The half-filled notebook
+971	Pages written during work breaks and closed by exhaustion. There's still plenty of blank space to start again.
+972	The farm deed
+973	A simple paper, carefully folded. The land is still overgrown, but for the first time it has your name on it.
+974	The first day on the land
+975	Weeds up to your knees and an iron key in your hand.
+976	The old chest
+977	Tools, seeds and three keepsakes.
+978	Bread on the fence
+979	Still warm, wrapped in a dish towel.
+980	The first harvest
+981	The land answered.
+982	The first wall standing
+983	Solid wood, well fitted.
+984	The wind stays outside
+985	The first night in a closed-off corner.
+986	A door of your own
+987	The bedroom now locks from the inside.
+988	The kitchen is lit
+989	Stove drawing well and a shelf waiting.
+990	The first hot meal
+991	Made with what you grew yourself.
+992	The first shared table
+993	Home cooking in a neighbor's hands.
+994	Solid roof
+995	Let it rain all it wants.
+996	The rain outside
+997	In here, the floor stays dry.
+998	A full pantry
+999	Jars, breads, fruit. And enough to share.
+1000	A true friend
+1001	Someone in the village who knows your name.
+1002	A new page
+1003	The notebook is being written in again.
+1004	New memory in the album
+1005	Her hands are white with flour, but the fruit bowl on the counter is empty.
+1006	That's exactly what today's jam was missing. How did you guess?
+1007	She fans her face with her apron. The oven and the heat together are merciless.
+1008	Watermelon! I'll chill it in the well. You're an angel.
+1009	She looks at her garden through the window and sighs. Her pumpkins didn't make it this year.
+1010	A pumpkin this good... I'll make jam for the whole village.
+1011	There's a recipe book open on the table, on a soup page.
+1012	Soup made by you? Today I'm not lighting the stove. Thank you, sweetheart.
+1013	She rubs her back slowly. Must have gotten up before four again.
+1014	Honey in my afternoon tea... just what this back needed.
+1015	He counts and recounts the same coins on the counter. Business has been slow.
+1016	Good corn sells itself. Thanks for the help.
+1017	There's a lantern taken apart on the counter. It's missing a part.
+1018	Copper! That's it. Now the lantern will light up again.
+1019	He yawns and looks at the store's empty coffee pot.
+1020	Coffee! You read my mind. Or my sleepy face.
+1021	He's scribbling numbers on a paper. Looks worried about winter.
+1022	Potatoes keep well. A winter with potatoes in the cellar is a peaceful winter.
+1023	She has dark circles and a book open on her lap. Studied until late.
+1024	Coffee... you saved tomorrow's review session.
+1025	Her brushes are dry in the cup. The inspiration seems to have vanished.
+1026	A trout! Look at those colors... the urge to paint came right back.
+1027	She tries to paint a tomato from memory and doesn't like the red.
+1028	The right red! Now we're talking.
+1029	She gazes far off, toward the mountaintop. Seems like she misses someone.
+1030	Warm bread... tastes like home. Thank you.
+1031	The forge embers are weak. The woodpile is almost gone.
+1032	Firewood. Just what I needed. Thanks.
+1033	He's polishing a piece that won't shine. Needs good ore.
+1034	Good iron. I'll make something worthwhile with it.
+1035	He eats dry bread for lunch, alone, standing up.
+1036	Hot soup... been a long time since anyone cooked for me.
+1037	He rubs his eyes. Last night's rounds were long.
+1038	Hm. Strong coffee. ...Thanks.
+1039	He's got a hand on his lower back, looking at a stack of boards to haul.
+1040	Cornbread! With this I can haul the whole stack.
+1041	His saw is dull. He grumbles under his breath.
+1042	Iron for sharpening... you're my kind of people!
+1043	He looks at the yard: wants to plant pumpkins, but has nowhere to get seeds.
+1044	Pumpkin! I'll save the seeds. Next year there'll be enough for both of us.
+1045	He's got sawdust even in his hair. Didn't even stop for lunch.
+1046	Homemade bread! Now I'll stop for five minutes. Just five.
+1047	Made by you, on this land... (She holds it with both hands.) This is worth more than anything from a store.
+1048	Home cooking. Hm. You know I don't even remember the last time someone cooked for me?
+1049	You made this?! I'll eat it slowly, to make it last.
+1050	...Home-cooked food. (He's quiet for a while.) Thank you, truly.
+1051	Well, I'll be! Wood-stove cooking! Sit down, let's share this.
+1052	Homemade... thank you.
+1053	You've got the calm look of someone who's spent many nights awake watching over others so they could rest. Here you don't need to keep watch, friend. The night is all yours.
+1054	Quiet rounds tonight. Just the frogs complaining.
+1055	Lantern lit, door locked, village asleep. That's how I like it.
+1056	Go home and rest. I'll keep an eye out.
+1057	I'm cutting the boards for your renovation. You'll see them first thing tomorrow.
+1058	Whenever you want, we'll keep working on your house. One wall at a time.
+1059	A good house isn't made in a hurry. It's made with heart.
+1060	Liked the bread? No need to thank me. Here in the village, we look after newcomers.
+1061	Hey, what's that peeking out of your bag? A notebook?
+1062	Can I see? ...There's writing up to the middle. After that, a bunch of blank pages.
+1063	I stopped studying a long time ago. Exhaustion won.
+1064	It doesn't matter what page you stopped on back then. The beautiful thing about a notebook is that you can always turn the page and keep writing.
+1065	It's just an old notebook.
+1066	Old notebooks are the best kind. They come with history. And room for more.
+1067	Here's the deal: borrow books from the library whenever you want. Everything you learn, write it down in there.
+1068	Lia read the first pages and told me to keep going.
+1069	Country Kitchen
+1070	Wood-stove recipes. Teaches: Cornbread.
+1071	Recipe: cornbread.
+1072	Garden Almanac
+1073	The land's calendar and the right way to water.
+1074	The land has a calendar. I learned to read it.
+1075	Rivers and Lakes
+1076	Where and when each fish bites.
+1077	Fish bite more in the late afternoon.
+1078	Happy Hen, Full Table
+1079	Teaches: Country omelet and Pumpkin pie.
+1080	Recipes: omelet and pumpkin pie.
+1081	Country Crafts
+1082	Wood, stone and farm contraptions.
+1083	Every craft begins by watching someone who knows.
+1084	Mountain Verses
+1085	A little book of poems, worn from so much reading. It teaches nothing useful. Or it teaches everything.
+1086	"Whoever plants slowly, harvests calmly."
+1087	Already read. The notes are in your notebook.
+1088	Takes an hour.
+1089	Read
+1090	Read
+1091	One book a day
+1092	You read "{0}". The notebook gained new pages.
+1093	Library · read here, for free
+1094	First wall: the bedroom
+1095	A plank wall separating the sleeping corner. Takes 1 day.
+1096	Done. Solid wood, well fitted. Lots of people look at a wall and see just boards and nails... but anyone who's slept without a closed-off corner knows the peace it brings.
+1097	Bedroom door
+1098	Cedar door with copper hinges. Takes 1 day.
+1099	Door in place, hinges greased. Your own corner has to have a door, right? Open it when you want, close it when you need to.
+1100	The kitchen
+1101	Brick wood stove, chimney and pantry shelves. Takes 2 days.
+1102	Kitchen's ready. Stove drawing well and a sturdy pantry shelf. A house that smells of cooking is a whole other house.
+1103	New roof
+1104	New beams and clay tiles. No more cracks or leaks. Takes 2 days.
+1105	Tile by tile, beam by beam. Let it rain all it wants now: not a single drop gets in there anymore.
+1106	Tião is working. Ready in {0} day(s).
+1107	Under construction
+1108	Arrange
+1109	Deal! Tião starts early tomorrow.
+1110	Your house · one renovation at a time
+1111	\n\n(I put {0} in your backpack so it won't get in the way of the work.)
+1112	— ready.
+1113	For the first time, the wind stayed outside.
+1114	Old chest
+1115	Dark wood, worn ironwork.
+1116	Pantry
+1117	Wooden shelves on the kitchen wall.
+1118	Empty shelf. For now.
+1119	The pantry is starting to fill up: {0} jars, breads and fruit.
+1120	Well-stocked pantry: {0} things stored.
+1121	Pantry full. Enough to share with the whole village.
+1122	The pantry is fixed to the kitchen wall.
+1123	The old chest, now almost empty. It still smells of stored wood.
+1124	I opened the chest. Tools, seeds and my keepsakes.
+1125	Inside, the tools and a bag of carrot seeds. And, beneath it all, three things that came with you:
+1126	They're kept in Notebook › Memories.
+1127	Brew some coffee
+1128	Today's coffee is already brewed.
+1129	+20 energy right away.
+1130	Brew
+1131	Already today
+1132	Coffee's brewed. The smell fills the house. +20 energy.
+1133	Unknown recipe
+1134	Miss Rosa knows how to make it. Become her friend.
+1135	Maybe a library book teaches it.
+1136	Cook
+1137	You made {0}. The whole house smells of food.
+1138	Each recipe uses 1 firewood. Home cooking, given to a neighbor, creates a special bond.
+1139	A note in the cloth
+1140	"I saw your light on before the rooster even crowed. Nobody works well on an empty stomach. Take it while it's still warm."
+1141	Rosa, the baker
+1142	{0}: I learned a little more (level {1}).
+1143	The rain falls outside. In here, the floor stays dry.
+1144	A note on the table
+1145	Album
+1146	{0} pages written during work breaks. {1}
+1147	new pages
+1148	new page
+1149	=
+1150	{0} of {1} pages
+1151	· day {0} of {1}
+1152	Album of small victories
+1153	There are still blank pages in the album.
+1154	The album is complete. Life isn't.
+1155	I grew up in a place without inner walls, where having something to eat tomorrow was never certain.
+1156	I spent years opening doors and taking other people to their destinations.
+1157	Until it was time to find my own.
+1158	I'm here. The key opens the door of my very own house.
+1159	{0}. Just one room, but it's yours. Open the old chest in the corner.
+1160	Now the player decides every step of the day.
+1161	A mare to call your own
+1162	She rested her muzzle on your shoulder.
+1163	Rosa's baskets
+1164	Nobody asked. You stopped to help.
+1165	You mounted {0}. Tap yourself or "Use" to get off.
+1166	She doesn't have a name yet
+1167	A gentle mare, cinnamon coat, a white star on her forehead. What will her name be?
+1168	Cinnamon
+1169	The mare's name is {0}.
+1170	{0} shakes her mane. I think she likes it.
+1171	{0} eats from your hand, slowly, munching loudly.
+1172	{0} rests her muzzle on your shoulder.
+1173	You run your hand along {0}'s neck. Her coat is warm from the sun.
+1174	{0} snorts softly when you scratch behind her ear.
+1175	Sign
+1176	=
+1177	{0} sleeps standing up, in the warm dark of the stable.
+1178	{0}'s stable. Smells of hay and wood.
+1179	The stable. Smells of hay and fresh wood.
+1180	Stable
+1181	Tião is raising the stable. Ready in {0} day(s).
+1182	Stable (and who's going to live in it)
+1183	Next to the house, up the hill. "I know a breeder in the mountains with a gentle mare who needs an owner." Takes 3 days.
+1184	Needs 3 ♥
+1185	Deal! Tião starts tomorrow, and he'll talk to the breeder.
+1186	Buildings
+1187	Stable standing, solid roof and a full trough. And she arrived early this morning, brought by the breeder: a gentle mare with a cinnamon coat. She doesn't have a name yet. That's up to you.
+1188	The stable is ready. There's a mare waiting for a name.
+1189	The stable is going up! And the breeder already picked out the mare. Gentle as can be.
+1190	Saw you riding by on {0}. Fancy, huh? Just don't tie her up at the store door, she eats my collard greens.
+1191	{0} is beautiful! Someday I'll paint you two up on the mountain.
+1192	helping an elderly neighbor load baskets onto the cart happens purely by free choice and generosity.
+1193	One thing at a time. Take this one to the cart.
+1194	I helped Rosa with the bread baskets.
+1195	Oh, what a relief for my back...
+1196	Here, a loaf that's still warm. And thank you, okay? It's not every day someone stops to help.
+1197	Rosa's cart, loaded with bread.
+1198	Rosa's cart. The bread baskets are still on the ground.
+1199	Carry the basket to Rosa's cart.
+1200	Good morning! Sorry about the mess, I'm here wrestling with these bread baskets. The cart leaves at ten.
+1201	Flower Festival
+1202	Today there's a Flower Festival in the square, from 9 AM to 3 PM. Prettiest strawberry contest!
+1203	Strawberry Contest
+1204	a strawberry
+1205	Harvest Festival
+1206	Today there's a Harvest Festival in the square, from 9 AM to 3 PM. Bring the best thing you've produced to the contest!
+1207	Harvest Contest
+1208	the best crop or product from your land
+1209	Bonfire Night
+1210	Tonight there's Bonfire Night in the square, from 6 to 10 PM. Roasted pine nuts and hot mulled drinks!
+1211	Roasted pine nuts
+1212	Araucaria pine nuts, roasted in the bonfire embers. Restores 25 energy.
+1213	Blue champion ribbon
+1214	First place in the festival contest. Hung up with pride.
+1215	Red ribbon
+1216	Second place in the festival contest.
+1217	Bunting, the smell of bread and the whole village in the square.
+1218	The most bountiful table of the year. And the land provided it.
+1219	Pine nuts in the embers and the cold outside the circle.
+1220	Blue ribbon
+1221	Your name said out loud, in front of the village.
+1222	The mulled drink just came back to a boil. But you've already had yours.
+1223	A cup of hot mulled drink and a handful of warm pine nuts. +30 energy.
+1224	You've tried everything already. Rosa insists on another slice of cake, but you resist.
+1225	You taste a bit of everything: bread, cake, fruit and juice. +40 energy.
+1226	I've already got your entry written down, kid. One per person, or Rosa will kill me.
+1227	{0}! Hold {1} in your hand and show me here at the table.
+1228	Hmm... (He turns {0} in his hand, against the light.)
+1229	Folks! We have a champion! First place goes to someone who just got here and already makes the land talk like this.
+1230	Blue ribbon and {0} gold. Hang it on the wall, you earned it.
+1231	Hmm... {0}. Pretty, well cared for.
+1232	Second place! Lost by a hair to... well, judge's secret.
+1233	Red ribbon and {0} gold. Next year it's yours.
+1234	{0}. Hm. It's decent.
+1235	Third place. But look: taking part is half the journey. {0} gold for you.
+1236	What matters is that the land is producing, right?
+1237	{0}: {1} place with {2}.
+1238	Look at the flowers in the square! Lia and I spent the whole week setting up. Try the cake on the table, it's orange.
+1239	I'm the judge of the strawberry contest. Impartial, you know? Unless someone brings the judge some coffee.
+1240	A festival is the most beautiful thing to paint: everyone in their best clothes and nobody standing still.
+1241	...I like festivals. From a distance. From here you can see everything.
+1242	I set up the tables! And the stall. And the poles. I'm beat, but happy.
+1243	It's been so long since the square looked like this... Thank you for being here. This festival belongs to those who plant.
+1244	Harvest contest! Bring your very best. I can judge a pumpkin just by looking at it.
+1245	Look at this table! Makes me want to paint it before eating. But I'm eating first.
+1246	Good soil, good year. ...Good to see you here.
+1247	Well, I'll be! Grab a plate and sit down. A party without a full belly isn't a party.
+1248	Come closer to the fire, sweetheart. Mountain winter shows no mercy to those who stay far from the circle.
+1249	Mulled drink without the cachaça for those who have to wake up early. Mine's got it. Heh.
+1250	The winter sky is the clearest of the year. Look at all those stars.
+1251	The bonfire is mine. Every year. I light it slowly, good fire isn't rushed.
+1252	Tell me a story. I'll tell mine after. The one about the pine cone that fell on Antônio's head.
+1253	The table is still covered with a cloth. The festival starts at 9 AM.
+1254	The mulled drink stand opens at 6 PM.
+1255	The contest table opens at 9 AM.
+1256	The heat from the bonfire warms your face and hands.
+1257	Firewood stacked up, waiting for the night.
+1258	Tomorrow there's the {0} in the square. The whole village will be there.
+1259	The first animals
+1260	A moo early in the morning. The household got bigger.
+1261	Homemade cheese
+1262	Milk from your cow, pressed with patience.
+1263	Fresh milk
+1264	Goat milk
+1265	Mountain cheese
+1266	Goat cheese
+1267	Milking pail
+1268	Cheese press
+1269	Fresh milk from your cow. In the press, it becomes cheese.
+1270	Goat milk, stronger. In the press, it becomes goat cheese.
+1271	Firm white cheese from your press. Worth much more than milk.
+1272	Aged goat cheese. The neighbors fight over it.
+1273	For milking. Hold it in your hand and tap the animal in the morning.
+1274	Turns milk into cheese in 1 day.
+1275	Put milk in the press to make cheese.
+1276	Milk becomes cheese in 1 day. Cheese is worth more than triple the milk.
+1277	Cow
+1278	Goat
+1279	the cow
+1280	the goat
+1281	A nameless {0}
+1282	Black and white spotted, gentle eyes, a bell around her neck. What will her name be?
+1283	Caramel and white, curious, already chewing on your sleeve. What will her name be?
+1284	Mimosa
+1285	Cornmeal
+1286	{0}. It suits her.
+1287	two pails
+1288	one pail
+1289	You got {0} from {1}. {2} didn't even budge.
+1290	{0} has no milk today. With love every day and food in the trough, there'll be some tomorrow.
+1291	{0} closes her eyes while you scratch behind her ear.
+1292	{0} lets out a low, satisfied moo.
+1293	{0} leans her head on your leg and pushes.
+1294	{0} tries to eat your hat. That's affection, I think.
+1295	Has milk: hold the pail and tap her.
+1296	{0} is happy. {1}
+1297	You filled the trough with {0} fiber. Now it has {1}. Each animal eats 1 a day when they can't graze.
+1298	Inside, in the cozy barn, you got {0} pail(s) of milk.
+1299	the rain
+1300	the cold
+1301	You go into the barn and pet {0}. Outside, {1}; in here, the smell of hay.
+1302	On rainy days and in winter they stay in here, eating from the trough.
+1303	Rafael, the vet, orders cows and goats from the breeder.
+1304	Barn: {0}/{1} animals · trough with {2} fiber. {3}
+1305	Barn
+1306	Tião is raising the barn. Ready in {0} day(s).
+1307	Whitewashed barn
+1308	In the lower pasture of the farm. Holds 4 animals: cows and goats. Anything in the way will be cleared. Takes 3 days.
+1309	Needs 4 ♥
+1310	Deal! Whitewashed walls and clay tiles, the old-fashioned way.
+1311	Spotted cow
+1312	Caramel goat
+1313	{0} (order)
+1314	Order
+1315	Needs a barn
+1316	Barn full
+1317	Ordered! The breeder brings {0} early tomorrow.
+1318	Milk every day, if well cared for. Gentle and easy to milk.
+1319	Goat milk, which becomes the priciest cheese. Eats anything.
+1320	Animals and milking
+1321	Barn's up, whitewashed walls and clay tiles. I built the trough next to the door. Now it's up to Antônio: he orders the animals from the breeder.
+1322	The barn is ready.
+1323	Heard Tião put up a barn for you! Whenever you want, I'll order a cow or a goat from the breeder. Good people, gentle animals.
+1324	When you've got leftover milk, bring it to me and I'll make dulce de leche. Half is yours, deal?
+1325	...Is this cheese? Made by you? ...Hm. Smells good.
+1326	Talk
+1327	Sleep
+1328	Look
+1329	Open
+1330	Listen
+1331	Check time
+1332	Pet
+1333	Ask
+1334	Milk
+1335	Name
+1336	Ride
+1337	Pick up
+1338	Carry
+1339	Mulled drink

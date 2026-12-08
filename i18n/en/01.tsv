@@ -1,0 +1,440 @@
+420	· brew coffee (1 wood)
+421	· listen
+422	· read
+423	· check the time
+424	· buy
+425	· see paintings
+426	· forge
+427	· orders
+428	· pet
+429	· change look
+430	· pick up
+431	· ready to harvest!
+432	needs water
+433	{0} · {1}/{2} days · {3}
+434	Lookout telescope · look
+435	Waterfall · enter the cave
+436	Waterfall · there's a dark gap behind the water...
+437	Little waterfall
+438	Araucaria · use the axe
+439	Boulder · iron pickaxe or better
+440	Stone · pickaxe
+441	Weeds · use the scythe
+442	Bush
+443	Lookout bench
+444	Beach Kiosk · buy and sell
+445	Coconut palm
+446	Cliffside rock
+447	Tree · use the axe
+448	Old Mine · enter
+449	Fig tree hollow
+450	Old fig tree
+451	Forest tree
+452	Giant tree fern
+453	Mossy fallen log
+454	Bromeliad
+455	Fallen branch · axe
+456	Protected forest
+457	Village tree
+458	Stone · use the pickaxe
+459	Copper ore · pickaxe
+460	Iron ore · pickaxe
+461	Gold ore · pickaxe
+462	Crystal · pickaxe
+463	Greenhouse glass wall
+464	Ladder up
+465	Ladder down
+466	Branch · axe
+467	Copper pot
+468	Oak barrel
+469	Bamboo dryer
+470	Beehive
+471	Stump · copper axe or better
+472	Sign
+473	Request board
+474	Lamppost
+475	Bench
+476	Flowerbed
+477	· ready! Tap to collect
+478	· honey in
+479	· the bees are working
+480	· add
+481	5 of the same
+482	a crop
+483	Soil already fertilized
+484	Fertilize this soil
+485	Pond · cast your line
+486	Pond · fill the watering can
+487	Pond
+488	Tilled and watered soil
+489	Tilled soil · ready for seeds
+490	Farm Stall · arrange and see sales
+491	Tião's build · check progress
+492	Your house · enter through the door
+493	Co-op crate
+494	Seed stand
+495	Chicken coop
+496	Antônio's General Store · enter
+497	Miss Rosa's house · enter
+498	Lia's library · enter
+499	Bento's Forge · enter
+500	Mr. Zé's Market · buy and sell
+501	Square bandstand
+502	Bandstand construction
+503	Tião's Woodshop · enter
+504	Fountain
+505	Mountain Cave
+506	Saint Anthony's Chapel
+507	Mountain Inn
+508	House for sale
+509	Mountain Trail
+510	River and Beach Road
+511	downward
+512	=
+513	=
+514	=
+515	=
+516	=
+517	=
+518	=
+519	=
+520	WebGL failed, using simple mode:
+521	simple mode:
+522	null restore
+523	context didn't come back
+524	I lowered the quality to make the game lighter.
+525	Light mode turned on to keep the game smooth.
+526	You're exhausted. Go to sleep!
+527	You're getting tired...
+528	+1 Egg
+529	loved the petting!
+530	{0} pecks around next to you, all happy.
+531	{0} tilts her head and looks at you with one eye.
+532	{0} already got some love today, but won't say no to more.
+533	Coop: {0} chicken(s). Buy more from Rafael, the vet.
+534	Aim at the water to fish.
+535	Use the pickaxe on rocks.
+536	The lower little waterfall. The water is painfully cold.
+537	← Farm   ·
+538	Your house. The door is in the middle.
+539	→ follow the path
+540	Empty hand. Pick an item from your backpack.
+541	This spot is taken.
+542	Place the path on grass.
+543	Can't on tilled soil.
+544	Fertilizer goes on tilled soil.
+545	Fertilize before planting.
+546	This soil is already fertilized.
+547	That's the forest.
+548	Clear the ground first.
+549	Can't till here.
+550	Watering can full!
+551	Watering can empty! Fill it at the pond.
+552	The watering can ran dry.
+553	The forest trees are protected.
+554	This is native forest. Standing trees aren't cut; fallen branches on the ground you can gather.
+555	Till the soil with the hoe first.
+556	doesn't grow in
+557	. Only inside the greenhouse!
+558	Put it in the shipping bin next to the house.
+559	★ Gold!
+560	☆ Silver!
+561	Choose a crop from your backpack to put in the bin.
+562	Too much {0} on the market: the price dropped to {1} gold.
+563	gold tomorrow
+564	Antônio's General Store
+565	Seed Stand
+566	You have
+567	gold. Season:
+568	Greenhouse only
+569	, produces again every
+570	{0} Seeds
+571	{0}{1} days{2} · harvest sells for {3} gold
+572	Nothing sprouts in winter... Use the time to clear the land and gather wood and stone. They say Tião knows how to build a glass greenhouse.
+573	Chicken
+574	Lays eggs if she gets some love every day.
+575	Large backpack
+576	Medium backpack
+577	{0} more slots ({1} total).
+578	Buy
+579	Nothing new for now. Come back later.
+580	For the house
+581	To apply in Decorate mode.
+582	Backpack expanded! It now holds
+583	{0} upgraded!
+584	Bought! On the farm, tap "Build" and choose the spot.
+585	arrived at the farm!
+586	Tap again to erase everything and start over
+587	Start a new game
+588	medium
+589	Now: quality {0}{1} · {2} fps. On Auto the game adjusts itself to your phone.
+590	Tião finished the renovation! Your house now has {0} of space.
+591	Your {0} is ready at Bento's forge.
+592	You passed out from exhaustion...
+593	End of the day
+594	{0} gold
+595	Nothing was sold.
+596	Variety bonus ({0} types, +{1}%)
+597	Total
+598	Someone found you and charged {0} gold for the rescue. You woke up with half your energy.
+599	{0} is here!
+600	Home comfort {0}: you woke up with +{1} energy.
+601	It's Saturday: there's a market in the square until 2 PM!
+602	{0} plant(s) withered with the change of season.
+603	Today: day {0}, {1}. Trending on the market: {2} (+50%). Check the village requests in the Notebook.
+604	Floor
+605	· Year
+606	Rain
+607	Snow
+608	Sunny
+609	Plank floor
+610	Parquet floor
+611	Hydraulic tile
+612	Stone floor
+613	Dark planks
+614	Cream wall
+615	Floral wallpaper
+616	Wood paneling
+617	Brick wall
+618	Blue wall
+619	Moss-green wallpaper
+620	Simple bed
+621	Creaks a little, but it's yours.
+622	Patchwork quilt bed
+623	Hand-sewn quilt. You sleep like a log.
+624	Miss Rosa's bed
+625	Neatly made, with a nightgown folded on the pillow.
+626	Lia's bed
+627	Messy, with a sketchbook in the middle of the sheets.
+628	Single bed
+629	A hard bed. Just how he likes it.
+630	Wooden table
+631	Sturdy table, made of ironwood.
+632	Checkered tablecloth table
+633	Checkered cloth. Smells like fresh coffee.
+634	Sweets table
+635	Miss Rosa's cakes and breads.
+636	Straw chair
+637	Woven straw seat.
+638	Bookshelf
+639	Old almanacs and recipe books.
+640	Wood stove
+641	Warms the house and the coffee. Burns firewood.
+642	Rag rug
+643	Made from scraps of old clothes. Full of history.
+644	Striped rug
+645	Raw cotton stripes.
+646	Hydrangea vase
+647	Blue mountain hydrangea. Loves the fog.
+648	Fern
+649	A huge Boston fern, the pride of any porch.
+650	Violet
+651	Tiny and stubborn. Blooms all year long.
+652	Old village photo
+653	The square on a festival day, many years ago. It came with the house.
+654	Old photo
+655	A yellowed photo: young Rosa in her party dress, dancing with her late husband, Mr. Lauro, at the 1979 Harvest Festival.
+656	Painting "Mountains at Dusk"
+657	Painted by Lia. Blue mountains under a peach-colored sky.
+658	Painting "Fog"
+659	The morning fog over your farm. Lia spent weeks on it.
+660	Painting "The Golden One"
+661	The golden fish you caught, painted by Lia from memory.
+662	Cuckoo clock
+663	Carved wooden cuckoo. Sings every hour.
+664	Lucky horseshoe
+665	Forged by Mr. Bento. They say it keeps luck inside the house.
+666	Iron lantern
+667	Warm light for mountain nights.
+668	Tube radio
+669	Picks up the village station. Weather forecast every evening.
+670	Fabric sofa
+671	Sinks in just right. Dangerous after lunch.
+672	Knit armchair
+673	With a knitted throw on the arm.
+674	Wardrobe
+675	Smells of mothballs and Sunday clothes.
+676	Store counter
+677	Antônio's counter.
+678	Pantry shelf
+679	Beans, flour, brown sugar blocks, kerosene, nails, fishing line. Got everything.
+680	Grain sacks
+681	Pinto beans, popcorn kernels, coffee beans.
+682	Barrel
+683	Oak barrel.
+684	China cabinet
+685	Party dishes, with a porcelain teapot that belonged to Miss Rosa's mother.
+686	Mimosa, the cat
+687	Miss Rosa's cat. Sleeps all day long.
+688	Knitting basket
+689	A half-finished red scarf. "It's for someone's winter," she said.
+690	Easel
+691	The canvas of the moment.
+692	Stacked canvases
+693	Dozens of canvases turned to the wall. "These aren't ready," says Lia. They never are.
+694	Paints
+695	Paint splatters on the floor. Lia calls it "accidental art."
+696	Fishing rods
+697	Three bamboo rods. The middle hook is empty: that's the one she gave you.
+698	Record player and records
+699	Country guitar records and one rock album no one can ever know exists.
+700	Forge
+701	The heart of the smithy.
+702	Anvil
+703	A 200-pound anvil. It bears the marks of a thousand hammer blows.
+704	Quenching tub
+705	Water to temper the steel. It hisses when the iron goes in.
+706	Tools on the wall
+707	Tongs, hammers, files. And, on its own nail, an old hammer with a "J" carved into the handle.
+708	Woodworking bench
+709	Handsaw, plane, chisel. Everything in its place.
+710	Logs
+711	Cedar, ipê and mountain pine, drying for two winters.
+712	Rocking chair (unfinished)
+713	An almost-finished rocking chair. There's a rose carved into the backrest.
+714	Stone fireplace
+715	Mountain stone fireplace. The heart of a big house.
+716	Drip coffee
+717	Restores 20 energy.
+718	Cheese bread
+719	Restores 45 energy.
+720	Cornmeal cake
+721	Restores 85 energy. Family recipe.
+722	Your house
+723	Miss Rosa's house
+724	Lia's library and studio
+725	Bento's Forge
+726	Tião's Woodshop
+727	The door is locked. {0} isn't home right now.
+728	{0} hasn't opened the door yet. Come back after {1}.
+729	{0} has already turned in. Only true friends knock after 8 PM (5 ♥).
+730	{0}. Get close to {1} to introduce yourself.
+731	"Corn likes company: plant it in blocks, never in a lonely row." — old almanac.
+732	"Strawberries planted at the start of spring keep giving until its end." — farm saying.
+733	"Watering in the morning saves the whole day."
+734	"Pumpkin is patience that turns into money in the fall."
+735	"Whoever sells all of one thing sells cheap." — scribble in the margin.
+736	"The cave keeps copper up top and gold down below. Bring food."
+737	"Miss Rosa likes strawberries." — a note forgotten between the pages.
+738	Oliveira Radio: "{0} And at the Petrópolis market, {1} is still in demand."
+739	Today's coffee is already brewed. The fire still crackles softly.
+740	You need 1 wood to light the fire.
+741	You lit the fire and brewed some coffee. +{0} energy.
+742	Cuckoo! It's {0}:{1}. {2} day(s) until the end of {3}{4}.
+743	Mimosa opens one eye, judges you, and goes back to sleep.
+744	Prrrrr... Mimosa purrs when you pet her.
+745	Mimosa stretches and takes up even more room.
+746	Little sign on the door: “Back soon. Signed: Antônio”.
+747	The counter is empty. The store is open from 8 AM to 6 PM.
+748	A note on the counter: “Went fruit picking. Back soon! Rosa”.
+749	The sweets are covered with a dish towel.
+750	Studio closed. A note: “Mrs. Helena helps from 9 AM to 6 PM while Lia studies.”
+751	A half-finished canvas. Lia isn't here.
+752	Bento is hammering iron on the anvil outside, by the door. He's back at the counter at 9 AM.
+753	The forge is out. Sunday afternoons Bento goes for a walk.
+754	The forge is down to low embers. Bento works from 7 AM to 6 PM.
+755	Note pinned to the bench: “At the farm job. Back at 5 PM. Tião”.
+756	Note pinned to the bench: “Gone fishing. Tião”.
+757	Sawdust everywhere. Tião is open from 8 AM to 5:30 PM.
+758	You're not hungry right now.
+759	You ate {0}. +{1} energy.
+760	Tap "Decorate" to arrange the house.
+761	This is already the
+762	floor
+763	wall
+764	of the house.
+765	{0} applied! The old one went to your backpack.
+766	Paintings and ornaments go on the wall. Tap the wall.
+767	This furniture goes on the floor.
+768	Doesn't fit there.
+769	{0} placed. Home comfort: {1}.
+770	Doesn't fit there. Try another spot.
+771	{0} in hand. Tap where you want to put it (2 taps to confirm).
+772	Done
+773	Decorate
+774	Decorating: tap a piece of furniture to pick it up. With furniture on the bar, tap the spot and tap again to confirm.
+775	=
+776	Nothing for today. Come back tomorrow.
+777	{0} in your backpack!
+778	· Today: {0}
+779	· Sold out today
+780	Needs {0} ♥
+781	Sold out
+782	Rosa's Sweets & Flowers
+783	You have {0} gold. "Everything made here, with cornmeal from the mill and flowers from my yard."
+784	From the kitchen
+785	From the yard
+786	Sewn by her own hands.
+787	Already yours
+788	Lia's Studio
+789	You have {0} gold. "Each painting is one of a kind. Once it's sold, it's gone."
+790	Paintings
+791	Catch the Golden Fish
+792	You have {0} gold. "Good iron isn't rushed."
+793	Your {0} is in the forge. Ready in {1} day(s).
+794	Pick up upgraded {0}
+795	Brand new, tempered and sharp.
+796	Pick up
+797	{0} upgraded! "Take good care of it."
+798	Waters {0} tiles at once and holds {1} water.
+799	Breaks faster and takes less effort.
+800	Stays 2 days in the forge.
+801	Forge busy
+802	Bring the tool
+803	Bento took your {0}. "Come back in two days."
+804	Already have it
+805	Golden machete
+806	Sharpen the machete (steel)
+807	Damage {0} → {1}. Right away, no waiting.
+808	Bring the machete
+809	Machete sharpened! "Cuts through thoughts."
+810	Bigger house (renovation)
+811	Ready to pick up
+812	Upgrade tools
+813	Weapons for the cave
+814	Iron pieces
+815	You have {0} gold. "New pieces every day. What's here today might not be tomorrow."
+816	Your house renovation will be done in {0} day(s).
+817	Renovation: medium house
+818	The house gets 12×8 of space. Takes 2 days.
+819	Renovation: big house
+820	The house gets 15×9 of space. Takes 3 days.
+821	Deal! Tião starts the job early tomorrow.
+822	You pick the spot on the farm. Holds 4 chickens.
+823	Deal! On the farm, tap "Build" and choose the spot.
+824	Today's pieces
+825	Finishes
+826	Construction
+827	For adventure
+828	New in the Notebook: {0}! See it in Knowledge.
+829	Home from 12 to 5 PM (bread, sweets and flowers). Mornings, she tends the square.
+830	Store open from 8 AM to 6 PM.
+831	At the library from 2 to 6 PM. Mornings, she paints around the village.
+832	Forge open from 7 AM to 5 PM.
+833	Woodshop open from 8 AM to 5:30 PM.
+834	They say it lives in your farm's pond. It shows up more in the late afternoon.
+835	the seasons
+836	, at night
+837	, in the rain
+838	. They say it lives in
+839	Lia said: it shows up in {0}{1}{2}{3}{4}.
+840	Not caught yet. Lia knows her fish...
+841	· more common at night
+842	· shows up more in the rain
+843	Where:
+844	in the rain
+845	in the sun
+846	Seasons: {0}{1}{2}. Sells for {3} gold.{4}{5}
+847	You caught it {0}× · between {1}h and {2}h · {3}{4}{5}{6}
+848	{0} days{1}
+849	=
+850	Sells for {0} gold today{1}
+851	· IN DEMAND
+852	=
+853	Haven't met yet.
+854	Don't know what they like yet. Try some gifts!
+855	=
+856	Everything you discover while playing is written down here on its own. No need to memorize anything.
+857	Fish {0}/{1}
+858	Villagers
+859	Mountain Bridge
