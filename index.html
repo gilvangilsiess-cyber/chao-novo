@@ -4709,7 +4709,7 @@ function drawWorld2(now,dt){
     else if((g==='g'||g==='h')&&!MAP.o[i]){const h=HS(x,y);
       const nearW=MAP.g[idx(Math.min(MW-1,x+1),y)]==='w'||MAP.g[idx(Math.max(0,x-1),y)]==='w'||(y+1<MH&&MAP.g[idx(x,y+1)]==='w')||(y>0&&MAP.g[idx(x,y-1)]==='w');
       if(nearW&&h%2===0&&e<3)sway(ART.reed,X+(h>>3)%8,Y,Y+16,.1,x+y*.5,now);
-      else if(h%6===0)sway(ART['tuft'+e],X+(h>>3)%9,Y+(h>>6)%8+2,Y+(h>>6)%8+8,.14,x*.6+y*.3,now,X+(h>>3)%9+3);
+      else if(CH2ON&&chao2Ativo()){tufo2(x,y,X,Y,e,h,now)}else if(h%6===0)sway(ART['tuft'+e],X+(h>>3)%9,Y+(h>>6)%8+2,Y+(h>>6)%8+8,.14,x*.6+y*.3,now,X+(h>>3)%9+3);
       else if(h%5===1||h%7===3)D(DECAL[Math.min(3,e)][(h>>>5)%4],X,Y)}}
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=idx(x,y),X=x*TS,Y=y*TS,o=MAP.o[i];
     if(o){const sh=shakes[i]&&now-shakes[i]<250?Math.sin((now-shakes[i])/25)*1.5:0;
@@ -13597,7 +13597,7 @@ function tipo2(M,tx,ty){const W=M.W||MW,H=M.H||MH;if(tx<0||ty<0||tx>=W||ty>=H)re
 function prof2(M){const W=M.W||MW,H=M.H||MH,D=new Float32Array(W*H),q=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(M.g[idx(x,y)]==='w')D[k]=99;else{D[k]=0;q.push(k)}}
   for(let h=0;h<q.length;h++){const k=q[h],x=k%W,y=(k/W)|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const a=x+dx,b=y+dy;if(a<0||b<0||a>=W||b>=H)continue;const j=b*W+a;if(D[j]>D[k]+1){D[j]=D[k]+1;q.push(j)}}}return D}
 function sig2(M,x,y){const i=idx(x,y),g=M.g[i];return(g.charCodeAt(0)<<4)|(g==='t'&&M.wet&&M.wet[i]?4:0)|(M===S&&S.adubo&&S.adubo[i]?(S.adubo[i]===2?2:1):0)}
-function chao2Prep(M){const W=M.W||MW,H=M.H||MH,C=CH2MAP.get(M)||(CH2MAP.get(M)={});
+function chao2Prep(M){const W=M.W||MW,H=M.H||MH,C=CH2MAP.get(M)||(CH2MAP.set(M,{}),CH2MAP.get(M));
   if(!C.cv||C.cv.width!==W*16){C.cv=document.createElement('canvas');C.cv.width=W*16;C.cv.height=H*16;C.g=C.cv.getContext('2d');C.id=C.g.createImageData(W*16,H*16)}
   C.est=S.est;C.D=prof2(M);C.sig=new Int32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)C.sig[y*W+x]=sig2(M,x,y);
   pinta2(M,0,0,W*16,H*16);C.g.putImageData(C.id,0,0);C.ok=true}
@@ -13646,6 +13646,12 @@ function agua2(x,y,X,Y,now){mctx.fillRect(X,Y,16,16);const h=HS(x,y);
 /* ajuste pra desligar, se algum celular sofrer */
 {const sec=document.querySelector('#ajBody .sec[data-s="graf"]');if(sec){sec.insertAdjacentHTML('afterbegin',`<div class="cfgRow"><span>Chão detalhado<br><small>Grama, trilhas e água pintadas. Desligue só se o jogo pesar.</small></span><button class="btnPapel" id="cCh2"></button></div>`);
   const b=$('cCh2'),pinta=()=>{b.textContent=CH2ON?'Ligado':'Desligado'};pinta();b.addEventListener('click',()=>{CH2ON=!CH2ON;try{localStorage.setItem('cn_chao2',CH2ON?'1':'0')}catch(e){}pinta();sfx('tap')})}}
+/* tufos e enfeites: em moitas naturais (áreas cheias e áreas limpas), tamanhos e lados variados */
+function tufo2(x,y,X,Y,e,h,now){if(!CH2ON)return false;const m=nz(x*4.1+13,y*4.1+5),m2=nz(x*9.7,y*9.7);
+  if(m<.47)return true;/* área limpa */
+  const n=m>.62?3:m>.55?2:1;for(let k=0;k<n;k++){const q=hh33(x*31+k,y*17+k);if(q%3===0&&n<3)continue;const ox=2+q%11,oy=2+(q>>4)%10,fl=(q>>9)&1;
+    ctx.save();ctx.translate(X+ox+3,0);if(fl)ctx.scale(-1,1);sway(ART['tuft'+e],-3,Y+oy,Y+oy+6,.14,x*.6+y*.3+k,now,X+ox+3);ctx.restore()}
+  if(m2>.8&&e<3&&DECAL[Math.min(3,e)])D(DECAL[Math.min(3,e)][(h>>>5)%4],X,Y);return true}
 
 /* ================= INTERIORES: a câmera chega perto do cômodo e o fundo deixa de ser um vazio preto ================= */
 let ZOOM_FORA=null;
