@@ -13118,9 +13118,10 @@ $('mp32').addEventListener('pointerdown',e=>{if(MP32.aba!=='regiao')return;const
    e de LER O TOQUE: o mundo é projetado na diagonal (2:1), o chão é pintado pixel a pixel numa tela guardada
    e só os ladrilhos que mudam são repintados. Objetos ficam em pé e são ordenados pela profundidade. */
 let ISO33=(()=>{try{return localStorage.getItem('cn_iso')!=='0'}catch(e){return true}})();
-let ISOMS=0,ISOATIVA=false,icX=0,icY=0,icxi=0,icyi=0,isoSnap=true;
+let ISOMS=0,ISOATIVA_=false,icX=0,icY=0,icxi=0,icyi=0,isoSnap=true;
 const ISOFF=5;
 const isoX=(x,y)=>x-y,isoY=(x,y)=>(x+y)/2;
+Object.defineProperty(window,'__isoAtiva',{get:()=>ISOATIVA_&&isoOn()});
 function isoOn(){return ISO33&&MAP===S&&!MAP.interior&&!P.place&&ART.ready}
 /* ---------- ruído em tabela (barato no celular) ---------- */
 const NZT=new Float32Array(65536);
@@ -13418,7 +13419,7 @@ function desenhaIso(now,dt){const S0=performance.now();
   if(S.min>=1080){ectx.fillStyle='rgba(255,225,140,.95)';for(const[x,y]of LAMPS)if(S.o[idx(x,y)]==='L'){const gx=x*16+8,gy=y*16+15-ISOFF,a=isoX(gx,gy),b=isoY(gx,gy);ectx.fillRect(a-2.5,b-31+5.5,4.5,3.5)}}
   if(window.__dbgIso){tTela();window.__dbgIso(ctx,PX,PY)}
   for(const c of[ctx,ectx])c.setTransform(1,0,0,1,0,0);sceneFx(now,dt);petalas(now,dt);
-  ISOATIVA=true;present(now);
+  ISOATIVA_=true;present(now);
   ISOMS=performance.now()-S0}
 /* ---------- estufa de vidro na diagonal ---------- */
 let ISOADD=null;const CAIXAS33=[];
@@ -13451,17 +13452,17 @@ function estufa33(now){const E=S.estufa,x0=E.x,y0=E.y,x1=E.x+EST_W,y1=E.y+EST_H,
   /* lado leste baixo */
   for(let y=y0;y<y1;y++){const A=isoP(x1,y),B=isoP(x1,y+1);ISOADD(isoY(x1*16,(y+.5)*16)+.3,()=>{tTela();const c=ctx;vidro33(c,A,B,MU,HL,.3);mureta33(c,A,B,MU);trave33(c,A,B,HL);poste33(c,A,y===y0?HW:HL)},x1*16+1,(y+.5)*16)}}
 const L33ult=()=>null;
-{const _de=desenharEstufa;desenharEstufa=function(now,list){if(ISOATIVA&&isoOn()&&ISOADD&&S.estufa)return estufa33(now);return _de.apply(this,arguments)}}
+{const _de=desenharEstufa;desenharEstufa=function(now,list){if((ISOATIVA_&&isoOn())&&isoOn()&&ISOADD&&S.estufa)return estufa33(now);return _de.apply(this,arguments)}}
 /* luzes: o resto do jogo manda em grade; aqui elas vão pra diagonal */
-{const _ll=lightsList;lightsList=function(){const L=_ll.apply(this,arguments);if(!ISOATIVA||!isoOn())return L;const out=[];
+{const _ll=lightsList;lightsList=function(){const L=_ll.apply(this,arguments);if(!(ISOATIVA_&&isoOn())||!isoOn())return L;const out=[];
   const sp=CASASPR;if(sp&&CASA33.luzes)for(const[x,y]of CASA33.luzes.slice(0,3))out.push([x*AR,y*AR,48*AR,.95,[1.15,.68,.32]]);
   for(const l of L){const wx=l[0]/AR,wy=l[1]/AR;if(wx>=78&&wx<=162&&wy>=30&&wy<=114&&l[2]<=53*AR)continue;const gx=wx,gy=wy+9-ISOFF;out.push([isoX(gx,gy)*AR,(isoY(gx,gy)-9)*AR,l[2],l[3],l[4]])}
   return out}}
 /* desenho: no sítio, a diagonal assume */
 {const _dw=drawWorld2;drawWorld2=function(now,dt){if(isoOn()){try{return desenhaIso(now,dt)}catch(e){erroJogo('diagonal',e);ISO33=false;isoSnap=true;snapCam=true}}
-  if(ISOATIVA){ISOATIVA=false;snapCam=true;isoSnap=true}return _dw.apply(this,arguments)}}
+  if((ISOATIVA_&&isoOn())){ISOATIVA_=false;snapCam=true;isoSnap=true}return _dw.apply(this,arguments)}}
 /* toque: tela -> mundo */
-function telaMundo(e){if(!ISOATIVA)return[(e.clientX*dpr+offX)/scale,(e.clientY*dpr+offY)/scale];
+function telaMundo(e){if(!(ISOATIVA_&&isoOn()))return[(e.clientX*dpr+offX)/scale,(e.clientY*dpr+offY)/scale];
   const ix=e.clientX*dpr/scale+icxi/AR+2/AR,iy=e.clientY*dpr/scale+icyi/AR+2/AR,pgx=S.px,pgy=S.py-ISOFF,PX=isoX(pgx,pgy),PY=isoY(pgx,pgy);
   if(Math.abs(ix-PX)<6*DK&&iy<PY+4&&iy>PY-24*DK)return[S.px,S.py-5];
   let wx=iy+ix/2,wy=iy-ix/2;const tx=Math.floor(wx/16),ty=Math.floor(wy/16);
@@ -13492,11 +13493,11 @@ const JVTELA=[0,0,0];
 /* ajuste: ligar e desligar a visão */
 {const sec=document.querySelector('#ajBody .sec[data-s="graf"]');if(sec){sec.insertAdjacentHTML('afterbegin',`<div class="cfgRow"><span>Visão do sítio<br><small>Diagonal é a visão nova. Clássica é a de cima, como antes.</small></span><button class="btnPapel" id="cIso"></button></div>`);
   const b=$('cIso'),pinta=()=>{b.textContent=ISO33?'Diagonal':'Clássica'};pinta();b.addEventListener('click',()=>{ISO33=!ISO33;try{localStorage.setItem('cn_iso',ISO33?'1':'0')}catch(e){}isoSnap=true;snapCam=true;pinta();sfx('tap')})}}
-window.__ISO=()=>({on:ISOATIVA,ms:ISOMS,icX,icY});
+window.__ISO=()=>({on:(ISOATIVA_&&isoOn()),ms:ISOMS,icX,icY});
 /* posições na tela de quem está no mundo (ícone voando pra mochila, dedo-guia, raio) */
-function telaDeIso(wx,wy){if(!ISOATIVA)return[(wx*scale-offX)/dpr,(wy*scale-offY)/dpr];const cX=(icxi+2)/AR,cY=(icyi+2)/AR;return[((isoX(wx,wy-ISOFF)-cX)*scale)/dpr,((isoY(wx,wy-ISOFF)-cY)*scale)/dpr]}
-{const _t=telaDoHeroi;telaDoHeroi=function(){if(!ISOATIVA)return _t.apply(this,arguments);const r=telaDeIso(S.px,S.py);return[r[0],r[1]-9*scale/dpr]}}
-{const _r=relampago;relampago=function(now,alvo){if(ISOATIVA&&alvo){const s=telaDeIso(alvo[0],alvo[1]),k=VW/SW,kk=VH/SHh;alvo=[camX+s[0]*dpr*AR/scale*k,camY+s[1]*dpr*AR/scale*kk]}return _r.call(this,now,alvo)}}
+function telaDeIso(wx,wy){if(!(ISOATIVA_&&isoOn()))return[(wx*scale-offX)/dpr,(wy*scale-offY)/dpr];const cX=(icxi+2)/AR,cY=(icyi+2)/AR;return[((isoX(wx,wy-ISOFF)-cX)*scale)/dpr,((isoY(wx,wy-ISOFF)-cY)*scale)/dpr]}
+{const _t=telaDoHeroi;telaDoHeroi=function(){if(!(ISOATIVA_&&isoOn()))return _t.apply(this,arguments);const r=telaDeIso(S.px,S.py);return[r[0],r[1]-9*scale/dpr]}}
+{const _r=relampago;relampago=function(now,alvo){if((ISOATIVA_&&isoOn())&&alvo){const s=telaDeIso(alvo[0],alvo[1]),k=VW/SW,kk=VH/SHh;alvo=[camX+s[0]*dpr*AR/scale*k,camY+s[1]*dpr*AR/scale*kk]}return _r.call(this,now,alvo)}}
 
 const atlas2Img={complete:true,naturalWidth:1};
 function aplicarArte2(){const ok=k=>{const r=ATLAS2_R[k];return r&&ATL2[r[0]]&&ATL2[r[0]].complete&&ATL2[r[0]].naturalWidth>0};for(const k in ATLAS2_R){if(!ok(k))continue;const[p,x,y,w,h]=ATLAS2_R[k];try{ART[k]=mk(w,h,g=>g.drawImage(ATL2[p],x,y,w,h,0,0,w,h))}catch(e){avisoFalha('sprite '+k+': '+e.message)}};const troca=(cv,k)=>{const r=ATLAS2_R[k];if(!cv||!r||!ok(k))return;try{const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(ATL2[r[0]],r[1],r[2],r[3],r[4],0,0,cv.width,cv.height)}catch(e){avisoFalha('troca '+k)}};troca(SPR_EST,'b_est');troca(SPR_CURRAL,'b_curral');troca(ART.coop2,'b_coop');[0,1].forEach(v=>{troca(SPR_CLIFF[v],'r_cliff'+v);troca(SPR_CLIFF2[v],'r_cliff2_'+v);troca(SPR_ARAUC[v],'r_arauc'+v)});troca(SPR_ESCADA,'r_escada');troca(SPR_ESCADA2,'r_escada2');for(const k of'JKDYE')troca(SPR_MAQ[k],'r_maq_'+k);troca(SPR_GALHO,'r_galho');troca(SPR_TOCO,'r_toco');troca(SPR_PEDREG,'r_pedreg');troca(SPR_TORA,'r_tora');for(const k in ATLAS2_R){const v=ART[k];if(!v)continue;if(k.startsWith('mo_')){const id=k.slice(3);if(MOV[id]){SPRM[id]=v;if(ART['ic_'+id]){delete ART['ic_'+id];delete ICON[id];iconeMovel(id)}}}else if(k.startsWith('pi_')){SPRP[k.slice(3)]=v;const q='piso_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}else if(k.startsWith('pa_')){SPRW[k.slice(3)]=v;const q='papel_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}}
