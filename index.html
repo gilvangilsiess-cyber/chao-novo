@@ -4714,7 +4714,7 @@ function drawWorld2(now,dt){
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=idx(x,y),X=x*TS,Y=y*TS,o=MAP.o[i];
     if(o){const sh=shakes[i]&&now-shakes[i]<250?Math.sin((now-shakes[i])/25)*1.5:0;
       if(o==='T'||o==='F'||o==='G'){sunSh.push([SEASON.treeSh,X-4,Y-15,Y+16]);contact.push([X+8,Y+15,8])}else if(o==='L'){sunSh.push([SH.lamp,X,Y-16,Y+16]);contact.push([X+8,Y+15,4])}else if(o==='R')contact.push([X+8,Y+13,6]);else if(o==='B'||o==='P')contact.push([X+8,Y+14,7]);else if(o==='W')contact.push([X+8,Y+14,5]);else if(o==='b'||o==='k')contact.push([X+8,Y+14,7]);else if(o==='u'||o==='O')contact.push([X+8,Y+14,8]);
-      if(o==='T'||o==='F'||o==='G')list.push({b:Y+16,d:()=>{const fade=o!=='F'&&Math.abs(S.px-(X+8))<14&&S.py<Y+14&&S.py>Y-14;ctx.globalAlpha=fade?.5:1;{const ar=arauc(x,y,o),AS=SPR_ARAUC[S.est===3?1:0];if(ar){ctx.save();ctx.translate(X+8,Y+16);ctx.scale(1.3,1.3);sway(AS,-14+sh,-48,0,.01,x*.7+y*.2,now);ctx.restore()}else sway(o==='F'?SEASON.forest:SEASON.tree,X-4+sh,Y-15,Y+16,ar?.01:o==='F'?.012:.022,x*.7+y*.2,now)};ctx.globalAlpha=1}});
+      if(o==='T'||o==='F'||o==='G')list.push({b:Y+16,d:()=>{const fade=o!=='F'&&Math.abs(S.px-(X+8))<14&&S.py<Y+14&&S.py>Y-14;ctx.globalAlpha=fade?.5:1;{const ar=arauc(x,y,o),AS=SPR_ARAUC[S.est===3?1:0];if(ar){ctx.save();ctx.translate(X+8,Y+16);ctx.scale(1.3,1.3);sway(AS,-14+sh,-48,0,.01,x*.7+y*.2,now);ctx.restore()}else if(!arvClassica(o,x,y,X,Y,sh,now))sway(o==='F'?SEASON.forest:SEASON.tree,X-4+sh,Y-15,Y+16,ar?.01:o==='F'?.012:.022,x*.7+y*.2,now)};ctx.globalAlpha=1}});
       else if(o==='C'){contact.push([X+8,Y+15,5]);list.push({b:Y+15,d:()=>sway(ART['coqueiro'+(HS(x,y)%2)],X-4+sh,Y-24,Y+16,.03,x*.8+y,now,X+8)})}
       else if(o==='N'){contact.push([X+8,Y+15,6]);list.push({b:Y+15,d:()=>sway(ART['o_samambaia'+e],X+sh,Y-12,Y+15,.035,x*.9+y,now,X+8)})}
       else if(o==='M'){contact.push([X+8,Y+14,8]);list.push({b:Y+14,d:()=>D(ART.o_tronco,X+sh,Y+3)})}
@@ -4729,7 +4729,7 @@ function drawWorld2(now,dt){
       else if(o==='B'||o==='P')list.push({b:Y+15,d:()=>sway(ART[(o==='B'?'bushB':'bushP')+e],X,Y,Y+15,.025,x*1.3,now,X+8)});
       else if(SPR_MAQ[o]){contact.push([X+8,Y+14,7]);list.push({b:Y+15,d:()=>D(SPR_MAQ[o],X,Y-4)})}
       else if(OBJ25[o]){contact.push([X+8,Y+14,7]);list.push({b:Y+15,d:()=>desenharObj25(o,X,Y,i)})}else if(o==='8'||o==='9'){contact.push([X+8,Y+14,7]);list.push({b:Y+15,d:()=>desenharBau21(o,X,Y,i)})}else{const spr={R:ART.rock,f:ART.fence,S:ART.sign,b:ART.bench,k:ART.planter,v:SPR_GALHO,u:SPR_TOCO,O:SPR_PEDREG}[o];if(spr)list.push({b:Y+15,d:()=>D(spr,X+sh,o==='O'?Y-1:Y)})}}
-    const cr=MAP.crops[i];if(cr){const st=stage(cr),img=ART[`crop_${cr.tipo}_${st}`];list.push({b:Y+14,d:()=>{if(st===0)D(img,X,Y-4);else sway(img,X,Y-4,Y+15,st===4?.07:.05,x*.9+y,now,X+8);
+    const cr=MAP.crops[i];if(cr){const st=stage(cr),img=ART[`crop_${cr.tipo}_${st}`];list.push({b:Y+14,d:()=>{if(plantaClassica(cr,st,x,y,X,Y,now,i))return;if(st===0)D(img,X,Y-4);else sway(img,X,Y-4,Y+15,st===4?.07:.05,x*.9+y,now,X+8);
       if(st===4&&((now/300+i)|0)%9===0){ctx.fillStyle='#fff8c0';fr(X+12.5,Y+1,.5,.5);fr(X+12,Y+1.5,1.5,.5)}}})}}
   const lit=S.min>=1080;
   if(MAP===S){sunSh.push([SH.house,5*TS,7*TS-80,7*TS],[SH.bin,11*TS,7*TS-15,7*TS]);contact.push([5*TS+40,7*TS-1,40],[11*TS+8,7*TS-1,9]);
@@ -13517,22 +13517,22 @@ const COPA33=[
 const OUTONO_MIX=['#7a3a10','#a0481a','#c86a1e','#e09030','#f0b848','#f8dc84'].map(hx3),OUTONO_V=['#6a2010','#8a2a14','#b03a1c','#d0562a','#e07a3a','#f0a860'].map(hx3);
 const CASCA=['#2a1a0e','#3e2614','#55361e','#6e4a2a','#8a6038'].map(hx3);
 const ARV33={};
-function arv33(v,e,grande){const key=v+'_'+e+'_'+(grande?1:0);if(ARV33[key])return ARV33[key];
-  const W=grande?66:58,H=grande?96:82,buf=new Array(W*H).fill(null),cx=W>>1,base=H-3,R=(a)=>hh33(v*977+a,e*31+(grande?7:0));
+function arv33(v,e,grande,peq){const key=v+'_'+e+'_'+(grande?1:0)+(peq?'p':'');if(ARV33[key])return ARV33[key];
+  const W=peq?44:grande?66:58,H=peq?62:grande?96:82,buf=new Array(W*H).fill(null),cx=W>>1,base=H-3,R=(a)=>hh33(v*977+a,e*31+(grande?7:0));
   const set=(x,y,c)=>{x|=0;y|=0;if(x>=0&&y>=0&&x<W&&y<H)buf[y*W+x]=c};
   /* tronco com raízes, mais claro do lado do sol */
-  const tH=grande?36:30,tw0=grande?5:4;
+  const tH=peq?21:grande?36:30,tw0=peq?3:grande?5:4;
   for(let y=base;y>base-tH;y--){const k=(base-y)/tH,w=tw0*(1-k*.35)+(y>base-4?(base-y<2?3:1.5):0),lean=Math.sin(k*2+v)*1.2;
     for(let x=Math.floor(cx-w+lean);x<=Math.ceil(cx+w+lean);x++){const u=(x-(cx+lean-w))/(2*w);let i=u<.2?0:u<.45?1:u<.75?2:3;if(u>.82)i=4;if(((x*7+y*3+v)%9)===0)i=Math.max(0,i-1);set(x,y,CASCA[i])}}
-  /* galhos */const gal=[];for(let k=0;k<(e===3?6:4);k++){const a=-Math.PI/2+(k%2?1:-1)*(.45+R(k)%60/100),len=(grande?26:21)*(.6+R(k+9)%40/100),y0=base-tH*.62-k*3;gal.push([cx,y0,a,len])}
+  /* galhos */const gal=[];for(let k=0;k<(e===3?6:4);k++){const a=-Math.PI/2+(k%2?1:-1)*(.45+R(k)%60/100),len=(peq?15:grande?26:21)*(.6+R(k+9)%40/100),y0=base-tH*.62-k*3;gal.push([cx,y0,a,len])}
   for(const[x0,y0,a,len]of gal)for(let t=0;t<len;t+=.5){const x=x0+Math.cos(a)*t,y=y0+Math.sin(a)*t,w=t<len*.5?1:0;for(let d=-w;d<=w;d++)set(x+d*.0,y+d,CASCA[t<len*.4?1:2]);
     if(e===3&&t>len*.3&&(R((t*4)|0)%4)===0){const b=a+((R(t|0)%2)?.6:-.6);for(let s=0;s<5;s++)set(x+Math.cos(b)*s,y+Math.sin(b)*s,CASCA[1])}}
   if(e===3){/* inverno: galhos nus com neve por cima */for(let i=0;i<W*H;i++){if(!buf[i]||i<W)continue;if(!buf[i-W]&&buf[i]!==CASCA[3]&&((i*7)%3)){const y=(i/W)|0;if(y<base-tH*.5)buf[i-W]=[236,242,248]}}
     return ARV33[key]=blit33(tela33(W,H),W,H,buf)}
   /* copa: vários tufos, luz vinda de cima à direita */
-  const P=e===2?((v%3)===0?OUTONO_V:(v%3)===1?COPA33[2]:OUTONO_MIX):COPA33[e],ccy=base-tH-(grande?9:7),rx=grande?30:26,ry=grande?26:22,tufos=[];
-  const nT=grande?30:24;for(let k=0;k<nT;k++){const a=(R(k)%1000)/1000*Math.PI*2,d=Math.sqrt((R(k+40)%1000)/1000);tufos.push([cx+Math.cos(a)*d*(rx-6),ccy+Math.sin(a)*d*(ry-6),5+(R(k+80)%5),k])}
-  tufos.push([cx,ccy-ry*.45,9,99],[cx-rx*.45,ccy+2,8,98],[cx+rx*.45,ccy+1,8,97]);
+  const P=e===2?((v%3)===0?OUTONO_V:(v%3)===1?COPA33[2]:OUTONO_MIX):COPA33[e],ccy=base-tH-(peq?5:grande?9:7),rx=peq?19:grande?30:26,ry=peq?17:grande?26:22,tufos=[];
+  const nT=peq?18:grande?30:24;for(let k=0;k<nT;k++){const a=(R(k)%1000)/1000*Math.PI*2,d=Math.sqrt((R(k+40)%1000)/1000);tufos.push([cx+Math.cos(a)*d*(rx-(peq?5:6)),ccy+Math.sin(a)*d*(ry-(peq?5:6)),(peq?4:5)+(R(k+80)%(peq?4:5)),k])}
+  tufos.push([cx,ccy-ry*.45,peq?7:9,99],[cx-rx*.45,ccy+2,peq?6:8,98],[cx+rx*.45,ccy+1,peq?6:8,97]);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){let best=null,bz=-1e9;for(const t of tufos){const dx=x-t[0],dy=(y-t[1])*1.12,d2=dx*dx+dy*dy;if(d2>t[2]*t[2])continue;const z=Math.sqrt(t[2]*t[2]-d2)+t[1]*.35;if(z>bz){bz=z;best=t}}
     if(!best)continue;const r=best[2],nx=(x-best[0])/r,ny=(y-best[1])/r,d=Math.hypot(nx,ny),n=nz(x*3.1+v*50,y*3.1+e*20),n2=nz(x*7+v*9,y*7);
     if(d>.82&&n<.45)continue;if(d>.94&&n2<.6)continue;
@@ -13584,6 +13584,12 @@ function planta33(tipo,st,v){const key=tipo+st+v;if(PLA33[key])return PLA33[key]
       if(tipo==='berinjela')elip(x,y+1,st===4?1.8:1.2,st===4?3:2,st===4?[cor33(fr,.7),cor33(fr),cor33(lz),[230,200,240]]:[[90,130,60],[130,170,80]]);
       else if(st===3&&tipo==='morango'){set(x,y,[250,250,250]);set(x+1,y,[250,240,120])}else{const p=st===4?[cor33(fr,.75),cor33(fr),cor33(lz)]:[[90,140,60],[130,180,80],[170,210,110]];elip(x,y,1,tipo==='pimenta'?2:1,p)}}}}
   return PLA33[key]=blit33(tela33(W,H),W,H,buf)}
+
+/* visão de cima: árvores do campo e plantações com a arte nova */
+function arvClassica(o,x,y,X,Y,sh,now){if(o!=='T'||!CH2ON)return false;const sp=arv33(HS(x,y)%6,S.est,false,true),w=sp.width/AR,h=sp.height/AR;sway(sp,X+8-w/2+sh,Y+16-h+3,Y+16,.016,x*.7+y*.2,now);return true}
+function plantaClassica(cr,st,x,y,X,Y,now,i){if(!CH2ON)return false;const pl=planta33(cr.tipo,st,HS(x,y)%3);if(!pl)return false;const h=pl.height/AR;
+  if(st===0)D(pl,X-7,Y+13-h+4);else sway(pl,X-7,Y+13-h+4,Y+15,st===4?.05:.04,x*.9+y,now,X+8);
+  if(st===4&&((now/300+i)|0)%9===0){ctx.fillStyle='#fff8c0';fr(X+12.5,Y-4,.5,.5);fr(X+12,Y-3.5,1.5,.5)}return true}
 
 /* ================= CHÃO PINTADO NA VISÃO DE CIMA (todos os mapas abertos) =================
    Grama com manchas naturais, trilha e calçada de bordas arredondadas, terra arada com sulcos, água com fundo e margem.
