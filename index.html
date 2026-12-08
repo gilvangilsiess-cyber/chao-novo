@@ -14098,6 +14098,53 @@ try{if(REG32.alto){const _d=REG32.alto.d;REG32.alto.d=()=>{const T=trilha37();re
   ['Trilha do tropeiro: 5 marcos achados',()=>{const T=trilha37();T.achou=[0,1,2,3,4];T.espora=0;fechar('mTeste');toast('Falta o sexto marco, no norte do Alto.')}],
   ['Dia de neblina no Alto (manhã)',()=>{let d=diaAbs();for(let k=0;k<6;k++){if(((diaAbs()*7919)%5)===0)break;S.dia++;if(S.dia>28){S.dia=1}}S.min=420;S.chuva=false;fechar('mTeste');irPara('alto')}])}
 
+/* ================= O QUE FAZER AGORA: objetivo da história + desafio da semana da cooperativa ================= */
+function objetivo37(){const G=(()=>{try{return A16()}catch(e){return null}})(),G35x=G35(),T=T36();
+  if(G&&G.fase===1)return['A água da serra',`Converse com os moradores sobre a nascente antes da assembleia (em ${Math.max(0,G.ass-diaAbs())} dia(s), às 18h, na praça da capela).`];
+  if(G35x&&G35x.fase===1&&!G35x.tampou){const f=[];if(G35x.provas.length<3)f.push(`ache as provas (${G35x.provas.length}/3)`);if(!ninhosOk35())f.push(`destrua os ninhos (${NINHOS35.filter((_,k)=>G35x.ninhos[k]).length}/3)`);if(!f.length)f.push('cale a perfuratriz no salão do fundo (20 pedras, 10 madeiras, 3 ferros)');
+    return['Debaixo da Pedra do Sino',`No túnel do paredão da serra, perto do mirante: ${f.join(' e ')}.`]}
+  if(G35x&&G35x.fase===2&&!G35x.fim)return['Debaixo da Pedra do Sino','Leve as provas ao Padre Inácio, na vila, no fim da tarde (depois das 17h).'];
+  if(T&&!T.fim){if(!T.achou)return['O testamento do tropeiro',`Suba ao Alto da Serra pela escada de corda no fundo da galeria e cave o entulho do rancho com a picareta (${ENTULHO36.filter((_,k)=>T.ent[k]).length}/3).${T.cercou?' O prazo passou, mas ainda dá pra reverter.':` Prazo: ${Math.max(0,T.prazo-diaAbs())} dia(s).`}`];
+    return['O testamento do tropeiro','Leve o testamento ao Padre Inácio, na vila, no fim da tarde.']}
+  if(T&&T.fim==='vitoria'&&!T.festa)return['A serra é da vila','No dia seguinte, suba ao mirante do Alto no fim da tarde: a vila vai fazer festa.'];
+  if(T&&T.fim==='vitoria'&&!A36().rancho)return['O rancho do tropeiro','Reconstrua o rancho no Alto: 40 madeiras, 30 pedras, 5 ferros e 3.000 de ouro.'];
+  const tr=S.trilha37;if(A36().visto&&(!tr||!tr.espora))return['A trilha do tropeiro',`Ache os 6 marcos de pedra do tropeiro, espalhados pela serra, pela mata e pelo Alto (${tr?tr.achou.length:0}/6).`];
+  return null}
+/* ---------- desafio da semana ---------- */
+const DES37=[
+  {k:'colher',t:n=>`Colher ${n} vezes`,n:[20,30,40]},{k:'peixe',t:n=>`Pescar ${n} peixes`,n:[5,8,12]},{k:'falar',t:n=>`Conversar com ${n} moradores diferentes`,n:[8,12,16]},
+  {k:'minerio',t:n=>`Quebrar ${n} pedras com minério`,n:[10,16,24]},{k:'campo',t:n=>`Colher ${n} coisas no campo do Alto`,n:[6,10,14],ok:()=>A36().visto},{k:'presente',t:n=>`Dar ${n} presentes`,n:[3,5,7]}];
+function semana37(){const sem=Math.floor((diaAbs()-1)/7);let W=S.sem37;if(W&&W.sem===sem)return W;const r=rng(sem*7717+(S.ano||1)*31),pool=DES37.filter(d=>!d.ok||d.ok()),esc=[];
+  while(esc.length<3&&pool.length){const d=pool.splice(r()*pool.length|0,1)[0];const nv=Math.min(2,Math.floor((S.ano||1)-1+r()*2));esc.push({k:d.k,n:d.n[nv],c:0,ok:0})}
+  W=S.sem37={sem,t:esc,pago:0,falou:[]};return W}
+function conta37(k,q=1,id){try{const W=semana37();if(W.pago)return;for(const t of W.t){if(t.k!==k||t.ok)continue;if(k==='falar'){if(!id||W.falou.includes(id))continue;W.falou.push(id)}t.c=Math.min(t.n,t.c+q);
+  if(t.c>=t.n){t.ok=1;sfx('moeda');label('Desafio da semana: '+DES37.find(d=>d.k===t.k).t(t.n)+' ✓')}}
+  if(W.t.every(t=>t.ok)&&!W.pago){W.pago=1;const pr=800+(S.ano||1)*200;S.dinheiro+=pr;addItem('cristal',1);bar();hud();sfx('nivel');vib([30,40,30,40,80]);album('semana37');S.flags.semanas37=(S.flags.semanas37||0)+1;
+    setTimeout(()=>recado(`Desafio da semana cumprido! A cooperativa mandou ${pr} de ouro e um cristal pelo Toninho.`,1),400)}}catch(e){}}
+{const _c=colher;colher=function(){const r=_c.apply(this,arguments);conta37('colher');return r}}
+{const _r=registrarPeixe;registrarPeixe=function(){const r=_r.apply(this,arguments);conta37('peixe');return r}}
+{const _f=falar;falar=function(n){const r=_f.apply(this,arguments);try{if(n&&n.id)conta37('falar',1,n.id)}catch(e){}return r}}
+{const _m=minerar;minerar=function(i){const o=MAP.o[i],r=_m.apply(this,arguments);try{if(o&&o!=='R'&&ORES[o]&&!MAP.o[i])conta37('minerio')}catch(e){}return r}}
+{const _a=acaoAlto36;acaoAlto36=function(tx,ty){const antes=colheita36().filter(c=>c.ok).length,r=_a.apply(this,arguments);try{if(colheita36().filter(c=>c.ok).length>antes)conta37('campo')}catch(e){}return r}}
+ALB.semana37=['Semana cumprida','A cooperativa anotou seu nome no quadro.'];IALB.semana37=_ic36([[5,5,22,24,'#c8a868'],[7,7,18,20,'#f0e4c8'],[9,11,3,3,'#2e8a3a'],[14,12,9,1,'#6a5a3a'],[9,17,3,3,'#2e8a3a'],[14,18,9,1,'#6a5a3a'],[9,23,3,3,'#2e8a3a'],[14,24,7,1,'#6a5a3a']]);
+/* presentes contam: o jogo marca A.presente=true quando você dá um */
+{let ult=0;const _u=update;update=function(dt){_u.apply(this,arguments);const now=performance.now();if(now<ult)return;ult=now+1500;try{const W=semana37();W.pres=W.pres||{};for(const id in S.amigos){const A=S.amigos[id];if(A.presente&&W.pres[id]!==S.dia){W.pres[id]=S.dia;conta37('presente')}}}catch(e){}}}
+/* ---------- no Caderno: aba Pedidos ---------- */
+function html37(){const o=objetivo37(),W=semana37(),fim=7-((diaAbs()-1)%7);
+  return `<div class="s37">${o?`<div class="obj37"><small>História · agora</small><b>${o[0]}</b><p>${o[1]}</p></div>`:''}
+  <div class="des37"><small>Desafio da semana · cooperativa${W.pago?' · cumprido ✓':` · termina em ${fim} dia(s)`}</small>${W.t.map(t=>`<div class="t37 ${t.ok?'ok':''}"><span>${t.ok?'✓':'·'} ${DES37.find(d=>d.k===t.k).t(t.n)}</span><i><em style="width:${Math.round(t.c/t.n*100)}%"></em></i><b>${t.c}/${t.n}</b></div>`).join('')}
+  <p class="muted">Prêmio: ${800+(S.ano||1)*200} de ouro e um cristal. Toda segunda tem desafio novo.</p></div></div>`}
+document.head.insertAdjacentHTML('beforeend',`<style>
+.s37{display:grid;gap:10px;margin-bottom:12px}.obj37,.des37{border-radius:14px;padding:10px 12px;background:rgba(255,248,230,.07);border:1px solid rgba(232,200,120,.28)}
+.obj37 small,.des37>small{display:block;font-size:.72em;letter-spacing:.02em;color:#e8c878;margin-bottom:3px}.obj37 b{font-size:1.02em}.obj37 p{margin:4px 0 0;opacity:.9;line-height:1.35}
+.t37{display:grid;grid-template-columns:1fr 90px 42px;gap:8px;align-items:center;margin:5px 0}.t37 i{height:7px;border-radius:5px;background:rgba(0,0,0,.35);overflow:hidden}.t37 em{display:block;height:100%;background:linear-gradient(90deg,#c89a2a,#f0c850)}
+.t37 b{text-align:right;font-size:.9em}.t37.ok span{opacity:.6;text-decoration:line-through}.t37.ok em{background:#5aa040}</style>`);
+{const _ab=abrirDiario;abrirDiario=function(){const r=_ab.apply(this,arguments);try{if(DTAB==='pedidos')$('dBody').insertAdjacentHTML('afterbegin',html37())}catch(e){avisoFalha('caderno: '+e.message)}return r}}
+/* aviso suave na segunda de manhã */
+let SEG37=-1;
+{const _u=update;update=function(dt){_u.apply(this,arguments);try{if(dSem()===0&&S.min>=380&&S.min<600&&SEG37!==diaAbs()&&MAP===S&&!CENA){SEG37=diaAbs();if(S.flags.seg37===diaAbs())return;S.flags.seg37=diaAbs();semana37();setTimeout(()=>label('Desafio novo da cooperativa no Caderno › Pedidos'),1500)}}catch(e){}}}
+{const t=TESTE;if(Array.isArray(t))t.splice(3,0,['Desafio da semana',[['Quase cumprir o desafio desta semana',()=>{const W=semana37();W.pago=0;for(const x of W.t){x.ok=0;x.c=x.n-1}W.falou=[];fechar('mTeste');toast('Falta 1 de cada. Veja no Caderno › Pedidos.')}],['Abrir Caderno › Pedidos',()=>{fechar('mTeste');abrir('mDiario');abrirDiario('pedidos')}]]])}
+
 const atlas2Img={complete:true,naturalWidth:1};
 function aplicarArte2(){const ok=k=>{const r=ATLAS2_R[k];return r&&ATL2[r[0]]&&ATL2[r[0]].complete&&ATL2[r[0]].naturalWidth>0};for(const k in ATLAS2_R){if(!ok(k))continue;const[p,x,y,w,h]=ATLAS2_R[k];try{ART[k]=mk(w,h,g=>g.drawImage(ATL2[p],x,y,w,h,0,0,w,h))}catch(e){avisoFalha('sprite '+k+': '+e.message)}};const troca=(cv,k)=>{const r=ATLAS2_R[k];if(!cv||!r||!ok(k))return;try{const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(ATL2[r[0]],r[1],r[2],r[3],r[4],0,0,cv.width,cv.height)}catch(e){avisoFalha('troca '+k)}};troca(SPR_EST,'b_est');troca(SPR_CURRAL,'b_curral');troca(ART.coop2,'b_coop');[0,1].forEach(v=>{troca(SPR_CLIFF[v],'r_cliff'+v);troca(SPR_CLIFF2[v],'r_cliff2_'+v);troca(SPR_ARAUC[v],'r_arauc'+v)});troca(SPR_ESCADA,'r_escada');troca(SPR_ESCADA2,'r_escada2');for(const k of'JKDYE')troca(SPR_MAQ[k],'r_maq_'+k);troca(SPR_GALHO,'r_galho');troca(SPR_TOCO,'r_toco');troca(SPR_PEDREG,'r_pedreg');troca(SPR_TORA,'r_tora');for(const k in ATLAS2_R){const v=ART[k];if(!v)continue;if(k.startsWith('mo_')){const id=k.slice(3);if(MOV[id]){SPRM[id]=v;if(ART['ic_'+id]){delete ART['ic_'+id];delete ICON[id];iconeMovel(id)}}}else if(k.startsWith('pi_')){SPRP[k.slice(3)]=v;const q='piso_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}else if(k.startsWith('pa_')){SPRW[k.slice(3)]=v;const q='papel_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}}
 troca(SPR_CORETO,'v_coreto');if(ART.morcego0)GSPR[4]=[ART.morcego0,ART.morcego1];for(const id in ITEMS){const m=/^(doce|suco|licor|seco)_(.+?)(_[12])?$/.exec(id);if(m&&ART['ip_'+m[1]+'_'+m[2]])ART['ic_'+id]=ART['ip_'+m[1]+'_'+m[2]]}for(const k in ICON)delete ICON[k];GSPR.forEach((a,t)=>a.forEach((c,f)=>troca(c,'g_'+t+'_'+f)));troca(BAIA_PORTA,'e_porta_baia');troca(SPR_MESA,'v_mesa');troca(SPR_BANCA,'v_banca');troca(SPR_CARRO,'v_carro');troca(SPR_ANDAIME,'v_andaime');troca(SPR_CESTO,'r_cesto');troca(SPR_PLACA,'r_placa')}
