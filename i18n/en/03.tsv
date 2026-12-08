@@ -1,0 +1,480 @@
+1340	Contest
+1341	Taste
+1342	Harvest
+1343	Place
+1344	Go up
+1345	Go down
+1346	Break
+1347	Chop
+1348	Gather
+1349	Clear
+1350	Requests
+1351	Enter
+1352	Stall
+1353	Seeds
+1354	Trough
+1355	Fish
+1356	Fill
+1357	Water
+1358	Plant
+1359	Fertilize
+1360	Till
+1361	Use
+1362	=
+1363	Attack
+1364	Eat
+1365	Straw bedding
+1366	Packed earth
+1367	Barn planks
+1368	Whitewashed wall
+1369	=
+1370	Mare's stall
+1371	Her stall: straw bedding, manger and a water bucket.
+1372	Hay stall
+1373	The spare stall, full of loose hay.
+1374	Hay bales
+1375	Mountain hay, baled in summer.
+1376	Water trough
+1377	Carved stone, spring water.
+1378	Brush box
+1379	Curry comb, soft brush, mane comb and hoof pick.
+1380	Lantern
+1381	Kerosene lantern, hanging from a post.
+1382	Saddle on a rack
+1383	Tanned leather saddle, sheepskin pad and iron stirrups.
+1384	Tack
+1385	Halter, reins, lead rope and the old horseshoe from her first shoeing.
+1386	Pitchfork and shovel
+1387	Three-pronged pitchfork, rake and the manure shovel.
+1388	Wheelbarrow
+1389	Wheelbarrow with hay. The wheel squeaks, but it rolls.
+1390	Bucket
+1391	Zinc bucket. There's always one half full.
+1392	A long wooden trough. When it rains or snows, this is where they eat.
+1393	Milk cans
+1394	Two milk cans, scrubbed till they shine.
+1395	Milking stool
+1396	Three legs, a seat and a lot of patience.
+1397	Hayloft
+1398	The loft hatch, full of hay for the winter.
+1399	Barn chalkboard
+1400	Each animal's name and the tally marks for each day's milk.
+1401	Salt lick
+1402	Pressed rock salt. The animals lick it and grow stronger.
+1403	Nesting boxes
+1404	Four little straw boxes, one for each hen.
+1405	Roost
+1406	Three poles like a ladder, where they sleep at night.
+1407	Feeder
+1408	A zinc tube that lets the corn out little by little.
+1409	Chicken waterer
+1410	A little dish of clean water, changed every day.
+1411	Corn sack
+1412	Cracked corn for the chickens. One scoop a day.
+1413	Little hatch
+1414	Their little door, with a slatted ramp. Opens in the morning, closes at night.
+1415	Egg basket
+1416	Bamboo basket lined with checkered cloth.
+1417	The mare
+1418	{0} turns her head when the door creaks. Smells of hay and leather.
+1419	she's out there, with you
+1420	she's grazing outside
+1421	{0}'s stall is empty: {1}.
+1422	Smells of fresh hay and wood.
+1423	The barn is ready and empty. Antônio orders animals from the breeder.
+1424	All quiet: the animals are in the pasture. Come back at night, in the rain or in winter.
+1425	unnamed
+1426	{0}: everyone in here, nice and cozy.
+1427	{0} warm egg(s) waiting in the nests.
+1428	The nests are empty for now.
+1429	Brand new coop. Buy chickens from Rafael, the vet.
+1430	A tidy stall waiting for a tenant.
+1431	She
+1432	You fill the manger with fresh hay. {0} will like it when she's back.
+1433	mare
+1434	She's out there, with you.
+1435	She's grazing outside; at night and in the rain she sleeps here.
+1436	{0}'s stall is empty. {1}
+1437	{0} stretches her neck over the door and eats from your hand.
+1438	Fresh hay in the manger. {0} digs right in.
+1439	{0} opens one sleepy eye and nuzzles your hand.
+1440	{0} rests her forehead against your chest, over the half-door.
+1441	You scratch {0}'s white star. She closes her eyes.
+1442	You brush {0} from top to bottom. Her coat shines, and she lets out a long sigh.
+1443	You throw a blanket over {0}'s back and open the half-door. She'll wait for you outside, in the drizzle.
+1444	{0} is well cared for today. {1}
+1445	Brush
+1446	You already took hay today. The rest is for winter.
+1447	You pull a handful from the bale: +3 fiber. Enough to fill the trough and the manger.
+1448	Loose hay, packed to the ceiling. Enough for the whole winter, if nobody wastes it.
+1449	All with strands of {0}'s mane caught in the bristles.
+1450	Fresh water, running from the spring down a bamboo channel.{0}
+1451	The saddle is on the mare, with you.
+1452	{0}'s saddle. Whenever you want to ride, just call her outside.
+1453	The lantern hisses softly. The yellow light makes everything calmer.
+1454	Lantern out. At night it lights itself... I mean, you light it.
+1455	Everything on its own nail.
+1456	You fill the trough with {0} fiber. Now it has {1}. Each animal eats 1 a day when they can't graze.
+1457	It's getting low: hold fiber and tap here.
+1458	Enough for a few rainy days.
+1459	Trough with {0} fiber. {1}
+1460	(unnamed)
+1461	· milk
+1462	· petted ✓
+1463	The chalkboard is blank. No animals yet.
+1464	The milk goes to the press and becomes cheese.
+1465	Three-legged stool. Hold the pail and tap an animal that has milk.
+1466	Now in winter, every forkful counts.
+1467	Spring water, always running. A thirsty animal gives no milk.
+1468	{0} grumbles softly on the roost, eyes closed.
+1469	{0} loved the petting! {1}
+1470	Empty nests. A hen with love and a full feeder lays almost every day.
+1471	Backpack's full.
+1472	You collect {0} egg(s), still warm. {1}
+1473	You put {0} handful(s) in the feeder. Now it has {1}. A well-fed hen lays more.
+1474	A scoop of cracked corn in the feeder. Now it has {0}.
+1475	(One scoop from the sack per day.)
+1476	Feeder with {0} handful(s). Fill it with seeds or corn.{1}
+1477	All lined up on the roost, heads tucked under their wings.
+1478	At night they sleep here, side by side.
+1479	You change the water. They come to drink right away, one at a time.
+1480	The hatch is open: they go out to peck around in the morning.
+1481	Hatch closed. It's dark or raining outside.
+1482	Resources
+1483	20,000 gold
+1484	+20,000 gold
+1485	Wood, stone, fiber, copper and iron in your backpack.
+1486	Tools and seeds
+1487	Tools, pail and seeds in your backpack.
+1488	Full energy
+1489	Full energy.
+1490	Home cooking
+1491	Two of each home-cooked food. Give one to a villager.
+1492	The story
+1493	Watch the opening again
+1494	Open the chest again
+1495	Tap the old chest in the corner of the house.
+1496	Rosa's bread on the fence
+1497	The bread is on the fence, right next to you. Tap it.
+1498	Lia and the notebook
+1499	Go talk to Lia: she'll look at your notebook.
+1500	Rosa's baskets
+1501	Tuesday morning: the baskets are in front of Rosa's house.
+1502	Fill the memory album
+1503	Album complete. Open Notebook › Album.
+1504	The house
+1505	Next renovation done
+1506	The house is already complete.
+1507	Starting house (1 room)
+1508	First night with a wall
+1509	Go sleep in the bed.
+1510	Fill the pantry
+1511	Horse and animals
+1512	Stable + mare now
+1513	The mare is beside you. Tap her: name, petting, then riding.
+1514	Barn + cow + goat
+1515	The barn is down below, on the left. The animals are in the pasture.
+1516	Animals with milk now
+1517	Animal
+1518	Hold the pail and tap the cow or the goat.
+1519	Cheese press + milk
+1520	Place the press on the ground and tap it with milk in hand.
+1521	Inside the stable (night)
+1522	Inside the barn (rain)
+1523	Coop: eggs in the nest
+1524	Coop at night (roost)
+1525	Festivals
+1526	Flower Festival! A gold strawberry in your backpack for the contest.
+1527	Harvest Festival! A gold pumpkin in your backpack for the contest.
+1528	Bonfire Night! Tap the mulled drink stand.
+1529	Friendship and time
+1530	Everyone at 6 ♥
+1531	Everyone at 6 hearts. Tião can now build the stable and barn.
+1532	Morning (7 AM)
+1533	7 in the morning.
+1534	Evening (6 PM)
+1535	6 in the evening.
+1536	Rain on/off
+1537	Raining.
+1538	Clear weather.
+1539	Skip to the next day
+1540	=
+1541	Test panel
+1542	Shortcuts to see each new thing right away. They change your save: use them to check things out.
+1543	Close
+1544	Shortcut error:
+1545	Star
+1546	Coconut candy
+1547	A year on the land. The notebook has writing in it again.
+1548	Blue ribbon at the harvest contest.
+1549	Cinnamon comes when I call now.
+1550	Complete farm (1 year)
+1551	Farm set up! Today is the Flower Festival: in the village, from 9 AM to 3 PM.
+1552	A year of soil
+1553	Your farm was set up as if you'd played a whole year: stable with Cinnamon, barn with cows and goats, chicken coop, two fenced fields, a machine yard, beehives up the hill and the house fully renovated and decorated.
+1554	Today is
+1555	: follow the path to the village, from 9 AM to 3 PM.
+1556	You reeled in the line.
+1557	The fish got away... Be quicker!
+1558	Something failed (tap to close). Send a screenshot of this:
+1559	=
+1560	Main art didn't load
+1561	=
+1562	=
+1563	=
+1564	=
+1565	=
+1566	=
+1567	Cambuci
+1568	Jabuticaba
+1569	Forest orchid
+1570	Forest Amulet
+1571	A green, tart fruit from the Atlantic Forest, shaped like a flying saucer. Makes jam, juice and liqueur.
+1572	Grows stuck right on the trunk. Mouthwateringly sweet; makes a fine liqueur.
+1573	Rare. Grows clinging to the forest trunks. Worth a lot in the city.
+1574	A red seed on a vine cord. Ever since you've carried it, the forest seems more generous.
+1575	The Forest. The air turns humid and cool, and the farm noise fades away. Just birds, running water... and something rustling in the leaves.
+1576	A huge fig tree, older than the whole village. Between the roots there's a dark hollow... and the footprints you saw on the trail end here. Only they point backward, as if someone walked out in reverse.
+1577	The old fig tree. The hollow is empty, but you swear you heard a thin whistle inside.
+1578	In place of the fruit, there's a vine cord with a red seed. From deep in the forest comes a whistle... and laughter. You got the Forest Amulet: from now on the forest gives more, and the animals don't run from you.
+1579	The fruit is still in the hollow, untouched. Come back another day.
+1580	You leave the fruit in the fig tree hollow. For a moment, the forest goes silent. Then, far away, someone whistles.
+1581	The fig tree hollow. They say whoever leaves a fruit here wins the favor of the one who looks after the forest.
+1582	Seashell
+1583	Starfish
+1584	Green coconut
+1585	Coconut water
+1586	Fried fish with lime
+1587	A little pink seashell from the beach. Pretty on a shelf, sells well in the city.
+1588	Rare. Shows up on the wet sand, near the water.
+1589	Straight from the palm tree. You can drink it right there.
+1590	Ice cold, from the kiosk. Restores 30 energy.
+1591	From the beach kiosk, with lime. Restores 70 energy.
+1592	The smell of river, then the smell of sea. The road goes down to the bridge, and below it the beach opens wide. There's a kiosk on the deck and a long pier for fishing.
+1593	Pays {0} gold each (20% more).
+1594	{0} gold each.
+1595	Beach Kiosk
+1596	You have {0} gold. "Have a seat, the coconut water is ice cold!"
+1597	Food and drinks
+1598	Restores 30 energy.
+1599	Restores 70 energy.
+1600	The kiosk buys sea fish
+1601	Beach stuff
+1602	Yerba mate
+1603	Armored catfish
+1604	Yerba mate leaves, picked in the shade of the araucarias. Real chimarrão.
+1605	A rock fish, only found in mountain rivers. Snow-white meat.
+1606	The Mountains. The air turns thin and cold, and it smells of wet araucaria. Up high, you can hear the waterfall.
+1607	The mountain air renews you: your energy is full.
+1608	Mountain Lookout
+1609	Down below, the whole village fits in your hand: the chapel's white tower, the rooftops, the chimney smoke. Farther off, the blue mountains repeat until they vanish into the mist.
+1610	Amethyst
+1611	Carbide lantern
+1612	Blind catfish
+1613	Purple crystal from the depths of the Waterfall Cave. Rare and valuable.
+1614	Made by Bento: iron, crystal and a flame that won't go out from splashes. Without it, no Cave.
+1615	A pale, eyeless fish from the cave's dark pools. Nobody in the village believes it until they see it.
+1616	The Lake Hall. The crystals reflect on the still water like a sky full of stars.
+1617	The bottom of the cave. A huge hall, with a still lake in the middle and crystals all around, shining like stars. On the other side of the water... a chest.
+1618	Cave · floor {0}! Now you can come straight back here.
+1619	Waterfall Cave · floor {0}
+1620	Behind the water there's a dark gap leading down into the rock. Too dark to go in without a lantern... Íris, at her base here in the mountains, can put one together.
+1621	You pass through the curtain of water, soaked, and light the lantern. On the other side, a tunnel spirals down. On the walls, small crystals answer the light. There are old horseshoe marks on the floor.
+1622	Waterfall Cave
+1623	Old Mine
+1624	The drover's chest, empty. Just the smell of old leather and the name carved on the lid: "J. Bastos, 1861".
+1625	Backpack full! Make room before opening the chest.
+1626	The drover's chest
+1627	Inside, wrapped in leather, there's gold, purple stones and a bundle of yellowed letters. The top one says:
+1628	"I climbed these mountains with the mule train thirty times. On the last, the rain washed out the road and I found this hall behind the water. I leave here what I gathered for whoever has the courage to come down this deep. Use it well. Plant. Stay."
+1629	8 gold, 3 amethysts, 4 crystals and 5,000 gold
+1630	J. Bastos, drover, 1861
+1631	To see inside the Waterfall Cave. "In there, without light, not even me."
+1632	Lantern in your backpack! "Watch out for the bats."
+1633	For the cave
+1634	{0} went back to your backpack.
+1635	Whatever didn't fit is stored and goes back to your backpack as soon as there's room.
+1636	Something was blocking the way to the door. I sorted it out: {0}. {1}
+1637	Backpack full: {0} was stored and will go back to your backpack as soon as there's room.
+1638	From up here the village looks like a toy. I'm trying to get the green of the araucarias right, but it keeps changing with the fog.
+1639	Come closer, look at the canvas! The chapel's still missing... It's hard to paint white without it looking empty.
+1640	I come up here when chemistry wears me out. Down there it's all formulas; up here it's just color.
+1641	Shh! Keep it down, the snook is circling.
+1642	Carpenters get days off too, right? A carpenter's day off is fishing.
+1643	I built this pier myself, back in the day. It's still solid. Go ahead and jump!
+1644	Oh, you startled me! I was picking fruit for jam. Jabuticaba right off the tree is something else, sweetheart.
+1645	My mother used to bring me to this clearing. She said there's a creature that looks after the forest... I always leave a fruit for it.
+1646	Look at the toucan up there! That one always shows up when I come.
+1647	The old mine's support beams. I come to check if the wood is holding. Still holding.
+1648	My father mined iron here. I forged my first horseshoes with him. Long time ago.
+1649	Sunday's a day of rest. But a blacksmith rests by looking at iron.
+1650	On Sundays I close the store and come have some coconut water. Nobody's made of iron!
+1651	I'm negotiating with the kiosk owner. Fresh fish at the store, imagine that?
+1652	This beach was forgotten for years because of the road. Thanks for helping, really.
+1653	Beach party! In my day it was the St. John's bonfire. But sea and guitar work too, you know?
+1654	I brought coffee and some cheese bread. A merchant never shows up empty-handed.
+1655	The sea at night has a blue that doesn't exist in any paint. I'm trying to memorize it.
+1656	... (He stares at the fire, quiet, with a half-smile.) A beach fire is different. It doesn't ask for anything.
+1657	Hey, come on over! I'm learning a new tune on the guitar. Mistakes are part of it!
+1658	Tonight there's a beach party! The whole village is going down. You coming?
+1659	Tonight there's a beach party, from 7 to 11:30 PM! Talking there earns double friendship.
+1660	Boy
+1661	Girl
+1662	Brown
+1663	Black
+1664	Blond
+1665	Red
+1666	Gray
+1667	Light
+1668	Tan
+1669	Brown
+1670	Dark
+1671	Red
+1672	Blue
+1673	Green
+1674	Yellow
+1675	Purple
+1676	Pink
+1677	Who are you
+1678	Hair
+1679	Skin
+1680	Outfit
+1681	Dog
+1682	Cat
+1683	Caramel
+1684	Chocolate
+1685	Blackie
+1686	Orange
+1687	Gray
+1688	Your pet
+1689	Coat
+1690	Porridge
+1691	Pet's name
+1692	New look! Looks great.
+1693	wags its whole tail
+1694	purrs loudly
+1695	{0} {1} and rubs against you. {2}
+1696	{0} barks softly, all happy.
+1697	{0} slowly closes its eyes. Happy cat.
+1698	(Found it digging in the weeds.)
+1699	(Nobody knows where from.)
+1700	{0} brought a gift: {1}! {2}
+1701	A visitor at the gate
+1702	Leaning against the gate, a skinny, curious little critter looks at you like it's already decided to stay.
+1703	Choose who's going to live with you.
+1704	{0} is part of the family now!
+1705	stable
+1706	house expansion
+1707	house renovation
+1708	I'm cutting the boards for your renovation out here, so I don't fill your house with sawdust.
+1709	Measure twice, cut once. My father said it every single day.
+1710	{0} more day(s) and you'll see what a difference.
+1711	A growing house is a house with happy people inside. Let's go!
+1712	This scaffolding looks loose, but it's rock solid. Just don't climb it, okay!
+1713	In {0} day(s) the house will be bigger. You can start packing up the furniture.
+1714	Morning! The {0} is coming out square. Crooked work doesn't leave my hands.
+1715	{0} more day(s) and the {1} will be standing. I already set aside the tiles.
+1716	A little coffee would be nice right now... Kidding! Or not.
+1717	Hammer, nails and patience. The rest is just talk.
+1718	Tião is working here.
+1719	Tião starts tomorrow at 8 AM.
+1720	Tião works here from 8 AM to 5 PM.
+1721	{0} build: {1}% done. {2} Ready in {3} day(s).
+1722	Tião finished the chicken coop! New tiles, sturdy roost. Now buy chickens from Rafael, the vet.
+1723	Tião is building your chicken coop. Ready in {0} day(s).
+1724	Pine nuts on the griddle and ginger mulled drink. That's winter in the mountains, sweetheart. Come close to the fire!
+1725	Bento and I made this brazier out of an old drum. Warms you right down to the soul!
+1726	In winter the whole village becomes one big circle. It's my favorite time of the year.
+1727	(He holds his hands out to the fire.) Iron and people: both only soften in the heat.
+1728	Brought pine nuts from the store. On the house, today only! Don't spread it around.
+1729	The forest flowers don't sit still for a painting: they open in the morning, close in the afternoon. I have to be quick!
+1730	Spring down here has more color than up in the mountains. I'm doing a whole series.
+1731	Shh... there's a hummingbird on the bromeliad. It comes every day at ten.
+1732	On sunny Saturdays I ditch chemistry. A towel, a book and the sea!
+1733	Don't tell anyone the librarian is skipping her reading, okay?
+1734	Ever seen the sea at ten in the morning? It looks like green glass. No paint comes close.
+1735	At my age, sun is only early morning and under an umbrella. I already put on sunscreen, you know?
+1736	My late husband used to swim to the rock every Sunday. I'd stay here, counting his strokes.
+1737	On Sundays I don't bake bread. On Sundays I'm a tourist!
+1738	Fall is pine nut season. The jay plants, we harvest. It's only fair.
+1739	A good pine nut is one that falls on its own. Iron and pine cones teach the same thing: patience.
+1740	My wife used to make pine nut candy. I still bring some, out of habit.
+1741	I'm checking if the pine nut crop is good. If it is, I'll put it on the store shelf.
+1742	On fall Sundays I trade the beach for the mountains. Fresh air whets the appetite for business!
+1743	Look at this pine cone! Heavy as can be. Good year, good year.
+1744	Iron heats up early, before the sun. Out here the smoke doesn't take over the forge.
+1745	I'm making horseshoe nails. A thousand hammer blows and nobody notices. But the horse notices.
+1746	At nine I go in and open the counter. Until then, it's me and the anvil.
+1747	Morning! A clean sidewalk is a calling card. I'll open up in a sec.
+1748	The door opens at eight on the dot. Not a minute before, not a minute after!
+1749	Sweeping in the morning is nice: you get to see the village waking up.
+1750	Storm
+1751	Gale
+1752	Scorching sun
+1753	Dry cold
+1754	Blizzard
+1755	clear sun
+1756	raining (the plants are already watered)
+1757	THUNDERSTORM with lightning: the plants are watered, but keep an eye on the sky
+1758	GALE: the wind scattered branches across the farm
+1759	SCORCHING SUN: the soil will dry out in the afternoon, water again after 1 PM
+1760	dry cold
+1761	, with snow on the ground
+1762	, frost in the morning
+1763	snowing all day
+1764	BLIZZARD: painfully cold outside, energy drops faster
+1765	Lightning struck a tree on the farm! All that's left is a scorched stump and branches on the ground.
+1766	Scorching sun! {0} plot(s) dried out at noon. Water again before bed.
+1767	Bitter cold! Outside, energy drops faster. A hot soup or the fireplace help.
+1768	Close the window, sweetheart! My mother used to cover the mirrors when it thundered. I still do.
+1769	Storm days the store fills up: everyone comes to buy candles.
+1770	I counted: two seconds between the flash and the thunder. The lightning hit about six hundred meters from here!
+1771	Lightning likes iron and tall trees. Stay away from both.
+1772	Work's on hold today. Wet wood and lightning in the sky don't mix.
+1773	This wind has already taken my clothesline twice. Today I didn't even hang laundry.
+1774	Hold onto your hat! Wind like this knocks down branches like nobody's business. Good for anyone who needs firewood.
+1775	The wind is bringing the smell of the sea all the way up here. Isn't that amazing?
+1776	Strong wind fans the forge. Today the iron heats up on its own.
+1777	Swing by the farm and pick up the branches, okay? Free firewood falling from the sky.
+1778	What heat! Today's a day for passion fruit punch, not hot bread.
+1779	In heat like this, folks only buy ice and watermelon. Water the plants in the afternoon, huh!
+1780	Even the paints dry before I finish the brushstroke.
+1781	A blacksmith in the heat is iron in the embers. We can take it.
+1782	Scorching sun: the soil dries at noon. Water again late in the afternoon, the plants will thank you.
+1783	Snow in the mountains! I'll make hot chocolate for the whole village.
+1784	Snow is pretty, but the road turns into soap. Deliveries get delayed.
+1785	Every snowflake is different, did you know? I spent half an hour looking at them on my coat.
+1786	I haven't seen snow like this since I was a boy.
+1787	Watch the roof! Snow weighs more than it looks.
+1788	Come in, come in! Nobody goes out in weather like this. Sit by the oven.
+1789	Today the store is a shelter. Make yourself at home.
+1790	You can't even see the fountain in the square. It's like the world disappeared.
+1791	Fireplace lit and door closed. Today's a day for small iron work.
+1792	A blizzard is serious business. Don't stay out there too long.
+1793	Tomorrow, sun and clouds. Good for the crops!
+1794	Tomorrow there's rain in the mountains! You can put away the watering can.
+1795	Alert: tomorrow, a storm with lots of lightning. Stay away from tall trees!
+1796	Tomorrow, strong wind gusts. Tie down anything loose!
+1797	Tomorrow, scorching sun. The soil will dry at noon: water again in the afternoon.
+1798	Tomorrow, dry cold and frost at dawn.
+1799	Tomorrow, snow in the mountains! Bundle up.
+1800	Blizzard alert for tomorrow. Avoid going outside.
+1801	The greenhouse is ready! Bento's glass, Tião's frame and the soil already prepared. In here you can plant any seed, in any season.
+1802	Glass greenhouse
+1803	Tião is building the greenhouse. Ready in {0} day(s).
+1804	It's already arranged. On the farm, tap "Build" and choose the spot.
+1805	Arranged
+1806	Plant any seed in any season, even in winter. "I'll do the frame. The glass, Bento melts from the mine's crystal." Takes up 10×7 of cleared ground. Takes 4 days.
+1807	Build the chicken coop first
+1808	Finish the other build
+1809	Deal! On the farm, tap "Build" and choose a cleared 10×7 plot.
+1810	In winter the land sleeps... But a glass greenhouse grows all year round. When we're better friends, I'll build you one.
+1811	First a chicken coop, then we can dream about a glass greenhouse. One thing at a time!
+1812	Mine crystal, high heat and patience: it becomes glass. If Tião ever builds a greenhouse, the glass is on me.
+1813	Strawberries in winter?! You and that greenhouse are gonna kill me with joy.
+1814	Mr. Jacó
+1815	Mountain Guide
+1816	Hey there! New face in the mountains. Watch your step, wet rock shows no mercy.
+1817	Jacó. Been a guide around here for forty years. I've climbed these cliffs more times than the jays.
+1818	Whenever you want to understand the mountains, just ask. The mountain teaches, but it charges dearly to those who don't listen.
+1819	Morning fog means afternoon sun. Almost always.
