@@ -13685,7 +13685,7 @@ function fundoInt(){const M=MAP,cx=((M.ox+M.w/2)*TS-camX)*AR,cy=((M.oy+M.h/2)*TS
 {const _dw=drawWorld2;drawWorld2=function(){if(ZOOM_FORA!==null){ZOOMT=ZOOM_FORA;ZOOM_FORA=null;try{resize()}catch(e){}snapCam=true}return _dw.apply(this,arguments)}}
 
 /* ================= FIM DE JOGO PRA TESTAR =================
-   Junta os atalhos do painel de teste num botão só. O painel abre tocando 7 vezes no título "Ajustes"
+   Junta os atalhos do painel de teste num botão só. O painel abre tocando 7 vezes em "Ajuda" nos Ajustes
    (funciona no app também, onde não dá pra usar o ?teste no endereço). */
 function testeFn(nome){for(const g of TESTE)for(const b of g[1])if(b[0]===nome)return b[1];return null}
 function fimDeJogo(){if(!confirm('Isso troca o seu progresso por um jogo completo de teste (tudo liberado). Continuar?'))return;
@@ -13697,7 +13697,7 @@ function fimDeJogo(){if(!confirm('Isso troca o seu progresso por um jogo complet
     if(k>=passos.length){try{if(MAP.interior)sair()}catch(e){}setTimeout(()=>{try{if(MAP!==S)irPara('fazenda');S.min=540;S.energia=S.energiaMax||100;hud();bar();salvar()}catch(e){console.error(e)}toast('Pronto! Jogo completo pra testar.')},1500);return}
     const f=testeFn(passos[k++]);try{if(f)f()}catch(e){console.error('teste',passos[k-1],e)}setTimeout(passo,1800)};passo()}
 {const t=TESTE;if(Array.isArray(t))t.unshift(['Fim de jogo',[['Fim de jogo completo (troca o progresso)',fimDeJogo]]])}
-{let n=0,t0=0;document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('#mAjustes .ribbon');if(!r)return;const a=performance.now();if(a-t0>1500)n=0;t0=a;n++;if(n>=7){n=0;try{abrirTeste()}catch(x){}}},true)}
+{let n=0,t0=0;document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('#mAjustes button,#mAjustes [data-s],#mAjustes .ribbon');if(!r||!/^(Ajuda|Ajustes)$/.test((r.textContent||'').trim()))return;const a=performance.now();if(a-t0>1500)n=0;t0=a;n++;if(n>=7){n=0;try{abrirTeste()}catch(x){}}},true)}
 
 const atlas2Img={complete:true,naturalWidth:1};
 function aplicarArte2(){const ok=k=>{const r=ATLAS2_R[k];return r&&ATL2[r[0]]&&ATL2[r[0]].complete&&ATL2[r[0]].naturalWidth>0};for(const k in ATLAS2_R){if(!ok(k))continue;const[p,x,y,w,h]=ATLAS2_R[k];try{ART[k]=mk(w,h,g=>g.drawImage(ATL2[p],x,y,w,h,0,0,w,h))}catch(e){avisoFalha('sprite '+k+': '+e.message)}};const troca=(cv,k)=>{const r=ATLAS2_R[k];if(!cv||!r||!ok(k))return;try{const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(ATL2[r[0]],r[1],r[2],r[3],r[4],0,0,cv.width,cv.height)}catch(e){avisoFalha('troca '+k)}};troca(SPR_EST,'b_est');troca(SPR_CURRAL,'b_curral');troca(ART.coop2,'b_coop');[0,1].forEach(v=>{troca(SPR_CLIFF[v],'r_cliff'+v);troca(SPR_CLIFF2[v],'r_cliff2_'+v);troca(SPR_ARAUC[v],'r_arauc'+v)});troca(SPR_ESCADA,'r_escada');troca(SPR_ESCADA2,'r_escada2');for(const k of'JKDYE')troca(SPR_MAQ[k],'r_maq_'+k);troca(SPR_GALHO,'r_galho');troca(SPR_TOCO,'r_toco');troca(SPR_PEDREG,'r_pedreg');troca(SPR_TORA,'r_tora');for(const k in ATLAS2_R){const v=ART[k];if(!v)continue;if(k.startsWith('mo_')){const id=k.slice(3);if(MOV[id]){SPRM[id]=v;if(ART['ic_'+id]){delete ART['ic_'+id];delete ICON[id];iconeMovel(id)}}}else if(k.startsWith('pi_')){SPRP[k.slice(3)]=v;const q='piso_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}else if(k.startsWith('pa_')){SPRW[k.slice(3)]=v;const q='papel_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}}
