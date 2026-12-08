@@ -1419,7 +1419,7 @@ function migrar(){for(const[x,y]of LAMPS){const i=idx(x,y);if(MAP.g[i]==='g'&&!M
 migrar();
 if(!S.amigos)S.amigos={};for(const n of NPCS)S.amigos[n.id]=Object.assign({pts:0,conheceu:false,falou:false,presente:false,sabe:[]},S.amigos[n.id]||{});
 MAP.o[idx((S.W||34)-1,8)]='';if(S.mapa==='vila')MAP=VILA;if(S.mapa==='mata')MAP=MATA;if(S.mapa==='litoral')MAP=LIT;if(S.mapa==='serra')MAP=SERRA;npcInit();
-S.galinhas=S.galinhas||[];S.ovos=S.ovos||[];S.skill=S.skill||{};S.eventos=S.eventos||{};S.flags=S.flags||{};S.stats=S.stats||{};S.mercado=S.mercado||{};S.tools=S.tools||{};while(S.inv.length<18)S.inv.push(null);if(S.mapa==='mina'){MAP=MATA;S.mapa='mata';S.px=38*TS+8;S.py=34*TS+4}if(S.mapa==='caverna'){MAP=SERRA;S.mapa='serra';S.px=19*TS+8;S.py=11*TS+12}if(S.mapa==='galeria'){MAP=SERRA;S.mapa='serra';S.px=38*TS+8;S.py=11*TS+12}if(!S.pedidos)gerarPedidos();if(!S.alta)escolherAlta();if(S.coop===true)S.coop={x:20,y:4};chInit();
+S.galinhas=S.galinhas||[];S.ovos=S.ovos||[];S.skill=S.skill||{};S.eventos=S.eventos||{};S.flags=S.flags||{};S.stats=S.stats||{};S.mercado=S.mercado||{};S.tools=S.tools||{};while(S.inv.length<18)S.inv.push(null);if(S.mapa==='mina'){MAP=MATA;S.mapa='mata';S.px=38*TS+8;S.py=34*TS+4}if(S.mapa==='caverna'){MAP=SERRA;S.mapa='serra';S.px=19*TS+8;S.py=11*TS+12}if(S.mapa==='galeria'||S.mapa==='alto'){MAP=SERRA;S.mapa='serra';S.px=38*TS+8;S.py=11*TS+12}if(!S.pedidos)gerarPedidos();if(!S.alta)escolherAlta();if(S.coop===true)S.coop={x:20,y:4};chInit();
 
 /* ---------- sprites em pixel art ---------- */
 function mk(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');fn(g,(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)});return c}
@@ -13600,6 +13600,7 @@ let CH2ON=(()=>{try{return localStorage.getItem('cn_chao2')!=='0'}catch(e){retur
 const CH2T={g:1,h:1,p:1,c:1,t:1,w:1,a:1,q:1};/* tipos que a pintura assume */
 const CH2E={p:1,c:1,t:1,w:1,a:1,q:1};/* tipos cujas bordas antigas deixam de ser desenhadas */
 const PI2_MAR=['#164e7c','#1c6290','#2a7aa8','#3c96c0','#6cc0d4','#e6f6f2'].map(hx3);
+const PI2_ALTO=[['#7a8a2a','#8e9a32','#a4aa3e','#bcb84c','#d4c866'],['#5a8a2a','#6e9a30','#86aa3a','#a0b848','#bcc85a'],['#8a7a2a','#a08a30','#b49a3a','#c8aa4a','#dcc060'],['#6a7258','#788064','#868e70','#969c7e','#aeb294']].map(p=>p.map(hx3));
 const PI2_AREIA=['#c8a86a','#d6b878','#e2c68a','#eed6a0'].map(hx3);
 function tipo2(M,tx,ty){const W=M.W||MW,H=M.H||MH;if(tx<0||ty<0||tx>=W||ty>=H)return 'X';const i=idx(tx,ty),g=M.g[i];if(g==='t')return M.wet&&M.wet[i]?'T':'t';if(g==='n')return 'n';if(!CH2T[g])return 'o';return g}
 function prof2(M){const W=M.W||MW,H=M.H||MH,D=new Float32Array(W*H),q=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;{const g=M.g[idx(x,y)];if(g==='w'||g==='q'||g==='n')D[k]=99;else{D[k]=0;q.push(k)}}}
@@ -13609,7 +13610,7 @@ function chao2Prep(M){const W=M.W||MW,H=M.H||MH,C=CH2MAP.get(M)||(CH2MAP.set(M,{
   if(!C.cv||C.cv.width!==W*16){C.cv=document.createElement('canvas');C.cv.width=W*16;C.cv.height=H*16;C.g=C.cv.getContext('2d');C.id=C.g.createImageData(W*16,H*16);C.mc=document.createElement('canvas');C.mc.width=W*16;C.mc.height=H*16;C.mg=C.mc.getContext('2d');C.mk=C.mg.createImageData(W*16,H*16);for(let i=0;i<C.mk.data.length;i+=4){C.mk.data[i]=C.mk.data[i+1]=C.mk.data[i+2]=255}}
   C.est=S.est;C.D=prof2(M);C.sig=new Int32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)C.sig[y*W+x]=sig2(M,x,y);
   pinta2(M,0,0,W*16,H*16);C.g.putImageData(C.id,0,0);C.mg.putImageData(C.mk,0,0);C.ok=true}
-function pinta2(M,x0,y0,x1,y1){const C=CH2MAP.get(M),W=M.W||MW,H=M.H||MH,DA=C.id.data,e=S.est,PG=PI33.grama[e],PM=PI33.mato[e],dw=(x,y)=>x<0||y<0||x>=W||y>=H?0:C.D[y*W+x];
+function pinta2(M,x0,y0,x1,y1){const C=CH2MAP.get(M),W=M.W||MW,H=M.H||MH,DA=C.id.data,e=S.est,PG=M.alto?PI2_ALTO[e]:PI33.grama[e],PM=PI33.mato[e],dw=(x,y)=>x<0||y<0||x>=W||y>=H?0:C.D[y*W+x];
   x0=Math.max(0,x0|0);y0=Math.max(0,y0|0);x1=Math.min(W*16,x1|0);y1=Math.min(H*16,y1|0);
   /* grade de tipos com borda (consulta rápida, sem recalcular por pixel) */const GW=W+4,TT=new Array(GW*(H+4));for(let b=-2;b<H+2;b++)for(let a=-2;a<W+2;a++)TT[(b+2)*GW+a+2]=tipo2(M,a,b);
   const tp=(a,b)=>a<-2||b<-2||a>=W+2||b>=H+2?'X':TT[(b+2)*GW+a+2];
@@ -13846,6 +13847,174 @@ function aplicar35(){const G=G35(),A=A16()||{},vendeu=A.res==='venda'||A.res==='
   ['Ir pra entrada da galeria',()=>{fechar('mTeste');if(!S.gal35)toast('Comece o Ato 2 primeiro.');else{irPara('serra');setTimeout(()=>{S.px=GAL_ENT.x*TS+8;S.py=(GAL_ENT.y+1)*TS+12;S.dir='up';snapCam=true},700)}}],
   ['Provas e ninhos prontos + materiais',()=>{const G=G35();if(!G){toast('Comece o Ato 2 primeiro.');return}G.provas=PROVAS35.map(p=>p.k);NINHOS35.forEach((_,k)=>G.ninhos[k]=1);addItem('pedra',20);addItem('madeira',10);addItem('ferro',3);bar();fechar('mTeste');toast('Agora é só ir até a perfuratriz.')}],
   ['Cena final na vila (fim da tarde)',()=>{const G=G35();if(!G){toast('Comece o Ato 2 primeiro.');return}G.fase=2;G.tampou=true;G.fim=null;fechar('mTeste');irPara('vila');setTimeout(()=>{S.min=1030;hud()},600)}]]])}
+
+/* ================= ALTO DA SERRA · ATO 3 (O TESTAMENTO DO TROPEIRO) · CONQUISTAS =================
+   Uma região nova, lá em cima: campo de altitude, araucárias, um lago frio, o mirante do pico e as ruínas do rancho
+   do tropeiro J. Bastos. Chega-se por uma escada de corda no salão norte da galeria, depois de calar a perfuratriz.
+   Ato 3: a Águas Serranas aparece com um título antigo dizendo que a serra inteira é dela. Só o testamento do
+   tropeiro, perdido debaixo do entulho do rancho, prova o contrário. */
+const ALTO_W=40,ALTO_H=34;
+function gerarAlto(){const W=ALTO_W,H=ALTO_H,g=Array(MW*MH).fill('g'),o=Array(MW*MH).fill(''),hp={},r=rng(36036);
+  const caminho=(pts,lg)=>{for(let k=0;k<pts.length-1;k++){const[a,b]=pts[k],[c,d]=pts[k+1],n=Math.max(Math.abs(c-a),Math.abs(d-b))*2;for(let t=0;t<=n;t++){const x=Math.round(a+(c-a)*t/n),y=Math.round(b+(d-b)*t/n);for(let i=0;i<lg;i++)g[idx(x+i,y)]='p'}}};
+  caminho([[20,H-1],[20,26],[17,21],[13,15],[12,11]],2);caminho([[17,21],[24,16],[29,11],[30,7]],1);caminho([[20,26],[25,24]],1);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const d=((x-29)/4.6)**2+((y-21)/3.2)**2+Math.sin(x*.8+y*.5)*.08;if(d<1)g[idx(x,y)]='w'}
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const i=idx(x,y);if(x>=W||y>=H){o[i]='F';continue}const gi=g[i];
+    if(x<2||x>=W-2||y<2||y>=H-2){if(!(gi==='p'&&y>=H-2))o[i]='F';continue}if(gi!=='g')continue;
+    let perto=false;for(let dy=-1;dy<=1&&!perto;dy++)for(let dx=-1;dx<=1;dx++){const c=g[idx(x+dx,y+dy)];if(c==='p'||c==='w'){perto=true;break}}if(perto)continue;
+    if(x>=8&&x<=15&&y>=6&&y<=12)continue;if(x>=27&&x<=34&&y>=3&&y<=8)continue;
+    const borda=Math.min(x,y,W-1-x,H-1-y),bosque=nz(x*3.1+70,y*3.1)>.66,dens=borda<4?.34:bosque?.22:.012,v=r();
+    if(v<dens){o[i]='T';hp[i]=6}else if(v<dens+.06){o[i]='R';hp[i]=2}else if(v<dens+.085){o[i]='O';hp[i]=10}else if(v<dens+.16)o[i]='W';else if(v<dens+.18)o[i]=r()<.5?'B':'P'}
+  o[idx(29,4)]='b';o[idx(32,4)]='b';
+  /* ruínas do rancho: paredes caídas (sólidas) */for(const[x,y]of[[9,7],[10,7],[11,7],[12,7],[13,7],[9,8],[9,9],[13,8],[13,9]])o[idx(x,y)]='Ɣ';
+  return{g,o,hp,crops:{},wet:{},W,H,serra:true,alto:true,build:[],lamps:[],bichos:null,quedas:[]}}
+const ALTO=gerarAlto();
+const RANCHO={x:9,y:7,w:5,h:3},ENTULHO36=[[10,9],[12,9],[11,10]],ESCADA36={x:23,y:4};
+function A36(){S.alto36=S.alto36||{visto:0,col:{},rancho:0,bauSem:-1};return S.alto36}
+function T36(){return S.ato3||null}
+/* ---------- viagem ---------- */
+{const _ip=irPara;irPara=function(m,pos){if(m!=='alto'&&m!=='alto_desce'&&m!=='alto_galeria')return _ip.apply(this,arguments);const f=$('fade');f.classList.add('show');
+  setTimeout(()=>{if(m==='alto_desce'){MAP=SERRA;S.mapa='serra';S.px=GAL_ENT.x*TS+8;S.py=(GAL_ENT.y+1)*TS+12;S.dir='down'}
+    else if(m==='alto_galeria'){entrarGaleria();setTimeout(()=>{if(MAP&&MAP.galeria){S.px=ESCADA36.x*TS+8;S.py=(ESCADA36.y+1)*TS+12;snapCam=true}},400);return}
+    else{MAP=ALTO;S.mapa='alto';S.px=20*TS+16;S.py=(ALTO_H-3)*TS+12;S.dir='up';const A=A36();if(!A.visto){A.visto=1;anotar('Descobri o Alto da Serra.');setTimeout(()=>recado('O Alto da Serra. Acima das nuvens, o vento assobia nas araucárias. Lá longe, as ruínas de um rancho de pedra.',1),700);setTimeout(()=>album('alto36'),8000)}else setTimeout(()=>recado('Alto da Serra.'),500)}
+    P.target=null;snapCam=true;hud();salvar();setTimeout(()=>f.classList.remove('show'),120)},280)}}
+/* a borda de baixo do Alto desce pela trilha até o paredão da galeria */
+let SAI36=0;
+{const _u=update;update=function(dt){_u.apply(this,arguments);try{if(MAP===ALTO&&S.py>(ALTO_H-1.4)*TS&&performance.now()>SAI36){SAI36=performance.now()+1500;irPara('alto_desce')}checar36();marcos36()}catch(e){}}}
+/* ---------- desenho: escada na galeria, rancho, mirante, entulho, colheitas do campo ---------- */
+{const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);try{
+    if(MAP&&MAP.galeria&&(G35()||{}).tampou)desenharEscada36(list,now);
+    if(MAP===ALTO)desenharAlto36(now,list)}catch(e){avisoFalha('alto: '+e.message)}return r}}
+function desenharEscada36(list,now){const X=ESCADA36.x*TS,Y=ESCADA36.y*TS;list.push({b:Y+16,d:()=>{ctx.fillStyle='rgba(200,220,255,.12)';ctx.beginPath();ctx.moveTo(X+2,Y-40);ctx.lineTo(X+14,Y-40);ctx.lineTo(X+16,Y+16);ctx.lineTo(X,Y+16);ctx.fill();
+  ctx.fillStyle='#8a6a3a';fr(X+3,Y-24,1.2,40);fr(X+12,Y-24,1.2,40);ctx.fillStyle='#b08a4e';for(let k=0;k<9;k++)fr(X+3,Y-22+k*4.4,10,1.2);
+  const a=.5+.5*Math.sin(now/350);ctx.fillStyle=`rgba(255,250,220,${.3+.3*a})`;fr(X+7,Y-30,2,2)}})}
+function desenharAlto36(now,list){const A=A36(),T=T36();
+  /* rancho do tropeiro: ruína ou reconstruído */{const X=RANCHO.x*TS,Y=RANCHO.y*TS,W=RANCHO.w*TS,ok=A.rancho;list.push({b:Y+3*TS-2,d:()=>{
+    ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(X-2,Y+3*TS-4,W+4,4);
+    if(ok){ctx.fillStyle='#7a5432';ctx.fillRect(X,Y-6,W,3*TS+2);ctx.fillStyle='#8e8676';for(let r=0;r<5;r++)for(let c=0;c<10;c++){ctx.fillStyle=(r+c)%3?'#8e8676':'#a49c8a';ctx.fillRect(X+c*8+(r%2)*4,Y+3*TS-14-r*5+8,7,4)}
+      ctx.fillStyle='#5a3a1e';ctx.beginPath();ctx.moveTo(X-6,Y-4);ctx.lineTo(X+W/2,Y-24);ctx.lineTo(X+W+6,Y-4);ctx.fill();ctx.fillStyle='#7a4a26';for(let k=0;k<6;k++)fr(X-4+k*15,Y-8-((k<3?k:5-k)*5),12,1);
+      ctx.fillStyle='#4a2a14';fr(X+W/2-5,Y+3*TS-22,10,20);ctx.fillStyle=S.min>=1080||S.min<360?'#ffd27a':'#6a8aa0';fr(X+10,Y+16,9,8);fr(X+W-19,Y+16,9,8);
+      ctx.fillStyle='#8a8276';fr(X+W-16,Y-22,7,14);const a=(now/1600)%1;ctx.fillStyle=`rgba(220,220,220,${.5*(1-a)})`;ctx.beginPath();ctx.arc(X+W-12+a*5,Y-26-a*16,2+a*3,0,7);ctx.fill();
+      if(S.min>=1080||S.min<360){ectx.fillStyle='rgba(255,210,120,.8)';ectx.fillRect(X+10,Y+16,9,8);ectx.fillRect(X+W-19,Y+16,9,8)}}
+    else{ctx.fillStyle='#6e675c';for(const[c,h]of[[0,22],[1,14],[2,18],[3,8],[4,20],[5,12],[6,16],[7,6],[8,19],[9,10]]){ctx.fillStyle=c%2?'#7e776a':'#6e675c';ctx.fillRect(X+c*8,Y+3*TS-h-4,8,h)}
+      ctx.fillStyle='#4a3a26';fr(X+8,Y+4,26,2);ctx.save();ctx.translate(X+40,Y+6);ctx.rotate(.5);fr(0,0,22,2);ctx.restore();ctx.fillStyle='#3e5a1e';for(let k=0;k<14;k++)fr(X+(k*13)%W,Y+3*TS-8-(k*7)%18,2,3)}}})}
+  /* entulho que esconde o testamento */if(T&&!T.achou&&!A.rancho)ENTULHO36.forEach(([x,y],k)=>{if(T.ent[k])return;const X=x*TS,Y=y*TS;list.push({b:Y+14,d:()=>{
+    ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(X+8,Y+13,7,2.4,0,0,7);ctx.fill();for(const[a,b,r,c]of[[5,10,4,'#7e776a'],[11,9,3.5,'#6e675c'],[8,6,3,'#948c7e'],[3,7,2,'#5e584e']]){ctx.fillStyle=c;ctx.beginPath();ctx.arc(X+a,Y+b,r,0,7);ctx.fill()}
+    ctx.fillStyle='#5a3a1e';fr(X+2,Y+11,12,1.2)}})});
+  /* marco no mirante (depois da vitória) */if(T&&T.fim==='vitoria'){const X=31*TS,Y=5*TS;list.push({b:Y+14,d:()=>{ctx.fillStyle='#8e8676';fr(X+5,Y-6,6,20);ctx.fillStyle='#a49c8a';fr(X+5,Y-6,2,20);ctx.fillStyle='#2e6a3a';fr(X+6,Y,4,.8);fr(X+6,Y+2,4,.8);fr(X+6,Y+4,3,.8)}})}
+  /* coisas do campo pra colher */for(const c of colheita36()){if(c.ok)continue;const X=c.x*TS,Y=c.y*TS,ic=ART['ic_'+c.id];list.push({b:Y+12,d:()=>{const b=Math.sin(now/500+c.x)*.5;
+    ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(X+8,Y+13,4,1.4,0,0,7);ctx.fill();if(ic)ctx.drawImage(ic,X+3,Y+3+b,10,10);else{ctx.fillStyle='#e8a030';ctx.beginPath();ctx.arc(X+8,Y+8+b,3,0,7);ctx.fill()}
+    if(((now/400+c.x)|0)%7===0){ctx.fillStyle='rgba(255,255,230,.9)';fr(X+11,Y+3,1,1)}}})}
+  /* nuvens passando lá embaixo, na borda */{const t=now/9000;list.push({b:-1e6,d:()=>{for(let k=0;k<6;k++){const x=((k*137+t*60)%(ALTO_W*TS+200))-100,y=(k%2?1:ALTO_H-2)*TS+Math.sin(t+k)*6;ctx.fillStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.ellipse(x,y,40,9,0,0,7);ctx.fill()}}})}}
+/* ---------- colheita do campo (renova todo dia, muda com a estação) ---------- */
+const CAMPO36=[['macela','erva_mate','cambuci','orquidea'],['amora','erva_mate','araca','orquidea'],['pinhao','cogumelo','erva_mate','pinhao'],['pinhao','erva_mate','macela','cogumelo']];
+let C36=null;
+function colheita36(){const d=diaAbs(),A=A36();if(C36&&C36.d===d)return C36.l;const r=rng(d*331+7),L=[];let t=0;
+  while(L.length<9&&t++<400){const x=3+(r()*(ALTO_W-6)|0),y=3+(r()*(ALTO_H-6)|0),i=idx(x,y);if(ALTO.g[i]!=='g'||ALTO.o[i])continue;if(x>=8&&x<=15&&y>=6&&y<=12)continue;
+    const p=CAMPO36[S.est],v=r(),id=v<.06?p[3]:p[(v*3)|0]||p[0];if(!ITEMS[id])continue;L.push({x,y,id,k:L.length})}
+  const fe=(A.col[d]||[]);for(const c of L)c.ok=fe.includes(c.k);C36={d,l:L};return L}
+/* ---------- ações no Alto e na galeria ---------- */
+{const _in=intencao;intencao=function(tx,ty){try{
+    if(MAP&&MAP.galeria&&(G35()||{}).tampou&&tx===ESCADA36.x&&ty===ESCADA36.y)return{v:'Subir',p:12};
+    if(MAP===ALTO){const T=T36(),A=A36();if(colheita36().some(c=>!c.ok&&c.x===tx&&c.y===ty))return{v:'Pegar',p:11};
+      if(T&&!T.achou&&!A.rancho&&ENTULHO36.some(([x,y],k)=>!T.ent[k]&&x===tx&&y===ty))return{v:'Cavar',p:11};
+      if(tx>=RANCHO.x&&tx<RANCHO.x+RANCHO.w&&ty>=RANCHO.y&&ty<RANCHO.y+RANCHO.h&&ALTO.o[idx(tx,ty)]==='Ɣ')return{v:A.rancho?'Abrir':'Olhar',p:10}}}catch(e){}return _in.apply(this,arguments)}}
+{const _ua=usarAgora;usarAgora=function(tx,ty){try{if(busy<=0){
+    if(MAP&&MAP.galeria&&(G35()||{}).tampou&&tx===ESCADA36.x&&ty===ESCADA36.y){irPara('alto');return}
+    if(MAP===ALTO&&acaoAlto36(tx,ty))return}}catch(e){avisoFalha('alto: '+e.message)}return _ua.apply(this,arguments)}}
+function acaoAlto36(tx,ty){const A=A36(),T=T36();
+  const c=colheita36().find(c=>!c.ok&&c.x===tx&&c.y===ty);
+  if(c){if(!addItem(c.id,1)){toast('Mochila cheia!');return true}const d=diaAbs();(A.col[d]=A.col[d]||[]).push(c.k);for(const k in A.col)if(+k<d-2)delete A.col[k];c.ok=true;bar();sfx('pop');burst(tx*TS+8,ty*TS+8,8,['#f0e0a0','#a8d070'],{sp:.08,up:.06});label('+1 '+ITEMS[c.id].nome);if(c.id==='orquidea')album('orquidea36');salvar();return true}
+  const ek=ENTULHO36.findIndex(([x,y],k)=>x===tx&&y===ty);
+  if(T&&!T.achou&&!A.rancho&&ek>=0&&!T.ent[ek]){const it=S.inv[S.sel];if(!it||it.id!=='pick'){toast('Entulho pesado. Só com a picareta.');return true}if(!gastar(3))return true;anim('pick');shakes[idx(tx,ty)]=performance.now();sfx('hit');
+    T.eh=T.eh||{};T.eh[ek]=(T.eh[ek]??4)-1-(S.tools.pick||0);burst(tx*TS+8,ty*TS+9,8,['#86868e','#5a5a62','#b0b0b8'],{sp:.12});
+    if(T.eh[ek]<=0){T.ent[ek]=1;addItem('pedra',4);bar();const n=ENTULHO36.filter((_,k)=>T.ent[k]).length;
+      if(n<3)toast(`Entulho removido (${n} de 3). Tem uma caixa de lata aparecendo...`);else achouTestamento()}hud();salvar();return true}
+  if(tx>=RANCHO.x&&tx<RANCHO.x+RANCHO.w&&ty>=RANCHO.y&&ty<RANCHO.y+RANCHO.h&&ALTO.o[idx(tx,ty)]==='Ɣ'){rancho36();return true}
+  return false}
+function achouTestamento(){const T=T36();T.achou=1;sfx('nivel');vib([30,40,30,40,80]);burst(11*TS+8,9*TS+8,22,['#ffe066','#f0e8d0','#ffffff'],{sp:.12,up:.1,life:900});anotar('Achei o testamento do tropeiro J. Bastos nas ruínas do rancho.');album('testamento36');
+  nota('Testamento de J. Bastos',`<p>Numa caixa de lata enferrujada, enrolado em couro e cera, um papel grosso, de letra caprichada:</p><p style="font-style:italic;margin-top:8px">"Eu, Joaquim Bastos, tropeiro, dono por compra e trabalho das terras da serra, da Pedra do Sino até o pico, deixo tudo, depois da minha morte, ao povo da Vila da Oliveira. Que ninguém venda, que ninguém cerque. A água é de quem tem sede."</p><p style="margin-top:8px;color:#6e4e2c">Assinado em 1863, com duas testemunhas e o carimbo do cartório da comarca. O Padre Inácio precisa ver isso, no fim da tarde, na vila.</p>`,'J. Bastos, 1863');salvar()}
+function rancho36(){const A=A36(),T=T36();
+  if(A.rancho){const sem=Math.floor(diaAbs()/7);if(A.bauSem===sem){toast('O baú do rancho está vazio. Toda segunda, o Seu Jacó deixa o que o campo deu.');return}
+    const pr=[['pinhao',4],['erva_mate',3],['mel',1]];for(const[k,q]of pr)if(!addItem(k,q)){toast('Mochila cheia!');return}A.bauSem=sem;bar();sfx('moeda');toast('No baú do rancho: pinhão, erva-mate e um pote de mel. O Seu Jacó passou por aqui.');salvar();return}
+  if(!T||!T.fim){toast(T&&!T.achou?'As ruínas do rancho. Lá dentro, debaixo do entulho, algo de lata brilha.':'As ruínas de um rancho de pedra. Na verga da porta, entalhado: "J. B. 1858".');return}
+  if(T.fim!=='vitoria'){toast('As ruínas do rancho, cercadas pela Águas Serranas.');return}
+  const pr=[['madeira',40],['pedra',30],['ferro',5]],ouro=3000,falta=pr.filter(([k,q])=>contar(k)<q);
+  if(falta.length||S.dinheiro<ouro){toast('Reconstruir o rancho do tropeiro: '+pr.map(([k,q])=>`${q} ${ITEMS[k].nome.toLowerCase()} (${Math.min(contar(k),q)})`).join(', ')+` e ${ouro} de ouro.`);return}
+  if(!confirm('Reconstruir o rancho do tropeiro? Gasta 40 madeiras, 30 pedras, 5 ferros e 3.000 de ouro.'))return;
+  for(const[k,q]of pr)tirar(k,q);S.dinheiro-=ouro;A.rancho=1;bar();hud();sfx('nivel');vib([40,30,40,30,90]);burst((RANCHO.x+2.5)*TS,(RANCHO.y+1)*TS,30,['#ffe066','#ffffff','#a8d070'],{sp:.14,up:.1,life:1000});album('rancho36');anotar('Reconstruí o rancho do tropeiro no Alto da Serra.');
+  nota('O rancho de pé',`<p>Telhado novo, chaminé puxando, janela com vidro. O Seu Jacó subiu com o Tião pra ajudar no último dia, e ficou um tempão olhando a vista do batente.</p><p style="margin-top:8px">"O Bastos ia gostar", ele disse. "Toda segunda eu deixo no baú o que o campo der. Pinhão, erva, mel das abelhas do pico."</p>`,'');salvar()}
+/* ---------- ATO 3 ---------- */
+function checar36(){if(S.ato3)return;const G=G35();if(!G||G.fase!==3||diaAbs()<(G.diaFim||0)+5)return;
+  S.ato3={ini:diaAbs(),prazo:diaAbs()+14,ent:{},achou:0,fim:null,culpa:G.fim==='calado'};
+  S.flags.bilhete={de:'Padre Inácio',tit:'Um papel com carimbo',t:'O Dr. Otávio voltou, agora com um advogado. Trouxe um título de 1902 dizendo que a Águas Serranas comprou dos herdeiros do tropeiro Bastos a serra inteira: Pedra do Sino, mirante, o Alto, tudo. Em catorze dias, o juiz da comarca decide. Dizem que o velho Bastos deixou um testamento, mas ninguém nunca achou. Ele morava num rancho, lá no Alto da Serra.'+(A36().visto?'':' Pra chegar lá, só pela galeria: tem uma escada de corda no salão do fundo.')};
+  anotar('A Águas Serranas diz que é dona da serra inteira. Preciso achar o testamento do tropeiro no Alto.')}
+let CENA36=0;
+{const _u=update;update=function(dt){_u.apply(this,arguments);try{const T=T36();if(!T||T.fim)return;
+  if(!T.achou&&diaAbs()>T.prazo&&!T.cercou){T.cercou=1;S.flags.bilhete={de:'Seu Jacó',tit:'Cercaram o Alto',t:'O juiz deu ganho pra empresa. Já tem cerca no pé da trilha do Alto e placa de propriedade particular. Se aquele testamento existir, ainda dá pra reverter. O padre disse que recorre na hora, se alguém trouxer o papel.'};salvar()}
+  if(!T.achou||MAP!==VILA||CENA||S.min<1020||S.min>1290)return;const now=performance.now();if(now<CENA36)return;CENA36=now+4000;if(!NST.inacio||!NST.otavio)return;finalCena36()}catch(e){avisoFalha('ato 3: '+e.message)}}}
+function finalCena36(){const T=T36(),cena=[
+  {q:'narr',f:'Na escadaria da capela, metade da vila. O Padre Inácio desenrola o testamento devagar, e o Seu Jacó segura a ponta de baixo com as duas mãos.'},
+  {q:'inacio',f:'"Deixo tudo ao povo da Vila da Oliveira. Que ninguém venda, que ninguém cerque. A água é de quem tem sede." Assinado, Joaquim Bastos. Mil oitocentos e sessenta e três.'},
+  {q:'otavio',f:'Um papel velho achado no mato não vale nada contra um título registrado.'},
+  {q:'narr',f:'O advogado da empresa pega o testamento, vira contra a luz, procura o carimbo. Fica pálido. Cochicha no ouvido do Otávio.'},
+  {q:'otavio',f:T.cercou?'...O cartório da comarca confirma. Então o título de 1902 foi vendido por quem não era dono. A empresa vai tirar a cerca.':'...O carimbo é do cartório da comarca. Então o título de 1902 foi vendido por quem não era dono.'}];
+  if(T.culpa)cena.push({q:'otavio',f:'Antes de ir, uma coisa. Essa pessoa aí, que achou o papel, aceitou doze mil de mim pra ficar calada sobre a galeria. Perguntem pra ela.'},
+    {esc:[{t:'É verdade. Devolvo o dinheiro pra vila e peço desculpas.',p:60,a:()=>{T.confessou=1},r:['inacio','A verdade dita em voz alta vale mais que doze mil. A vila te perdoa. Eu também.']},
+      {t:'Ele está mentindo pra se vingar.',p:-40,a:()=>{T.confessou=0},r:['inacio','...Vamos deixar isso com Deus. Hoje a serra é da vila.']}]},{a:()=>aplicar36()});
+  else cena.push({a:()=>aplicar36()});
+  cena.push({q:'narr',f:'O Dr. Otávio fecha a maleta sem dizer mais nada e desce a rua até a jardineira do Gael. Dessa vez, não olha pra trás.'},
+    {q:'inacio',f:'A serra é da vila, de papel passado. E quem desceu na galeria e subiu no Alto pra provar isso... tem o nosso obrigado. Domingo tem festa no mirante.'});
+  cenaAqui('inacio','O testamento do tropeiro',cena,{semMemoria:1})}
+function aplicar36(){const T=T36(),pts=(id,d)=>{const B=S.amigos[id];if(B)B.pts=Math.max(0,Math.min(1000,B.pts+d))};T.fim='vitoria';T.dia=diaAbs();
+  for(const id in S.amigos)pts(id,30);for(const id of['jaco','iris','jurema','inacio','ana'])pts(id,T.culpa&&!T.confessou?20:80);
+  if(T.culpa&&T.confessou){S.dinheiro=Math.max(0,S.dinheiro-12000);for(const id of['jaco','iris','jurema','inacio'])pts(id,150)}
+  if(T.culpa&&!T.confessou){pts('jaco',-60);pts('inacio',-40)}
+  S.dinheiro+=8000;album('serra36');anotar('A serra é da vila, de papel passado. O Dr. Otávio foi embora de vez.');
+  S.flags.bilhete={de:'Marina',tit:'A serra é da vila',t:'O juiz anulou o título da empresa. A Águas Serranas pagou as custas e foi embora. Na assembleia de ontem, a vila decidiu, por unanimidade, que 8.000 do fundo da serra são seus. E pediu ao Seu Jacó pra te dar uma chave: a do rancho do Bastos, no Alto. Se quiser reconstruir, a vila ajuda.'};
+  try{const n=NPCS.find(x=>x.id==='otavio');if(n){n.foi36=1}}catch(e){}hud();salvar()}
+/* o Otávio some da vila depois do fim */
+{const _f=falar;falar=function(n){if(n&&n.id==='otavio'&&T36()&&T36().fim){toast('O banco da praça onde o Dr. Otávio sentava está vazio.');return}return _f.apply(this,arguments)}}
+{const _t=titulos15;titulos15=function(){const L=_t.apply(this,arguments),T=T36();if(T&&T.fim)L.unshift(T.culpa&&!T.confessou?['Guardião da Serra (com um segredo)','achou o testamento, mas não contou tudo']:['Guardião da Serra','achou o testamento do tropeiro e devolveu a serra pra vila']);return L}}
+/* cerca no pé da trilha do Alto, se o prazo passar sem o testamento */
+{const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);try{const T=T36();if(MAP===ALTO&&T&&T.cercou&&!T.fim){const Y=(ALTO_H-4)*TS;list.push({b:Y+14,d:()=>{ctx.fillStyle='#6a6a72';for(let x=14;x<=26;x++){fr(x*TS+7,Y,1.5,14)}fr(14*TS,Y+4,13*TS,1);fr(14*TS,Y+9,13*TS,1);ctx.fillStyle='#d8d8d0';fr(19*TS,Y-6,14,8);ctx.fillStyle='#8a2a22';fr(19*TS+2,Y-3,10,.8)}})}}catch(e){}return r}}
+/* ---------- CONQUISTAS (lembranças do álbum, com comemoração) ---------- */
+Object.assign(ALB,{galeria35:['A galeria escondida','Uma obra secreta debaixo da Pedra do Sino.'],verdade35:['A verdade em voz alta','A vila leu as provas na praça.'],
+  alto36:['Acima das nuvens','O Alto da Serra, o vento e as araucárias.'],testamento36:['O papel do tropeiro','Uma caixa de lata debaixo do entulho.'],serra36:['A serra é da vila','De papel passado, pra sempre.'],
+  rancho36:['O rancho de pé','A chaminé do Bastos puxando de novo.'],orquidea36:['Uma orquídea do pico','Rara, branca, crescendo na pedra.'],
+  ouro10k:['Dez mil no cofre','A terra começou a pagar o trabalho.'],ouro50k:['Cinquenta mil','O sítio virou referência na vila.'],amigos5:['Cinco amigos de verdade','Gente que abre a porta sem perguntar.'],
+  mina20:['Vinte andares abaixo','Onde a luz do sol nunca chegou.'],peixes10:['Dez peixes diferentes','O caderno de pesca enchendo.'],receitas10:['Dez receitas','A cozinha virou um lugar de verdade.']});
+const _ic36=(cores)=>(g,p)=>{for(const[x,y,w,h,c]of cores)p(x,y,w,h,c)};
+Object.assign(IALB,{galeria35:_ic36([[4,8,24,20,'#3a2e26'],[8,12,16,16,'#0c0a0a'],[6,8,3,20,'#6a4626'],[23,8,3,20,'#6a4626'],[5,7,22,3,'#8a5e34'],[9,18,14,2,'#f0c020']]),
+  verdade35:_ic36([[7,5,18,22,'#f0ece0'],[9,9,14,1,'#8a8a92'],[9,12,12,1,'#8a8a92'],[9,15,13,1,'#8a8a92'],[9,18,8,1,'#8a8a92'],[17,21,6,4,'#c83a2a']]),
+  alto36:_ic36([[0,18,32,14,'#5e9a3a'],[0,22,32,10,'#4a8a2e'],[4,6,24,6,'#ffffff'],[8,4,14,4,'#ffffff'],[14,10,3,12,'#5a3a1e'],[10,8,11,4,'#2e5a22'],[12,6,7,3,'#3e6a2a'],[24,3,4,4,'#f2cf3a']]),
+  testamento36:_ic36([[6,8,20,18,'#e8dcc0'],[6,8,20,3,'#c8b890'],[8,13,16,1,'#6a5a3a'],[8,16,14,1,'#6a5a3a'],[8,19,12,1,'#6a5a3a'],[18,22,5,4,'#8a2a22']]),
+  serra36:_ic36([[2,14,12,16,'#6e675c'],[10,8,14,22,'#7e776a'],[20,16,10,14,'#6e675c'],[14,6,6,3,'#ffffff'],[0,28,32,4,'#5e9a3a'],[15,2,2,8,'#5a3a1e'],[17,2,6,4,'#2e6a3a']]),
+  rancho36:_ic36([[6,14,20,14,'#8e8676'],[3,10,26,4,'#5a3a1e'],[8,6,16,4,'#7a4a26'],[14,20,5,8,'#4a2a14'],[8,17,4,4,'#ffd27a'],[21,17,4,4,'#ffd27a'],[22,4,3,8,'#8a8276']]),
+  orquidea36:_ic36([[15,14,2,14,'#3e6a1c'],[9,6,7,7,'#f8f4f0'],[17,6,7,7,'#f8f4f0'],[13,2,6,6,'#f8f4f0'],[13,10,6,6,'#f8f4f0'],[14,8,4,4,'#c890f0']]),
+  ouro10k:_ic36([[6,14,20,12,'#c89a1a'],[8,10,16,6,'#e8b82a'],[12,6,8,6,'#f8d050'],[10,12,4,2,'#fff4b0']]),ouro50k:_ic36([[3,16,26,12,'#c89a1a'],[5,11,22,6,'#e8b82a'],[8,6,16,6,'#f8d050'],[12,2,8,5,'#fff4b0']]),
+  amigos5:_ic36([[4,10,8,8,'#f08a8a'],[12,10,8,8,'#f08a8a'],[20,10,8,8,'#f08a8a'],[8,18,8,8,'#f06a7a'],[16,18,8,8,'#f06a7a']]),
+  mina20:_ic36([[2,2,28,28,'#2a2420'],[8,8,16,16,'#3a322c'],[13,6,3,18,'#9a9aa2'],[8,6,13,3,'#b0b0b8'],[20,20,5,5,'#b07ae0']]),
+  peixes10:_ic36([[6,12,16,8,'#4a7ab0'],[20,10,8,12,'#3a6aa0'],[8,13,3,3,'#ffffff'],[9,14,1,1,'#1a1a1a'],[10,20,10,2,'#2a5a8a']]),
+  receitas10:_ic36([[5,14,22,12,'#6a6a72'],[3,12,26,3,'#8a8a92'],[10,8,3,5,'#e8e8e0'],[16,5,3,8,'#e8e8e0'],[22,9,3,4,'#e8e8e0']])});
+let MARCO36=0;
+function marcos36(){const now=performance.now();if(now<MARCO36||!S.album)return;MARCO36=now+5000;const G=G35(),D=diario();
+  const conds={galeria35:G&&G.visitas>0,verdade35:G&&G.fim==='verdade',ouro10k:S.dinheiro>=10000,ouro50k:S.dinheiro>=50000,amigos5:Object.values(S.amigos||{}).filter(a=>cor(a.pts)>=8).length>=5,
+    mina20:(S.minaFundo||0)>=20,peixes10:Object.keys(D.peixe||{}).length>=10,receitas10:Object.keys(S.receitas||{}).length>=10};
+  for(const k in conds)if(conds[k]&&!S.album[k]){album(k);sfx('nivel');vib([20,30,20,30,50]);try{burst(S.px,S.py-20,18,['#ffe066','#ffffff','#f08a8a'],{sp:.1,up:.1,life:900})}catch(e){}break}}
+/* ---------- painel de teste ---------- */
+{const t=TESTE;if(Array.isArray(t))t.splice(2,0,['Alto da Serra e Ato 3',[
+  ['Ir pro Alto da Serra',()=>{fechar('mTeste');irPara('alto')}],
+  ['Começar o Ato 3 agora (pula os atos 1 e 2)',()=>{if(!S.agua16){iniciarAgua16();const G=A16();G.res='venda';G.fase=2;G.dia=diaAbs()-30;try{aplicar16()}catch(e){}}
+    if(!S.gal35)S.gal35={fase:3,ini:diaAbs(),provas:PROVAS35.map(p=>p.k),ninhos:{0:1,1:1,2:1},hp:{},tampou:true,fim:'verdade',visitas:1,diaFim:diaAbs()-6};else{S.gal35.fase=3;S.gal35.tampou=true;S.gal35.fim=S.gal35.fim||'verdade';S.gal35.diaFim=diaAbs()-6}
+    delete S.ato3;checar36();fechar('mTeste');toast('Ato 3 começou. Veja a carta e suba ao Alto pela galeria.')}],
+  ['Ato 3 pelo caminho do segredo (aceitou o dinheiro)',()=>{const G=S.gal35;if(!G){toast('Comece o Ato 3 primeiro.');return}G.fim='calado';if(S.ato3)S.ato3.culpa=true;fechar('mTeste');toast('Agora o Otávio vai contar do suborno na cena final.')}],
+  ['Testamento achado + cena final na vila',()=>{if(!S.ato3){toast('Comece o Ato 3 primeiro.');return}S.ato3.achou=1;S.ato3.ent={0:1,1:1,2:1};S.ato3.fim=null;fechar('mTeste');irPara('vila');setTimeout(()=>{S.min=1030;hud()},600)}],
+  ['Materiais pra reconstruir o rancho',()=>{addItem('madeira',40);addItem('pedra',30);addItem('ferro',5);S.dinheiro+=3000;bar();hud();fechar('mTeste');toast('Agora é só tocar nas ruínas do rancho, no Alto.')}]]])}
+/* ---------- o mapa da tela conhece a galeria e o Alto ---------- */
+try{REG32.galeria={nome:'Galeria da Pedra do Sino',x:.8,y:.24,cor:'#5a4a3a',sub:1,d:()=>{const G=G35();return !G?'Ainda não existe: o paredão da serra está inteiro.':G.tampou?'A obra escondida da Águas Serranas, agora em silêncio. Pedras e cristais renascem toda semana. No salão do fundo, a escada de corda sobe pro Alto.':`A obra escondida da Águas Serranas. Provas: ${G.provas.length}/3 · ninhos: ${NINHOS35.filter((_,k)=>G.ninhos[k]).length}/3.`},como:'Na serra, no paredão perto do mirante, a leste. A boca do túnel tem escoras e fita amarela.'};
+  REG32.alto={nome:'Alto da Serra',x:.72,y:.05,cor:'#b8aa48',d:()=>{const T=T36(),A=A36();return 'Campo de altitude acima das nuvens: araucárias, um lago frio, o mirante do pico e o rancho do tropeiro J. Bastos.'+(A.rancho?' O rancho está de pé; toda segunda o baú tem pinhão, erva e mel.':'')+' Todo dia o campo dá o que colher, conforme a estação.'},como:()=>A36().visto?'Pela escada de corda no salão do fundo da galeria. Pra voltar, desça pela trilha ao sul.':'Ninguém sabe ainda. Dizem que só se chega por dentro da serra.'};
+  LIG32.push(['serra','galeria'],['galeria','alto']);
+  const _ra=regiaoAtual32;regiaoAtual32=function(){if(MAP&&MAP.galeria)return 'galeria';if(MAP===ALTO)return 'alto';return _ra.apply(this,arguments)};}catch(e){console.error(e)}
 
 const atlas2Img={complete:true,naturalWidth:1};
 function aplicarArte2(){const ok=k=>{const r=ATLAS2_R[k];return r&&ATL2[r[0]]&&ATL2[r[0]].complete&&ATL2[r[0]].naturalWidth>0};for(const k in ATLAS2_R){if(!ok(k))continue;const[p,x,y,w,h]=ATLAS2_R[k];try{ART[k]=mk(w,h,g=>g.drawImage(ATL2[p],x,y,w,h,0,0,w,h))}catch(e){avisoFalha('sprite '+k+': '+e.message)}};const troca=(cv,k)=>{const r=ATLAS2_R[k];if(!cv||!r||!ok(k))return;try{const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(ATL2[r[0]],r[1],r[2],r[3],r[4],0,0,cv.width,cv.height)}catch(e){avisoFalha('troca '+k)}};troca(SPR_EST,'b_est');troca(SPR_CURRAL,'b_curral');troca(ART.coop2,'b_coop');[0,1].forEach(v=>{troca(SPR_CLIFF[v],'r_cliff'+v);troca(SPR_CLIFF2[v],'r_cliff2_'+v);troca(SPR_ARAUC[v],'r_arauc'+v)});troca(SPR_ESCADA,'r_escada');troca(SPR_ESCADA2,'r_escada2');for(const k of'JKDYE')troca(SPR_MAQ[k],'r_maq_'+k);troca(SPR_GALHO,'r_galho');troca(SPR_TOCO,'r_toco');troca(SPR_PEDREG,'r_pedreg');troca(SPR_TORA,'r_tora');for(const k in ATLAS2_R){const v=ART[k];if(!v)continue;if(k.startsWith('mo_')){const id=k.slice(3);if(MOV[id]){SPRM[id]=v;if(ART['ic_'+id]){delete ART['ic_'+id];delete ICON[id];iconeMovel(id)}}}else if(k.startsWith('pi_')){SPRP[k.slice(3)]=v;const q='piso_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}else if(k.startsWith('pa_')){SPRW[k.slice(3)]=v;const q='papel_'+k.slice(3);if(ART['ic_'+q]){delete ART['ic_'+q];delete ICON[q];iconeEstilo(q)}}}
