@@ -1,0 +1,480 @@
+6140	Rain gauge
+6141	Measures the rain and shows tomorrow's weather. Ana pays for your notes every week.
+6142	Bird feeder
+6143	With corn inside, the birds come every day. Sometimes they leave seeds as a gift.
+6144	Compost bin
+6145	Put in 10 fiber. In two days it becomes 3 fertilizer.
+6146	Yard bench
+6147	Sitting for a bit, once a day, restores energy. Can be donated to the village.
+6148	Beeswax lantern
+6149	Lights up the farm at night. Can be donated to the village.
+6150	Chamomile bed
+6151	The bees love it: a hive near it sometimes makes flower honey. Can be donated to the village.
+6152	Where ideas become things. Place it on the farm and try combining materials.
+6153	Thick plank and stone legs. For sitting and looking at the farm.
+6154	A good bench is a thick plank on top of stone. That's it. The rest is patience.
+6155	The station bench was wood with stone legs. Held up forty years of people waiting for the train.
+6156	Glass cup, copper ruler. Measures the rain and shows tomorrow's weather.
+6157	At the university we measured rain with a glass cup and a metal ruler. Beach glass works, you know?
+6158	In the city there's a rain gauge at the gas station: glass and a copper ruler. The guy who runs it swears it's more accurate than the radio.
+6159	A little wooden house, fiber rope and corn on the plate. The birds come every day.
+6160	Want birds on the farm? Wood, a bit of fiber to hang it and corn. They do the rest.
+6161	Grandma made a little birdhouse with corn inside! And rope! And wood!
+6162	A wooden box with fiber and mushrooms to start the composting. Fiber becomes fertilizer.
+6163	Mushrooms eat what died and give it back to the soil. Put them in a box with dry fiber and wait.
+6164	My bees like the bed where Jurema buries mushrooms with dry brush. The soil turns black and sweet-smelling.
+6165	Iron frame and a beeswax candle. Yellow light that doesn't stink of kerosene.
+6166	Beeswax becomes a candle. A candle inside iron becomes a lantern. A lantern in the yard becomes romance. Kidding. Almost.
+6167	...Iron, wood and wax. A good lantern doesn't need kerosene.
+6168	Stone border and chamomile planted. Bees from the whole region show up.
+6169	Chamomile in a stone bed looks lovely all year. And Júlia's bees throw a party.
+6170	I once embroidered a chamomile bed with a stone border. Júlia said the bees would want to live in the fabric.
+6171	Empty the compost bin before picking it up.
+6172	Tap it to experiment.
+6173	{0} placed. {1}
+6174	This goes on your farm.
+6175	Experiment
+6176	Sit
+6177	strong wind
+6178	heat wave
+6179	Rain gauge: {0} mm of rain measured since you installed it. By the look of the sky, tomorrow: {1}.
+6180	Feeder full for {0} days. The birds are already eyeing it.
+6181	There's corn for {0} more day{1}. Thrushes, sparrows and a pair of saffron finches come every day.
+6182	Feeder empty. Hold corn and tap it to fill.
+6183	3 fertilizer, black and sweet-smelling. The soil thanks you.
+6184	Composting. Ready in {0} day{1}.
+6185	10 fiber in the compost bin. In two days it becomes fertilizer.
+6186	The compost bin takes 10 fiber at a time. You have
+6187	You already sat for a bit today. The farm is still beautiful.
+6188	You sit and look at the farm. Remember what it was like when you arrived. +
+6189	energy.
+6190	A little shade, a little breeze. +
+6191	From here you can see the whole range. +
+6192	Ana paid 120 gold for the week's rain log.
+6193	The birds at the feeder left {0} {1} by the fence.
+6194	=
+6195	Choose up to 3 different materials and test. Each test uses 1 of each. The workbench tells you if you got close.
+6196	Test
+6197	What I've discovered
+6198	Experiment. What goes wrong also teaches.
+6199	No materials in your backpack.
+6200	Choose at least one material.
+6201	That makes
+6202	. You already know how to make it: it's in Notebook › Craft.
+6203	It worked!
+6204	You discovered:
+6205	Now in Notebook › Craft: {0}
+6206	=
+6207	Nothing fit. These materials don't get along.
+6208	One of the materials seems right. The rest don't.
+6209	Two are right, but there's an extra material.
+6210	Two right. You still need to get the rest.
+6211	Almost there. That's the mix, but something's missing.
+6212	It didn't work.
+6213	Villagers sometimes drop hints. Pay attention to what they say.
+6214	??? (not yet discovered)
+6215	At most 3 materials per test.
+6216	Rustic
+6217	Well made
+6218	Masterwork
+6219	You've made {0}× {1}. A master's hand.
+6220	{0}: you've become a master. Uses much less material and now you can make 5 at once.
+6221	{0}: you got the hang of it. Now it comes out well made and uses less material.
+6222	=
+6223	The bench you made. Plaque: "Donated by the hilltop farm, {0}". +10 energy.
+6224	{0} that you made and donated. Plaque: "Donated by the hilltop farm, {1}".
+6225	{0} donated to the village! It'll stay here, with a plaque. The whole village liked you a little more.
+6226	Town hall stake: a yard bench, a beeswax lantern or a chamomile bed fits here. Made by you.
+6227	the hilltop farm figured out how to make {0}, with nobody teaching them
+6228	Figured it out myself, tinkering at the workbench.
+6229	Those farm folks invent the darnedest things.
+6230	I want to see that up close.
+6231	Invented on the hilltop farm: {0}.
+6232	the village got {0} handmade on the hilltop farm
+6233	Made it and donated it. The village belongs to everyone.
+6234	Sat on the new bench today. Well made!
+6235	It has a plaque with the farm's name.
+6236	Donated by the hilltop farm: {0}.
+6237	Stage 25 · The workbench
+6238	Materials for the workbench and for experimenting
+6239	Make the workbench in Notebook › Craft, place it on the farm and tap it to experiment.
+6240	Discover everything (skip the guessing)
+6241	All 6 recipes are in Notebook › Craft. The donation stakes already appear in the village.
+6242	Master of everything
+6243	Masterwork everything: less material and a ×5 button in Craft.
+6244	Your workbench. Tap to open Craft.
+6245	Where ideas become things. Tap it on the farm to craft.
+6246	Craft
+6247	MON 1
+6248	Notebook
+6249	Screen
+6250	Build
+6251	Storm
+6252	Gale
+6253	Heat wave
+6254	Gallery
+6255	Year
+6256	Underground
+6257	Oliveira Station. The passenger train stopped coming years ago; today only the freight train passes, on Tuesdays.
+6258	Mr. Zeca still sweeps the platform every day.
+6259	There's always an old man in a cap sweeping the platform.
+6260	Luzia's Sewing Studio. In the window, a half-finished dress and scraps of every color. She's open in the morning and late afternoon.
+6261	Veterinary Clinic. On the door: "I treat animals big and small. If it's an emergency, just knock." There's a bowl of fresh water for the street dogs.
+6262	Oliveira Rural School. School day: you can hear Mrs. Helena reading aloud and the kids repeating.
+6263	Oliveira Rural School. Weekend, gate closed. There are chalk drawings on the schoolyard floor.
+6264	Ana's research station
+6265	Júlia's apiary
+6266	I'm counting cane toads. Sounds silly, but if they disappear, it's the water that's sick.
+6267	I moved here to be close to what I study. The inn was nice, but the forest speaks louder.
+6268	Seen any unusual animals on your land? Tell me, I write everything down.
+6269	Careful with the box on the left, it woke up cranky today.
+6270	High-altitude bees make darker honey. Stronger, too. Just like mountain folks.
+6271	I go down to the square midday to sell. The rest of the time I'm here, with them.
+6272	=
+6273	=
+6274	Map piece
+6275	Imperial coin
+6276	Wolf apple
+6277	Blue ember
+6278	Muiraquitã
+6279	A silver coin from the days of the Empire, found in the drover's chest. Collectors pay well.
+6280	A ripe wolf apple, the maned wolf's favorite fruit. Sweet, smelling of the wild. Restores 30 energy.
+6281	An ember that doesn't burn and doesn't go out. Left by the boitatá for whoever followed it with respect.
+6282	A green stone amulet shaped like a frog, kept behind the rock wall. At noon it warms up and gives back 30 energy.
+6283	A piece of an old map, drawn in charcoal. Open your Notebook, Secrets tab, to see it.
+6284	The drover's silver spurs
+6285	Found in the buried chest. They tell of a drover who passed through here over a hundred years ago.
+6286	The drover's map
+6287	My grandfather used to tell of a drover who buried a whole trip's earnings here in the village. He drew the spot on a map and tore it in three, so nobody could find it alone.
+6288	There's a fallen hollow log in the forest, near the trail. Kids used to stick their hands in and find stuff. Old paper, once.
+6289	After a gale the sea gives back bottles. One came with yellowed paper inside. I can't read maps, so I gave it back to the sand.
+6290	Up top there's a cairn of stacked stones, a drover thing. They say they kept messages under the last stone.
+6291	With the three pieces together, the X appeared. Under the village soil, a leather chest: imperial coins and the silver spurs of whoever drew the map.
+6292	The maned wolf's trail
+6293	The maned wolf walks at night and vanishes by day. But after rain the mud tells where it went. Early morning, in the forest.
+6294	The wolf eats the wolf apple and spreads the seeds around without knowing. Whoever follows its trail finds a loaded tree.
+6295	You followed the tracks in the mud to the end. There it was, tall and red, eating wolf apples. It looked at you and vanished into the brush, leaving the fruit behind.
+6296	The blue fire of the mountains
+6297	If you see blue fire in the mountains, at night, in the cold, don't run. It's the boitatá. It doesn't burn those who follow with respect.
+6298	The old folks said the boitatá guards the forest from fire. And that it leaves a gift for whoever follows it to where it wants to go.
+6299	I've seen a blue light moving among the araucarias, after nine, in autumn. Nobody was holding it.
+6300	You followed the blue fire without running and without straying. At the end it curled up on a rock and left an ember that doesn't burn.
+6301	The painted rock wall
+6302	Near the grotto there's a rock wall with four drawings. My grandmother sang a song to open it. Each part of the song was written on a painted stone, and each stone says where in the song it goes.
+6303	I found painted stones in very different places, far from each other. Each one with a drawing and a verse.
+6304	In the chapel's register it's written: whoever finds the four painted stones hears the whole song.
+6305	The song was right. The rock wall creaked and opened a crack. Inside, on a smooth stone, a green frog-shaped muiraquitã.
+6306	First the sun wakes in the mountains,
+6307	then the fish jumps in the sea,
+6308	next the pine nut falls to the ground,
+6309	and at last the moon keeps sleep.
+6310	New clue in your Notebook, Secrets tab:
+6311	Touch
+6312	Backpack full. Free up space and come back.
+6313	Secret discovered:
+6314	You reach into the hollow log. Dry leaves, a beetle... and a folded paper, stiff with age.
+6315	A green glass bottle, half buried in the sand. Inside, a rolled-up paper.
+6316	You remove the last stone of the cairn. Underneath, wrapped in leather, a paper.
+6317	Map piece {0} of 3.
+6318	It's the third piece! Putting all three together, an X appears in the village.
+6319	The stone cairn, rebuilt. You already took what was underneath.
+6320	of a sun
+6321	of a fish
+6322	of a pine nut
+6323	of a moon
+6324	A painted stone. It has a drawing {0} and, scratched underneath: "{1}"
+6325	({0} of 4)
+6326	The crack in the rock wall is open. Inside there's only the smooth stone where the amulet was.
+6327	The hole where the drover's chest was. The soil has already started to close up.
+6328	The trail ends at a loaded wolf apple tree. The wolf is gone, but left the fruit.
+6329	Four drawings on the rock. Tap them in the order of the song.
+6330	Four drawings on the rock: sun, fish, pine nut and moon. You've found {0} of the 4 painted stones with the verses.
+6331	You know all four verses. Tap the drawings in the order of the song.
+6332	Fish
+6333	Moon
+6334	The rock stays silent. That wasn't the order.
+6335	The muiraquitã warms in your pocket. +30 energy.
+6336	A blue light moves slowly between the trees. It seems to be waiting for you.
+6337	The blue fire curls up on a rock and vanishes. Something was left shining there.
+6338	=
+6339	Secrets
+6340	Secrets discovered:
+6341	. Talk to the villagers: sometimes someone shares a rumor.
+6342	A secret nobody has told you yet.
+6343	The X is marked. Bring the hoe.
+6344	Map pieces: {0} of 3.
+6345	Verses from the painted stones ({0} of 4), in the order you found them:
+6346	of the land
+6347	waters the garden in the morning
+6348	of the animals
+6349	collects the eggs and pets the chickens
+6350	of the water
+6351	brings fish from the stream now and then
+6352	of art
+6353	makes drawings for the family and neighbors
+6354	Rock to sleep
+6355	You rock slowly. In two minutes, sound asleep, little mouth open.
+6356	Sing a lullaby
+6357	You sing softly. The little eyes stay fixed on you until the last note.
+6358	Show the chickens through the window
+6359	Every cluck outside becomes a giggle in here.
+6360	Give a bath in the basin
+6361	Splashes the water with tiny hands and soaks the whole kitchen. Looks way too happy.
+6362	Play digging holes in the dirt
+6363	Dirty hands, black nails, the face of someone who found treasure: an earthworm.
+6364	Tell a story
+6365	Asks for the same story three times in a row. And corrects you when you change a word.
+6366	Go see the stream
+6367	Tosses pebbles in the water and waits for each one to sink, very serious.
+6368	Feed corn to the chickens
+6369	Throws all the corn at once and runs off when the chickens come. Comes back to do it again.
+6370	Teach how to plant
+6371	Digs, drops the seed, covers and waters. Then stares at the soil for ages, waiting for it to sprout.
+6372	Look after the animals together
+6373	Already knows the name of every chicken. Even made up names for the ones that didn't have any.
+6374	Go fishing at the stream
+6375	Stayed quiet for ages holding the rod. Said the fish only come to those with patience.
+6376	Draw together
+6377	Drew the house, the two of you, the animals... and a sun wearing sunglasses.
+6378	Ask how the day went
+6379	Mrs. Helena said plants breathe through their leaves. I knew it was the leaves!
+6380	Today I saw the corn in the village garden is shorter than ours. Ours is better, right?
+6381	Bia is scared of chickens. I taught her not to be. Now she's only a teeny bit scared.
+6382	If I get an animal all my own, can it be a goat? I'll take care of it. I swear.
+6383	Mr. Nonato said at the beach there are fish bigger than me. When's there gonna be a road there, huh?
+6384	I saw a minnow in the stream that looked just like Pedrinho.
+6385	I drew Miss Rosa and she hung it in the bakery! Next to the cake!
+6386	When I grow up I'm gonna paint the whole bandstand. Every color.
+6387	at school
+6388	Today {0}we played tag in the schoolyard. I won. Almost.
+6389	Why does the sky turn orange before it gets dark?
+6390	I like it when we do stuff together.
+6391	Play
+6392	{0} waves from the schoolyard and runs back to play.
+6393	baby
+6394	child
+6395	{0} · {1} day{2} old ·
+6396	a girl
+6397	a boy
+6398	Becoming {0}
+6399	Still figuring out what they like. What you do together will decide.
+6400	You've already spent time together today. More tomorrow.
+6401	=
+6402	a little sister or a little brother
+6403	a little brother or a little sister
+6404	=
+6405	Let's have a baby
+6406	Let's adopt a child
+6407	Not yet. Later on.
+6408	That's okay. No rush. We'll talk again another day.
+6409	So... in two weeks we're going to have a baby in this house. I'm scared and happy at the same time.
+6410	Mrs. Helena knows the shelter in the city. She said in a week we can bring them home. There's a baby there waiting for a home. Ours.
+6411	They're here!
+6412	Give this name
+6413	Choose a name.
+6414	{0} arrived home. Welcome! Tap the {3} inside the house to spend time together.
+6415	{0} arrived home.
+6416	It's time to pick them up
+6417	The baby was born!
+6418	won't let go of your hand for a second.
+6419	Mrs. Helena brought them from the shelter. {0} What will their name be?
+6420	cries and laughs at the same time.
+6421	{0} The house will never be quiet again. What will their name be?
+6422	{0} has been quiet. Kept asking if you'd play today.
+6423	{0} woke up early and watered {1} beds before breakfast.
+6424	{0} collected {1} egg{2} and brought them in the hem of their shirt.
+6425	{0} came back from the stream with {1} in hand and a smile on their face.
+6426	{0} drew {1} and went to deliver it. {2} loved it (+friendship).
+6427	The Reborn Village
+6428	You arrived in a village frozen in time and left a village standing tall.
+6429	Our Kind of People
+6430	Nobody here remembers you for what you planted. They remember who you were to each of them.
+6431	Full House
+6432	The house that was closed for years now has children's noise, the smell of coffee and lights on until late.
+6433	Guardian of the Mountains
+6434	The mountains are still standing because someone chose to listen to them.
+6435	The Mountain Granary
+6436	Your farm became the place that feeds the whole range.
+6437	Still Arriving
+6438	Three years go by fast. Some people arrive all at once in a day; some arrive little by little. The mountains wait.
+6439	Remember the first time you walked into the bakery? You were in your travel clothes, looking like you didn't know if you'd stay. You stayed. And this village's bread has tasted better ever since.
+6440	Thirty years behind the counter and I've never seen anyone learn the price of things so fast and, even faster, their value.
+6441	I have a notebook just for you at the library. It started with one page. Now it won't even close.
+6442	Iron is shaped in the heat. People too. You arrived soft and now you can take any hammer blow.
+6443	Every plant I gave you, you made it take root. That says a lot about a person.
+6444	I've prayed for the village for forty years. For three, I've been giving thanks too.
+6445	Every nail we drove together is still there, holding something up. That's what lasts.
+6446	My students draw the village with your farm in the middle. Nobody told them to. They draw what's important.
+6447	The train stopped coming. But you arrived. A fair trade, I think.
+6448	The inn has guests again. Half of them ask about you. The other half come because of you without knowing it.
+6449	The forest knows who walks on it with respect. It knows you.
+6450	From up top you can see everything. And from there you can see your patch of land changed the color of the mountains.
+6451	I sewed today's festival banner with a scrap from every house. Yours ended up right in the middle.
+6452	Cheese pastel the day you arrived, cheese pastel today. Some things change, others don't need to.
+6453	I've delivered your letters to the whole village. Never seen anyone write so much to their neighbors.
+6454	Thirty-two curves to get here. Worth every one.
+6455	I wrote a country song about the farm. It doesn't have an ending yet. I think it's because the story isn't over.
+6456	Well-treated animals are a portrait of good people. Yours are the calmest in the mountains.
+6457	The bees came back everywhere you planted flowers. They know things.
+6458	I came to study what comes back when the land is well cared for. You gave me the best chapter of my research.
+6459	Grotto, mine, map: you went deeper than plenty of cavers. And always came back to tell the tale.
+6460	The sea isn't yours and the mountains aren't mine. But we share what comes from both. That's friendship.
+6461	Miss Rosa handed the bakery to her granddaughter, but she's still there every morning "just to check the yeast."
+6462	Mr. Antônio hung a frame on the store wall: the first bill you ever paid there.
+6463	Lia's library got a new room, full of diaries from mountain folks. Yours is on the first shelf.
+6464	Mr. Bento taught the trade to two apprentices. The forge will never close.
+6465	Mrs. Cida's greenhouse became a nursery: half the new trees in the mountains came from there.
+6466	Father Inácio still rings the bell at six. Says it's the only reliable clock in the village.
+6467	Tião built a new house on School Street. Used the wood left over from every village project.
+6468	Mrs. Helena retired, but the school was named after her. She pretends she doesn't like it.
+6469	The passenger train started running again once a week. Mr. Zeca cried on the platform.
+6470	Marina's inn has a waiting list in winter. She still greets every guest at the door.
+6471	Ms. Jurema wrote, with Lia's help, the book of mountain herbs.
+6472	Mr. Jacó still guides people along the trail. Now with a cane, which he swears is just for style.
+6473	Luzia's studio sells quilts to the capital. Each one has a scrap of the mountains.
+6474	Beto opened a second pastel stand at the station.
+6475	Toninho became postmaster. Still delivers the village letters himself.
+6476	Gael's old bus was retired. The new one is called Hope II.
+6477	Davi's country song about the farm played on the capital's radio.
+6478	Rafael's clinic serves the whole range, from horses to birds.
+6479	Júlia's honey won a prize at the state fair.
+6480	Ana's book about the mountains became required reading at the university.
+6481	Íris mapped every gallery in the grotto. Named one of them after you.
+6482	Mr. Nonato taught the village kids to fish. Says it's so nobody forgets the sea.
+6483	The spring became a reserve. The mountain water runs clean and the forest around it grew back thick. There's a sign on the trail with the names of those who fought for it.
+6484	The spring stayed with the village cooperative. The water belongs to everyone, and so do the bills: every house pays a little and nobody goes without.
+6485	The spring was sold. The bottling plant brought jobs and asphalt, and took the forest's silence. The village changed. Not all for the worse, not all for the better.
+6486	The spring was lost. There are still people who climb the trail just to see, from afar, the fence they put there.
+6487	The spring is still up there, flowing as always, waiting for someone to decide its future.
+6488	Continue
+6489	Back to the farm
+6490	The cycle has closed. The land goes on: the game continues, and the Village Book stays in your Notebook, Secrets tab.
+6491	The Cycle Festival
+6492	Last day of winter. Three years since you first opened the farm gate.
+6493	The whole village is in the square. There are bunting flags, a bonfire, the bandstand lit up and an odd silence when you arrive: everyone looking at you.
+6494	"They said it beautifully. I'll just say one thing: of all the choices you made in these three years, I'm happy I was one of them."
+6495	The Village Book
+6496	Ten years later
+6497	The spring
+6498	People passing on the new road ask how such a small village got so beautiful.
+6499	=
+6500	You and {0} are still on the farm. The house kept growing little by little, one room at a time.
+6501	The farmhouse is still yours, full of things that tell where you've been.
+6502	tends the community garden and already knows more about seeds than many adults.
+6503	works with Rafael at the clinic during school breaks. Wants to be a vet
+6504	fishes with Mr. Nonato and knows every rock in the stream.
+6505	painted the school mural. The bandstand too. Nobody asked.
+6506	is still figuring out what they like. There's time.
+6507	At the gate, the sign:
+6508	The friends
+6509	You know everyone by sight. The real bonds are still to come, and the village's doors are open.
+6510	All four mountain secrets were discovered. The stories of the drover, the wolf, the boitatá and the rock wall are told at school again.
+6511	What stayed hidden
+6512	=
+6513	What the village calls you
+6514	=
+6515	The cycle closes. The land goes on.
+6516	The Cycle Festival:
+6517	See the end of the cycle (preview)
+6518	New projects standing: {0}.
+6519	Became true friends: {0}.
+6520	You married {0}.
+6521	New family arrived at home: {0}.
+6522	{0} mountain secret{1} discovered{2}.
+6523	The farm did well: {0} more gold in your pocket.
+6524	These were years of spending more than earning. It happens. The land gives again.
+6525	The First Cycle
+6526	The Second Cycle
+6527	The Third Cycle
+6528	The Fourth Cycle
+6529	The Fifth Cycle
+6530	Cycle {0}
+6531	{0} · Year {1}
+6532	Three more years have passed. The village gathers in the square again, like last time. Kids who were babies at the last festival are running between the stalls.
+6533	What changed since the last chapter
+6534	They were three quiet years, repeating what works. The mountains are made of that too.
+6535	{0}, ten years later
+6536	the sun wakes in the mountains
+6537	the fish jumps in the sea
+6538	the pine nut falls to the ground
+6539	the moon keeps sleep
+6540	First
+6541	next
+6542	and at last
+6543	{0} closed and went into the Village Book. The game goes on: the mountains renewed themselves, the secrets moved, and there's already a new rumor going around the village. Next Cycle Festival in 3 years.
+6544	📖 The Village Book
+6545	=
+6546	perfect hook
+6547	Tap to cast
+6548	medium
+6549	far · deep water
+6550	Tap to let out line
+6551	Perfect cast! Way out there, where the water is deep.
+6552	Pulled on the nibble... The fish got spooked and swam off.
+6553	Perfect hook!
+6554	Barely hooked it...
+6555	Hooked!
+6556	IT'S HUGE! Hold on tight!
+6557	It's tired! Reel in fast!
+6558	It jumped! Let out line!
+6559	It's gonna pull...
+6560	It's running! Let go!
+6561	Held on through the jump! The line almost went.
+6562	Nice! The fish used up its stamina.
+6563	It got its breath back!
+6564	Slack line! Reel in!
+6565	The line snapped! You needed to let out line when it pulled.
+6566	The line went slack and the fish spat out the hook.
+6567	Perfect catch!
+6568	New fish:
+6569	Came up tangled on the hook: {0}{1}!
+6570	{0} m · stamina
+6571	TENSION
+6572	Reeling in...
+6573	Hold to reel in · release to let out line
+6574	Stone Galleries
+6575	Damp Veins
+6576	Furnace
+6577	Crystal Abyss
+6578	Rich vein
+6579	Dark floor
+6580	Cracked ceiling
+6581	Slime nest
+6582	Underground lake
+6583	Someone else down here
+6584	Aquamarine
+6585	Imperial topaz
+6586	Rough diamond
+6587	Great Worm scale
+6588	Pale blue stone from the Damp Veins. They say it calms the sea.
+6589	Golden-orange, born in the Furnace's heat. Just like the ones from Ouro Preto.
+6590	Rough, still ugly, but unmistakable. Only appears in the Crystal Abyss.
+6591	A scale the size of a plate. Proof the Great Worm exists, and that you made it out alive.
+6592	I dug here in 1890. The gold vein ran out, but we kept going down. Down below the rock gets hot, then it gets beautiful.
+6593	The Great Worm isn't a bad creature. It just doesn't like the sound of pickaxes on the roof of its home.
+6594	Bastos went deeper than anyone. Came back with his eyes shining and never spoke of what he saw.
+6595	Aquamarine is born where the stone weeps. Topaz, where it burns. Diamond... diamond is born where nobody dares to go.
+6596	Come up once in a while, okay? Those who only go down forget the color of the sky.
+6597	There was a track that went all the way to the bottom. Nobody ever found the bottom. I don't think there is one.
+6598	Miner's chest on floor {0}: {1} gold, {2}.
+6599	The miner stares into the darkness, as if waiting for someone.
+6600	A miner from another time, half transparent: "{0}" He points to a stone on the ground: {1}{2}. When you look again, he's gone.
+6601	The nest went quiet. In the middle of the dried slime, a chest!
+6602	Floor {0} · {1}. The ground shakes. There's something huge under the earth.
+6603	· there's a chest on this floor
+6604	Floor {0} · {1}{2}{3}.
+6605	The stone starts to sweat.
+6606	The air heats up, the cracks glow.
+6607	From here down, there's no bottom.
+6608	Under the ground!
+6609	The earth moves in waves. The GREAT WORM has awakened! It's only vulnerable when it comes out of the ground.
+6610	Slimes crawl out of the churned earth!
+6611	Dazed!
+6612	GREAT WORM
+6613	Defeated the Great Worm on floor {0}.
+6614	Íris is going to want to see this scale.
+6615	The Great Worm sinks into the earth and never comes back. It left plate-sized scales, {0} gold scattered on the ground and, at the bottom of the hole, stairs going down.{1}
+6616	Farm Ballad
+6617	The farm, spring and summer
+6618	=
+6619	Dry Leaf
