@@ -13588,6 +13588,7 @@ function planta33(tipo,st,v){const key=tipo+st+v;if(PLA33[key])return PLA33[key]
 /* ================= CHÃO PINTADO NA VISÃO DE CIMA (todos os mapas abertos) =================
    Grama com manchas naturais, trilha e calçada de bordas arredondadas, terra arada com sulcos, água com fundo e margem.
    O chão de cada mapa é pintado uma vez numa tela guardada; só o ladrilho que muda é repintado. */
+const CH2MAP=new WeakMap();
 let CH2ON=(()=>{try{return localStorage.getItem('cn_chao2')!=='0'}catch(e){return true}})();
 const CH2T={g:1,h:1,p:1,c:1,t:1,w:1,a:1};/* tipos que a pintura assume */
 const CH2E={p:1,c:1,t:1,w:1,a:1};/* tipos cujas bordas antigas deixam de ser desenhadas */
@@ -13596,11 +13597,11 @@ function tipo2(M,tx,ty){const W=M.W||MW,H=M.H||MH;if(tx<0||ty<0||tx>=W||ty>=H)re
 function prof2(M){const W=M.W||MW,H=M.H||MH,D=new Float32Array(W*H),q=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(M.g[idx(x,y)]==='w')D[k]=99;else{D[k]=0;q.push(k)}}
   for(let h=0;h<q.length;h++){const k=q[h],x=k%W,y=(k/W)|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const a=x+dx,b=y+dy;if(a<0||b<0||a>=W||b>=H)continue;const j=b*W+a;if(D[j]>D[k]+1){D[j]=D[k]+1;q.push(j)}}}return D}
 function sig2(M,x,y){const i=idx(x,y),g=M.g[i];return(g.charCodeAt(0)<<4)|(g==='t'&&M.wet&&M.wet[i]?4:0)|(M===S&&S.adubo&&S.adubo[i]?(S.adubo[i]===2?2:1):0)}
-function chao2Prep(M){const W=M.W||MW,H=M.H||MH,C=M.__ch2||(M.__ch2={});
+function chao2Prep(M){const W=M.W||MW,H=M.H||MH,C=CH2MAP.get(M)||(CH2MAP.get(M)={});
   if(!C.cv||C.cv.width!==W*16){C.cv=document.createElement('canvas');C.cv.width=W*16;C.cv.height=H*16;C.g=C.cv.getContext('2d');C.id=C.g.createImageData(W*16,H*16)}
   C.est=S.est;C.D=prof2(M);C.sig=new Int32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)C.sig[y*W+x]=sig2(M,x,y);
   pinta2(M,0,0,W*16,H*16);C.g.putImageData(C.id,0,0);C.ok=true}
-function pinta2(M,x0,y0,x1,y1){const C=M.__ch2,W=M.W||MW,H=M.H||MH,DA=C.id.data,e=S.est,PG=PI33.grama[e],PM=PI33.mato[e],dw=(x,y)=>x<0||y<0||x>=W||y>=H?0:C.D[y*W+x];
+function pinta2(M,x0,y0,x1,y1){const C=CH2MAP.get(M),W=M.W||MW,H=M.H||MH,DA=C.id.data,e=S.est,PG=PI33.grama[e],PM=PI33.mato[e],dw=(x,y)=>x<0||y<0||x>=W||y>=H?0:C.D[y*W+x];
   x0=Math.max(0,x0|0);y0=Math.max(0,y0|0);x1=Math.min(W*16,x1|0);y1=Math.min(H*16,y1|0);const tp=(a,b)=>tipo2(M,a,b);
   for(let wy=y0;wy<y1;wy++)for(let wx=x0;wx<x1;wx++){const h=hh33(wx,wy),tx=wx>>4,ty=wy>>4,t0=tp(tx,ty);let t=t0,col=null;const fx=wx-tx*16+.5,fy=wy-ty*16+.5;
     if(t0==='o'||t0==='q'){t='g'}
@@ -13630,12 +13631,12 @@ function pinta2(M,x0,y0,x1,y1){const C=M.__ch2,W=M.W||MW,H=M.H||MH,DA=C.id.data,
       else{const n=nz(wx*.55,wy*.55),n2=nz(wx*2.3+11,wy*2.3+7);const v=n*.62+n2*.38+((wx+wy)&1)*.035;let k=v<.36?0:v<.46?1:v<.56?2:v<.66?3:4;
         const b=h%97;if(b<4)k=Math.min(4,k+1);else if(b===50)k=0;if(hh33(wx,wy+1)%97<4)k=Math.min(4,k+1);col=PG[k]}}
     const o=(wy*W*16+wx)*4;DA[o]=col[0];DA[o+1]=col[1];DA[o+2]=col[2];DA[o+3]=255}}
-function chao2Repinta(M){const C=M.__ch2;if(!C||!C.ok||C.est!==S.est)return chao2Prep(M);const W=M.W||MW,H=M.H||MH;let a=1e9,b=1e9,c=-1,d=-1,agua=false;
+function chao2Repinta(M){const C=CH2MAP.get(M);if(!C||!C.ok||C.est!==S.est)return chao2Prep(M);const W=M.W||MW,H=M.H||MH;let a=1e9,b=1e9,c=-1,d=-1,agua=false;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const s=sig2(M,x,y),k=y*W+x;if(C.sig[k]===s)continue;if(((C.sig[k]>>4)===119)!==((s>>4)===119))agua=true;C.sig[k]=s;a=Math.min(a,x-1);b=Math.min(b,y-1);c=Math.max(c,x+2);d=Math.max(d,y+2)}
   if(c>=0){if(agua)C.D=prof2(M);pinta2(M,a*16,b*16,c*16,d*16);const X=Math.max(0,a*16),Y=Math.max(0,b*16);C.g.putImageData(C.id,0,0,X,Y,Math.min(W*16,c*16)-X,Math.min(H*16,d*16)-Y)}}
 function chao2Ativo(){return CH2ON&&!MAP.mina&&!MAP.interior&&ART.ready}
 function chao2Desenha(now){if(!chao2Ativo())return;const M=MAP;try{chao2Repinta(M)}catch(e){console.error(e);CH2ON=false;return}
-  const C=M.__ch2,sx=Math.max(0,Math.floor(camX)-2),sy=Math.max(0,Math.floor(camY)-2),sw=Math.min(C.cv.width-sx,Math.ceil(VW)+6),sh=Math.min(C.cv.height-sy,Math.ceil(VH)+6);
+  const C=CH2MAP.get(M),sx=Math.max(0,Math.floor(camX)-2),sy=Math.max(0,Math.floor(camY)-2),sw=Math.min(C.cv.width-sx,Math.ceil(VW)+6),sh=Math.min(C.cv.height-sy,Math.ceil(VH)+6);
   if(sw>0&&sh>0)ctx.drawImage(C.cv,sx,sy,sw,sh,sx,sy,sw,sh)}
 /* a água pintada: máscara pro brilho do shader, cintilar e vitórias-régias */
 function agua2(x,y,X,Y,now){mctx.fillRect(X,Y,16,16);const h=HS(x,y);
