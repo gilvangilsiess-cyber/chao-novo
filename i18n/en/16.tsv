@@ -292,3 +292,145 @@
 7695	=
 7696	+{0} EXP
 7697	Dodged!
+7698	Green jelly
+7699	Blue jelly
+7700	Purple jelly
+7701	Red jelly
+7702	Guano
+7703	Bat wing
+7704	Spider eye
+7705	Wraith veil
+7706	Blue spark
+7707	Beetle shell
+7708	Great Worm tooth
+7709	Butter
+7710	Goat yogurt
+7711	Duck egg mayo
+7712	Pork belly
+7713	Smoked bacon
+7714	Duck egg
+7715	Rabbit fur
+7716	Rabbit's foot
+7717	Angora felt
+7718	Hand-crank churn
+7719	Duck
+7720	Rabbit
+7721	Jelly fertilizer
+7722	Guano fertilizer
+7723	Red fertilizer
+7724	Jelly bait
+7725	Purple salve
+7726	Tooth whetstone
+7727	Beetle carapace
+7728	Blue spark lantern
+7729	Embroidered wraith veil
+7730	Spider eye necklace
+7731	Rabbit's foot charm
+7732	Dropped by green slimes. Mixed with fiber, it becomes fertilizer.
+7733	Dropped by blue slimes. Big fish can't resist bait made with it.
+7734	Dropped by purple slimes. With honey, it becomes a salve that closes wounds.
+7735	Dropped by red slimes. Warm in your hand. The best fertilizer in the mountains comes from it.
+7736	Bat poop. Stinks, but it's gold for the garden.
+7737	Thin as paper and tough as leather.
+7738	It still seems to be looking at you.
+7739	A piece of wraith that didn't fade away. Cold and light as fog.
+7740	A spark that won't go out. It keeps hopping in your palm.
+7741	Hard as stone. Bento says you could make armor out of it.
+7742	The size of a hand. Cuts through iron.
+7743	Milk churned by hand until it turns to yellow gold.
+7744	Churned and rested goat milk. Tangy and creamy.
+7745	Duck egg churned by hand. The city stuff doesn't come close.
+7746	From the city butcher. In the smoker, it becomes bacon.
+7747	Pork belly smoked over firewood. You can smell it from the village.
+7748	Bigger than a chicken's, with an orange yolk. In the churn it becomes mayo.
+7749	Soft as can be. Three of them make felt.
+7750	Rare. The old folks say it brings luck.
+7751	Fine rabbit fur felt. City shops pay well for it.
+7752	Milk becomes butter, goat milk becomes yogurt, duck eggs become mayo.
+7753	Fertilizer made from slime jelly. Works just like strong fertilizer.
+7754	Purple jelly with honey. Restores 50 health.
+7755	Sharpens your blade with the Great Worm's tooth. Use it to make your strikes stronger, up to 3 times.
+7756	Use it to add to Status: -10% damage taken.
+7757	Use it to add to Status: +6% critical.
+7758	Use it to add to Status: -6% damage taken and +4% critical.
+7759	Use it to add to Status: +8% critical.
+7760	Use it to add to Status: +4% double harvest and +3% critical.
+7761	Fire lit, door shut. Smoked bacon in {0}.
+7762	The churn takes milk, goat milk or a duck egg.
+7763	Crank turning... {0} in {1}.
+7764	A crank and a wooden paddle. Milk becomes butter, goat milk becomes yogurt, duck eggs become mayo.
+7765	Green slime jelly with fiber. Works just like strong fertilizer.
+7766	Cured bat guano: 4 strong fertilizers.
+7767	Red jelly with guano: 8 strong fertilizers at once.
+7768	Blue jelly in the dough: 8 baits.
+7769	Restores 50 health.
+7770	Rabbit fur beaten and pressed. Sells well in the city.
+7771	Back accessory: -10% damage taken.
+7772	Face accessory: +8% critical.
+7773	Back accessory: +6% critical.
+7774	Head accessory: -6% damage taken and +4% critical.
+7775	Face accessory: +4% double harvest and +3% critical.
+7776	Makes your strikes 10% stronger. Up to 3 times.
+7777	-6% damage taken, +4% critical
+7778	+8% critical
+7779	+4% double harvest, +3% critical
+7780	Craft it in the Notebook
+7781	{0} added. Wear it in Status › Accessories.
+7782	The blade is already as sharp as it gets.
+7783	Blade sharpened! Strikes +{0}% (of 30%).
+7784	Add to Status
+7785	Sharpen
+7786	Green slime
+7787	Old Mine, floors 1 to 10
+7788	Slow and predictable. Good for practicing the machete combo.
+7789	Blue slime
+7790	Old Mine, floors 11 to 20
+7791	Jumps farther. Wait for it to land, then strike.
+7792	Purple slime
+7793	Old Mine, floors 21 to 30
+7794	Takes more hits. Roll back when it swells up.
+7795	Red slime
+7796	Old Mine, floor 31 and below
+7797	Hits hard. Bring medicine.
+7798	Bat
+7799	Waterfall Cave
+7800	Flies in a zigzag. Strike when it dives.
+7801	Cave spider
+7802	Cut the web first. While lurking, it doesn't move.
+7803	Wraith
+7804	Deep in the Waterfall Cave
+7805	You can only hurt it when it fully appears.
+7806	Will-o-wisp
+7807	Don't let it get close, or it'll burst on you.
+7808	Stone beetle
+7809	Looks like a rock. Hit it while it wakes up.
+7810	Great Worm
+7811	Old Mine, every 25 floors
+7812	It's only vulnerable when it comes out of the ground.
+7813	New creature in the Bestiary: {0}. See Status › Bestiary.
+7814	{0}: 10 defeated. Now you know the chance of each item.
+7815	Bestiary
+7816	📖 Bestiary: creatures, levels and drops
+7817	{0} of {1} creatures known · {2} defeated · you're Warrior level {3}. Each item's chance shows up after 10 defeated.
+7818	Easy for you
+7819	Your match
+7820	Hard
+7821	Very dangerous
+7822	Level {0}
+7823	Health {0}
+7824	Power {0}
+7825	Easy from Warrior level {0}
+7826	{0} defeated
+7827	{0} defeated
+7828	boss
+7829	Lv {0}
+7830	Mrs. Duck
+7831	Quacky
+7832	Patricia
+7833	Kite
+7834	Ears
+7835	Lays duck eggs. In the churn they become mayo.
+7836	Sheds soft fur. Sometimes, a rabbit's foot.
+7837	From the city butcher. In the smoker it becomes bacon.
+7838	Pork belly in your backpack. Take it to the smoker.
+7839	+1 {0}
