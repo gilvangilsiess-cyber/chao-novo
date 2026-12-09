@@ -16597,7 +16597,11 @@ mugido=function(){bicho52('mugido',.55)};relincho=function(){bicho52('relincho',
 latido=function(){bicho52('latido',.45)};ronco=function(){bicho52('ronco',.45)};berro=function(){bicho52('berro',.45)};bee=function(){bicho52('bee',.25)};
 ronrono=function(){bicho52('ronrono',.35)};clop=function(v){if(!SOM)return;ac52();clip52('clop',{vol:(v==null?.5:v)*.6,var:.12})};
 coaxa=function(t,pan,v){clip52('coaxa',{t,pan,vol:.35+(v||0)*2,bus:'amb',var:.1})};
-canto=function(t,tipo,pan,v){const k=tipo==='grilo'?'grilo':tipo==='sabia'?'sabia':'bemtevi';clip52(k,{t,pan,vol:k==='grilo'?.25:.3,bus:'amb',var:.1});return 1.2};
+/* passarinho e grilo: baixinho, de vez em quando, só lá fora e nunca durante a abertura */
+const PROX52={ave:0,grilo:0};
+canto=function(t,tipo,pan,v){try{if(typeof T31!=='undefined'&&T31&&T31.modo)return 1;if(!MAP||MAP.interior||MAP.mina)return 1;const agora=performance.now(),k=tipo==='grilo'?'grilo':tipo==='sabia'?'sabia':'bemtevi',g=k==='grilo'?'grilo':'ave';
+  if(agora<PROX52[g])return 1;PROX52[g]=agora+(g==='ave'?(S.min<600?14000:24000)+Math.random()*30000:6000+Math.random()*12000);
+  clip52(k,{t,pan,vol:Math.min(.16,(v||.03)*(g==='ave'?3.2:8)),bus:'amb',var:.12})}catch(e){}return 1.2};
 /* ---------- sinos, apito, pesca, cansaço, trovão, caverna ---------- */
 somSino=function(){if(!SOM)return;ac52();clip52('sino',{vol:.5,var:0})};
 badalada=function(t,v){clip52('badalada',{t,vol:Math.min(1,(v||.5)*1.4),var:0})};

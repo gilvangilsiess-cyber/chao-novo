@@ -41,7 +41,7 @@ for k in range(6):coloca(A,limpador(),S[1]+k*1.6+.1,.35)
 coloca(A,porta(),S[2]+.9,.7)
 for k in range(5):coloca(A,papel(.4+k*.05),S[3]+.4+k*1.3,.6)
 v=vento(S[5]+12-S[4]);v[:SR*2]*=np.linspace(0,1,SR*2)[:,None];coloca(A,v,S[4],.35)
-for k in range(9):coloca(A,passaro(k%2),S[4]+1.5+k*2.1+rng.uniform(0,.6),.12+.05*(k%3))
+for k in range(4):coloca(A,passaro(k%2),S[4]+3+k*4.5+rng.uniform(0,.8),.06+.02*(k%2))
 x=mus+A*.7
 salva(x,'/tmp/som/out/intro.mp3',kbps=96,norm=.9,fade_out=2)
 print('ok',np.sqrt((mus**2).mean()),np.sqrt((A**2).mean()))
