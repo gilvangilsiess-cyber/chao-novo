@@ -1,6 +1,6 @@
 /* Chão Novo — guarda o jogo no aparelho pra abrir sem internet.
    Ao publicar uma versão nova, troque o número da VERSAO. */
-const VERSAO='chao-novo-44';
+const VERSAO='chao-novo-45';
 const ARQUIVOS=['./','./index.html','./manifest.webmanifest','./icones/icone-192.png','./icones/icone-512.png','./icones/icone-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSAO).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

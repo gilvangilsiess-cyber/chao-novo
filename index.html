@@ -6158,7 +6158,7 @@ function desenharSuor(now){if(P.poseX==='cansa'){for(let k=0;k<2;k++){const t=((
     else if(it>14000&&(now/2200|0)%4===0){ctx.fillStyle='rgba(255,244,220,.9)';ctx.font='7px sans-serif';ctx.fillText('♪',S.px+8,S.py-24-((now%2200)/300))}}}
 function desenharDesmaio(now){const e=now-P.desmaio.t,img=ART['eu_down_pisca']||ART['eu_down_parado0'],lado=P.desmaio.lado;ctx.fillStyle='rgba(20,30,20,.3)';ctx.beginPath();ctx.ellipse(S.px,S.py-.5,e>1100?12*DK:5.5*DK,1.8*DK,0,0,7);ctx.fill();
   if(e<800){const sw=Math.sin(e/90)*.12;ctx.save();ctx.translate(S.px,S.py);ctx.rotate(sw);ctx.translate(-S.px,-S.py);drawDoll('eu',S.px,S.py,{dir:'down',fase:0,mov:0,t:now,pose:'cansa'});ctx.restore();return}
-  const k=Math.min(1,(e-800)/320),ang=lado*(Math.PI/2)*(k*k);if(!img)return;ctx.save();ctx.translate(S.px-lado*10*DK*k*k,S.py-(e>1120&&e<1260?Math.sin((e-1120)/140*Math.PI)*2:0));ctx.rotate(ang);ctx.scale(DK,DK);ctx.drawImage(img,-12,-30.5,24,32);ctx.restore();
+  const k=Math.min(1,(e-800)/320),ang=lado*(Math.PI/2)*(k*k);if(!img)return;ctx.save();ctx.translate(S.px-lado*10*DK*k*k,S.py-(e>1120&&e<1260?Math.sin((e-1120)/140*Math.PI)*2:0));ctx.rotate(ang);ctx.scale(DK,DK);ctx.drawImage(img,-12,-30.5,24,32);eqDeitado40(now,lado);ctx.restore();
   if(e>1150){for(let s=0;s<3;s++){const a=now/260+s*2.1,x=S.px+lado*12*DK+Math.cos(a)*6,y=S.py-9*DK+Math.sin(a)*2;ctx.fillStyle=s%2?'#ffe066':'#fff4c0';ctx.font='6px sans-serif';ctx.textAlign='center';ctx.fillText('★',x,y)}}}
 function sinalCansaco(){if(P.desmaio)return;const now=performance.now();if(now<P.cansaAte-900)return;P.cansacos=(P.cansacos||0)+1;
   if(P.cansacos>3){desmaiar();return}P.cansaAte=now+1700;busy=Math.max(busy,1200);P.tarefa=null;CVHOLD=null;vib([30,60,30]);somCansado();
@@ -14772,11 +14772,13 @@ function desenhaEq40(C,id,X,Y,dir,t,camada){const q=EQ40[id];if(!q)return;const 
   else if(id==='colar'){C.strokeStyle='#5a3a22';C.lineWidth=.35;C.beginPath();C.moveTo(-3.4,-6.9);C.quadraticCurveTo(0,-5.2,3.4,-6.9);C.stroke();if(!costas)for(let k=0;k<5;k++){const x=-2.4+k*1.2,y=-6.1+Math.abs(x)*-.15;poly(k===2?'#fff4d8':'#ece2c8',x-.35,y,x+.35,y,x,y+(k===2?1.6:1))}}
   else if(id==='cachecol'){for(let k=0;k<9;k++)p(-4.3+k*.95,-7.3,.95,1.4,k%2?'#f4e8e0':'#d84a6a');if(!costas){for(let k=0;k<3;k++)p(1.4,-6+k*.9,1.2,.9,k%2?'#f4e8e0':'#d84a6a');p(1.4,-3.3,.3,.5,'#d84a6a');p(2.3,-3.3,.3,.5,'#d84a6a')}}
   C.restore()}
+function eqDeitado40(now,lado){try{if(!S.r40)return;const eq=eqLista40(S.r40),d=lado>0?'right':lado<0?'left':'down';for(const c of ['tras','frente'])for(const k of eq)desenhaEq40(ctx,k,0,0,d,now,c)}catch(e){}}
 let eqLista40=r=>[r.eq.cabeca,r.eq.rosto,r.eq.costas].filter(k=>k&&r.tem[k]);
-{const _dd40=drawDoll;drawDoll=function(id,X,Y,o){if(id!=='eu'||!S.r40||(o&&o.pose&&o.pose!=='ferramenta')||P.montado)return _dd40.apply(this,arguments);
+{const _dd40=drawDoll;drawDoll=function(id,X,Y,o){const pz=(o&&o.pose)||(!(o&&o.g)&&P.poseX&&P.poseX!=='desmaio'?P.poseX:null);if(id!=='eu'||!S.r40||pz==='desmaio')return _dd40.apply(this,arguments);
   const r=S.r40,eq=eqLista40(r);if(!eq.length)return _dd40.apply(this,arguments);
   const C=(o&&o.g)||ctx,dir=(o&&o.dir)||'down',t=(o&&o.t)||performance.now(),sy=(o&&o.sy)||1,bob=o&&o.mov?-Math.max(0,Math.sin((o.fase||0)*2))*.35:0;
-  const lay=cam=>{C.save();C.translate(X,Y);C.scale(1,sy);C.translate(0,bob);for(const k of eq)try{desenhaEq40(C,k,0,0,dir,t,cam)}catch(e){}C.restore()};
+  const dy=pz==='senta'?(Math.floor(t/1100)%2?1:1.5):pz==='cansa'?(Math.floor(t/280)%2?2:1.5):0;
+  const lay=cam=>{C.save();C.translate(X,Y);C.scale(1,sy);C.translate(0,bob+dy);for(const k of eq)try{desenhaEq40(C,k,0,0,dir,t,cam)}catch(e){}C.restore()};
   lay('tras');const res=_dd40.apply(this,arguments);lay('frente');return res}}
 
 /* ================= roupa41: segunda leva — roupas inteiras que trocam a cor do boneco, arma pendurada nas costas e mais 15 enfeites ================= */
