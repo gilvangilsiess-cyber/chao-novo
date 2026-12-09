@@ -161,8 +161,8 @@ function emMim49(tx,ty){const[px,py]=ptile();return tx===px&&(ty===py||ty===py-1
       const i=idx(tx,ty),cr=S.crops[i];if(cr&&cr.praga49){delete cr.praga49;sfx('pop');vib(10);crouch();burst(tx*TS+8,ty*TS+8,8,['#4caf3a','#6cc84a','#2a3a1a'],{sp:.06,up:.05,life:400});addFx(tx,ty,'Lagarta fora!','#bff08a');try{xp('cultivo',3)}catch(_){}salvar();return}}
     const it=S.inv[S.sel];
     if(it&&seguravel49(it.id)){
-      if(emMim49(tx,ty)){if(come49(it.id)){if(typeof comer44==='function')comer44(S.sel);else comer(it)}else toast('Isso não dá pra comer. Toque em alguém pra dar de presente.');return}
-      const n=npcAt(tx,ty);if(n){const A=S.amigos[n.id];if(A&&A.conheceu&&!A.presente&&ITEMS[it.id].venda&&FALAR_BASE){FALAR_BASE(n);return}return _ua.apply(this,arguments)}
+      const n=npcAt(tx,ty);if(n){const A=S.amigos[n.id];if(A&&A.conheceu&&!A.presente&&ITEMS[it.id].venda&&!DAR49.ok){const args=arguments,self=this;escolheDar49(n,it,()=>{DAR49.ok=1;try{usarAgora.apply(self,args)}finally{DAR49.ok=0}},()=>{DAR49.sem=n.id;_ua.apply(self,args)});return}return _ua.apply(this,arguments)}
+      if(emMim49(tx,ty)&&!(MAP.interior?(typeof movAt==='function'&&movAt(tx,ty)):buildingAt(tx,ty))){if(come49(it.id)){if(typeof comer44==='function')comer44(S.sel);else comer(it)}else toast('Isso não dá pra comer. Toque em alguém pra dar de presente.');return}
       if(come49(it.id)){const I=ITEMS[it.id],c=I.comida,v=I.vida44;I.comida=0;I.vida44=0;try{return _ua.apply(this,arguments)}finally{I.comida=c;I.vida44=v}}}
   }}catch(e){avisoFalha&&avisoFalha('cuidado49: '+e.message)}
   return _ua.apply(this,arguments)}}
@@ -182,3 +182,12 @@ function dimMapa49(){const M=MAP;const W=M.W||(M===VILA&&typeof VLW!=='undefined
 {const _up=update;update=function(dt){try{if(P.target&&!P.act&&!P.target.e49&&MAP&&!MAP.interior){P.target.e49=1;const[W,H]=dimMapa49(),f=P.target;let nx=null,ny=null;
   if(f.x<2.4*TS)nx=-TS;else if(f.x>(W-2.4)*TS)nx=(W+1)*TS;if(f.y<2.4*TS)ny=-TS;else if(f.y>(H-2.4)*TS)ny=(H+1)*TS;
   if(nx!==null||ny!==null){const p=[nx!==null?nx:f.x,ny!==null?ny:f.y];P.path=(P.path||[]).concat([p]);P.target={x:p[0],y:p[1],e49:1}}}}catch(e){}return _up.apply(this,arguments)}}
+
+/* tocar em alguém segurando um item: pergunta se é pra dar de presente ou só conversar (e comprar) */
+const DAR49={ok:0,sem:null};
+document.body.insertAdjacentHTML('beforeend',`<div class="modal hide" id="mDar49"><div class="card panel" style="max-width:360px;text-align:center"><h2 id="dar49t" style="margin:0 0 10px"></h2><div style="display:grid;gap:8px"><button class="btn go" id="dar49s">🎁 Dar de presente</button><button class="btn" id="dar49n">💬 Só conversar</button></div></div></div>`);
+let DAR49CB=null;
+function escolheDar49(n,it,dar,conversar){$('dar49t').textContent=n.nome+' · '+ITEMS[it.id].nome;DAR49CB={dar,conversar};abrir('mDar49')}
+$('dar49s').addEventListener('click',()=>{fechar('mDar49');const c=DAR49CB;DAR49CB=null;c&&c.dar()});
+$('dar49n').addEventListener('click',()=>{fechar('mDar49');const c=DAR49CB;DAR49CB=null;c&&c.conversar()});
+{const _f=falar;falar=function(n){if(DAR49.sem&&n&&DAR49.sem===n.id){DAR49.sem=null;const A=S.amigos[n.id],pv=A.presente;A.presente=true;try{return _f.apply(this,arguments)}finally{A.presente=pv}}return _f.apply(this,arguments)}}
