@@ -16289,6 +16289,11 @@ function vagasFesta50(noite){const k=noite?'n':'d';if(VAGA_FESTA50[k])return VAG
 /* não dá mais pra "entrar" andando atrás do telhado das casas da praia, serra e mata */
 {const _sol=solid;solid=function(tx,ty){try{if(typeof CASAS_ESP!=='undefined')for(const id in CASAS_ESP){const C=CASAS_ESP[id];if(C.mapa()!==MAP)continue;const topo=Math.ceil(((C.y+C.h)*TS-C.alt)/TS)+1;if(ty>=topo&&ty<C.y&&tx>=C.x&&tx<C.x+C.w)return true}
   if(typeof LIT!=='undefined'&&MAP===LIT&&ty===29&&tx>=20&&tx<=23)return true}catch(e){}return _sol(tx,ty)}}
+/* o mesmo vale pra todas as casas da vila e pra casa do sítio: atrás do telhado não se anda */
+const TOPO50=new Map();
+function linhasTopo50(b){if(TOPO50.has(b))return TOPO50.get(b);let n=0;try{const img=ART[b.spr+'0']||ART[b.spr];if(img&&img.height){const alt=img.height/AR;n=Math.max(0,Math.ceil((alt-b.h*TS)/TS-.35))}}catch(e){}if(n)TOPO50.set(b,n);return n}
+{const _sol=solid;solid=function(tx,ty){try{if(MAP===VILA&&VILA.build){for(const b of VILA.build){if(!b.spr||b.spr==='_'||b.w<2)continue;if(tx<b.x||tx>=b.x+b.w||ty>=b.y)continue;const n=linhasTopo50(b);if(n&&ty>=b.y-n)return true}}
+  else if(MAP===S&&ty===2&&tx>=5&&tx<=9)return true}catch(e){}return _sol(tx,ty)}}
 
 /* ================= INTRO 51: a abertura com atmosfera =================
    Mesmas seis batidas e a mesma trilha, mas cada cena agora tem luz, profundidade e clima:
