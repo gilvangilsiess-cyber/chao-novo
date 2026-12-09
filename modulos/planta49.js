@@ -78,7 +78,7 @@ function pacote49(k){const C=CROPS[k];if(!C)return;const c=document.createElemen
   r(6,3,20,27,'#3e2814');r(7,4,18,25,'#efe0bc');r(7,4,18,1,'#fff6dc');r(24,5,1,23,'#d2be94');r(7,28,18,1,'#c8b088');
   r(7,4,18,6,fr);r(7,4,18,1,lz);r(7,9,18,1,'#00000033');for(const x of[7,10,13,16,19,22])r(x,3,2,1,'#3e2814');
   r(9,6,3,2,'#ffffff55');
-  const im=planta49(k,4,1);if(im){const w=im.width/AR,h=im.height/AR,s=Math.min(16/w,17/h);g.drawImage(im,0,0,im.width,im.height,(16-w*s/2)*2,(27.5-h*s)*2,w*s*2,h*s*2)}
+  const ic=ART['ic_'+k];if(ic&&ic.width){g.drawImage(ic,0,0,ic.width,ic.height,9*2,11*2,14*2,14*2)}else{const im=planta49(k,4,1);if(im){const w=im.width/AR,h=im.height/AR,s=Math.min(16/w,17/h);g.drawImage(im,0,0,im.width,im.height,(16-w*s/2)*2,(27.5-h*s)*2,w*s*2,h*s*2)}}
   ART['ic_s_'+k]=c;try{delete ICON['s_'+k]}catch(e){}try{if(typeof iconeSel==='function')iconeSel(k)}catch(e){}}
 function pacotes49(){for(const k in CROPS)try{pacote49(k)}catch(e){}try{if(S&&S.inv&&typeof UIC!=='undefined'&&UIC.mochila)bar()}catch(e){}}
 pacotes49();
