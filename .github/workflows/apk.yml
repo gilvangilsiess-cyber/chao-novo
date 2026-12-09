@@ -21,7 +21,7 @@ jobs:
           mkdir build && cd build
           npm init -y >/dev/null
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          mkdir www && cp ../index.html ../manifest.webmanifest www/ && cp -r ../icones www/
+          mkdir www && cp ../index.html ../manifest.webmanifest www/ && cp -r ../icones ../audio www/
           echo '{"appId":"io.github.gilvangilsiess.chaonovo","appName":"Chão Novo","webDir":"www","android":{"backgroundColor":"#06040a"}}' > capacitor.config.json
           npx cap add android
           npx cap sync android
