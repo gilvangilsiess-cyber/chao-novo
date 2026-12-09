@@ -46,3 +46,7 @@ function vagasFesta50(noite){const k=noite?'n':'d';if(VAGA_FESTA50[k])return VAG
   MAP=M0;return VAGA_FESTA50[k]=L}
 {const _nt=npcTarget;npcTarget=function(n){try{const f=typeof festaAgora==='function'&&festaAgora();if(f&&!(typeof CERIMONIA!=='undefined'&&(CERIMONIA||FESTA_CASAMENTO))){const noite=f.id==='fogueira',base=SPOTS[noite?'noite':'dia'];
   if(!base[n.id]){const V=vagasFesta50(noite),ids=NPCS.map(x=>x.id).filter(x=>!base[x]),k=ids.indexOf(n.id);if(k>=0&&k<V.length)return V[k]}}}catch(e){}return _nt.apply(this,arguments)}}
+
+/* não dá mais pra "entrar" andando atrás do telhado das casas da praia, serra e mata */
+{const _sol=solid;solid=function(tx,ty){try{if(typeof CASAS_ESP!=='undefined')for(const id in CASAS_ESP){const C=CASAS_ESP[id];if(C.mapa()!==MAP)continue;const topo=Math.ceil(((C.y+C.h)*TS-C.alt)/TS)+1;if(ty>=topo&&ty<C.y&&tx>=C.x&&tx<C.x+C.w)return true}
+  if(typeof LIT!=='undefined'&&MAP===LIT&&ty===29&&tx>=20&&tx<=23)return true}catch(e){}return _sol(tx,ty)}}

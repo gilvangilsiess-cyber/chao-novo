@@ -100,3 +100,26 @@ let TREN53={ate:0,ini:0};
     for(let k=0;k<4;k++){const bob=Math.sin(now/120+k)*1.2;D(RENA53,x0+k*13,y0+bob);ctx.fillStyle='#e8d0a0';ctx.fillRect(x0+k*13+3,y0+bob+4,5,.8);if(k===0){ctx.fillStyle=`rgba(255,40,40,${.7+.3*Math.sin(now/90)})`;ctx.fillRect(x0+.5,y0+3.6+bob,1.4,1.4)}}
     ctx.strokeStyle='rgba(200,160,80,.7)';ctx.lineWidth=.4;ctx.beginPath();ctx.moveTo(x0+12,y0+5);ctx.lineTo(x0+56,y0+9);ctx.stroke();D(TRENO53,x0+54,y0+1);
     for(let k=0;k<10;k++){const tx=x0+76+k*5+Math.sin(now/100+k)*2,ty=y0+10+Math.sin(k+now/200)*2;ctx.fillStyle=`rgba(255,240,170,${.9-k*.07})`;ctx.fillRect(tx,ty,1.4,1.4)}}}}}catch(e){}return _dd.apply(this,arguments)}}
+/* ---------- dentro das casas: festão na parede, arvorezinha com presentes ---------- */
+function arvInt53(){const M=MAP;if(!M||!M.interior)return null;if(M.arv53!==undefined)return M.arv53;M.arv53=null;
+  const ocup=new Set();try{for(const m of M.mov||[])ocup.add(m.x+','+m.y)}catch(e){}
+  for(const y of[M.oy+M.h-1,M.oy+M.h-2,M.oy,M.oy+1])for(let x=M.ox+M.w-1;x>=M.ox;x--){if(Math.abs(x-(M.ox+M.R.porta))<2)continue;if(!_solidBase53(x,y)&&!ocup.has(x+','+y)&&!_solidBase53(x,y+1)){M.arv53=[x,y];return M.arv53}}
+  return null}
+let _solidBase53=null;
+{const _s2=solid;_solidBase53=_s2;solid=function(tx,ty){try{if(natal53()&&MAP&&MAP.interior){const a=MAP.arv53;if(a&&a[0]===tx&&a[1]===ty)return true}}catch(e){}return _s2(tx,ty)}}
+{const _dc2=desenharPetInt;desenharPetInt=function(now,list){const r=_dc2.apply(this,arguments);try{if(!natal53()||!MAP.interior)return r;const M=MAP;
+  list.push({b:(M.oy-.5)*TS,d:()=>{const x0=M.ox*TS+2,x1=(M.ox+M.w)*TS-2,y=(M.oy-1)*TS+2;
+    ctx.strokeStyle='#1e5a2a';ctx.lineWidth=2.2;ctx.beginPath();const n=Math.max(2,M.w/2|0);for(let k=0;k<=n*8;k++){const u=k/(n*8),x=x0+(x1-x0)*u,yy=y+Math.abs(Math.sin(u*n*Math.PI))*4;k?ctx.lineTo(x,yy):ctx.moveTo(x,yy)}ctx.stroke();
+    for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n;ctx.fillStyle='#d8262a';ctx.fillRect(x-1.5,y-1,3,2);ctx.fillRect(x-2.5,y+1,1.5,2);ctx.fillRect(x+1,y+1,1.5,2)}
+    for(let k=0;k<n*4;k++){const u=(k+.5)/(n*4),x=x0+(x1-x0)*u,yy=y+Math.abs(Math.sin(u*n*Math.PI))*4+1.5,on=((Math.floor(now/420)+k)%3)!==0;ctx.fillStyle=on?COR53[k%COR53.length]:'#333';ctx.fillRect(x-.6,yy,1.2,1.4)}}});
+  const a=arvInt53();if(a){const[x,y]=a;list.push({b:(y+1)*TS-1,d:()=>{D(ARVP53,x*TS-7,(y+1)*TS-50);luzesArvore53(x*TS+8,(y+1)*TS-50,30,50,now);D(PRES53[(x+y)%5],x*TS-4,(y+1)*TS-9);D(PRES53[(x+y+2)%5],x*TS+9,(y+1)*TS-8)}})}
+}catch(e){}return r}}
+/* ---------- os moradores falam do Natal ---------- */
+const FALA_NATAL53={geral:['Já montou sua árvore? Aqui em casa a gente monta no primeiro dia de inverno, é tradição.','Natal na serra é outra coisa. Frio, lareira e a vila inteira acesa.','Viu o Papai Noel na praça? Ele dá bala pra todo mundo, até pra gente grande!','Dia 25 tem Ceia na praça. Ninguém passa o Natal sozinho por aqui.','Eu já embrulhei os presentes. Só falta lembrar onde escondi.','O pisca-pisca da loja queimou duas vezes esse ano. A Rosa não desiste.','De noite, olha pro céu. Tem gente que jura que viu um trenó passando.','Rabanada no café da manhã de Natal. Quem inventou isso merece um prêmio.','Neve de verdade na serra, olha só. Faz anos que não caía assim.','Fiz um boneco de neve atrás de casa. Ficou meio torto, mas é meu.'],
+  rosa:['A loja tá cheia de enfeite, viu? Pisca-pisca, fita, bola... pode olhar à vontade.','No Natal eu faço panetone pra vila toda. Se sobrar, é seu.'],
+  antonio:['Quem acende a estrela da árvore da praça sou eu. Quarenta anos fazendo isso.','No Natal a capela fica cheia. Até quem não vem o ano inteiro aparece.'],
+  lia:['Esse ano eu pedi ao Papai Noel uma vara de pescar nova. Já mandei a carta!','Natal é o único dia que meu pai não vai pro rio. Ele diz que até o peixe descansa.'],
+  bento:['No Natal eu faço a farofa da ceia. Receita da minha avó, ninguém tira de mim.','Embrulhei uma ferradura de presente pro Tião. Ele vai achar graça.'],
+  tiao:['Natal é tempo de agradecer a colheita do ano. Até a que deu errado.','Lá na roça a gente fazia presépio com bicho de verdade. A vaca nunca ficava parada.']};
+{const _fv=falaViva;falaViva=function(n){try{if(natal53()&&Math.random()<.75){const L=(FALA_NATAL53[n.id]||[]).concat(FALA_NATAL53.geral);return L[Math.random()*L.length|0]}}catch(e){}return _fv.apply(this,arguments)}}
+{const _ll2=lightsList;lightsList=function(){const L=_ll2();try{if(natal53()&&MAP.interior&&MAP.arv53){const[x,y]=MAP.arv53;L.push([(x*TS+8)*AR,(y*TS-12)*AR,46*AR,.8,[1.25,.95,.75]])}}catch(e){}return L}}

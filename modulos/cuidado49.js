@@ -177,3 +177,8 @@ function emMim49(tx,ty){const[px,py]=ptile();return tx===px&&(ty===py||ty===py-1
 function comidaCrua49(){const L=Object.keys(CROPS).concat(['amora','pitanga','araca','cambuci','jabuticaba','fruta_lobo','pinhao','cogumelo']);
   for(const b of L)for(const k of[b,b+'_p',b+'_o']){const I=ITEMS[k];if(!I||I.comida||I.tool||I.seed)continue;const q=k.endsWith('_o')?1.5:k.endsWith('_p')?1.25:1;I.comida=Math.round(Math.max(4,Math.min(22,(CROPS[b]?CROPS[b].dias*1.6:8)))*q);I.cru49=1}}
 comidaCrua49();setTimeout(comidaCrua49,1500);
+/* ---------- trocar de mapa sem precisar encostar no canto ---------- */
+function dimMapa49(){const M=MAP;const W=M.W||(M===VILA&&typeof VLW!=='undefined'?VLW:M===S?S.W:MW),H=M.H||(M===VILA&&typeof VLH!=='undefined'?VLH:M===S?S.H:MH);return[W,H]}
+{const _up=update;update=function(dt){try{if(P.target&&!P.act&&!P.target.e49&&MAP&&!MAP.interior){P.target.e49=1;const[W,H]=dimMapa49(),f=P.target;let nx=null,ny=null;
+  if(f.x<2.4*TS)nx=-TS;else if(f.x>(W-2.4)*TS)nx=(W+1)*TS;if(f.y<2.4*TS)ny=-TS;else if(f.y>(H-2.4)*TS)ny=(H+1)*TS;
+  if(nx!==null||ny!==null){const p=[nx!==null?nx:f.x,ny!==null?ny:f.y];P.path=(P.path||[]).concat([p]);P.target={x:p[0],y:p[1],e49:1}}}}catch(e){}return _up.apply(this,arguments)}}
