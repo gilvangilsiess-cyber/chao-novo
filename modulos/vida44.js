@@ -90,7 +90,7 @@ function largar44(slot,q){const it=S.inv[slot];if(!it)return false;const I=ITEMS
   const dx=S.dir==='left'?-1:S.dir==='right'?1:0,dy=S.dir==='up'?-1:S.dir==='down'?1:0;let x=S.px+dx*14,y=S.py+dy*10+2;if(colide(x,y)){x=S.px+(Math.random()-.5)*6;y=S.py+3}
   const g={id:it.id,q,x,y,d:diaAbs(),t:performance.now()};chao44().push(g);LONGE44.add(g);
   QUEDAS44.push({g,x0:S.px+dx*4,y0:S.py-12,t0:performance.now()});sfx('pop');vib(8);
-  if(!S.chao44aviso){S.chao44aviso=1;setTimeout(()=>toast('O que fica no chão some em 3 dias. Passe por cima pra pegar de volta.'),500)}
+  if(!S.chao44aviso){S.chao44aviso=1;setTimeout(()=>toast('O que fica no chão some em 3 dias. Toque em cima pra pegar de volta.'),500)}
   return true}
 function pegarChao44(now){if(!MAP||MAP.mina||paused()||P.come44)return;const L=chao44();if(!L.length)return;
   for(let i=L.length-1;i>=0;i--){const g=L[i];if(QUEDAS44.some(q=>q.g===g))continue;const d=Math.hypot(S.px-g.x,S.py-g.y);
