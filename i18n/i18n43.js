@@ -11,14 +11,14 @@ function prepara43(){DIC43=null;MOL43=null;CACHE43=new Map();if(LANG==='pt')retu
   for(const k in D){if(k==='__pronto')continue;const v=D[k];if(/\{\w+\}/.test(k)){const partes=k.split(/(\{\w+\})/),nomes=[];let re='^';
       for(const p of partes){const m=/^\{(\w+)\}$/.exec(p);if(m){nomes.push(m[1]);re+='([\\s\\S]+?)'}else re+=p.replace(/[.*+?^$()|[\]\\]/g,'\\$&')}
       const lit=partes.filter(p=>!/^\{\w+\}$/.test(p)).join('');if(lit.trim().length<1)continue;
-      mol.push({re:new RegExp(re+'$'),nomes,v,lit:lit.length,ini:/^\{/.test(k)?'':k.slice(0,3)})}else DIC43.set(k,v)}
+      mol.push({re:new RegExp(re+'$'),nomes,v,lit:lit.length,ini:(k.split('{')[0].length>=3?k.slice(0,3):'')})}else DIC43.set(k,v)}
   mol.sort((a,b)=>b.lit-a.lit);MOL43={por:new Map(),livres:[]};for(const m of mol){if(m.ini){(MOL43.por.get(m.ini)||MOL43.por.set(m.ini,[]).get(m.ini)).push(m)}else MOL43.livres.push(m)}}
 function T(s,fundo){if(LANG==='pt'||!DIC43||typeof s!=='string')return s;const c=CACHE43.get(s);if(c!==undefined)return c;
   const ini=s.match(/^\s*/)[0],fim=s.match(/\s*$/)[0],t=s.trim();let r=null;
   if(!t||!/[A-Za-zÀ-ú]/.test(t))r=s;else{const d=DIC43.get(t);if(d!==undefined)r=ini+d+fim;
     else if(/^["“”·:—→←↑↓♪📖🎂\s]/u.test(t)&&/[A-Za-zÀ-ú]/.test(t.replace(/^["“”·:—→←↑↓♪📖🎂\s]+/u,''))&&(fundo||0)<8){const p=t.match(/^["“”·:—→←↑↓♪📖🎂\s]+/u)[0],q=t.slice(p.length),q2=q.replace(/["“”]+$/,''),fq=q.slice(q2.length),tr=T43ok(q2,(fundo||0)+1);if(tr!==null)r=ini+p+tr+fq+fim}
     if(r===null&&d===undefined&&(fundo||0)<8){const lista=(MOL43.por.get(t.slice(0,3))||[]).concat(MOL43.livres);
-      for(const m of lista){const mm=m.re.exec(t);if(!mm)continue;if(m.lit<6&&mm.slice(1).some(g=>/\s\S+\s/.test(g.trim())&&!DIC43.has(g.trim())&&!/,/.test(g)))continue;let v=m.v,ok=1;for(let i=0;i<m.nomes.length&&ok;i++){const g=mm[i+1],tr=T43ok(g,(fundo||0)+1);if(tr===null)ok=0;else v=v.split('{'+m.nomes[i]+'}').join(tr)}if(!ok)continue;r=ini+v+fim;break}}}
+      for(const m of lista){const mm=m.re.exec(t);if(!mm)continue;let v=m.v,ok=1;for(let i=0;i<m.nomes.length&&ok;i++){const g=mm[i+1],tr=T43ok(g,(fundo||0)+1);if(tr===null)ok=0;else v=v.split('{'+m.nomes[i]+'}').join(tr)}if(!ok)continue;r=ini+v+fim;break}}}
   if(r===null){r=s;if(window.FALTA43)FALTA43.F=1}if(window.FALTA43&&!fundo){if(FALTA43.F&&!(VAL43||(VAL43=new Set(Object.values(I18N[LANG])))).has(t))FALTA43.add(t);FALTA43.F=0}if(CACHE43.size>20000)CACHE43.clear();CACHE43.set(s,r);return r}
 function T43ok(g,f){const t=g.trim();if(!t||!/[A-Za-zÀ-ú]/.test(t))return g;if(DIC43.has(t))return T(g,f);if(f>=8)return null;const ff=window.FALTA43,F0=ff&&ff.F;const c=CACHE43.get(g);if(c!==undefined)return c===g&&!VAL43ok(t)?null:c;
   const sv=window.FALTA43;window.FALTA43={add(){},F:0};let r;try{r=T(g,f)}finally{const bad=window.FALTA43.F;window.FALTA43=sv;if(bad){CACHE43.delete(g);r=null}}return r}
