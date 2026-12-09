@@ -15984,12 +15984,47 @@ economia49();setTimeout(economia49,1500);setTimeout(economia49,6000);
 /* ---------- 4. espantalho ---------- */
 const ESP49='Ê';
 MAQ[ESP49]={id:'espantalho',nome:'Espantalho'};SOLIDS.add(ESP49);
-SPR_MAQ[ESP49]=pxa(32,40,(g,p)=>{p(15,14,3,25,'#6e4a2a');p(16,14,1,25,'#8a6038');p(4,17,24,2,'#6e4a2a');p(12,36,8,3,'#56341c');
-  p(9,16,14,11,'#b8402e');p(9,16,14,2,'#d05a40');p(10,24,12,3,'#8a2e22');p(17,19,4,4,'#d8a040');p(17,19,4,1,'#f0c060');
-  p(4,17,6,5,'#b8402e');p(22,17,6,5,'#b8402e');p(1,18,4,4,'#e8c860');p(27,18,4,4,'#e8c860');p(2,22,1,2,'#c8a040');p(29,22,1,2,'#c8a040');
-  for(const x of[10,13,16,19])p(x,27,2,3+(x%3),'#e8c860');
-  p(11,6,10,10,'#e2c898');p(11,6,10,2,'#f0dcb0');p(11,14,10,2,'#c8ac78');p(13,9,2,2,'#2a1a0e');p(18,9,2,2,'#2a1a0e');p(13,13,6,1,'#5a3a1e');p(14,12,1,1,'#5a3a1e');p(17,12,1,1,'#5a3a1e');
-  p(7,4,18,3,'#7a5a2a');p(7,4,18,1,'#9a7a3a');p(10,0,12,5,'#8a6a32');p(11,0,10,1,'#aa8a44');p(10,3,12,1,'#c8382a')});
+function espantalhoSpr49(){const W=26,H=38,B=new Array(W*H).fill(null),hx=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+  const set=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<W&&y<H)B[y*W+x]=typeof c==='string'?hx(c):c};
+  const r=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)set(x+i,y+j,c)};
+  const rnd=k=>{const v=Math.sin(k*12.9898)*43758.5453;return v-Math.floor(v)};
+  /* poste e travessa */
+  r(12,15,3,22,'#6e4626');r(12,15,1,22,'#8e5e34');r(14,15,1,22,'#4e3018');for(let y=18;y<37;y+=4)set(13,y,'#5a381c');
+  r(2,17,22,2,'#6e4626');r(2,17,22,1,'#8e5e34');
+  /* camisa xadrez azul */
+  const cam=(x,y)=>{const v=(x%4===0),h=(y%4===1);return v&&h?'#24406c':v?'#2e5088':h?'#3a62a0':'#4a78bc'};
+  for(let y=16;y<29;y++){const ab=y<20?0:y<26?1:2;for(let x=7-ab;x<=19+ab;x++)set(x,y,cam(x,y))}
+  for(let y=16;y<21;y++)for(let x=2;x<7;x++)set(x,y,cam(x,y));for(let y=16;y<21;y++)for(let x=20;x<25;x++)set(x,y,cam(x,y));
+  for(let y=16;y<29;y++){set(13,y,'#2a4678');}for(let y=18;y<28;y+=3)set(14,y,'#e8e0c8');
+  r(7,16,13,1,'#6a92d0');r(2,16,5,1,'#6a92d0');r(20,16,5,1,'#6a92d0');
+  for(let x=5;x<=21;x++)set(x,28,'#1e3660');
+  /* remendo vermelho costurado */
+  r(16,21,4,4,'#c03a2a');r(16,21,4,1,'#e05a40');r(19,21,1,4,'#8e2618');for(const[x,y]of[[15,21],[15,23],[20,22],[20,24],[17,20],[18,25]])set(x,y,'#f0e0c0');
+  /* cinto de corda */
+  for(let x=6;x<=20;x++)set(x,26,(x%2)?'#c8a870':'#a8885a');set(13,27,'#c8a870');set(12,27,'#a8885a');
+  /* palha saindo: mangas, gola, barra */
+  const palha=['#b8902a','#e8c050','#f8e090'];
+  for(let k=0;k<4;k++){set(1,17+k,palha[(k+1)%3]);set(0,18+k*.8,palha[k%3]);set(25,17+k,palha[(k+2)%3]);set(26-1,18+k,palha[k%3])}
+  for(const[x,y,c]of[[0,17,1],[1,21,0],[0,21,2],[25,21,0],[24,22,1],[25,17,2]])set(x,y,palha[c]);
+  for(let x=6;x<=20;x++){const l=1+((rnd(x)*3)|0);for(let j=0;j<l;j++)set(x,29+j,palha[(x+j)%3])}
+  for(const x of[10,11,15,16])set(x,15,palha[x%3]);
+  /* cabeça de saco de estopa */
+  for(let y=6;y<15;y++)for(let x=8;x<=18;x++){const dx=(x-13)/5.6,dy=(y-10.2)/4.6;if(dx*dx+dy*dy>1)continue;let c=dx<-.35?'#f0d8a8':dx>.45?'#c09a68':'#dcbc88';if(dy>.82)c='#c8a272';if(rnd(x*7+y*3)<.18)c='#c8a676';set(x,y,c)}
+  /* olhos de botão, nariz costurado, sorriso de linha */
+  r(10,9,2,2,'#2a1a10');set(10,9,'#7a6a5a');r(15,9,2,2,'#2a1a10');set(15,9,'#7a6a5a');
+  set(13,11,'#9a6a3a');
+  for(const[x,y]of[[10,12],[11,13],[12,13],[13,13],[14,13],[15,13],[16,12]])set(x,y,'#6a3a1c');for(const x of[11,13,15])set(x,12,'#8a5a30');
+  set(9,11,'#e8a888');set(17,11,'#e8a888');
+  /* chapéu de palha com fita */
+  for(let x=4;x<=22;x++){set(x,6,x<7||x>19?'#a87a30':'#c8963e');set(x,7,'#8a5e22')}set(3,7,'#8a5e22');set(23,7,'#8a5e22');
+  for(let y=1;y<6;y++)for(let x=8;x<=18;x++){if(y===1&&(x<10||x>16))continue;set(x,y,x<11?'#f0c868':x>15?'#b8862e':'#dcaa4a')}
+  for(let x=9;x<=17;x++)if(x%2)set(x,2,'#c89838');r(8,4,11,1,'#c0302a');r(8,5,11,1,'#8e1e18');set(17,3,'#e8e0c0');set(18,3,'#e05a40');
+  /* corvo pousado no braço direito */
+  r(3,12,4,3,'#1a1820');r(4,12,2,1,'#3a3848');r(2,11,2,2,'#1a1820');set(2,11,'#2e2c3a');set(1,12,'#e0a020');set(0,12,'#c08010');set(2,12,'#ffffff');r(7,13,2,1,'#1a1820');set(8,14,'#1a1820');set(4,15,'#e0a020');set(6,15,'#e0a020');r(4,13,3,1,'#2e2c3a');
+  /* contorno escuro só por fora */
+  const out=B.slice();for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(B[y*W+x])continue;let v=null;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<W&&Y<H&&B[Y*W+X]){v=B[Y*W+X];break}}if(v)out[y*W+x]=[v[0]*.28|0,v[1]*.26|0,v[2]*.26|0]}
+  return blit33(tela33(W,H),W,H,out)}
+SPR_MAQ[ESP49]=espantalhoSpr49();
 ITEMS.espantalho={nome:'Espantalho',place:ESP49};
 try{ART.ic_espantalho=ICONE_DE(SPR_MAQ[ESP49])}catch(e){}
 RECEITAS.push({id:'espantalho',q:1,mat:{madeira:15,fibra:20},req:['cultivo',1],d:'Espanta os corvos: protege as plantas num raio de 4 casas.'});
