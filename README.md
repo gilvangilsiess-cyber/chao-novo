@@ -11,3 +11,5 @@ Depois de instalado, o jogo abre deitado, em tela cheia, e funciona sem internet
 O progresso fica salvo no próprio aparelho.
 
 Menu de teste (para desenvolvimento): abra o endereço com `?teste` no fim.
+
+**APK (sempre a versão mais nova):** https://github.com/gilvangilsiess-cyber/chao-novo/releases/latest/download/chao-novo.apk
