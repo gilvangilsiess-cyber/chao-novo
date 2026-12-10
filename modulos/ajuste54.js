@@ -2,7 +2,7 @@
 /* ---------- 1. menos árvores no miolo dos mapas mais cheios ---------- */
 function rareia54(M,p,seed){if(!M||!M.o||M.rar54)return;M.rar54=1;const W=M.W||MW,H=M.H||MH;
   for(let y=3;y<H-3;y++)for(let x=3;x<W-3;x++){const i=idx(x,y);if(M.o[i]!=='T')continue;const h=Math.sin((x*374761+y*668265+seed)*.0001)*43758.5453;if(h-Math.floor(h)<p){M.o[i]='';if(M.hp)delete M.hp[i]}}}
-try{rareia54(MATA,.45,11);rareia54(SERRA,.3,22);rareia54(LIT,.25,33);rareia54(VILA,.2,44)}catch(e){}
+try{rareia54(MATA,.62,11);rareia54(SERRA,.45,22);rareia54(LIT,.38,33);rareia54(VILA,.3,44);rareia54(S,.35,55)}catch(e){}
 /* ---------- 2. menos coisa espalhada pra pegar ---------- */
 const ALVO54={colet:3,coletVila:3,coletMata:7,coletLit:6,coletSerra:6};
 function poda54(){for(const k in ALVO54){const reg=S[k];if(!reg)continue;const ks=Object.keys(reg);let n=ks.length-ALVO54[k];while(n-->0){const j=ks.splice(Math.random()*ks.length|0,1)[0];delete reg[j]}}}
