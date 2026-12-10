@@ -17114,7 +17114,6 @@ function tagsDesenha57(){const T=TAGS57,el=T.el;if(!el)return;
     if(t._t!==txt){t.textContent=txt;t._t=txt}const xr=Math.round(x),yr=Math.round(y);if(t._x!==xr||t._y!==yr){t.style.transform=`translate(${xr}px,${yr}px) translate(-50%,-100%)`;t._x=xr;t._y=yr}
     if(t.style.display==='none')t.style.display='';usados.add(id)};
   for(const[id,[sx,sy]]of TAGF57){const nm=nomeNpc57(id);if(nm)pos(id,sx*k-fx,sy*k-fy,nm)}
-  if(S.nome&&!P.escondido){try{const[x,y]=typeof telaDeIso==='function'?telaDeIso(S.px,S.py-25):[(S.px*scale-offX)/dpr,((S.py-25)*scale-offY)/dpr];pos('__eu',x,y,S.nome,true)}catch(e){}}
   for(const id in T.pool)if(!usados.has(id)&&T.pool[id].style.display!=='none')T.pool[id].style.display='none';
   TAGF57.clear()}
 {const _dw=drawWorld;drawWorld=function(){TAGF57.clear();const r=_dw.apply(this,arguments);try{tagsDesenha57()}catch(e){}return r}}
