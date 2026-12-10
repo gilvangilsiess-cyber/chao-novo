@@ -65,7 +65,7 @@ function cena59(){P.target=null;P.path=null;const V=V59(),k=V.k,fim=()=>{V.k=k+1
     {q:'val',f:'Essa serra inteira vai virar polo industrial. Prédio, fábrica, estacionamento. O seu sítio fica bem no meio do meu desenho.'},
     {q:'val',f:'Trinta mil. Em dinheiro. Hoje.'},
     {esc:[{t:'Não está à venda.',p:0,a:()=>{V.recusou++},r:['val','Todo mundo diz isso. Depois assina.']},
-          {t:'Volte com uma proposta de verdade.',p:0,a:()=>{V.ganan=1},r:['val','Ganancioso. Gostei. A gente se entende.']}]},
+          {t:'Volte com uma proposta de verdade.',p:0,a:()=>{V.ganan=1},r:['val','Ganancioso. Assim a conversa anda.']}]},
     {q:'val',f:'Pensa. Eu volto. Eu sempre volto.'}],
    fim:()=>{anotar('Um tal de Ricardo Valente quer transformar a serra em polo industrial. Quis comprar o sítio.');fato59('val_chegou')}},
   {titulo:'O abaixo-assinado',cena:[
@@ -75,7 +75,7 @@ function cena59(){P.target=null;P.path=null;const V=V59(),k=V.k,fim=()=>{V.k=k+1
           {t:'Não assino nada seu.',p:0,a:()=>{V.recusou++;mexe59(amigosConhecidos59(),15);fato59('val_recusou')},r:['val','Sentimental. Sentimento custa caro.']}]},
     {q:'val',f:'Até a próxima. Vai ter próxima.'}]},
   {titulo:'Um nome por três mil',cena:[
-    {q:'val',f:'Eu compro casa. Pra comprar barato, preciso saber quem está apertado.'},
+    {q:'val',f:'Eu compro casa. Pra comprar barato, preciso saber quem está sem dinheiro.'},
     {q:'val',f:'Quem deve no armazém? Quem está sozinho? Você conversa com todo mundo. Três mil por um nome.'},
     {esc:[{t:'Conto o que sei.',p:0,a:()=>{V.ajudou++;S.dinheiro+=3000;mexe59(['jaco','antonio','rosa'],-150);fato59('val_dedo');V.jaco=diaAbs()+2;hud()},r:['val','Seu Jacó. Viúvo, sozinho, casa grande. Perfeito.']},
           {t:'Não sou dedo-duro.',p:0,a:()=>{V.recusou++;mexe59(['jaco','antonio','rosa'],30)},r:['val','Lealdade. Que coisa mais antiga.']}]},
@@ -95,11 +95,11 @@ function cena59(){P.target=null;P.path=null;const V=V59(),k=V.k,fim=()=>{V.k=k+1
   if(!ev){VV59.st='vai';return}
   CENA={ev:{id:'val'+k,npc:'val',titulo:ev.titulo,cena:ev.cena,fim:()=>{fim();if(ev.fim)ev.fim()}},k:-1};abrir('mTalk');proximaCena()}
 /* o Seu Jacó descobre quem abriu a boca */
-setInterval(()=>{try{const V=V59();if(V.jaco&&diaAbs()>=V.jaco&&!S.flags.bilhete){V.jaco=0;S.flags.bilhete={de:'Seu Jacó',tit:'Uma proposta humilhante',t:'Um homem de terno bateu na minha porta e ofereceu uma miséria pela casa onde eu vivi com a Marta. Disse que sabia que eu estava sozinho e apertado. Eu só falei disso com gente de confiança. Fiquei pensando em quem foi.'}}}catch(e){}},2000);
+setInterval(()=>{try{const V=V59();if(V.jaco&&diaAbs()>=V.jaco&&!S.flags.bilhete){V.jaco=0;S.flags.bilhete={de:'Seu Jacó',tit:'Uma proposta humilhante',t:'Um homem de terno bateu na minha porta e ofereceu uma miséria pela casa onde eu vivi com a Marta. Disse que sabia que eu estava sozinho e sem dinheiro. Eu só falei disso com gente de confiança. Fiquei pensando em quem foi.'}}}catch(e){}},2000);
 FATO.val_chegou={quem:p=>['toninho','gael'],c:p=>'chegou um tal de Ricardo Valente querendo encher a serra de prédio e fábrica',eu:p=>'Veio de carro preto, vidro escuro. Nem desceu pra cumprimentar ninguém.',re:['Fábrica aqui? Só por cima de mim.','Esse tem cara de quem passa por cima dos outros.'],livro:p=>'Ricardo Valente chegou querendo prédios e fábricas na serra.'};
 FATO.val_assinou={quem:p=>['toninho','antonio','rosa'],c:p=>'você assinou o abaixo-assinado do Valente',eu:p=>'Vi o seu nome no papel dele. Não esperava isso de você.',re:['Assinou? Pelo dinheiro, aposto.','Que decepção.'],livro:p=>'Você assinou o abaixo-assinado do polo industrial do Valente.'};
 FATO.val_recusou={quem:p=>['toninho','rosa'],c:p=>'você se recusou a assinar o papel do Valente',eu:p=>'O Valente saiu do seu sítio bufando. Bem feito.',re:['Isso é que é vizinho.','Gente nossa.'],livro:p=>'Você se recusou a assinar o abaixo-assinado do Valente.'};
-FATO.val_dedo={quem:p=>['jaco','antonio'],c:p=>'alguém contou pro Valente quem estava apertado na vila',eu:p=>'O Valente sabia de dívida, de viuvez, de tudo. Alguém abriu a boca.',re:['Quem faria uma coisa dessas?','Isso não se faz com vizinho.'],livro:p=>'Alguém contou ao Valente quem estava em dificuldade na vila.'};
+FATO.val_dedo={quem:p=>['jaco','antonio'],c:p=>'alguém contou pro Valente quem estava sem dinheiro na vila',eu:p=>'O Valente sabia de dívida, de viuvez, de tudo. Alguém abriu a boca.',re:['Quem faria uma coisa dessas?','Isso não se faz com vizinho.'],livro:p=>'Alguém contou ao Valente quem estava em dificuldade na vila.'};
 FATO.val_foi={quem:p=>['toninho','gael','rosa'],c:p=>'o Valente foi embora de vez',eu:p=>'O carro preto desceu a serra e não subiu mais. A vila respirou.',re:['Já vai tarde.','Que não volte nunca mais.'],livro:p=>'Ricardo Valente desistiu da vila e foi embora. Antes, falou de um tal Augusto Bragança.'};
 
 /* ---------- dicas: só pra quem está empacado, uma por manhã, cada uma uma vez só ---------- */
@@ -108,15 +108,15 @@ const DICAS59=[
   {k:'semente',de:'Seu Antônio',tit:'Semente se compra no armazém',ok:()=>diaAbs()>=4&&!Object.keys(S.crops||{}).length&&!S.inv.some(it=>it&&ITEMS[it.id]&&ITEMS[it.id].seed),
    t:'Passei pela estrada e não vi nada plantado no seu sítio. Semente eu vendo no armazém, na vila: é só seguir a estrada pro leste. Ara, planta e rega todo dia, que a terra responde.'},
   {k:'venda',de:'Seu Antônio',tit:'O caixote da cooperativa',ok:()=>diaAbs()>=5&&!((S.stats&&S.stats.vendas)>0)&&!(S.caixa&&S.caixa.length),
-   t:'O caixote da cooperativa, do lado da sua casa, continua vazio. O que você puser lá dentro até a noite, eu pago na manhã seguinte. Colheita, peixe, ovo, madeira: tudo vale alguma coisa.'},
+   t:'O caixote da cooperativa, do lado da sua casa, continua vazio. Tudo o que você deixar no caixote até a noite, eu pago na manhã seguinte. Colheita, peixe, ovo, madeira: tudo vale alguma coisa.'},
   {k:'amigos',de:'Dona Rosa',tit:'A vila quer te conhecer',ok:()=>diaAbs()>=6&&conhecidos59()<3,
    t:'Quase ninguém na vila te conhece ainda! Passa na padaria, eu sou a Rosa. E na praça tem o quadro de pedidos: quem ajuda a vila ganha dinheiro e amigo.'},
-  {k:'vara',de:'Lia',tit:'A vara de pesca do meu pai',ok:()=>diaAbs()>=9&&!contar('rod')&&!(S.amigos.lia&&S.amigos.lia.vara),
-   t:'A vara de pesca do meu pai está parada lá em casa. Ela fica pra quem virar meu amigo de verdade. Me procura na biblioteca, na vila. A isca e o anzol, o Seu Nonato vende lá na praia.'},
+  {k:'vara',de:'Lia',tit:'O material de pesca do meu pai',ok:()=>diaAbs()>=9&&!contar('rod')&&!(S.amigos.lia&&S.amigos.lia.vara),
+   t:'Lá em casa está guardado o material de pesca do meu pai. Vai ficar com quem virar meu amigo de verdade. Me procura na biblioteca, na vila. A isca e o anzol, o Seu Nonato vende lá na praia.'},
   {k:'mina',de:'Íris',tit:'A Mina Velha',ok:()=>diaAbs()>=15&&!S.minaFundo,
    t:'Você ainda não entrou na Mina Velha? A boca fica na mata: saindo pelo sul do sítio, siga a trilha até o fundo, do lado direito. Lá embaixo tem o minério que o Bento usa pra melhorar as ferramentas.'},
   {k:'ferramenta',de:'Bento',tit:'Ferramenta velha cansa',ok:()=>diaAbs()>=22&&!Object.values(S.tools||{}).some(v=>v>0),
-   t:'Ferramenta velha cansa o braço e gasta energia à toa. Traz minério e dinheiro na ferraria, aqui na vila, que eu reforço as suas.'},
+   t:'Ferramenta velha cansa o braço e gasta energia à toa. Traz minério e dinheiro na ferraria, aqui na vila, que eu deixo as suas ferramentas mais fortes.'},
   {k:'bichos',de:'Rafael',tit:'Um sítio quieto demais',ok:()=>diaAbs()>=30&&!coopB()&&!S.curral&&!(S.animais||[]).length&&!(S.galinhas||[]).length,
    t:'Sítio sem bicho fica quieto demais. Quem levanta galinheiro e curral é o Tião, na marcenaria. Os bichos eu encomendo no consultório, na vila.'}];
 setInterval(()=>{try{if(!S.nomeFazenda||S.flags.bilhete||S.min>=600||CENA)return;const F=S.flags.dica59||(S.flags.dica59={});if(F.dia===diaAbs())return;
