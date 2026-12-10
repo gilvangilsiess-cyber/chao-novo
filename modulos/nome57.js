@@ -115,6 +115,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.body.insertAdjacentHTML('beforeend',`<div class="modal hide" id="mNome57"><div class="card panel"><h2>Como você se chama?</h2><p>A vila quer saber quem é o novo morador de <b class="nf57"></b>.</p><input id="nome57In" maxlength="16" placeholder="Seu nome" autocomplete="off"><button class="btn go" id="nome57Ok">Pronto</button></div></div>`);
 $('nome57Ok').onclick=()=>{const n=($('nome57In').value||'').trim().slice(0,16);if(!n){toast('Escreva o seu nome primeiro.');$('nome57In').focus();return}S.nome=n;fechar('mNome57');salvar();toast('Que bom te conhecer, '+n+'!')};
 setInterval(()=>{try{
+  /* nome do jogador e do sítio passam direto pela tradução (são nomes próprios) */
+  try{if(typeof DIC43!=='undefined'&&DIC43){let mudou=0;for(const n of [S.nome,S.nomeFazenda])if(n&&!DIC43.has(n)){DIC43.set(n,n);mudou=1}if(mudou&&typeof CACHE43!=='undefined')CACHE43.clear()}}catch(e){}
   if(typeof REG32!=='undefined'&&REG32.sitio&&S.nomeFazenda)REG32.sitio.nome=S.nomeFazenda;
   if(!S.nome&&S.nomeFazenda&&S.dia&&!paused()&&!document.body.classList.contains('cine')&&(S.ano>1||S.dia>1||S.min>420)){const e=document.querySelector('#mNome57 .nf57');if(e)e.textContent=S.nomeFazenda;abrir('mNome57');setTimeout(()=>$('nome57In').focus(),300)}
 }catch(e){}},2500);

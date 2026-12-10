@@ -65,13 +65,13 @@ function cena59(){P.target=null;P.path=null;const V=V59(),k=V.k,fim=()=>{V.k=k+1
     {q:'val',f:'Essa serra inteira vai virar polo industrial. Prédio, fábrica, estacionamento. O seu sítio fica bem no meio do meu desenho.'},
     {q:'val',f:'Trinta mil. Em dinheiro. Hoje.'},
     {esc:[{t:'Não está à venda.',p:0,a:()=>{V.recusou++},r:['val','Todo mundo diz isso. Depois assina.']},
-          {t:'Volte com uma proposta de verdade.',p:0,a:()=>{V.ganan=1},r:['val','Ganancioso. Assim a conversa anda.']}]},
+          {t:'Volte com uma proposta de verdade.',p:0,a:()=>{V.ganan=1},r:['val','Ambição. Assim a conversa anda.']}]},
     {q:'val',f:'Pensa. Eu volto. Eu sempre volto.'}],
    fim:()=>{anotar('Um tal de Ricardo Valente quer transformar a serra em polo industrial. Quis comprar o sítio.');fato59('val_chegou')}},
   {titulo:'O abaixo-assinado',cena:[
     {q:'val',f:'Abaixo-assinado. "Apoio ao Polo Industrial Valente". Só falta o seu nome.'},
     {q:'val',f:'Com a sua assinatura, a prefeitura libera a obra mais rápido. Pago dois mil pela caneta.'},
-    {esc:[{t:'Assino.',p:0,a:()=>{V.ajudou++;S.dinheiro+=2000;mexe59(amigosConhecidos59(),-50);fato59('val_assinou');hud()},r:['val','Esperto. A vila vai te odiar uns dias. Passa.']},
+    {esc:[{t:'Assino.',p:0,a:()=>{V.ajudou++;S.dinheiro+=2000;mexe59(amigosConhecidos59(),-50);fato59('val_assinou');hud()},r:['val','Boa escolha. A vila vai te odiar uns dias. Passa.']},
           {t:'Não assino nada seu.',p:0,a:()=>{V.recusou++;mexe59(amigosConhecidos59(),15);fato59('val_recusou')},r:['val','Sentimental. Sentimento custa caro.']}]},
     {q:'val',f:'Até a próxima. Vai ter próxima.'}]},
   {titulo:'Um nome por três mil',cena:[
@@ -119,5 +119,5 @@ const DICAS59=[
    t:'Ferramenta velha cansa o braço e gasta energia à toa. Traz minério e dinheiro na ferraria, aqui na vila, que eu deixo as suas ferramentas mais fortes.'},
   {k:'bichos',de:'Rafael',tit:'Um sítio quieto demais',ok:()=>diaAbs()>=30&&!coopB()&&!S.curral&&!(S.animais||[]).length&&!(S.galinhas||[]).length,
    t:'Sítio sem bicho fica quieto demais. Quem levanta galinheiro e curral é o Tião, na marcenaria. Os bichos eu encomendo no consultório, na vila.'}];
-setInterval(()=>{try{if(!S.nomeFazenda||S.flags.bilhete||S.min>=600||CENA)return;const F=S.flags.dica59||(S.flags.dica59={});if(F.dia===diaAbs())return;
+setInterval(()=>{try{if(!S.nomeFazenda||S.flags.bilhete||S.min>=600||CENA)return;try{const B=S.brag60||{};if((typeof podeComecar60==='function'&&podeComecar60()&&!B.c)||(B.c===3&&!B.seca))return}catch(e){}const F=S.flags.dica59||(S.flags.dica59={});if(F.dia===diaAbs())return;
   for(const D of DICAS59){if(F[D.k])continue;let ok=false;try{ok=D.ok()}catch(e){}if(!ok)continue;F[D.k]=1;F.dia=diaAbs();S.flags.bilhete={de:D.de,tit:D.tit,t:D.t};break}}catch(e){}},3000);
