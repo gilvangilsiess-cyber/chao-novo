@@ -25,7 +25,7 @@ function placas54(M){if(M.plac54)return M.plac54;const out=[];try{const d=(DEST5
   MAP=M0}catch(e){}return M.plac54=out}
 const SETA54={n:'↑',s:'↓',w:'←',e:'→'};
 {const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);try{if(MAP.interior||MAP.mina)return r;for(const p of placas54(MAP)){const X=p.x*TS+8,Y=p.y*TS+14;
-  list.push({b:Y,d:()=>{const tx=(typeof T43==='function'?T43(p.t):p.t),txt=(p.lado==='w'||p.lado==='n'?SETA54[p.lado]+' ':'')+tx+(p.lado==='e'||p.lado==='s'?' '+SETA54[p.lado]:'');
+  list.push({b:Y,d:()=>{const tx=p.t==='Sítio'&&S.nomeFazenda?S.nomeFazenda:(typeof T43==='function'?T43(p.t):p.t),txt=(p.lado==='w'||p.lado==='n'?SETA54[p.lado]+' ':'')+tx+(p.lado==='e'||p.lado==='s'?' '+SETA54[p.lado]:'');
     ctx.font='bold 5px system-ui,sans-serif';const w=Math.max(18,ctx.measureText(p.t).width+12);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(X-1,Y-1,3,2);
     ctx.fillStyle='#5a3a20';ctx.fillRect(X-1,Y-14,2,14);const cx=p.lado==='e'?X+3-w/2:p.lado==='w'?X-3+w/2:X;ctx.fillStyle='#3a2414';ctx.fillRect(cx-w/2-1,Y-22,w+2,10);ctx.fillStyle='#a8784a';ctx.fillRect(cx-w/2,Y-21,w,8);ctx.fillStyle='#c8945e';ctx.fillRect(cx-w/2,Y-21,w,1.2);
     ctx.fillStyle='#2a1608';ctx.textAlign='center';ctx.textBaseline='middle';const wn=ctx.measureText(p.t).width,ar=SETA54[p.lado],ax=(p.lado==='w'||p.lado==='n')?cx-wn/2-3:cx+wn/2+3,nx=(p.lado==='w'||p.lado==='n')?cx+2.5:cx-2.5;ctx.fillText(p.t,nx,Y-16.8);ctx.fillText(ar,ax+((p.lado==='w'||p.lado==='n')?2.5:-2.5),Y-16.8);ctx.textAlign='start';ctx.textBaseline='alphabetic'}})}}catch(e){}return r}}

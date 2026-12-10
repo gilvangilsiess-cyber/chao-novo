@@ -15,7 +15,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 document.body.insertAdjacentHTML('beforeend','<div id="obj56" class="hide"></div><div id="area56"><b></b><span></span></div>');
 /* ---------- 3. nome e foco de cada lugar ---------- */
-const AREA56=()=>[[S,'Seu Sítio','Plante, regue, colha e cuide dos bichos'],[VILA,'Vila da Oliveira','Lojas, amigos, pedidos e festas'],[MATA,'A Mata','Frutas, cogumelos, bichos e segredos'],[LIT,'Rio e Praia','Pesca no rio e no mar, conchas e o quiosque'],
+const AREA56=()=>[[S,S.nomeFazenda||'Seu Sítio','Plante, regue, colha e cuide dos bichos'],[VILA,'Vila da Oliveira','Lojas, amigos, pedidos e festas'],[MATA,'A Mata','Frutas, cogumelos, bichos e segredos'],[LIT,'Rio e Praia','Pesca no rio e no mar, conchas e o quiosque'],
   [SERRA,'A Serra','Minério, cristais, a gruta e o mirante'],[typeof BREJO!=='undefined'?BREJO:null,'Brejo do Sabiá','Várzea, garças e a passarela quebrada'],[typeof TRILHA!=='undefined'?TRILHA:null,'Trilha Velha','O caminho antigo que sobe a serra'],[typeof ALTO!=='undefined'?ALTO:null,'Alto da Serra','O ponto mais alto. Vento, neblina e mistério']];
 let AREA56ULT=null,AREA56T=0;
 setInterval(()=>{try{if(!MAP||MAP.interior||MAP.mina||(typeof T31!=='undefined'&&T31&&T31.modo))return;if(MAP===AREA56ULT)return;AREA56ULT=MAP;const a=AREA56().find(([m])=>m===MAP);if(!a)return;
