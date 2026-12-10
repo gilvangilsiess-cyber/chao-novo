@@ -22,9 +22,16 @@ setInterval(()=>{try{if(!MAP||MAP.interior||MAP.mina||(typeof T31!=='undefined'&
   S.visto56=S.visto56||{};const k=AREA56().indexOf(a);S.visto56[k]=1;const el=$('area56');el.querySelector('b').textContent=a[1];el.querySelector('span').textContent=a[2];el.classList.add('on');clearTimeout(AREA56T);AREA56T=setTimeout(()=>el.classList.remove('on'),2600)}catch(e){}},300);
 /* ---------- 1. o Tião chega com a mochila ---------- */
 const V56={on:false};
-function podeVisita56(){return S&&!(S.flags&&S.flags.tiaoMochila)&&(S.bagLvl||0)===0&&diaAbs()<=3&&S.min>=780&&S.min<1140&&MAP===S&&!CENA&&busy<=0&&!document.querySelector('.modal:not(.hide)')&&!(typeof T31!=='undefined'&&T31&&T31.modo)}
+function podeVisita56(){return S&&!(S.flags&&S.flags.tiaoMochila)&&(S.bagLvl||0)===0&&(diaAbs()>1?S.min>=540:S.min>=780)&&S.min<1140&&MAP===S&&!CENA&&busy<=0&&!document.querySelector('.modal:not(.hide)')&&!(typeof T31!=='undefined'&&T31&&T31.modo)}
 function comecaVisita56(){V56.on=true;V56.x=(S.W-1.5)*TS;V56.y=8*TS+12;V56.st='vem';V56.fase=0;V56.dir='left';sfx('tap');setTimeout(()=>{if(V56.on)toast('Alguém vem pela estrada da vila...')},300)}
-setInterval(()=>{try{if(!V56.on&&podeVisita56())comecaVisita56()}catch(e){}},1000);
+setInterval(()=>{try{if(!V56.on&&podeVisita56())comecaVisita56();
+  /* se a conversa for interrompida (desmaio, sono, troca de mapa), ele tenta de novo depois */
+  if(V56.on&&V56.st==='fala'&&!CENA){V56.fl=(V56.fl||0)+1;if(V56.fl>2){V56.fl=0;V56.st=S.flags&&S.flags.tiaoMochila?'vai':'vem'}}else V56.fl=0;
+  /* garantia: do 3º dia em diante, se ainda não recebeu, a mochila chega pela manhã de qualquer jeito */
+  if(!V56.on&&!(S.flags&&S.flags.tiaoMochila)&&(S.bagLvl||0)===0&&diaAbs()>=3&&S.min>=360&&S.min<540&&!CENA&&!document.querySelector('.modal:not(.hide)')&&!(typeof T31!=='undefined'&&T31&&T31.modo))entregaMochila56()
+}catch(e){}},1000);
+function entregaMochila56(){S.flags=S.flags||{};S.flags.tiaoMochila=1;S.bagLvl=1;for(let k=0;k<9;k++)S.inv.push(null);try{S.amigos.tiao.conheceu=true;S.amigos.tiao.pts=Math.min(1000,(S.amigos.tiao.pts||0)+60)}catch(e){}bar();salvar();sfx('nivel');
+  toastLongo('🎒 Bilhete na porta: "Passei aqui e não te achei. Deixei a mochila de lona do meu menino pra você. Cabe bem mais coisa! Quando encher, a Luzia costura uma maior. Tião, seu vizinho de cerca."')}
 function anda56(dt){if(!V56.on)return;if(MAP!==S){V56.on=false;return}const sp=.045*dt;
   if(V56.st==='vem'){const tx=S.px+(S.px>V56.x?-20:20),ty=S.py,dx=tx-V56.x,dy=ty-V56.y,d=Math.hypot(dx,dy);V56.fase+=dt*.012;
     if(d<4){V56.st='fala';V56.dir=S.px<V56.x?'left':'right';S.dir=S.px<V56.x?'right':'left';conversa56()}else{V56.x+=dx/d*Math.min(d,sp);V56.y+=dy/d*Math.min(d,sp);V56.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down')}}

@@ -17,7 +17,7 @@ function pinta57(cv,k,v){const forma=v.forma||'palha';if(forma==='palha')return;
   /* apaga tudo da aba pra cima */
   for(let y=0;y<(by+1)*4;y++)for(let x=0;x<W;x++)d[(y*W+x)*4+3]=0;
   /* sombra da aba que ficou no cabelo: vira cabelo */
-  {const cab0=VIS.cabelo[v.cabelo]||VIS.cabelo.castanho,HL=HC.map(c=>c.toLowerCase());for(let y=(by+1)*4;y<Math.min(Hh,(by+5)*4);y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;if(d[i+3]<20)continue;const j=HL.indexOf(hx57(d,i));if(j<0)continue;const n=parseInt(cab0[Math.min(j,3)].slice(1),16);d[i]=n>>16;d[i+1]=(n>>8)&255;d[i+2]=n&255}}
+  {const cab0=VIS.cabelo[v.cabelo]||VIS.cabelo.castanho,HL=HC.map(c=>c.toLowerCase());for(let y=(by+1)*4;y<Math.min(Hh,(by+5)*4);y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;if(d[i+3]<20)continue;const j=HL.indexOf(hx57(d,i));if(j<0)continue;const n=parseInt(cab0[j<=1?0:1].slice(1),16);d[i]=n>>16;d[i+1]=(n>>8)&255;d[i+2]=n&255}}
   /* sobras soltas da aba (pontinhos sem vizinho) */
   const al=(x,y)=>x>=0&&y>=0&&x<W&&y<Hh&&d[(y*W+x)*4+3]>20;
   for(let y=(by+1)*4;y<Math.min(Hh,(by+6)*4);y++)for(let x=0;x<W;x++){if(!al(x,y))continue;let n=0;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++)if((dx||dy)&&al(x+dx,y+dy))n++;if(n<18)d[(y*W+x)*4+3]=0}
@@ -34,17 +34,24 @@ function pinta57(cv,k,v){const forma=v.forma||'palha';if(forma==='palha')return;
       if(o.fios&&!borda&&t>.3&&(x%3===(y%2)))cor=pal[1];
       C(x,y,cor)}};
   /* cabelo por cima da cabeça (sempre: o chapéu senta sobre ele) */
-  const dome=[[by-4,x0+4,x1-4],[by-3,x0+2,x1-2],[by-2,x0+1,x1-1],[by-1,x0,x1],[by,x0,x1]];
+  const Rr=(x1-x0)/2+.7,cxf=(x0+x1)/2,dome=[];for(let y=by-6;y<=by;y++){const q=(y-(by+1))/7.6,hw=Rr*Math.sqrt(Math.max(0,1-q*q));if(hw<1.2)continue;dome.push([y,Math.round(cxf-hw+.3),Math.round(cxf+hw-.3)])}
+  const yT=dome[0][0];
   const pc=[cab[0],cab[1],cab[2],cab[3],cab[4]];
-  pintaForma(dome,pc,{fios:true});
+  /* cabeça redonda: massa de cabelo com sombra embaixo, brilho em arco no alto e mechas */
+  {const m=new Map(dome.map(r=>[r[0],r]));for(const[y,a,b]of dome)for(let x=a;x<=b;x++){const ac=m.get(y-1);const borda=x===a||x===b||!ac||x<ac[1]||x>ac[2];
+      const t=(y-yT)/Math.max(1,by-yT);let cor=borda?cab[0]:t<.35?cab[2]:t<.8?cab[2]:cab[1];
+      if(!borda&&y<=by-1&&x>a&&x<b){const xr=(x-a)/Math.max(1,b-a);if(y===yT+1||y===yT+2){if(xr>.18&&xr<.55)cor=cab[3];if(xr>.26&&xr<.42&&y===yT+1)cor=cab[4]}}
+      C(x,y,cor)}
+    /* mechas: risquinhos escuros descendo do topo */
+    if(dir!=='up'){for(const dx of fr===0?[-3,2]:[fr>0?-2:2]){C(cx+dx,by-2,cab[1]);C(cx+dx+(dx<0?-1:1),by-1,cab[1])}}
+    else{C(cx,by-4,cab[1]);C(cx,by-3,cab[1]);C(cx-1,by-2,cab[1]);C(cx+1,by-2,cab[1])}}
   /* a franja da frente não tem contorno embaixo: continua no cabelo que já existe */
   for(let x=x0+1;x<x1;x++)C(x,by,(x%3===1)?cab[1]:cab[2]);
   const est=v.penteado,menina=v.estilo==='menina';
   if(forma==='nenhum'){
-    if(est==='arrepiado')for(const dx of [-5,-2,1,4]){const x=cx+dx;C(x,by-5,cab[0]);C(x+1,by-5,cab[2]);C(x+1,by-6,cab[0]);if(dx===1)C(x+1,by-7,cab[0])}
-    if(est==='cacheado')for(let x=x0+3;x<=x1-3;x+=2){C(x,by-5,cab[0]);C(x,by-4,cab[3])}
-    if(est==='coque'||est==='rabicho'&&fr===0&&dir==='up'){const bx=cx-(fr*3);pintaForma([[by-7,bx-1,bx+1],[by-6,bx-2,bx+2],[by-5,bx-2,bx+2]],pc,{fundo:true})}
-    if(est==='chiquinha')for(const s of [-1,1]){const bx=s<0?x0-1:x1+1;if(fr&&s!==-fr)continue;pintaForma([[by-3,bx-1,bx+1],[by-2,bx-1,bx+1],[by-1,bx-1,bx+1]],pc,{fundo:true})}
+    if(est==='arrepiado')for(const dx of [-4,-1,2]){const x=cx+dx;C(x,yT,cab[2]);C(x+1,yT,cab[3]);C(x,yT-1,cab[0]);C(x+1,yT-1,cab[2]);C(x+2,yT-1,cab[0]);C(x+1,yT-2,cab[0])}
+    if(est==='cacheado')for(let x=dome[0][1];x<=dome[0][2];x+=2){C(x,yT-1,cab[0]);C(x,yT,cab[3])}
+    if(est==='coque'||est==='rabicho'&&fr===0&&dir==='up'){const bx=cx-(fr*3);pintaForma([[yT-3,bx-1,bx+1],[yT-2,bx-2,bx+2],[yT-1,bx-2,bx+2]],pc,{fundo:true})}
   }
   const H5=HC,ol=esc57(H5[0],.55),pal=[ol,H5[0],H5[1],H5[2],H5[3],H5[4]].slice(0,5);
   const palC=[ol,H5[1],H5[2],H5[3],H5[4]];
