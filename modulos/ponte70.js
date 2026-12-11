@@ -54,6 +54,15 @@ function serraRio70(){const M=SERRA;if(!M||!M.g||M.r70)return;const M0=MAP;MAP=M
   for(const y in rio)for(let x=rio[y][0];x<=rio[y][1];x++){const i=idx(x,+y);G[i]='w';if(M.o)M.o[i]=''}
   for(const y in cam)for(let x=cam[y][0];x<=cam[y][1];x++){const i=idx(x,+y);G[i]='p';if(M.o)M.o[i]=''}}catch(e){console.error(e)}MAP=M0}
 serraRio70();todasPontes70();
+/* serra: com o caminho seguindo a margem, o lado oeste do rio (e a trilha da cachoeira) precisa de ponte de verdade.
+   E a parte alta, acima do paredão, nunca teve como chegar: ganha uma ponte também. */
+function serraPontes70(){const M=SERRA;if(!M||!M.g||M.sp70||!M.r70)return;M.sp70=1;const M0=MAP;MAP=M;try{const G=M.g,L=PONTES70.get(M)||[];
+  const faz=(x0,x1,y0,y1)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=idx(x,y);G[i]='n';if(M.o)M.o[i]=''}L.push({x0,x1,y0,y1,hz:1})};
+  const trilha=pts=>{for(const[x,y]of pts){const i=idx(x,y);if(G[i]==='g'||G[i]==='h'){G[i]='p';if(M.o)M.o[i]=''}}};
+  faz(12,14,19,20);trilha([[11,19],[11,20],[10,19],[10,20]]);
+  faz(16,18,5,6);trilha([[15,5],[15,6],[14,5],[19,5],[19,6],[20,6]]);
+  PONTES70.set(M,L)}catch(e){console.error(e)}MAP=M0}
+serraPontes70();
 /* corrimão: posts e travessa nas duas laterais da ponte */
 const CORR70={m:'#8a5a30',l:'#b8844a',k:'#4a2c14'};
 function corrimao70(list){const L=PONTES70.get(MAP);if(!L||!L.length)return;
