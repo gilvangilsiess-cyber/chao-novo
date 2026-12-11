@@ -96,6 +96,8 @@ jobs:
         env:
           KS: ${{ secrets.APK_KEYSTORE }}
           SENHA: ${{ secrets.APK_SENHA }}
+          PKS: ${{ secrets.PLAY_KEYSTORE }}
+          PSENHA: ${{ secrets.PLAY_SENHA }}
         run: |
           BT=$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
           IN=$(ls build/android/app/build/outputs/apk/release/*.apk | head -1)
@@ -103,10 +105,17 @@ jobs:
           if [ -z "$KS" ]; then echo "::error::Falta o segredo APK_KEYSTORE nas configurações do repositório."; exit 1; fi
           echo "$KS" | base64 -d > chave.keystore
           $BT/apksigner sign --ks chave.keystore --ks-pass env:SENHA --key-pass env:SENHA --ks-key-alias chaonovo --out chao-novo.apk alinhado.apk
-          # AAB para a Play Store, assinado com a mesma chave (vira a "chave de upload" no Play Console)
+          # AAB para a Play Store, assinado com a chave de upload da loja (PLAY_KEYSTORE); sem ela, usa a chave do APK
           AAB=$(ls build/android/app/build/outputs/bundle/release/*.aab | head -1)
           cp "$AAB" chao-novo.aab
-          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore chave.keystore -storepass:env SENHA -keypass:env SENHA chao-novo.aab chaonovo
+          if [ -n "$PKS" ]; then
+            # chave de upload própria da Play Store (o Gilvan tem cópia)
+            echo "$PKS" | base64 -d > play.jks
+            jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore play.jks -storepass:env PSENHA -keypass:env PSENHA chao-novo.aab chaonovoloja
+            rm -f play.jks
+          else
+            jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore chave.keystore -storepass:env SENHA -keypass:env SENHA chao-novo.aab chaonovo
+          fi
           jarsigner -verify chao-novo.aab | tail -1
           rm -f chave.keystore
       - uses: softprops/action-gh-release@v2
