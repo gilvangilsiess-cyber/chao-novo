@@ -18545,6 +18545,8 @@ function signCanvas76(nm){if(SIGN76[nm])return SIGN76[nm];
   return SIGN76[nm]=c}
 function signs76(list,now){
   if(MAP.interior||MAP.mina||!MAP)return;
+  /* entrada da Caverna da Cachoeira: placa logo abaixo da queda grande (a entrada é a parte de cima) */
+  if(MAP===SERRA){const c=signCanvas76('Caverna da Cachoeira'),w=c.width/AR,h=c.height/AR,X=11.5*TS,Y=12*TS;list.push({b:Y+1,d:()=>ctx.drawImage(c,X-w/2,Y,w,h)})}
   const blds=(MAP===S?BUILD:(MAP.build||[]));
   for(const b of blds){if(!b.w||b.id.startsWith('placa'))continue;
     const nm=NOME32[b.id]||b.nome||(/^casa[A-Z]$/.test(b.id)?'Casa':'');if(!nm)continue;
