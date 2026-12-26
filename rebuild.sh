@@ -106,6 +106,10 @@ s=s.replace(a75,"gl.uniform2f(u.uFrac,Math.round((camX*AR-Math.floor(camX*AR))*P
 b75="const fx=(camX*AR-Math.floor(camX*AR)+2)*PIX,fy=(camY*AR-Math.floor(camY*AR)+2)*PIX;"
 assert s.count(b75)==1,'b75'
 s=s.replace(b75,"const fx=Math.round((camX*AR-Math.floor(camX*AR)+2)*PIX),fy=Math.round((camY*AR-Math.floor(camY*AR)+2)*PIX);")
+# ajuste 75b: mapa com nitidez de celular 3x (antes limitado a 2x)
+a75b="d=Math.min(2,devicePixelRatio||1),W=cv.clientWidth"
+assert s.count(a75b)==1,'a75b'
+s=s.replace(a75b,"d=Math.min(3,devicePixelRatio||1),W=cv.clientWidth")
 open(p,'w').write(s)
 P
 bash /tmp/mkdbg.sh
