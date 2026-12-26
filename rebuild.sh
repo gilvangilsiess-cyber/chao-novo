@@ -94,6 +94,11 @@ x="ctx.save();ctx.translate(0,base);ctx.transform(1,0,-s,1,0,0);ctx.drawImage(im
 x="list.sort((a,b)=>a.b-b.b).forEach(o=>o.d());desenharAneis(now);";assert s.count(x)==1,'ls71';s=s.replace(x,"MASK71=1;try{list.sort((a,b)=>a.b-b.b).forEach(o=>o.d())}finally{MASK71=0}desenharAneis(now);")
 for k in (0,1):
   a,b=open('/tmp/vida/serra%d.b64'%k).read().split('\n');assert s.count(a)==1,'font'+str(k);s=s.replace(a,b)
+
+c72=open('/tmp/vida/cliff72.js').read()
+t="troca(SPR_ESCADA,'r_escada');"
+assert s.count(t)==1,'t'
+s=s.replace(t,c72+"\n"+t)
 open(p,'w').write(s)
 P
 bash /tmp/mkdbg.sh
