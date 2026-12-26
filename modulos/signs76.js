@@ -2,6 +2,8 @@
    Cada casa, loja, gruta ou estabelecimento com nome ganha uma placa de madeira
    em frente, com letra grande e contrastada, para o jogador ler de longe. */
 const SIGN76={};
+/* nomes que faltavam nas placas (vêm das casas e da figueira já existentes no jogo) */
+Object.assign(NOME32,{casa_julia:'Apiário da Júlia',casa_jaco:'Cabana do Seu Jacó',casa_iris:'Base da Íris',casa_jurema:'Casa da Dona Jurema',casa_nonato:'Casa do Seu Nonato',casa_ana:'Estação da Ana',figueira:'Figueira velha'});
 function signCanvas76(nm){if(SIGN76[nm])return SIGN76[nm];
   const A=AR,fs=10*A,f=`700 ${fs}px Fira,sans-serif`;const m=document.createElement('canvas').getContext('2d');m.font=f;
   const tw=m.measureText(nm).width,W=Math.ceil(tw+16*A),H=Math.ceil(16*A),c=document.createElement('canvas');c.width=W;c.height=H+8*A;
