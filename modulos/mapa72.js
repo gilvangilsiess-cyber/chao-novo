@@ -5,8 +5,8 @@
 function rr72(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath()}
 const ICO72={sitio:'🏡',vila:'🏘️',mata:'🌲',mina:'⛏️',serra:'⛰️',caverna:'🕳️',praia:'🏖️'};
 /* posições pensadas pra não se sobrepor (os lugares extras vêm de outros módulos com posições antigas) */
-const POS72={sitio:[.12,.46],vila:[.40,.46],mata:[.14,.70],mina:[.32,.62],praia:[.42,.80],brejo:[.74,.92],
-  trilha:[.44,.14],alto:[.82,.14],galeria:[.62,.32],serra:[.56,.64],caverna:[.84,.46]};
+const POS72={sitio:[.12,.46],vila:[.40,.46],mata:[.12,.75],mina:[.33,.61],praia:[.42,.80],brejo:[.74,.92],
+  trilha:[.44,.14],alto:[.82,.14],galeria:[.62,.32],serra:[.56,.64],caverna:[.80,.46]};
 /* a faixa de área do jogo (#area56) não deve aparecer por cima do mapa */
 {const _am=abrirMapa32;abrirMapa32=function(){const e=document.getElementById('area56');if(e)e.classList.add('hide');return _am.apply(this,arguments)}}
 

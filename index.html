@@ -18196,8 +18196,8 @@ try{VILA.build=VILA.build.filter(b=>b.id!=='d3_cerca_102')}catch(e){}
 function rr72(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath()}
 const ICO72={sitio:'🏡',vila:'🏘️',mata:'🌲',mina:'⛏️',serra:'⛰️',caverna:'🕳️',praia:'🏖️'};
 /* posições pensadas pra não se sobrepor (os lugares extras vêm de outros módulos com posições antigas) */
-const POS72={sitio:[.12,.46],vila:[.40,.46],mata:[.14,.70],mina:[.32,.62],praia:[.42,.80],brejo:[.74,.92],
-  trilha:[.44,.14],alto:[.82,.14],galeria:[.62,.32],serra:[.56,.64],caverna:[.84,.46]};
+const POS72={sitio:[.12,.46],vila:[.40,.46],mata:[.12,.75],mina:[.33,.61],praia:[.42,.80],brejo:[.74,.92],
+  trilha:[.44,.14],alto:[.82,.14],galeria:[.62,.32],serra:[.56,.64],caverna:[.80,.46]};
 /* a faixa de área do jogo (#area56) não deve aparecer por cima do mapa */
 {const _am=abrirMapa32;abrirMapa32=function(){const e=document.getElementById('area56');if(e)e.classList.add('hide');return _am.apply(this,arguments)}}
 
@@ -18488,7 +18488,7 @@ pintaAqui32=function(cv,g,W,H){const M=MAP.interior?null:MAP;
     g.fillStyle='#9a4f2c';g.fillRect(bx,by,bw,bh);g.fillStyle='#b8663a';g.fillRect(bx,by,bw,Math.max(1.5,bh*.35));g.strokeStyle='#3a1e0c';g.lineWidth=1;g.strokeRect(bx+.5,by+.5,bw-1,bh-1)}
   /* reserva: saídas, você, para os nomes não cobrirem */
   const fs=Math.max(11,Math.min(15,k*1.25));g.font=`700 ${fs}px Fira,sans-serif`;g.textAlign='left';g.textBaseline='alphabetic';
-  const placed=[];const cruza=(r)=>placed.some(p=>r.x<p.x+p.w+2&&r.x+r.w+2>p.x&&r.y<p.y+p.h+1&&r.y+r.h+1>p.y);
+  const placed=[];const cruza=(r)=>placed.some(p=>r.x<p.x+p.w+6&&r.x+r.w+6>p.x&&r.y<p.y+p.h+3&&r.y+r.h+3>p.y);
   const dentro=(r)=>r.x>=2&&r.y>=2&&r.x+r.w<=W-2&&r.y+r.h<=H-2;
   const px=ox+S.px/TS*k,py=oy+(S.py-6)/TS*k;placed.push({x:px-12,y:py-12,w:24,h:24});
   const saidas=SAIDAS32().filter(e=>e.m===M);
@@ -18496,11 +18496,13 @@ pintaAqui32=function(cv,g,W,H){const M=MAP.interior?null:MAP;
   g.font=`700 ${fs}px Fira,sans-serif`;
   /* nomes dos prédios: o maior primeiro; testa 5 lugares e pega o primeiro livre */
   const cand=ok.map(b=>({b,nm:NOME32[b.id]||b.nome||(/^casa[A-Z]$/.test(b.id)?'Casa':''),a:b.w*b.h})).filter(o=>o.nm).sort((p,q)=>q.a-p.a);
-  for(const o of cand){const bx=ox+o.b.x*k,by=oy+o.b.y*k,bw=o.b.w*k,bh=o.b.h*k,tw=g.measureText(o.nm).width,th=fs+3,mx=bx+bw/2,my=by+bh/2;
-    const opts=[[mx-tw/2,by-6],[mx-tw/2,by+bh+fs+2],[mx-tw/2,my+fs*.35],[bx-tw-4,my+fs*.35],[bx+bw+4,my+fs*.35]];
-    let pick=null;for(const[x,y]of opts){const r={x:x-2,y:y-fs-1,w:tw+4,h:th};if(dentro(r)&&!cruza(r)){pick=[x,y,r];break}}
-    if(!pick){const[x,y]=opts[0];pick=[Math.max(2,Math.min(W-tw-2,x)),Math.max(fs+2,Math.min(H-3,y)),{x:0,y:0,w:tw,h:th}]}
-    placed.push(pick[2]);g.lineWidth=3.5;g.strokeStyle='rgba(15,8,4,.92)';g.strokeText(o.nm,pick[0],pick[1]);g.fillStyle='#fff6e0';g.fillText(o.nm,pick[0],pick[1])}
+  const tenta75=(o,fsz)=>{g.font=`700 ${fsz}px Fira,sans-serif`;const bx=ox+o.b.x*k,by=oy+o.b.y*k,bw=o.b.w*k,bh=o.b.h*k,tw=g.measureText(o.nm).width,th=fsz+3,mx=bx+bw/2,my=by+bh/2;
+    const opts=[[mx-tw/2,by-6],[mx-tw/2,by+bh+fsz+2],[mx-tw/2,my+fsz*.35],[bx-tw-4,my+fsz*.35],[bx+bw+4,my+fsz*.35],[mx-tw/2,by-fsz-12],[mx-tw/2,by+bh+fsz+14],[bx-tw-10,by-fsz*.5],[bx+bw+10,by-fsz*.5]];
+    for(const[x,y]of opts){const r={x:x-2,y:y-fsz-1,w:tw+4,h:th};if(dentro(r)&&!cruza(r))return{x,y,r,fsz}}
+    return null};
+  for(const o of cand){let pk=tenta75(o,fs);if(!pk)pk=tenta75(o,Math.max(9,fs-2));
+    if(!pk){const bx=ox+o.b.x*k,by=oy+o.b.y*k,bw=o.b.w*k;g.font=`700 ${fs}px Fira,sans-serif`;const tw=g.measureText(o.nm).width;pk={x:Math.max(2,Math.min(W-tw-2,bx+bw/2-tw/2)),y:Math.max(fs+2,Math.min(H-3,by-6)),r:{x:0,y:0,w:tw,h:fs+3},fsz:fs}}
+    g.font=`700 ${pk.fsz}px Fira,sans-serif`;placed.push(pk.r);g.lineWidth=3.5;g.strokeStyle='rgba(15,8,4,.92)';g.strokeText(o.nm,pk.x,pk.y);g.fillStyle='#fff6e0';g.fillText(o.nm,pk.x,pk.y)}
   /* saídas: pílula dourada com a seta e o destino */
   for(const e of saidas){const cx=ox+(e.x+.5)*k,cy=oy+(e.y+.5)*k,pulse=1+.12*Math.sin(t/400);
     g.fillStyle='rgba(246,198,90,.25)';g.beginPath();g.arc(cx,cy,Math.max(8,k*1.2)*pulse,0,7);g.fill();
