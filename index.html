@@ -18228,7 +18228,7 @@ pintaRegiao32=function(cv,g,W,H){const t=performance.now();
     /* ícone e nome */
     g.font=`${sub?13:16}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(ICO72[k]||'📍',X+(sub?22:24),y+1);
     g.font=`700 ${sub?11:13}px Fira,sans-serif`;g.textAlign='left';g.lineWidth=3;g.strokeStyle='rgba(20,12,4,.8)';g.strokeText(r.nome,X+40,y+1);g.fillStyle='#fff6e0';g.fillText(r.nome,X+40,y+1);g.textBaseline='alphabetic';
-    if(k==='caverna'&&!contar('lanterna')){g.font='12px sans-serif';g.textAlign='center';g.fillText('🔒',X+ww-10,Y+12)}
+    if(k==='caverna'&&!contar('lanterna')){g.font='12px sans-serif';g.textAlign='center';g.fillText('🔒',X+ww-9,Y+10)}
     /* o ponto de "você" */
     if(cur){const b=Math.sin(t/250)*3,px=x,py=Y-16+b;g.fillStyle='#c83a2a';g.beginPath();g.arc(px,py,8,0,7);g.fill();g.beginPath();g.moveTo(px-6,py+4);g.lineTo(px,py+14);g.lineTo(px+6,py+4);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(px,py,3,0,7);g.fill()}
     MP32.hit.push([k,x,y,ww*.5+6]);
@@ -18238,7 +18238,7 @@ pintaRegiao32=function(cv,g,W,H){const t=performance.now();
   g.strokeStyle='#c9a46a';g.lineWidth=6;g.beginPath();g.moveTo(lx+10,ly+12);g.lineTo(lx+32,ly+12);g.stroke();g.fillStyle='#fff6e0';g.fillText('Estrada',lx+38,ly+12);
   g.strokeStyle='#e9d49a';g.lineWidth=2;g.setLineDash([4,4]);g.beginPath();g.moveTo(lx+100,ly+12);g.lineTo(lx+122,ly+12);g.stroke();g.setLineDash([]);g.fillStyle='#fff6e0';g.fillText('Trilha',lx+128,ly+12);
   g.fillStyle='#c83a2a';g.beginPath();g.arc(lx+184,ly+12,4.5,0,7);g.fill();g.fillStyle='#fff6e0';g.fillText('Você',lx+194,ly+12);
-  g.textAlign='left';g.fillStyle='rgba(255,246,224,.85)';g.fillText('Toque num lugar para ver como chegar',10,16);g.textBaseline='alphabetic';
+  g.textAlign='left';g.fillStyle='rgba(255,246,224,.85)';g.font='11px Fira,sans-serif';g.fillText('Toque num lugar para ver como chegar',10,12);g.textBaseline='alphabetic';
 };
 
 pintaAqui32=function(cv,g,W,H){const M=MAP.interior?null:MAP;
@@ -18427,9 +18427,9 @@ for(const[id,ferro]of[['bau_madeira',0],['bau_ferro',1]]){const M=(typeof MOV!==
   // selo verde nos lugares visitados, por cima do desenho original
   const _pr=pintaRegiao32;
   pintaRegiao32=function(cv,g,W,H){_pr.apply(this,arguments);try{
-    const R=Math.min(W,H)*.11,v=feitos74();
-    for(const k of todos74()){if(!v[k])continue;const r=REG32[k],p=(typeof POS72!=='undefined'&&POS72[k])||[r.x,r.y],x=p[0]*W,y=p[1]*H,rr=r.sub?R*.55:R;
-      const cx=x+rr*1.05,cy=y-rr*.95,s=Math.max(7,rr*.4);
+    const R=Math.min(W,H)*.11,v=feitos74();g.font='700 13px Fira,sans-serif';
+    for(const k of todos74()){if(!v[k])continue;const r=REG32[k],p=(typeof POS72!=='undefined'&&POS72[k])||[r.x,r.y],x=p[0]*W,y=p[1]*H,sub=!!r.sub;g.font=`700 ${sub?11:13}px Fira,sans-serif`;const ww=g.measureText(r.nome).width+(sub?46:54),h=sub?34:42,X=x-ww/2,Y=y-h/2;
+      const cx=X+2,cy=Y+2,s=8;g.font='700 13px Fira,sans-serif';
       g.save();g.fillStyle='#3fae5a';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(cx,cy,s,0,7);g.fill();g.stroke();
       g.strokeStyle='#fff';g.lineWidth=2.5;g.lineCap='round';g.beginPath();g.moveTo(cx-s*.5,cy);g.lineTo(cx-s*.1,cy+s*.4);g.lineTo(cx+s*.55,cy-s*.4);g.stroke();g.restore()}
   }catch(e){}};

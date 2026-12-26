@@ -9,9 +9,9 @@
   // selo verde nos lugares visitados, por cima do desenho original
   const _pr=pintaRegiao32;
   pintaRegiao32=function(cv,g,W,H){_pr.apply(this,arguments);try{
-    const R=Math.min(W,H)*.11,v=feitos74();
-    for(const k of todos74()){if(!v[k])continue;const r=REG32[k],p=(typeof POS72!=='undefined'&&POS72[k])||[r.x,r.y],x=p[0]*W,y=p[1]*H,rr=r.sub?R*.55:R;
-      const cx=x+rr*1.05,cy=y-rr*.95,s=Math.max(7,rr*.4);
+    const R=Math.min(W,H)*.11,v=feitos74();g.font='700 13px Fira,sans-serif';
+    for(const k of todos74()){if(!v[k])continue;const r=REG32[k],p=(typeof POS72!=='undefined'&&POS72[k])||[r.x,r.y],x=p[0]*W,y=p[1]*H,sub=!!r.sub;g.font=`700 ${sub?11:13}px Fira,sans-serif`;const ww=g.measureText(r.nome).width+(sub?46:54),h=sub?34:42,X=x-ww/2,Y=y-h/2;
+      const cx=X+2,cy=Y+2,s=8;g.font='700 13px Fira,sans-serif';
       g.save();g.fillStyle='#3fae5a';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(cx,cy,s,0,7);g.fill();g.stroke();
       g.strokeStyle='#fff';g.lineWidth=2.5;g.lineCap='round';g.beginPath();g.moveTo(cx-s*.5,cy);g.lineTo(cx-s*.1,cy+s*.4);g.lineTo(cx+s*.55,cy-s*.4);g.stroke();g.restore()}
   }catch(e){}};
