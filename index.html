@@ -1630,7 +1630,7 @@ function makeGL(canvas){const gl=canvas.getContext('webgl',{antialias:false,alph
       gl.useProgram(P_BL.p);u=P_BL.u;}
       if(QLV>0)for(const s of [1,2]){target(B2);bind(0,B1.t,u.uT);gl.uniform2f(u.uD,s/B1.w,0);quad();target(B1);bind(0,B2.t,u.uT);gl.uniform2f(u.uD,0,s/B1.h);quad()}
       target(null);gl.useProgram(P_FI.p);u=P_FI.u;bind(0,A.t,u.uA);bind(1,B1.t,u.uB);
-      gl.uniform2f(u.uR,SW,SHh);gl.uniform2f(u.uScr,canvas.width,canvas.height);gl.uniform2f(u.uFrac,camX*AR-Math.floor(camX*AR),camY*AR-Math.floor(camY*AR));gl.uniform2f(u.uC,cxi,cyi);
+      gl.uniform2f(u.uR,SW,SHh);gl.uniform2f(u.uScr,canvas.width,canvas.height);gl.uniform2f(u.uFrac,Math.round((camX*AR-Math.floor(camX*AR))*PIX)/PIX,Math.round((camY*AR-Math.floor(camY*AR))*PIX)/PIX);gl.uniform2f(u.uC,cxi,cyi);
       gl.uniform1f(u.uScale,PIX);gl.uniform1f(u.uT,U.t);gl.uniform1f(u.uFog,U.fog);gl.uniform1f(u.uRays,U.rays);gl.uniform1f(u.uSat,U.sat);gl.uniform1f(u.uCon,U.con);
       gl.uniform1f(u.uBloom,QLV>0?U.bloom:0);gl.uniform3fv(u.uTint,U.tint);quad()}}}
 let R3=null;
@@ -4675,7 +4675,7 @@ function present(now){const nf=Math.max(0,Math.min(1,(S.min-1020)/150)),gold=!S.
   const U={t:now/1000,amb:ambient(),lights:lightsList(),th:MAP.interior?.94:nf>.3?.9:.84,fog,rays:MAP.mina||MAP.interior?0:gold,sat:1.13+gold*.1-nf*.25-(S.chuva?.15:0),con:1.06,bloom:.3+nf*.7,tint:MAP.mina||MAP.interior?[1,1,1]:[1.03,1.005,.955]};tempoU(U);
   if(R3&&!GL_PERDIDO){try{R3.draw(U);GL_FALHAS=0;return}catch(e){if(++GL_FALHAS>3)modo2D(e);return}}
   if(!m2)return;
-  const fx=(camX*AR-Math.floor(camX*AR)+2)*PIX,fy=(camY*AR-Math.floor(camY*AR)+2)*PIX;
+  const fx=Math.round((camX*AR-Math.floor(camX*AR)+2)*PIX),fy=Math.round((camY*AR-Math.floor(camY*AR)+2)*PIX);
   m2.imageSmoothingEnabled=false;m2.setTransform(1,0,0,1,0,0);m2.drawImage(scene,-fx,-fy,SW*PIX,SHh*PIX);
   const a=U.amb;m2.globalCompositeOperation='multiply';m2.fillStyle=`rgb(${Math.min(255,a[0]*255)},${Math.min(255,a[1]*255)},${Math.min(255,a[2]*255)})`;m2.fillRect(0,0,cv.width,cv.height);
   m2.globalCompositeOperation='lighter';m2.drawImage(emitC,-fx,-fy,SW*PIX,SHh*PIX);m2.globalCompositeOperation='source-over'}

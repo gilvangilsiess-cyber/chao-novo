@@ -99,6 +99,13 @@ c72=open('/tmp/vida/cliff72.js').read()
 t="troca(SPR_ESCADA,'r_escada');"
 assert s.count(t)==1,'t'
 s=s.replace(t,c72+"\n"+t)
+# ajuste 75: deslocamento da câmera arredondado para pixels inteiros do celular (linhas ao andar)
+a75="gl.uniform2f(u.uFrac,camX*AR-Math.floor(camX*AR),camY*AR-Math.floor(camY*AR));"
+assert s.count(a75)==1,'a75'
+s=s.replace(a75,"gl.uniform2f(u.uFrac,Math.round((camX*AR-Math.floor(camX*AR))*PIX)/PIX,Math.round((camY*AR-Math.floor(camY*AR))*PIX)/PIX);")
+b75="const fx=(camX*AR-Math.floor(camX*AR)+2)*PIX,fy=(camY*AR-Math.floor(camY*AR)+2)*PIX;"
+assert s.count(b75)==1,'b75'
+s=s.replace(b75,"const fx=Math.round((camX*AR-Math.floor(camX*AR)+2)*PIX),fy=Math.round((camY*AR-Math.floor(camY*AR)+2)*PIX);")
 open(p,'w').write(s)
 P
 bash /tmp/mkdbg.sh
