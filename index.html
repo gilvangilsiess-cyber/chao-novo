@@ -1601,7 +1601,7 @@ void main(){vec3 c=texture2D(uT,v).rgb*.227027;c+=(texture2D(uT,v+uD*1.3846).rgb
 c+=(texture2D(uT,v+uD*3.2308).rgb+texture2D(uT,v-uD*3.2308).rgb)*.07027;gl_FragColor=vec4(c,1.);}`;
 const FS_FINAL=`precision highp float;varying vec2 v;uniform sampler2D uA,uB;uniform vec2 uR,uScr,uFrac,uC;uniform float uScale,uT,uFog,uRays,uSat,uCon,uBloom;uniform vec3 uTint;${NOISE}
 void main(){vec2 sp=vec2(gl_FragCoord.x,uScr.y-gl_FragCoord.y),px=sp/uScale+uFrac+2.,sn=floor(px)+.5;
- vec3 c;if(uScale<1.){float o=.25/uScale;c=vec3(0.);for(int i=0;i<4;i++){vec2 q4=px+vec2(i==0||i==2?-o:o,i<2?-o:o);c+=texture2D(uA,vec2(q4.x/uR.x,1.-q4.y/uR.y)).rgb;}c*=.25;}else c=texture2D(uA,vec2(sn.x/uR.x,1.-sn.y/uR.y)).rgb;c+=texture2D(uB,vec2(px.x/uR.x,1.-px.y/uR.y)).rgb*uBloom;
+ vec3 c;if(uScale<1.)c=texture2D(uA,vec2(px.x/uR.x,1.-px.y/uR.y)).rgb;else c=texture2D(uA,vec2(sn.x/uR.x,1.-sn.y/uR.y)).rgb;c+=texture2D(uB,vec2(px.x/uR.x,1.-px.y/uR.y)).rgb*uBloom;
  vec2 wp=px+uC;
  if(uFog>0.){float f=fbm(wp/340.+vec2(uT*.025,uT*.01));f=smoothstep(.32,.82,f);c=mix(c,vec3(.86,.9,.94),f*uFog);}
  if(uRays>0.){vec2 u=sp/uScr.y;float t=u.x*.8+u.y*.55;float r=ns(vec2(t*7.,uT*.07))*ns(vec2(t*3.1+5.,uT*.045));r=smoothstep(.22,.62,r);
@@ -1629,8 +1629,11 @@ function makeGL(canvas){const gl=canvas.getContext('webgl',{antialias:false,alph
   const target=o=>{gl.bindFramebuffer(gl.FRAMEBUFFER,o?o.f:null);gl.viewport(0,0,o?o.w:canvas.width,o?o.h:canvas.height)};
   const quad=()=>gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   const LB=new Float32Array(128),LCB=new Float32Array(96);
-  return{gl,resize(){for(const o of [A,B1,B2,D1,D2])solta(o);A=fbo(SW,SHh);const hw=Math.max(1,SW>>1),hh=Math.max(1,SHh>>1);B1=fbo(hw,hh);B2=fbo(hw,hh);D1=perto(fbo(maskC.width,maskC.height));D2=perto(fbo(maskC.width,maskC.height))},
-    draw(U){up(tS,scene);upSeTem(tE,emitC);upSeTem(tM,maskC);
+  /* v123 */const meio=document.createElement('canvas'),meioG=meio.getContext('2d',{alpha:false});
+  const kTela=()=>PIX<.97?Math.max(PIX,.5):1;
+  const naTela=()=>{if(kTela()===1)return scene;const w=meio.width,h=meio.height;meioG.drawImage(scene,0,0,SW*kTela(),SHh*kTela());return meio};
+  return{gl,resize(){for(const o of [A,B1,B2,D1,D2])solta(o);const k=kTela();meio.width=Math.ceil(SW*k);meio.height=Math.ceil(SHh*k);meioG.imageSmoothingEnabled=true;A=fbo(meio.width,meio.height);const hw=Math.max(1,SW>>1),hh=Math.max(1,SHh>>1);B1=fbo(hw,hh);B2=fbo(hw,hh);D1=perto(fbo(maskC.width,maskC.height));D2=perto(fbo(maskC.width,maskC.height))},
+    draw(U){up(tS,naTela());upSeTem(tE,emitC);upSeTem(tM,maskC);
       let u=P_DI.u;if(!tM.vazio112){gl.useProgram(P_DI.p);gl.uniform2f(u.uR,D1.w,D1.h);target(D1);bind(0,tM,u.uT);gl.uniform1f(u.uP,0);quad();target(D2);bind(0,D1.t,u.uT);gl.uniform1f(u.uP,1);quad()}
       target(A);gl.useProgram(P_LIT.p);u=P_LIT.u;bind(3,D2.t,u.uDi);bind(0,tS,u.uS);bind(1,tE,u.uE);bind(2,tM,u.uM);
       gl.uniform2f(u.uR,SW,SHh);gl.uniform2f(u.uC,cxi,cyi);gl.uniform1f(u.uT,U.t);gl.uniform3fv(u.uAmb,U.amb);
@@ -4753,9 +4756,9 @@ function blocos116(now,contG,solG){
       if(!b){const c=document.createElement('canvas');c.width=c.height=BP116;b={c,g:c.getContext('2d')};b.g.imageSmoothingEnabled=false}
       b.x=x;b.y=y;b.t=-1e9;BLOCOS116.set(k,b)}
     vis.push(b);const id=Math.abs(now-b.t),pisa=px>x-m&&px<x+1+m&&py>y-m&&py<y+1+m;
-    if(id>400||pisa&&id>45&&(P.moving||P.pisou116))pintaBloco116(b,now,contG,solG);else if(id>110)velhos.push(b)}
+    if(id>2500||pisa&&id>90&&(P.moving||P.pisou116))pintaBloco116(b,now,contG,solG);else if(id>110)velhos.push(b)}
   P.pisou116=P.moving;
-  velhos.sort((a,b)=>a.t-b.t);const n=Math.max(1,Math.ceil(vis.length/9));for(let i=0;i<n&&i<velhos.length;i++)pintaBloco116(velhos[i],now,contG,solG);
+  velhos.sort((a,b)=>a.t-b.t);const n=Math.max(1,Math.ceil(vis.length/14));for(let i=0;i<n&&i<velhos.length;i++)pintaBloco116(velhos[i],now,contG,solG);
   ctx.setTransform(1,0,0,1,0,0);for(const b of vis)ctx.drawImage(b.c,b.x*BP116-cxi,b.y*BP116-cyi);ctx.setTransform(AR,0,0,AR,-cxi,-cyi)}
 const SPE={};function sombraPe(r){let c=SPE[r];if(c)return c;c=document.createElement('canvas');c.width=Math.ceil(r*2*AR)+2;c.height=Math.ceil(r*.64*AR)+2;const g=c.getContext('2d');g.fillStyle='rgba(15,25,15,.26)';g.beginPath();g.ellipse(c.width/2,c.height/2,r*AR,r*.32*AR,0,0,7);g.fill();return SPE[r]=c}
 function capimTile116(x,y,X,Y,e,now){const i=idx(x,y),g=MAP.g[i];if((g!=='g'&&g!=='h')||MAP.o[i]||(CH2ON&&CH2E[g]&&chao2Ativo()))return;const h=HS(x,y);const nearW=MAP.g[idx(Math.min(MW-1,x+1),y)]==='w'||MAP.g[idx(Math.max(0,x-1),y)]==='w'||(y+1<MH&&MAP.g[idx(x,y+1)]==='w')||(y>0&&MAP.g[idx(x,y-1)]==='w');
@@ -18874,7 +18877,7 @@ function voltarSave113(){const d=localStorage.getItem(ANTES113);if(!d){toast('N�
 /* abre o painel tocando 7 vezes no título "Chão Novo", em Ajustes › Ajuda */
 {let n=0,t0=0;document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#mHelp')||(t.textContent||'').trim()!=='Chão Novo')return;const a=performance.now();if(a-t0>1500)n=0;t0=a;if(++n>=7){n=0;fechar('mHelp');abrirTeste()}},true)}
 /* v114: botão à vista na Ajuda (tirar antes de lançar) */
-{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 122)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}
+{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 123)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}
 /* ================= v115 · MEDIDOR DE TRAVADAS: grava 30 s no próprio celular e mostra um resumo ================= */
 let MED115=null;
 function medir115(){if(MED115)return;
@@ -18891,7 +18894,7 @@ function medir115(){if(MED115)return;
   const fim=()=>{vivo=false;update=u0;drawWorld=d0;if(g0)R.draw=g0;if(po)po.disconnect();tag.remove();MED115=null;
     const med=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,pct=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,a.length*p|0)]:0,f=v=>v.toFixed(1);
     let gpu='?';try{const gl=R.gl,x=gl.getExtension('WEBGL_debug_renderer_info');gpu=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)}catch(e){}
-    const linhas=['Versão 122 · '+(S.mapa||'?')+' · '+Object.keys(S.crops||{}).length+' plantas',
+    const linhas=['Versão 123 · '+(S.mapa||'?')+' · '+Object.keys(S.crops||{}).length+' plantas',
       'Tela: '+Math.round(1000/(pct(M.tela,.5)||16.7))+' Hz · jogo: '+Math.round(1000/(med(M.q)||16.7))+' quadros/s',
       'Travadas: '+M.trav+' (fortes: '+M.fortes+', do jogo: '+M.doJogo+') em '+M.q.length+' quadros',
       'Quadro: 95% '+f(pct(M.q,.95))+' ms · pior '+f(pct(M.q,1))+' ms',
