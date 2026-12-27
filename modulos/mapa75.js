@@ -40,10 +40,10 @@ pintaAqui32=function(cv,g,W,H){const M=MAP.interior?null:MAP;
   const dentro=(r)=>r.x>=2&&r.y>=2&&r.x+r.w<=W-2&&r.y+r.h<=H-2;
   const px=ox+S.px/TS*k,py=oy+(S.py-6)/TS*k;placed.push({x:px-12,y:py-12,w:24,h:24});
   const saidas=SAIDAS32().filter(e=>e.m===M);
-  for(const e of saidas){const cx=ox+(e.x+.5)*k,cy=oy+(e.y+.5)*k;g.font='700 13px Fira,sans-serif';const tx=e.seta+' '+e.nome,tw=g.measureText(tx).width+16;let lx=cx+(e.dx>0?12:e.dx<0?-12-tw:-tw/2),ly=cy+(e.dy>0?22:e.dy<0?-14:6);lx=Math.max(4,Math.min(W-tw-4,lx));ly=Math.max(16,Math.min(H-4,ly));placed.push({x:lx,y:ly-15,w:tw,h:22})}
+  for(const e of saidas){const cx=ox+(e.x+.5)*k,cy=oy+(e.y+.5)*k;g.font='700 13px Fira,sans-serif';const tx=e.seta+' '+TC72(e.nome),tw=g.measureText(tx).width+16;let lx=cx+(e.dx>0?12:e.dx<0?-12-tw:-tw/2),ly=cy+(e.dy>0?22:e.dy<0?-14:6);lx=Math.max(4,Math.min(W-tw-4,lx));ly=Math.max(16,Math.min(H-4,ly));placed.push({x:lx,y:ly-15,w:tw,h:22})}
   g.font=`700 ${fs}px Fira,sans-serif`;
   /* nomes dos prédios: o maior primeiro; testa 5 lugares e pega o primeiro livre */
-  const cand=ok.map(b=>({b,nm:NOME32[b.id]||b.nome||(/^casa[A-Z]$/.test(b.id)?'Casa':''),a:b.w*b.h})).filter(o=>o.nm).sort((p,q)=>q.a-p.a);
+  const cand=ok.map(b=>({b,nm:TC72(NOME32[b.id]||b.nome||(/^casa[A-Z]$/.test(b.id)?'Casa':'')),a:b.w*b.h})).filter(o=>o.nm).sort((p,q)=>q.a-p.a);
   const tenta75=(o,fsz)=>{g.font=`700 ${fsz}px Fira,sans-serif`;const bx=ox+o.b.x*k,by=oy+o.b.y*k,bw=o.b.w*k,bh=o.b.h*k,tw=g.measureText(o.nm).width,th=fsz+3,mx=bx+bw/2,my=by+bh/2;
     const opts=[[mx-tw/2,by-6],[mx-tw/2,by+bh+fsz+2],[mx-tw/2,my+fsz*.35],[bx-tw-4,my+fsz*.35],[bx+bw+4,my+fsz*.35],[mx-tw/2,by-fsz-12],[mx-tw/2,by+bh+fsz+14],[bx-tw-10,by-fsz*.5],[bx+bw+10,by-fsz*.5]];
     for(const[x,y]of opts){const r={x:x-2,y:y-fsz-1,w:tw+4,h:th};if(dentro(r)&&!cruza(r))return{x,y,r,fsz}}
@@ -55,7 +55,7 @@ pintaAqui32=function(cv,g,W,H){const M=MAP.interior?null:MAP;
   for(const e of saidas){const cx=ox+(e.x+.5)*k,cy=oy+(e.y+.5)*k,pulse=1+.12*Math.sin(t/400);
     g.fillStyle='rgba(246,198,90,.25)';g.beginPath();g.arc(cx,cy,Math.max(8,k*1.2)*pulse,0,7);g.fill();
     g.fillStyle='#f6c65a';g.beginPath();g.arc(cx,cy,Math.max(5,k*.7),0,7);g.fill();g.strokeStyle='#2a1a06';g.lineWidth=1.5;g.stroke();
-    g.font='700 13px Fira,sans-serif';const tx=e.seta+' '+e.nome,tw=g.measureText(tx).width+16;let lx=cx+(e.dx>0?12:e.dx<0?-12-tw:-tw/2),ly=cy+(e.dy>0?22:e.dy<0?-14:6);lx=Math.max(4,Math.min(W-tw-4,lx));ly=Math.max(16,Math.min(H-4,ly));g.fillStyle='rgba(30,18,8,.9)';rr72(g,lx,ly-15,tw,22,7);g.fill();
+    g.font='700 13px Fira,sans-serif';const tx=e.seta+' '+TC72(e.nome),tw=g.measureText(tx).width+16;let lx=cx+(e.dx>0?12:e.dx<0?-12-tw:-tw/2),ly=cy+(e.dy>0?22:e.dy<0?-14:6);lx=Math.max(4,Math.min(W-tw-4,lx));ly=Math.max(16,Math.min(H-4,ly));g.fillStyle='rgba(30,18,8,.9)';rr72(g,lx,ly-15,tw,22,7);g.fill();
     g.textAlign='left';g.fillStyle='#ffe08a';g.fillText(tx,lx+8,ly);}
   try{if(M===VILA)for(const n of NPCS){const st=NST[n.id];if(!st||st.inside||st.fora)continue;g.fillStyle='#fff';g.beginPath();g.arc(ox+st.x/TS*k,oy+st.y/TS*k,Math.max(2.5,k*.35),0,7);g.fill()}}catch(e){}
   const pu=4+2*Math.sin(t/220);
@@ -67,8 +67,8 @@ pintaAqui32=function(cv,g,W,H){const M=MAP.interior?null:MAP;
   g.textBaseline='alphabetic';
   /* legenda: coluna no canto inferior esquerdo, com letra maior */
   g.font='700 11px Fira,sans-serif';g.textAlign='left';const items=[['#2f6f9f','Água'],['#9a4f2c','Prédio'],['#c9a46a','Caminho'],['#f6c65a','Saída'],['#c83a2a','Você']];
-  const lw=Math.max(...items.map(([,n])=>g.measureText(n).width))+22,lh=items.length*17+10,lxx=6,lyy=H-lh-6;
+  const lw=Math.max(...items.map(([,n])=>g.measureText(TC72(n)).width))+22,lh=items.length*17+10,lxx=6,lyy=H-lh-6;
   g.fillStyle='rgba(15,22,12,.78)';rr72(g,lxx,lyy,lw+10,lh,8);g.fill();
-  items.forEach(([c,n],i)=>{const yy=lyy+15+i*17;g.fillStyle=c;g.beginPath();g.arc(lxx+8,yy-4,4,0,7);g.fill();g.fillStyle='#fff6e0';g.fillText(n,lxx+17,yy)});
+  items.forEach(([c,n],i)=>{const yy=lyy+15+i*17;g.fillStyle=c;g.beginPath();g.arc(lxx+8,yy-4,4,0,7);g.fill();g.fillStyle='#fff6e0';g.fillText(TC72(n),lxx+17,yy)});
 };
 })();
