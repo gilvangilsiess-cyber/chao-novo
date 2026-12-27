@@ -132,3 +132,4 @@ sed "s|localStorage.setItem('cn_iso','0')|localStorage.setItem('cn_iso2','1')|" 
 # 110: placas grandes trocadas por símbolo na fachada + nome perto da porta + 'Me leve até' no Mapa; caixote virou a Quitanda (modulos/placas110.js)
 # 111: desempenho (capim sem save/restore, sombras reaproveitadas, textura sem realocar, automático não baixa resolução, sem :has)
 # v112: desempenho 2ª rodada (flores63 sem erro por quadro, paused sem querySelector, sway sem save/restore, camadas de brilho/água só quando usadas)
+# v113: teste geral no painel escondido (Ajustes > Ajuda > 7 toques em 'Chão Novo'), com cópia do save e botão pra voltar

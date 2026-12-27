@@ -519,7 +519,7 @@ function novoJogo(){
   ['hoe','can','scythe','axe','pick'].forEach((id,k)=>inv[k]={id,q:1});if(window.NOINTRO)inv[5]={id:'s_cenoura',q:15};/* as ferramentas básicas já vêm na mochila; o baú velho guarda as sementes e as lembranças */
   return {v:2,stride:MW,W:34,H:32,dia:1,est:0,ano:1,min:360,dinheiro:500,energia:100,agua:40,chuva:false,g,o,hp,wet:{},crops:{},inv,sel:0,caixa:[],px:7*16+8,py:7*16+12,dir:'down'};
 }
-function salvar(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function salvar(){if(window.SEMSALVAR)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function reindexar(d){const st=d.stride||34;if(st===MW)return d;const oh=Math.ceil(d.g.length/st),ni=i=>(i/st|0)*MW+i%st;
   const g=Array(MW*MH).fill('g'),o=Array(MW*MH).fill('F');for(let i=0;i<d.g.length;i++){g[ni(i)]=d.g[i];o[ni(i)]=d.o[i]||''}d.g=g;d.o=o;
   for(const k of ['hp','crops','wet','adubo','maq','baus','comp25','come25','colet','coletVila','coletMata','coletLit','coletSerra'])if(d[k]){const n={};for(const j in d[k])n[ni(+j)]=d[k][j];d[k]=n}
@@ -13704,13 +13704,13 @@ function fundoInt(){const M=MAP,cx=((M.ox+M.w/2)*TS-camX)*AR,cy=((M.oy+M.h/2)*TS
    Junta os atalhos do painel de teste num botão só. O painel abre tocando 7 vezes em "Ajuda" nos Ajustes
    (funciona no app também, onde não dá pra usar o ?teste no endereço). */
 function testeFn(nome){for(const g of TESTE)for(const b of g[1])if(b[0]===nome)return b[1];return null}
-function fimDeJogo(){if(!confirm('Isso troca o seu progresso por um jogo completo de teste (tudo liberado). Continuar?'))return;
+function fimDeJogo(direto,depois){if(direto!==true&&!confirm('Isso troca o seu progresso por um jogo completo de teste (tudo liberado). Continuar?'))return;
   fechar('mTeste');const passos=['Liberar tudo (sem apagar nada)','20.000 de ouro','Materiais','Ferramentas e sementes','Todos com 10 ♥ (libera todas as lembranças)','Conhecer os 11 moradores novos',
     'Cozinha: todas as receitas','Coleções quase completas','Sementes novas + sementeira','Tralha completa + iscas','Tear, defumador e matéria-prima','Tião já ensinou os dois baús + material','Mestre em tudo',
     'Próxima reforma pronta','Próxima reforma pronta','Próxima reforma pronta','Próxima reforma pronta','Próxima reforma pronta','Próxima reforma pronta','Encher a despensa','Fazenda completa (1 ano)','Curral com as 4 espécies (9h)','Energia cheia'];
   let k=0;toast('Montando o jogo completo... (uns 40 segundos)');
   const passo=()=>{document.querySelectorAll('.modal:not(.hide)').forEach(m=>{if(m.id!=='mTeste')m.classList.add('hide')});
-    if(k>=passos.length){try{if(MAP.interior)sair()}catch(e){}setTimeout(()=>{try{if(MAP!==S)irPara('fazenda');S.min=540;S.energia=S.energiaMax||100;hud();bar();salvar()}catch(e){console.error(e)}toast('Pronto! Jogo completo pra testar.')},1500);return}
+    if(k>=passos.length){try{if(MAP.interior)sair()}catch(e){}setTimeout(()=>{try{if(MAP!==S)irPara('fazenda');S.min=540;S.energia=S.energiaMax||100;hud();bar();salvar()}catch(e){console.error(e)}toast('Pronto! Jogo completo pra testar.');if(typeof depois==='function')depois()},1500);return}
     const f=testeFn(passos[k++]);try{if(f)f()}catch(e){console.error('teste',passos[k-1],e)}setTimeout(passo,1800)};passo()}
 {const t=TESTE;if(Array.isArray(t))t.unshift(['Fim de jogo',[['Fim de jogo completo (troca o progresso)',fimDeJogo]]])}
 {let n=0,t0=0;document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('#mAjustes button,#mAjustes [data-s],#mAjustes .ribbon');if(!r||!/^(Ajuda|Ajustes)$/.test((r.textContent||'').trim()))return;const a=performance.now();if(a-t0>1500)n=0;t0=a;n++;if(n>=7){n=0;try{abrirTeste()}catch(x){}}},true)}
@@ -18777,6 +18777,27 @@ setInterval(()=>{const nome=$('nome110'),guia=$('guia110');let tn='',g=null;
   guia.style.display=g&&!paused()?'flex':'none';if(g){guia.querySelector('i').style.transform='rotate('+g.a+'rad)';guia.querySelector('span').textContent=g.t}},200);
 /* ====== DESEMPENHO 111 ====== */
 setInterval(()=>{const c=document.body.classList;c.toggle('m111',!!document.querySelector('.modal:not(.hide)'));c.toggle('a111',!!document.querySelector('#area56.on'));c.toggle('r111',$('roca109').style.display==='block')},200);
+/* ================= v113 · TESTE GERAL: libera tudo no seu save, com cópia pra voltar atrás =================
+    */
+const ANTES113=KEY+'_antes';
+function muitaPlanta113(){const T=Object.keys(CROPS);let n=0;
+  for(let y=2;y<MH-2;y++)for(let x=2;x<MW-2;x++){if(!(x>=33||y>=31))continue;const i=idx(x,y);
+    if(S.g[i]!=='g'||S.o[i])continue;if(x%9===0||y%7===0)continue;/* corredores pra andar */
+    const t=T[((x/4|0)+(y/3|0)*3)%T.length],d=CROPS[t].dias||6;S.g[i]='t';S.crops[i]={tipo:t,idade:(x+y*2)%3===0?Math.max(0,d-2):d};
+    if((x+y)%5)S.wet[i]=1;n++}
+  return n}
+function testeGeral113(){
+  try{if(!localStorage.getItem(ANTES113)){salvar();localStorage.setItem(ANTES113,JSON.stringify(S))}}catch(e){toast('Não consegui guardar a cópia do save. Nada foi mexido.');return}
+  fimDeJogo(true,()=>{let n=0;try{if(MAP===S)n=muitaPlanta113()}catch(e){console.error(e)}
+    S.minaMax=Math.max(S.minaMax||0,30);S.cavFundo=Math.max(S.cavFundo||0,8);S.flags.espada72=1;S.flags.marreta72=1;S.flags.facao=1;
+    for(const id of Object.keys(ARMAS).concat('lanterna','marreta'))if(ITEMS[id]&&!contar(id))if(!addItem(id,1))S.flags.pend14=(S.flags.pend14||[]).concat(id);
+    hud();bar();salvar();toast(`Pronto pra testar! ${n} plantações novas no terreno de baixo e do lado.`)})}
+function voltarSave113(){const d=localStorage.getItem(ANTES113);if(!d){toast('Não há cópia guardada: o teste geral ainda não foi usado.');return}
+  window.SEMSALVAR=true;localStorage.setItem(KEY,d);localStorage.removeItem(ANTES113);location.reload()}
+{const g=TESTE.find(g=>g[0]==='Fim de jogo');const L=[['TESTE GERAL (guarda seu save antes)',testeGeral113],['Voltar ao meu save de antes',voltarSave113]];
+  if(g){TESTE.splice(TESTE.indexOf(g),1);g[1].unshift(...L);TESTE.unshift(g)}else TESTE.unshift(['Fim de jogo',L])}
+/* abre o painel tocando 7 vezes no título "Chão Novo", em Ajustes › Ajuda */
+{let n=0,t0=0;document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#mHelp')||(t.textContent||'').trim()!=='Chão Novo')return;const a=performance.now();if(a-t0>1500)n=0;t0=a;if(++n>=7){n=0;fechar('mHelp');abrirTeste()}},true)}
 const atlas2Img={complete:true,naturalWidth:1};
 function aplicarArte2(){const ok=k=>{const r=ATLAS2_R[k];return r&&ATL2[r[0]]&&ATL2[r[0]].complete&&ATL2[r[0]].naturalWidth>0};for(const k in ATLAS2_R){if(!ok(k))continue;const[p,x,y,w,h]=ATLAS2_R[k];try{ART[k]=mk(w,h,g=>g.drawImage(ATL2[p],x,y,w,h,0,0,w,h))}catch(e){avisoFalha('sprite '+k+': '+e.message)}};const troca=(cv,k)=>{const r=ATLAS2_R[k];if(!cv||!r||!ok(k))return;try{const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(ATL2[r[0]],r[1],r[2],r[3],r[4],0,0,cv.width,cv.height)}catch(e){avisoFalha('troca '+k)}};troca(SPR_EST,'b_est');troca(SPR_CURRAL,'b_curral');troca(ART.coop2,'b_coop');[0,1].forEach(v=>{troca(SPR_CLIFF[v],'r_cliff'+v);troca(SPR_CLIFF2[v],'r_cliff2_'+v);troca(SPR_ARAUC[v],'r_arauc'+v)});/* ================= BARRANCO NOVO (72) =================
    O barranco de 2D (a elevação do terreno) ganha acabamento: borda de grama com tufos, sombra embaixo da borda,
