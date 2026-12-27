@@ -68,7 +68,11 @@ const tr120=(x,y)=>lado120(x,y,'.##.','#h##','.##.','##h#','.##.','#h##','.##.',
 est120('trancas','Duas tranças',{down:[F120.meio,T120(17,'..##','..#h','..##','..##','..#h','..##','..##','..#h','..dd','...#')],up:[U120.curto,tr120(3,17),tr120(13,17)],right:[R120.cap,tr120(4,18)]});
 est120('trancalado','Trança lateral',{down:[F120.capL,tr120(13,16)],up:[U120.curto,tr120(9,18)],right:[R120.cap],rb:[tr120(2,16)]});
 est120('boxbraids','Box braids',{down:[T120(8,'.....#####','....#d#d#d','...#d#d#d#','..#d#d#d#d','..#d#d..#.','..#d#.....','..#d......','..#d......','..#d......')],db:[T120(17,'..#d#d#d##','..#d#d#d##','..#d#d#d##','..#d#d#d##','..#d#d#d##','..#d#d#d##','..#d#d#d##','..#d#d#d##','..#.#.#.##','..#.#.#...')],up:[T120(8,'.....#####','....#d#d#d','...#d#d#d#','..#d#d#d#d','..#d#d#d#d','..#d#d#d#d','..#d#d#d#d','..#d#d#d#d','..#d#d#d#d','..#d#d#d#d','..#d#d#d#d','..#d#d#d#d','..#d#d#d#d','..#d#d#d#d','..#d#d#d#d','..#d#d#d#d','..#d#d#d#d','..#.#.#.#.')],right:[T120(8,'......#######','....##d#d#d#d#','...#d#d#d#d#d#','..#d#d#d#d#d#d#','..#d#d#d#..#.#','..#d#d#d#','..#d#d#d','..#d#d#d','..#d#d#d')],rb:[T120(17,'..#d#d#d','..#d#d#d','..#d#d#d','..#d#d#d','..#d#d#d','..#d#d#','..#d#d#','..#d#d#','..#.#.#')]});
-est120('chiquinha','Maria-chiquinha',{down:[F120.capL],db:[T120(12,'.##.......','###.......','###.......','####......','###.......','###.......','###.......','###.......','.##.......','.##.......','..#.......')],up:[U120.curto,T120(12,'.###......','####......','###d......','###.......','###.......','###.......','###.......','.##.......','.##.......','..#.......')],right:[R120.cap],rb:[rabo120]});
+/* maria-chiquinha: duas mechas cheias, com volume e elástico na cor do enfeite (e = elástico) */
+const chq120=['..###.....','.####.....','#####.....','#hh##.....','#h###.....','#h##......','##d#......','##d##.....','.####.....','..##......'];
+const lac120=['...ee.....','...ee.....'];
+const chqL120=lado120(1,13,'...###','.#####','######','#hh###','#h###','#h###','##d##','##d###','.####','..##');
+est120('chiquinha','Maria-chiquinha',{down:[F120.capL,T120(13,...lac120)],db:[T120(13,...chq120)],up:[U120.curto,T120(13,...chq120),T120(13,...lac120)],right:[R120.cap,lado120(5,13,'ee','ee')],rb:[chqL120]});
 est120('doiscoques','Dois coques',{down:[F120.meio,T120(7,'...###....','..#h###...','..#####...','...#dd....')],up:[U120.curto,T120(7,'...###....','..#h###...','..#####...','...#dd....')],right:[R120.cap,lado120(3,7,'.###','#h###','#####','.ddd')]});
 est120('coque','Coque alto',{down:[F120.capL,T120(6,'........##','.......#h#','.......###','........##','........dd')],up:[U120.curto,T120(6,'........##','.......#h#','.......###','.......###','.......ddd')],right:[R120.cap,lado120(3,7,'.###','#h###','#####','.###')]});
 est120('meiopreso','Meio preso',{down:[F120.meio,T120(8,'........##','.......###','........dd')],db:[longo120(17,8,8)],up:[costas120(10),T120(8,'........##','.......###','.......###','.......ddd')],right:[R120.medio,lado120(2,8,'.##','###','.dd')],rb:[lado120(1,17,'#######','#######','#######','#######','######','######','.####')]});
@@ -113,6 +117,7 @@ function pinta120(cv,k,v,base){const dir=k.split('_')[0],view=dir==='left'?'righ
     if(ro==='barba')for(const[x,y]of fr?[[28,76],[30,78],[32,80],[36,82],[40,82],[44,83],[48,83],[52,82],[56,82],[60,80],[62,78],[64,76]]:[[52,76],[56,79],[60,81],[64,82],[68,81],[72,79]])f(x,y,H[1],4,3,.6);
     if(ro==='bigode'){if(fr){f(40,76,H[1],16,2);f(38,78,H[0],4,2);f(54,78,H[0],4,2)}else{f(68,76,H[1],10,2);f(76,78,H[0],3,2)}}
     if(ro==='cicatriz')for(const[x,y]of fr?[[58,62],[60,64],[62,66],[64,68],[66,70]]:[[62,62],[64,64],[66,66],[68,68]])f(x,y,'#8a2a2a',2,2)}
+  if(view==='right'){const y0=(21+dy)*4,im=g.getImageData(0,y0,W,8),d=im.data;for(let i=0;i<d.length;i+=4){const px=(i/4)%W,col=(esp?W-1-px:px)>>2;if(col<=10&&d[i+3]&&d[i]<100&&d[i]>=d[i+1]&&d[i+1]>=d[i+2])d[i+3]=0}g.putImageData(im,0,y0)}
   /* 4. cabelo */
   const S0=EST120[v.penteado]||EST120.curto,coberto=forma!=='nenhum',corte=coberto?(forma==='palha'?12:11):0;
   const pinta=(camadas,atras)=>{if(!camadas.length)return;const m=celulas(camadas);let y0=99,y1=0;for(const key of m.keys()){const y=key>>5;if(y<y0)y0=y;if(y>y1)y1=y}
@@ -128,6 +133,7 @@ function pinta120(cv,k,v,base){const dir=k.split('_')[0],view=dir==='left'?'righ
       else{cor=t<.28?pal[3]:t<.72?pal[2]:pal[1];
         const rx=(x*7+y*3)%11;if(rx===0&&t<.75)cor=pal[1];
         const arco=y0+3+(Math.abs(x-11.5)>4?1:0);if(y===arco&&x>=7&&x<=13)cor=pal[x>=8&&x<=10?4:3]}
+      if(ch==='e')cor=(FLOR47[v.fita]||FLOR_BASE47)[fora(x,y+1)?1:fora(x,y-1)?3:2];
       C(x,y,cor,S0.fino?.8:1)}
     if(atras)g.restore()};
   pinta(S0[view==='down'?'down':view==='up'?'up':'right'],false);
