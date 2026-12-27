@@ -134,3 +134,4 @@ sed "s|localStorage.setItem('cn_iso','0')|localStorage.setItem('cn_iso2','1')|" 
 # v112: desempenho 2ª rodada (flores63 sem erro por quadro, paused sem querySelector, sway sem save/restore, camadas de brilho/água só quando usadas)
 # v113: teste geral no painel escondido (Ajustes > Ajuda > 7 toques em 'Chão Novo'), com cópia do save e botão pra voltar
 # v114: botão visível do teste geral na Ajuda
+# v115: medidor de travadas na Ajuda; ritmo de 60 quadros reavaliado o tempo todo em tela de 120 Hz

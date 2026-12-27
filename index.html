@@ -12957,8 +12957,8 @@ perfTick=function(dt,now){if(document.hidden||dt>=60)return;PERF.ema+=(dt-PERF.e
    Celular de 120 Hz (S23 Ultra, iPhone Pro) pede quadro a cada 8 ms. Quando um quadro passa um pouquinho disso, ele cai pra 60
    e volta pra 120 várias vezes por segundo: é aquela "travadinha de milissegundos, várias seguidas". Agora o jogo mede a tela
    e, se for 120 Hz, desenha num ritmo fixo de 60 quadros, sempre igual. Movimento liso vale mais que número alto. */
-{const iv=[];let lim=0,ult=0,lt=0;const _f=frame;
-  frame=function(now){if(lt){const d=now-lt;if(d>0&&d<40&&iv.length<90){iv.push(d);if(iv.length===90){const o=iv.slice().sort((a,b)=>a-b),med=o[45];lim=med<10.5?Math.max(13,med*1.6):0}}}lt=now;
+{const iv=[];let lim=0,ult=0,lt=0;const _f=frame;/* v115: a tela é medida o tempo todo, não só na abertura */
+  frame=function(now){if(lt){const d=now-lt;if(d>0&&d<40){iv.push(d);if(iv.length>=90){iv.sort((a,b)=>a-b);const q=iv[22];lim=q<10.5?13:0;iv.length=0}}}lt=now;
     if(lim&&ult&&now-ult<lim){requestAnimationFrame(frame);return}ult=now;return _f.apply(this,arguments)}}
 /* ================= PEQUENOS CAPRICHOS DE CONTROLE (32) =================
    · Na vila, com enxada/regador/machado/picareta/foice na mão, o botão não promete "Cortar" nem "Arar": ali não tem o que fazer com eles.
@@ -18799,7 +18799,35 @@ function voltarSave113(){const d=localStorage.getItem(ANTES113);if(!d){toast('N�
 /* abre o painel tocando 7 vezes no título "Chão Novo", em Ajustes › Ajuda */
 {let n=0,t0=0;document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#mHelp')||(t.textContent||'').trim()!=='Chão Novo')return;const a=performance.now();if(a-t0>1500)n=0;t0=a;if(++n>=7){n=0;fechar('mHelp');abrirTeste()}},true)}
 /* v114: botão à vista na Ajuda (tirar antes de lançar) */
-{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 114)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}
+{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 115)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}
+/* ================= v115 · MEDIDOR DE TRAVADAS: grava 30 s no próprio celular e mostra um resumo ================= */
+let MED115=null;
+function medir115(){if(MED115)return;
+  const M=MED115={ult:0,q:[],js:0,up:[],dr:[],gl:[],trav:0,fortes:0,doJogo:0,tela:[],tl:0,longas:0};
+  const u0=update,d0=drawWorld,g0=R3&&R3.draw,R=R3;
+  update=function(){const a=performance.now();u0.apply(this,arguments);const t=performance.now()-a;M.up.push(t);M.js+=t};
+  if(g0)R.draw=function(){const a=performance.now();g0.apply(this,arguments);M.gl.push(performance.now()-a)};
+  drawWorld=function(now){const a=performance.now();d0.apply(this,arguments);const t=performance.now()-a;M.dr.push(t);M.js+=t;
+    if(M.ult&&now-M.ult<1000){const d=now-M.ult;M.q.push(d);if(d>25){M.trav++;if(M.js>12)M.doJogo++}if(d>50)M.fortes++}M.ult=now;M.js=0};
+  let po=null;try{po=new PerformanceObserver(l=>{M.longas+=l.getEntries().length});po.observe({entryTypes:['longtask']})}catch(e){}
+  let vivo=true;const vs=t=>{if(!vivo)return;if(M.tl)M.tela.push(t-M.tl);M.tl=t;requestAnimationFrame(vs)};requestAnimationFrame(vs);
+  const tag=document.createElement('div');tag.style.cssText='position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:99;background:#c0392b;color:#fff;font:700 13px system-ui;padding:4px 12px;border-radius:99px;pointer-events:none';document.body.appendChild(tag);
+  let s=30;const tic=()=>{tag.textContent='Medindo: ande pelo jogo · '+s+'s';if(s--<=0){fim();return}setTimeout(tic,1000)};
+  const fim=()=>{vivo=false;update=u0;drawWorld=d0;if(g0)R.draw=g0;if(po)po.disconnect();tag.remove();MED115=null;
+    const med=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,pct=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,a.length*p|0)]:0,f=v=>v.toFixed(1);
+    let gpu='?';try{const gl=R.gl,x=gl.getExtension('WEBGL_debug_renderer_info');gpu=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)}catch(e){}
+    const linhas=['Versão 115 · '+(S.mapa||'?')+' · '+Object.keys(S.crops||{}).length+' plantas',
+      'Tela: '+Math.round(1000/(pct(M.tela,.5)||16.7))+' Hz · jogo: '+Math.round(1000/(med(M.q)||16.7))+' quadros/s',
+      'Travadas: '+M.trav+' (fortes: '+M.fortes+', do jogo: '+M.doJogo+') em '+M.q.length+' quadros',
+      'Quadro: 95% '+f(pct(M.q,.95))+' ms · pior '+f(pct(M.q,1))+' ms',
+      'Lógica: '+f(med(M.up))+' / pior '+f(pct(M.up,1))+' ms',
+      'Desenho: '+f(med(M.dr))+' / pior '+f(pct(M.dr,1))+' ms',
+      'Envio à placa: '+f(med(M.gl))+' / pior '+f(pct(M.gl,1))+' ms',
+      'Tarefas longas: '+M.longas+' · nível '+QLV+' · cena '+SW+'×'+SHh+' · tela '+cv.width+'×'+cv.height,
+      String(gpu).slice(0,60)];
+    nota('Resultado da medição','<p style="font-size:14px;line-height:1.5">'+linhas.join('<br>')+'</p><p class="muted">Tire um print desta tela e mande.</p>','Medidor')};
+  tic()}
+{const h=$('teste114');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="med115" style="width:100%;margin:0 0 10px">Medir travadas (30 segundos)</button>');$('med115').addEventListener('click',()=>{fechar('mHelp');medir115()})}}
 const atlas2Img={complete:true,naturalWidth:1};
 function aplicarArte2(){const ok=k=>{const r=ATLAS2_R[k];return r&&ATL2[r[0]]&&ATL2[r[0]].complete&&ATL2[r[0]].naturalWidth>0};for(const k in ATLAS2_R){if(!ok(k))continue;const[p,x,y,w,h]=ATLAS2_R[k];try{ART[k]=mk(w,h,g=>g.drawImage(ATL2[p],x,y,w,h,0,0,w,h))}catch(e){avisoFalha('sprite '+k+': '+e.message)}};const troca=(cv,k)=>{const r=ATLAS2_R[k];if(!cv||!r||!ok(k))return;try{const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(ATL2[r[0]],r[1],r[2],r[3],r[4],0,0,cv.width,cv.height)}catch(e){avisoFalha('troca '+k)}};troca(SPR_EST,'b_est');troca(SPR_CURRAL,'b_curral');troca(ART.coop2,'b_coop');[0,1].forEach(v=>{troca(SPR_CLIFF[v],'r_cliff'+v);troca(SPR_CLIFF2[v],'r_cliff2_'+v);troca(SPR_ARAUC[v],'r_arauc'+v)});/* ================= BARRANCO NOVO (72) =================
    O barranco de 2D (a elevação do terreno) ganha acabamento: borda de grama com tufos, sombra embaixo da borda,
