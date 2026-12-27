@@ -128,3 +128,4 @@ sed "s|localStorage.setItem('cn_iso','0')|localStorage.setItem('cn_iso2','1')|" 
 # v106: telas (modulos/telas106.js + ajustes em nome do sítio, atalhos de teclado, nome do lugar e Caderno). Feito direto no index.html.
 # v107: começo do jogo (modulos/comeco107.js) e ajustes do 2o vídeo: objetivos de lugar, letreiro x aviso, neblina, raio, Status. Direto no index.html.
 # v108: muro de arrimo de pedra, placas legíveis, salas maiores e assoalho novo (modulos/visual108.js). Direto no index.html.
+# 109: botão PUXA! na pesca e mais tempo; Esquiva fora das barras; ícones que faltavam; Status legível; avisos não cobrem menus; resumo da roça; escritura e título (modulos/pesca109, mina109, status109, roca109)
