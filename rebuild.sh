@@ -130,3 +130,4 @@ sed "s|localStorage.setItem('cn_iso','0')|localStorage.setItem('cn_iso2','1')|" 
 # v108: muro de arrimo de pedra, placas legíveis, salas maiores e assoalho novo (modulos/visual108.js). Direto no index.html.
 # 109: botão PUXA! na pesca e mais tempo; Esquiva fora das barras; ícones que faltavam; Status legível; avisos não cobrem menus; resumo da roça; escritura e título (modulos/pesca109, mina109, status109, roca109)
 # 110: placas grandes trocadas por símbolo na fachada + nome perto da porta + 'Me leve até' no Mapa; caixote virou a Quitanda (modulos/placas110.js)
+# 111: desempenho (capim sem save/restore, sombras reaproveitadas, textura sem realocar, automático não baixa resolução, sem :has)

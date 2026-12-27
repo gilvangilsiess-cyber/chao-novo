@@ -1615,7 +1615,7 @@ function makeGL(canvas){const gl=canvas.getContext('webgl',{antialias:false,alph
   const fbo=(w,h)=>{const t=tex(gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);const f=gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);return{t,f,w,h}};
   let A,B1,B2;
-  const up=(t,c)=>{gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c)};
+  const up=(t,c)=>{gl.bindTexture(gl.TEXTURE_2D,t);if(t.w111===c.width&&t.h111===c.height)gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,c);else{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);t.w111=c.width;t.h111=c.height}};
   const bind=(unit,t,loc)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(loc,unit)};
   const target=o=>{gl.bindFramebuffer(gl.FRAMEBUFFER,o?o.f:null);gl.viewport(0,0,o?o.w:canvas.width,o?o.h:canvas.height)};
   const quad=()=>gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
@@ -1647,7 +1647,7 @@ function checarGL(now){if(!R3)return;
   if(GL_PERDIDO){if(now-GL_PERDIDO>2500){GL_PERDIDO=0;modo2D('contexto não voltou')}return}
   const gl=R3.gl;if(gl&&gl.isContextLost&&gl.isContextLost())GL_PERDIDO=now}
 /* ---------- qualidade adaptativa ---------- */
-let QPREF='auto',QLV=2;try{QPREF=localStorage.getItem('fz_q')||'auto';QLV=QPREF==='auto'?+(localStorage.getItem('fz_qa')||2):+QPREF}catch(e){}
+let QPREF='auto',QLV=2;try{QPREF=localStorage.getItem('fz_q')||'auto';QLV=QPREF==='auto'?Math.max(1,+(localStorage.getItem('fz_qa')||2)):+QPREF}catch(e){}
 let VIB=true;try{VIB=localStorage.getItem('fz_vib')!=='0'}catch(e){}
 let ZOOM='medio';try{ZOOM=localStorage.getItem('fz_zoom')||'medio'}catch(e){}
 let DIAK=1,ESF=1,PESCA_A=false;try{DIAK=+(localStorage.getItem('fz_dia')||1);ESF=+(localStorage.getItem('fz_esf')||1);PESCA_A=localStorage.getItem('fz_pa')==='1'}catch(e){}
@@ -1656,13 +1656,13 @@ const PERF={ema:16,t0:performance.now(),ruim:0,bom:0,fps:60,show:false};
 function perfTick(dt,now){if(document.hidden||dt>=50)return;PERF.ema+=(dt-PERF.ema)*.05;PERF.fps=Math.round(1000/PERF.ema);
   if(QPREF!=='auto'||now-PERF.t0<5000)return;
   if(PERF.ema>25){PERF.ruim+=dt;PERF.bom=0}else{PERF.ruim=Math.max(0,PERF.ruim-dt*.5);if(PERF.ema<15)PERF.bom+=dt;else PERF.bom=0}
-  if(PERF.ruim>3500&&QLV>0){QLV--;PERF.ruim=0;PERF.t0=now;try{localStorage.setItem('fz_qa',QLV)}catch(e){}resize();toast(QLV===1?'Ajustei a qualidade pra deixar o jogo mais leve.':'Modo leve ativado pra manter o jogo fluido.')}
-  else if(PERF.bom>20000&&QLV<2){QLV++;PERF.bom=0;PERF.t0=now;try{localStorage.setItem('fz_qa',QLV)}catch(e){}resize()}}
+  if(PERF.ruim>3500&&QLV>1){QLV--;PERF.ruim=0;PERF.t0=now;try{localStorage.setItem('fz_qa',QLV)}catch(e){}}
+  else if(PERF.bom>20000&&QLV<2){QLV++;PERF.bom=0;PERF.t0=now;try{localStorage.setItem('fz_qa',QLV)}catch(e){}}}
 function resize(){/* tela de densidade 3 (iPhone, Androids topo de linha) desenha em 2x: a arte é pixelada, fica igual e o celular trabalha menos da metade */const d0=Math.min(window.devicePixelRatio||1,2);let w=innerWidth*d0,h=innerHeight*d0;{const mx=2.2e6;if(w*h>mx){const k=Math.sqrt(mx/(w*h));w*=k;h*=k}}
   const W0=w,H0=h;let pix=Math.max(1,Math.round(Math.min(w/(8*16*AR),h/(8*16*AR))));if(pix>1&&w/(pix*16*AR)<6.5)pix--;
   if(typeof ZOOMT==='number'){const f=Math.max(.6,Math.min(w,h)/(ZOOMT*(w>h*1.15?1.4:1)*16*AR));if(f>=1){const ip=Math.floor(f);pix=ip;w/=f/ip;h/=f/ip}else pix=f}
   else if(ZOOM!=='perto'){const T=ZOOM==='medio'?11:15,f=Math.max(1,Math.round(w/(T*16*AR)*2)/2);if(f<pix||pix===1&&f>1){}if(f<pix){w/=f;h/=f;pix=1}}
-  if(QLV<2&&pix>1){w/=pix;h/=pix;pix=1}else if(QLV<2&&d0>1.5&&typeof ZOOMT!=='number'){w=w/d0*1.5;h=h/d0*1.5;pix=Math.max(1,Math.round(Math.min(w/(8*16*AR),h/(8*16*AR))))}
+  if(QPREF!=='auto'&&QLV<2&&pix>1){w/=pix;h/=pix;pix=1}else if(QPREF!=='auto'&&QLV<2&&d0>1.5&&typeof ZOOMT!=='number'){w=w/d0*1.5;h=h/d0*1.5;pix=Math.max(1,Math.round(Math.min(w/(8*16*AR),h/(8*16*AR))))}
   try{if(MAP&&MAP.interior&&MAP.w){const cur=pix*W0/w,fi=Math.min(W0/((MAP.w+4)*16*AR),H0/((MAP.h+4.6)*16*AR),cur*1.6);if(fi>cur){if(fi>=1){const ip=Math.floor(fi);pix=ip;w=W0/(fi/ip);h=H0/(fi/ip)}else{pix=fi;w=W0;h=H0}}}}catch(e){}
   cv.width=Math.round(w);cv.height=Math.round(h);dpr=cv.width/innerWidth;PIX=pix;scale=PIX*AR;
   SW=Math.ceil(cv.width/PIX)+6;SHh=Math.ceil(cv.height/PIX)+6;RS=rsDe(QLV);ESC=Math.min(.5,RS);scene.width=Math.ceil(SW*RS);scene.height=Math.ceil(SHh*RS);for(const c of [emitC,maskC]){c.width=Math.ceil(SW*ESC);c.height=Math.ceil(SHh*ESC)}
@@ -4686,6 +4686,7 @@ function present(now){const nf=Math.max(0,Math.min(1,(S.min-1020)/150)),gold=!S.
   m2.globalCompositeOperation='lighter';m2.drawImage(emitC,-fx,-fy,SW*PIX,SHh*PIX);m2.globalCompositeOperation='source-over'}
 
 function drawWorld(now,dt){if(MAP.interior)return drawInterior(now,dt);const _tv=trocaVisual();try{drawWorld2(now,dt)}finally{destrocaVisual(_tv)}}
+const SPE={};function sombraPe(r){let c=SPE[r];if(c)return c;c=document.createElement('canvas');c.width=Math.ceil(r*2*AR)+2;c.height=Math.ceil(r*.64*AR)+2;const g=c.getContext('2d');g.fillStyle='rgba(15,25,15,.26)';g.beginPath();g.ellipse(c.width/2,c.height/2,r*AR,r*.32*AR,0,0,7);g.fill();return SPE[r]=c}
 function drawWorld2(now,dt){
   const vw=cv.width/scale,vh=cv.height/scale,mw=(MAP.W||MW)*TS,mh=(MAP.H||MH)*TS;VW=vw;VH=vh;WIND=MAP.mina?0:ventoMul();const e=S.est;
   const _k3=(cv.width/Math.max(1,cv.clientWidth))/scale,pB=(window.PADB3||0)*_k3,pL=(window.PADL3||0)*_k3,pT=(window.PADT3||0)*_k3;
@@ -4757,9 +4758,9 @@ function drawWorld2(now,dt){
       list.push({b:st.y,d:()=>{ctx.fillStyle='rgba(20,30,20,.3)';ctx.beginPath();ctx.ellipse(st.x,st.y-.5,5.5*DK,1.8*DK,0,0,7);ctx.fill();
         if(!(window.npcTrabalho&&npcTrabalho(n,st,now)))drawDoll(n.id,st.x,st.y,{dir:st.dir,fase:st.fase||0,mov:st.moving,t:now+n.id.length*977,pisca:(now+n.id.length*1300)%4100<140,olha:st.moving||st.talking?0:[0,2,0,3][Math.floor((now+n.id.length*700)/2300)%4]});
         const A=S.amigos[n.id];if(!A.conheceu||(!A.falou&&!st.talking)){const bb=Math.sin(now/250)*1;ctx.fillStyle='#fff4dc';ctx.beginPath();ctx.arc(st.x,st.y-22*DK-3+bb,3.2,0,7);ctx.fill();ctx.fillStyle='#2a1a1f';ctx.font='700 6px "Serra",sans-serif';ctx.textAlign='center';ctx.fillText(A.conheceu?'…':'!',st.x,st.y-22*DK-1+bb)}}})}}
-  ctx.fillStyle='rgba(15,25,15,.26)';for(const c of contact){ctx.beginPath();ctx.ellipse(c[0],c[1],c[2],c[2]*.32,0,0,7);ctx.fill()}
+  for(const c of contact){const q=sombraPe(c[2]);ctx.drawImage(q,c[0]-q.width/(2*AR),c[1]-q.height/(2*AR),q.width/AR,q.height/AR)}
   const sunOn=!MAP.mina&&!S.chuva&&S.min>=400&&S.min<1100,sk=(750-S.min)/330*1.1,ly=.32+.3*Math.min(1,Math.abs(sk)),sa=sunOn?.22*Math.max(0,Math.min(1,(S.min-400)/60,(1100-S.min)/90)):0;
-  if(sa>0){ctx.globalAlpha=sa;for(const[sp,dx,dy,b]of sunSh){ctx.save();ctx.translate(0,b);ctx.transform(1,0,sk,ly,0,0);ctx.drawImage(sp,dx,dy-b,sp.width/AR,sp.height/AR);ctx.restore()}ctx.globalAlpha=1}
+  if(sa>0){ctx.globalAlpha=sa;for(const[sp,dx,dy,b]of sunSh){ctx.setTransform(AR,0,AR*sk,AR*ly,-cxi,AR*b-cyi);ctx.drawImage(sp,dx,dy-b,sp.width/AR,sp.height/AR)}ctx.setTransform(AR,0,0,AR,-cxi,-cyi);ctx.globalAlpha=1}
   if(MAP.mina&&MAP.mobs){for(const m of MAP.mobs)list.push({b:m.y,d:()=>desenharMob(m,now)});desenharCombate(now,list)}
   passaros(now,dt,list);aguaViva(now,list);desenharMaquinas(now,list);
   desenharColeta(now,list);
@@ -12936,15 +12937,15 @@ new MutationObserver(()=>{const sn=window.__cx31;if(!sn||!$('dList').querySelect
    se estiver sofrendo, desce um nível; se estiver sobrando fôlego por um bom tempo, sobe. O jogador não precisa mexer em nada,
    mas pode travar um nível em Ajustes. */
 {try{if(QPREF==='auto'&&localStorage.getItem('fz_qa')==null&&!/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)){/* o iPhone esconde memória e processador: lá o jogo começa no alto e mede jogando */const mem=navigator.deviceMemory||0,cpu=navigator.hardwareConcurrency||0;
-    QLV=(mem&&mem<=3)||(cpu&&cpu<=4)?0:(mem&&mem<=4)||(cpu&&cpu<=6)?1:2;try{localStorage.setItem('fz_qa',QLV)}catch(e){}resize()}}catch(e){}}
+    QLV=(mem&&mem<=3)||(cpu&&cpu<=4)?1:(mem&&mem<=4)||(cpu&&cpu<=6)?1:2;try{localStorage.setItem('fz_qa',QLV)}catch(e){}resize()}}catch(e){}}
 const QG={trab:6,ruim:0,folga:0,t0:performance.now()+6000};
 {const _f=frame;frame=function(now){const t=performance.now();const r=_f.apply(this,arguments);const w=performance.now()-t;if(w<200)QG.trab+=(w-QG.trab)*.05;return r}}
 perfTick=function(dt,now){if(document.hidden||dt>=60)return;PERF.ema+=(dt-PERF.ema)*.05;PERF.fps=Math.round(1000/PERF.ema);
   if(QPREF!=='auto'||now<QG.t0||paused())return;
   const sofre=PERF.ema>24||QG.trab>14,sobra=PERF.ema<19&&QG.trab<6.5;
   if(sofre){QG.ruim+=dt;QG.folga=0}else{QG.ruim=Math.max(0,QG.ruim-dt*.5);QG.folga=sobra?QG.folga+dt:0}
-  const muda=q=>{QLV=q;QG.ruim=QG.folga=0;QG.t0=now+4000;try{localStorage.setItem('fz_qa',QLV)}catch(e){}resize();try{cfgSync()}catch(e){}};
-  if(QG.ruim>3000&&QLV>0){muda(QLV-1);toast(QLV===1?'Gráficos em "média" pra o jogo ficar liso no seu celular.':'Gráficos em "leve": o jogo fica fluido no seu celular.')}
+  const muda=q=>{QLV=q;QG.ruim=QG.folga=0;QG.t0=now+4000;try{localStorage.setItem('fz_qa',QLV)}catch(e){}try{cfgSync()}catch(e){}};
+  if(QG.ruim>3000&&QLV>1)muda(QLV-1);
   else if(QG.folga>25000&&QLV<2)muda(QLV+1)};
 /* ================= RITMO CONSTANTE =================
    Celular de 120 Hz (S23 Ultra, iPhone Pro) pede quadro a cada 8 ms. Quando um quadro passa um pouquinho disso, ele cai pra 60
@@ -13670,10 +13671,13 @@ function agua2(x,y,X,Y,now){const h=HS(x,y);if(MAP.g[idx(x,y)]==='q')espuma2(x,y
 {const sec=document.querySelector('#ajBody .sec[data-s="graf"]');if(sec){sec.insertAdjacentHTML('afterbegin',`<div class="cfgRow"><span>Chão detalhado<br><small>Grama, trilhas e água pintadas. Desligue só se o jogo pesar.</small></span><button class="btnPapel" id="cCh2"></button></div>`);
   const b=$('cCh2'),pinta=()=>{b.textContent=CH2ON?'Ligado':'Desligado'};pinta();b.addEventListener('click',()=>{CH2ON=!CH2ON;try{localStorage.setItem('cn_chao2',CH2ON?'1':'0')}catch(e){}pinta();sfx('tap')})}}
 /* tufos e enfeites: em moitas naturais (áreas cheias e áreas limpas), tamanhos e lados variados */
+let TUFOU=0;function tufoRapido(img,tx,y0,fl,ph,now){if(!img)return;const base=y0+6;let s=(Math.sin(now/850+ph)+Math.sin(now/2300+ph*.37)*.5)*.14*WIND;
+  if(!MAP.interior){const ddx=tx-S.px,ddy=base-S.py;if(Math.abs(ddx)<12&&ddy>-6&&ddy<10)s+=(ddx>0?-1:1)*(1-Math.abs(ddx)/12)*.5}
+  ctx.setTransform(AR*fl,0,-AR*fl*s,AR,AR*tx-cxi,AR*base-cyi);ctx.drawImage(img,-3,-6,img.width/AR,img.height/AR);TUFOU=1}
 function tufo2(x,y,X,Y,e,h,now){if(!CH2ON)return false;const m=nz(x*4.1+13,y*4.1+5),m2=nz(x*9.7,y*9.7);
   if(m<.47)return true;/* área limpa */
   const n=m>.62?3:m>.55?2:1;for(let k=0;k<n;k++){const q=hh33(x*31+k,y*17+k);if(q%3===0&&n<3)continue;const ox=2+q%11,oy=2+(q>>4)%10,fl=(q>>9)&1;
-    ctx.save();ctx.translate(X+ox+3,0);if(fl)ctx.scale(-1,1);sway(ART['tuft'+e],-3,Y+oy,Y+oy+6,.14,x*.6+y*.3+k,now,X+ox+3);ctx.restore()}
+    tufoRapido(ART['tuft'+e],X+ox+3,Y+oy,fl?-1:1,x*.6+y*.3+k,now)}if(TUFOU){TUFOU=0;ctx.setTransform(AR,0,0,AR,-cxi,-cyi)}
   if(m2>.8&&e<3&&DECAL[Math.min(3,e)])D(DECAL[Math.min(3,e)][(h>>>5)%4],X,Y);return true}
 
 /* ondas chegando na areia: espuma que vai e volta */
@@ -18706,7 +18710,7 @@ $('puxa109').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropaga
 {const st=document.createElement('style');st.textContent='html body .ps40{opacity:1!important;color:#2b1c0e!important;text-shadow:none!important}html body .ps40:not(.ok){color:#4b3a28!important}html body .ps40 *{color:inherit!important}';document.head.appendChild(st)}
 /* ====== ROÇA 109: no sítio, um resumo do que a plantação precisa agora ====== */
 {const st=document.createElement('style');st.textContent=`#roca109{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 40px);z-index:14;display:none;pointer-events:none;white-space:nowrap;padding:2px 12px;border-radius:11px;background:rgba(20,14,8,.78);border:1px solid #e0b05099;color:#fff3d6;font:700 12px Fira,sans-serif}
-body:has(.modal:not(.hide)) #roca109,body:has(.modal:not(.hide)) #notif,body:has(#area56.on) #roca109{display:none!important}body:has(#roca109[style*="block"]) #toast{margin-top:20px}`;document.head.appendChild(st)}
+body.m111 #roca109,body.m111 #notif,body.a111 #roca109{display:none!important}body.r111 #toast{margin-top:20px}`;document.head.appendChild(st)}
 document.body.insertAdjacentHTML('beforeend','<div id="roca109"></div>');
 setInterval(()=>{const el=$('roca109');let t='';if(S&&MAP===S&&!paused()){let seca=0,pronta=0;for(const i in S.crops){const c=S.crops[i],C=c&&CROPS[c.tipo];if(!C||c.morta)continue;if(c.idade>=C.dias)pronta++;else if(!S.wet[i]&&!S.chuva)seca++}
   const en=LANG==='en',p=[];if(seca)p.push('💧 '+seca+(en?' to water':' pra regar'));if(pronta)p.push('🧺 '+pronta+(en?' to harvest':' pra colher'));t=p.join('  ·  ')}
@@ -18743,7 +18747,7 @@ var EMBC110={};function emb110(k){if(EMBC110[k])return EMBC110[k];const c=docume
 #guia110{top:calc(env(safe-area-inset-top) + 62px);padding:3px 4px 3px 12px;align-items:center;gap:8px}#guia110 i{display:inline-block;font-style:normal;font-size:19px;color:#ffd24a;line-height:1}
 #guia110 button{border:0;background:#0000;color:#fff3d6;font-size:15px;padding:4px 9px}
 #ir110{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#ir110 b{flex:none;align-self:center;font-size:13px}#ir110 button{flex:none;padding:6px 11px;border-radius:16px;border:1px solid #8a5a2e;background:#f6e2a8;color:#2b1c0e;font:700 12px Fira,sans-serif}
-body:has(.modal:not(.hide)) #nome110,body:has(.modal:not(.hide)) #guia110{display:none!important}`;document.head.appendChild(st)}
+body.m111 #nome110,body.m111 #guia110{display:none!important}`;document.head.appendChild(st)}
 document.body.insertAdjacentHTML('beforeend','<div id="nome110"></div><div id="guia110"><i>➜</i><span></span><button type="button" aria-label="Fechar">✕</button></div>');
 var G110=null;const EN110=()=>LANG==='en';
 $('guia110').querySelector('button').addEventListener('click',()=>{G110=null});
@@ -18765,6 +18769,8 @@ setInterval(()=>{const nome=$('nome110'),guia=$('guia110');let tn='',g=null;
       if(chegou){toast((EN110()?'You arrived: ':'Você chegou: ')+T(l.n));G110=null}else if(x!==null)g={a:Math.atan2(y-ty,x-tx),t:T(l.n)+' · '+Math.round(d)+(EN110()?' steps':' passos')}}}
   if(nome.textContent!==tn)nome.textContent=tn;nome.style.display=tn?'block':'none';
   guia.style.display=g&&!paused()?'flex':'none';if(g){guia.querySelector('i').style.transform='rotate('+g.a+'rad)';guia.querySelector('span').textContent=g.t}},200);
+/* ====== DESEMPENHO 111 ====== */
+setInterval(()=>{const c=document.body.classList;c.toggle('m111',!!document.querySelector('.modal:not(.hide)'));c.toggle('a111',!!document.querySelector('#area56.on'));c.toggle('r111',$('roca109').style.display==='block')},200);
 const atlas2Img={complete:true,naturalWidth:1};
 function aplicarArte2(){const ok=k=>{const r=ATLAS2_R[k];return r&&ATL2[r[0]]&&ATL2[r[0]].complete&&ATL2[r[0]].naturalWidth>0};for(const k in ATLAS2_R){if(!ok(k))continue;const[p,x,y,w,h]=ATLAS2_R[k];try{ART[k]=mk(w,h,g=>g.drawImage(ATL2[p],x,y,w,h,0,0,w,h))}catch(e){avisoFalha('sprite '+k+': '+e.message)}};const troca=(cv,k)=>{const r=ATLAS2_R[k];if(!cv||!r||!ok(k))return;try{const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(ATL2[r[0]],r[1],r[2],r[3],r[4],0,0,cv.width,cv.height)}catch(e){avisoFalha('troca '+k)}};troca(SPR_EST,'b_est');troca(SPR_CURRAL,'b_curral');troca(ART.coop2,'b_coop');[0,1].forEach(v=>{troca(SPR_CLIFF[v],'r_cliff'+v);troca(SPR_CLIFF2[v],'r_cliff2_'+v);troca(SPR_ARAUC[v],'r_arauc'+v)});/* ================= BARRANCO NOVO (72) =================
    O barranco de 2D (a elevação do terreno) ganha acabamento: borda de grama com tufos, sombra embaixo da borda,
