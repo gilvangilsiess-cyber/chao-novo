@@ -136,3 +136,4 @@ sed "s|localStorage.setItem('cn_iso','0')|localStorage.setItem('cn_iso2','1')|" 
 # v114: botão visível do teste geral na Ajuda
 # v115: medidor de travadas na Ajuda; ritmo de 60 quadros reavaliado o tempo todo em tela de 120 Hz
 # v116: chão em blocos (capim+sombras), distância da margem da água em 2 passadas, texturas antigas da placa liberadas ao mudar o zoom
+# v117: saída fácil entre mapas e escritura numa tela só (modulos/bordas117.js)
