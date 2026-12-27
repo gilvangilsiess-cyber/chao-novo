@@ -123,3 +123,5 @@ P
 bash /tmp/mkdbg.sh
 sed -i "s|<title>|<script>try{localStorage.setItem('cn_iso','0')}catch(e){}</script><title>|" dbg2.html dbg3.html
 sed "s|localStorage.setItem('cn_iso','0')|localStorage.setItem('cn_iso2','1')|" dbg2.html > dbgI.html
+
+# v105: câmera afastada (resolução cheia + redução suave), luzes da noite (só as visíveis, até 32, teto de soma, poste atrás de árvore) e botão Status. Feito direto no index.html.
