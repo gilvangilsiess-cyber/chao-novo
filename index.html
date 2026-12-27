@@ -1017,7 +1017,7 @@ function abrirDiario(tab){if(tab)DTAB=tab;document.querySelectorAll('#dTabs butt
       return `<div class="rc${ok?'':' lock'}"><img src="${iconURL(r.id)}" alt=""><div><b>${ITEMS[r.id].nome}${r.q>1?' ×'+r.q:''}</b><small>${r.d}</small><div class="chips">${Object.entries(r.mat).map(([i,q])=>chip(i,q)).join('')}</div>${ok?'':`<small class="lk">Precisa de ${SKL[r.req[0]]} nível ${r.req[1]}</small>`}</div><div class="qty"><button data-r="${k}" ${ok&&tem?'':'disabled'}>Fazer</button></div></div>`}).join('')
       +'<p class="muted">Pra colocar na fazenda, segure o item e use no chão. Pra recolher, use a picareta.</p>'}
   else if(DTAB==='mochila'){const st=S.stats||{};el.innerHTML=`<div class="who"><canvas id="whoC" width="50" height="94"></canvas><div><b style="font-size:18px"><span id="nomeFaz">Sítio</span></b>
-      <div class="st"><span>Ouro</span><span>${S.dinheiro.toLocaleString('pt-BR')}</span><span>Energia</span><span>${S.energia}/${energiaMax()}</span><span>Colheitas</span><span>${st.colheitas||0}</span><span>Peixes</span><span>${st.peixes||0}</span><span>Gruta</span><span>andar ${S.minaFundo||0}</span></div></div></div>
+      <div class="st"><span>Ouro</span><span>${S.dinheiro.toLocaleString('pt-BR')}</span><span>Energia</span><span>${S.energia}/${energiaMax()+bonusConforto()}</span><span>Colheitas</span><span>${st.colheitas||0}</span><span>Peixes</span><span>${st.peixes||0}</span><span>Gruta</span><span>andar ${S.minaFundo||0}</span></div></div></div>
       <div id="bagGrid" class="bagg"></div><div id="bagDet" class="det"></div><div id="bagActs" class="acts"></div>`;
     const wc=$('whoC').getContext('2d');wc.imageSmoothingEnabled=false;drawDoll('eu',25,92,{g:wc,u:1,dir:'down',t:0});renderBag()}
   else if(DTAB==='saber'){el.innerHTML=htmlSaber()}
@@ -1716,7 +1716,7 @@ function stage(c){const d=CROPS[c.tipo].dias;if(c.idade>=d)return 4;if(c.idade==
 
 /* ---------- input ---------- */
 const keys={};
-addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1;if(e.key===' '||e.key==='e'){e.preventDefault();acao()}if(/^[1-9]$/.test(e.key))selecionar(+e.key-1)});
+addEventListener('keydown',e=>{if(e.target&&e.target.matches&&e.target.matches('input,textarea'))return;keys[e.key.toLowerCase()]=1;if(e.key===' '||e.key==='e'){e.preventDefault();acao()}if(/^[1-9]$/.test(e.key))selecionar(+e.key-1)});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
 const joy=$('joy'),knob=$('knob');let jv={x:0,y:0},jid=null;
 function jmove(e){const r=joy.getBoundingClientRect();let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const m=r.width*.32,d=Math.hypot(dx,dy);
@@ -3261,7 +3261,7 @@ function musica(on){if(!SOM)return;try{AC=AC||new (window.AudioContext||window.w
   const agenda=()=>{if(!MUS)return;const el=(performance.now()-ini)/1000;while(MUS.t<AC.currentTime+1.2){const prog=el>48?claras:tristes,c=prog[Math.floor(MUS.k/8)%4],nota=c[MUS.k%8];
       corda(N(nota),MUS.t,MUS.k%8===0?.5:.3);if(MUS.k%16===8&&el>48)corda(N(c[4]+12),MUS.t+.02,.12);MUS.t+=.43;MUS.k++}
     MUS.cg.gain.setTargetAtTime(el<22?.05:el<48?.015:0,AC.currentTime,1)};agenda();MUS.iv=setInterval(agenda,300)}catch(e){}}
-function pedirNome(fim){const m=$('mNome');abrir('mNome');const inp=$('nomeIn');inp.value='';setTimeout(()=>inp.focus(),300);
+function pedirNome(fim){const m=$('mNome');abrir('mNome');const inp=$('nomeIn');inp.value='';setTimeout(()=>{if(!matchMedia('(pointer:coarse)').matches){inp.focus();return}for(const e of [m,...m.querySelectorAll('*')])if(e.scrollTop)e.scrollTop=0},300);
   $('nomeOk').onclick=()=>{S.nomeFazenda=(inp.value||'').trim().slice(0,24)||'Sítio Chão Novo';fechar('mNome');S.flags=S.flags||{};S.flags.petOferta=1;abrirVisual(true,()=>{comecarVida();fim&&fim()})}}
 function comecarVida(){acordarEmCasa();S.min=360;snapCam=true;salvar();album('chegada');anotar('Cheguei. A chave abre a porta da minha própria casa.');
   setTimeout(()=>toastLongo(`${S.nomeFazenda}. Um cômodo só, mas é seu. Abra o baú velho no canto.`),900)}
@@ -16075,7 +16075,7 @@ const TXTF49=/^\s*(✕|×|x|fechar|voltar|sair|pronto|entendi|continuar|close|ba
 function fechaModal49(m){const id=m.id;try{
   if(id==='mBau21'&&typeof fechar21==='function'){fechar21();return}
   const b=FECHA49[id]&&document.getElementById(FECHA49[id]);if(b){b.click();return}
-  const bs=[...m.querySelectorAll('button')].filter(x=>!x.classList.contains('x49')&&x.offsetParent!==null&&TXTF49.test(x.textContent));if(bs.length){bs[bs.length-1].click();return}
+  const bs=[...m.querySelectorAll('button')].filter(x=>!x.classList.contains('x49')&&(x.offsetParent!==null||x.classList.contains('dup106'))&&TXTF49.test(x.textContent));if(bs.length){bs[bs.length-1].click();return}
   fechar(id)}catch(e){try{fechar(id)}catch(e2){}}}
 function poeX49(){for(const m of document.querySelectorAll('.modal')){if(!m.id||SEMX49.has(m.id)||m.classList.contains('hide'))continue;if(m.querySelector(':scope>.x49'))continue;
   const b=document.createElement('button');b.className='x49';b.type='button';b.setAttribute('aria-label','Fechar');b.textContent='✕';
@@ -16913,7 +16913,7 @@ document.body.insertAdjacentHTML('beforeend','<div id="obj56" class="hide"></div
 const AREA56=()=>[[S,S.nomeFazenda||'Seu Sítio','Plante, regue, colha e cuide dos bichos'],[VILA,'Vila da Oliveira','Lojas, amigos, pedidos e festas'],[MATA,'A Mata','Frutas, cogumelos, bichos e segredos'],[LIT,'Rio e Praia','Pesca no rio e no mar, conchas e o quiosque'],
   [SERRA,'A Serra','Minério, cristais, a gruta e o mirante'],[typeof BREJO!=='undefined'?BREJO:null,'Brejo do Sabiá','Várzea, garças e a passarela quebrada'],[typeof TRILHA!=='undefined'?TRILHA:null,'Trilha Velha','O caminho antigo que sobe a serra'],[typeof ALTO!=='undefined'?ALTO:null,'Alto da Serra','O ponto mais alto. Vento, neblina e mistério']];
 let AREA56ULT=null,AREA56T=0;
-setInterval(()=>{try{if(!MAP||MAP.interior||MAP.mina||(typeof T31!=='undefined'&&T31&&T31.modo))return;if(MAP===AREA56ULT)return;AREA56ULT=MAP;const a=AREA56().find(([m])=>m===MAP);if(!a)return;
+setInterval(()=>{try{if(!MAP||MAP.interior||MAP.mina||(typeof T31!=='undefined'&&T31&&T31.modo)||document.querySelector('.modal:not(.hide)'))return;if(MAP===AREA56ULT)return;AREA56ULT=MAP;const a=AREA56().find(([m])=>m===MAP);if(!a)return;
   S.visto56=S.visto56||{};const k=AREA56().indexOf(a);S.visto56[k]=1;const el=$('area56');el.querySelector('b').textContent=a[1];el.querySelector('span').textContent=a[2];el.classList.add('on');clearTimeout(AREA56T);AREA56T=setTimeout(()=>el.classList.remove('on'),2600)}catch(e){}},300);
 /* ---------- 1. o Tião chega com a mochila ---------- */
 const V56={on:false};
@@ -18631,6 +18631,38 @@ try{if(!localStorage.getItem('cn_lang_ok'))setTimeout(()=>escolha43(true),50)}ca
 /* botão Idioma nos Ajustes */
 setTimeout(function b43(){if(PRONTOS43.length<2)return;const t=document.getElementById('ajTabs');if(!t){setTimeout(b43,800);return}if(document.getElementById('aj43'))return;const b=document.createElement('button');b.id='aj43';b.style.cssText='--c:#2e6a6a';b.textContent='Idioma';
   b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();escolha43(false)},true);t.appendChild(b)},700);
+
+/* ================= TELAS 106: nada por cima de nada ================= */
+document.head.insertAdjacentHTML('beforeend',`<style>
+body:has(.modal:not(.hide)) #obj56,body:has(.modal:not(.hide)) #area56{display:none!important}
+.dup106{display:none!important}
+#bag56,#bag56 small{color:#fff3d6!important;opacity:1!important}
+#bag56 button:disabled{opacity:.75!important;color:#fff3d6!important}
+#t31txt:not(:empty),#abT:not(:empty){background:linear-gradient(90deg,transparent,rgba(0,0,0,.72) 18%,rgba(0,0,0,.72) 82%,transparent)}
+#digita106{position:fixed;left:50%;transform:translateX(-50%);z-index:200;box-sizing:border-box;width:min(520px,80vw);padding:9px 16px;border-radius:14px;background:#fff8e8;color:#3a2414;border:3px solid #e0b050;box-shadow:0 4px 14px #000a;font:700 18px/1.25 system-ui,sans-serif;text-align:center;pointer-events:none;white-space:nowrap;overflow:hidden}
+#digita106 small{display:block;font-size:11px;opacity:.7}
+#digita106 i{display:inline-block;width:2px;height:1.05em;background:#3a2414;vertical-align:text-bottom;margin-left:1px}
+</style>`);
+/* o X vermelho vale sozinho: esconde o "Fechar" repetido e não deixa o X ficar em cima da janela */
+function arruma106(){for(const m of document.querySelectorAll('.modal:not(.hide)')){const x=m.querySelector(':scope>.x49');if(!x)continue;
+  for(const b of m.querySelectorAll('button:not(.x49):not(.dup106)'))if(/^\s*(fechar|close|✕|×)\s*$/i.test(b.textContent))b.classList.add('dup106');
+  const c=[...m.children].find(e=>e!==x&&e.offsetWidth>100);if(!c)continue;const rx=x.getBoundingClientRect(),rc=c.getBoundingClientRect();
+  if(rc.right>rx.left-4&&rc.top<rx.bottom){const max=2*(rx.left-6)-innerWidth;if(max>260){c.style.setProperty('max-width',max+'px','important');c.style.setProperty('min-width','0','important')}}}}
+setInterval(arruma106,200);
+/* teclado aberto: o que se digita aparece numa faixa no alto, sempre visível */
+{let alvo=null,digitou=false,cheia=innerHeight;const cx=document.createElement('div');cx.id='digita106';cx.style.display='none';document.body.appendChild(cx);
+const mostra=()=>{cheia=Math.max(cheia,innerHeight);const h=window.visualViewport?visualViewport.height:innerHeight;if(!alvo||!(digitou||h<cheia*.75)){cx.style.display='none';return}const r=alvo.closest('#mNome')?'Nome do sítio':alvo.id==='petNome'?'Nome do bichinho':'Seu nome';const t=window.T43?T43(r):r;
+  cx.textContent='';const s=document.createElement('small');s.textContent=t;const v=document.createElement('span');v.textContent=alvo.value;cx.append(s,v,document.createElement('i'));
+  cx.style.top=((window.visualViewport?visualViewport.offsetTop:0)+8)+'px';cx.style.display='block'};
+const some=()=>{alvo=null;cx.style.display='none'};
+document.addEventListener('focusin',e=>{const i=e.target;if(i.matches&&i.matches('input:not([type]),input[type=text]')&&matchMedia('(pointer:coarse)').matches){alvo=i;digitou=false;mostra()}});
+addEventListener('resize',mostra);if(window.visualViewport)visualViewport.addEventListener('resize',mostra);
+document.addEventListener('focusout',e=>{if(e.target===alvo)some()});
+document.addEventListener('input',e=>{if(e.target===alvo){digitou=true;mostra()}});
+document.addEventListener('keydown',e=>{if(alvo&&e.key==='Enter')alvo.blur()});
+setInterval(()=>{if(alvo&&(!alvo.isConnected||!alvo.offsetParent))some()},300)}
+/* Status: o título vem primeiro, os atalhos depois */
+{const _r=render40;render40=function(){const r=_r.apply(this,arguments);try{const h=document.querySelector('#mSt40 h2');if(h&&h.previousElementSibling)h.parentNode.prepend(h)}catch(e){}return r}}
 
 const atlas2Img={complete:true,naturalWidth:1};
 function aplicarArte2(){const ok=k=>{const r=ATLAS2_R[k];return r&&ATL2[r[0]]&&ATL2[r[0]].complete&&ATL2[r[0]].naturalWidth>0};for(const k in ATLAS2_R){if(!ok(k))continue;const[p,x,y,w,h]=ATLAS2_R[k];try{ART[k]=mk(w,h,g=>g.drawImage(ATL2[p],x,y,w,h,0,0,w,h))}catch(e){avisoFalha('sprite '+k+': '+e.message)}};const troca=(cv,k)=>{const r=ATLAS2_R[k];if(!cv||!r||!ok(k))return;try{const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(ATL2[r[0]],r[1],r[2],r[3],r[4],0,0,cv.width,cv.height)}catch(e){avisoFalha('troca '+k)}};troca(SPR_EST,'b_est');troca(SPR_CURRAL,'b_curral');troca(ART.coop2,'b_coop');[0,1].forEach(v=>{troca(SPR_CLIFF[v],'r_cliff'+v);troca(SPR_CLIFF2[v],'r_cliff2_'+v);troca(SPR_ARAUC[v],'r_arauc'+v)});/* ================= BARRANCO NOVO (72) =================
