@@ -143,3 +143,4 @@ sed "s|localStorage.setItem('cn_iso','0')|localStorage.setItem('cn_iso2','1')|" 
 # v121: maria-chiquinha refeita com elásticos; risco de lado no pescoço removido
 # v122: revisão dos 32 cabelos e harmonia com itens de cabeça (modulos/cabelos120.js)
 # v123: desempenho: cena reduzida ao tamanho da tela antes de subir à placa (kTela em makeGL, shader final 1 amostra); blocos de chão com orçamento fixo por quadro
+# v124: listas em categorias (modulos/categorias124.js): fabricar, lojas, bancada, amigos
