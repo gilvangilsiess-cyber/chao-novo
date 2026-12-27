@@ -114,6 +114,10 @@ s=s.replace(a75b,"d=Math.min(3,devicePixelRatio||1),W=cv.clientWidth")
 a76="MASK71=1;try{list.sort((a,b)=>a.b-b.b)"
 assert s.count(a76)==1,'a76'
 s=s.replace(a76,"signs76(list,now);"+a76)
+# ajuste 104: lampiao da Pousada um tile para o lado, fora da placa
+lp='[40,21],[45,20]'
+if s.count(lp)==1: s=s.replace(lp,'[42,22],[45,20]')
+else: assert s.count('[42,22],[45,20]')==1,'lamp104'
 open(p,'w').write(s)
 P
 bash /tmp/mkdbg.sh
