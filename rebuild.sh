@@ -141,3 +141,4 @@ sed "s|localStorage.setItem('cn_iso','0')|localStorage.setItem('cn_iso2','1')|" 
 # v119: margens arredondadas de rio, lago e mar (campo119/agua119 no chão pintado, direto no index.html)
 # v120: cabelos novos (modulos/cabelos120.js, embutido no index.html antes de const atlas2Img)
 # v121: maria-chiquinha refeita com elásticos; risco de lado no pescoço removido
+# v122: revisão dos 32 cabelos e harmonia com itens de cabeça (modulos/cabelos120.js)
