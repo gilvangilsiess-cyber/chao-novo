@@ -126,3 +126,4 @@ sed "s|localStorage.setItem('cn_iso','0')|localStorage.setItem('cn_iso2','1')|" 
 
 # v105: câmera afastada (resolução cheia + redução suave), luzes da noite (só as visíveis, até 32, teto de soma, poste atrás de árvore) e botão Status. Feito direto no index.html.
 # v106: telas (modulos/telas106.js + ajustes em nome do sítio, atalhos de teclado, nome do lugar e Caderno). Feito direto no index.html.
+# v107: começo do jogo (modulos/comeco107.js) e ajustes do 2o vídeo: objetivos de lugar, letreiro x aviso, neblina, raio, Status. Direto no index.html.
