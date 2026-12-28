@@ -8987,6 +8987,8 @@ for(const k in TAM_OLD)if(FISHD[k])FISHD[k].tam=TAM_OLD[k];
 for(const k in ISCA_OLD)if(FISHD[k]&&!FISHD[k].isca)FISHD[k].isca=ISCA_OLD[k];
 /* defumados dos peixes novos */
 for(const k in PX13){const id='defumado_'+k;if(ITEMS[id])continue;ITEMS[id]={nome:PX13[k].nome+' defumado',venda:Math.round(PX13[k].venda*1.8+40),artes:1};DESC[id]='Defumado devagar na fumaça de lenha. Dura e vale quase o dobro do fresco.'}
+/* nome no feminino combina: Sardinha defumada */
+for(const id in ITEMS)if(id.startsWith('defumado_'))ITEMS[id].nome=ITEMS[id].nome.replace(/^(Tilápia|Traíra|Truta(-arco-íris)?|Carpa|Sardinha|Tainha|Pescada-amarela|Garoupa|Anchova|Piaba|Piapara|Tabarana|Cambeva|Piranha|Cavala|Arraia) defumado$/,'$1 defumada');
 
 /* ---------- iscas, covo, tralha ---------- */
 const ISCAS13={minhoca:'Minhoca',grilo:'Grilo',massa_isca:'Massa',milho:'Milho',camarao:'Camarão',piaba:'Piaba viva',sardinha:'Sardinha'};
@@ -18882,7 +18884,7 @@ function voltarSave113(){const d=localStorage.getItem(ANTES113);if(!d){toast('N�
 /* abre o painel tocando 7 vezes no título "Olive Ridge", em Ajustes › Ajuda */
 {let n=0,t0=0;document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#mHelp')||(t.textContent||'').trim()!=='Olive Ridge')return;const a=performance.now();if(a-t0>1500)n=0;t0=a;if(++n>=7){n=0;fechar('mHelp');abrirTeste()}},true)}
 /* v114: botão à vista na Ajuda (tirar antes de lançar) */
-{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 134)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}
+{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 135)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}
 /* ================= v115 · MEDIDOR DE TRAVADAS: grava 30 s no próprio celular e mostra um resumo ================= */
 let MED115=null;
 function medir115(){if(MED115)return;
@@ -18899,7 +18901,7 @@ function medir115(){if(MED115)return;
   const fim=()=>{vivo=false;update=u0;drawWorld=d0;if(g0)R.draw=g0;if(po)po.disconnect();tag.remove();MED115=null;
     const med=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,pct=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,a.length*p|0)]:0,f=v=>v.toFixed(1);
     let gpu='?';try{const gl=R.gl,x=gl.getExtension('WEBGL_debug_renderer_info');gpu=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)}catch(e){}
-    const linhas=['Versão 134 · '+(S.mapa||'?')+' · '+Object.keys(S.crops||{}).length+' plantas',
+    const linhas=['Versão 135 · '+(S.mapa||'?')+' · '+Object.keys(S.crops||{}).length+' plantas',
       'Tela: '+Math.round(1000/(pct(M.tela,.5)||16.7))+' Hz · jogo: '+Math.round(1000/(med(M.q)||16.7))+' quadros/s',
       'Travadas: '+M.trav+' (fortes: '+M.fortes+', do jogo: '+M.doJogo+') em '+M.q.length+' quadros',
       'Quadro: 95% '+f(pct(M.q,.95))+' ms · pior '+f(pct(M.q,1))+' ms',
