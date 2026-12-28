@@ -145,3 +145,4 @@ sed "s|localStorage.setItem('cn_iso','0')|localStorage.setItem('cn_iso2','1')|" 
 # v123: desempenho: cena reduzida ao tamanho da tela antes de subir à placa (kTela em makeGL, shader final 1 amostra); blocos de chão com orçamento fixo por quadro
 # v124: listas em categorias (modulos/categorias124.js): fabricar, lojas, bancada, amigos
 # v125: ferramentas inteligentes (fila de toques, mira pelo dedo, volta pra ferramenta escolhida) e corpo articulado nos golpes (modulos/ferramentas125.js)
+# v126: novo nome (Olive Ridge) e novo ícone (oliveira na serra); appId, endereço, chave e nome do APK continuam os mesmos

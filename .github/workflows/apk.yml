@@ -1,4 +1,4 @@
-# Monta o APK (para instalar direto) e o AAB (para a Play Store) do Chão Novo a cada mudança e publica em "Releases".
+# Monta o APK (para instalar direto) e o AAB (para a Play Store) do Olive Ridge a cada mudança e publica em "Releases".
 # A chave de assinatura fica nos segredos do repositório (APK_KEYSTORE e APK_SENHA), nunca no código.
 name: Gerar APK
 on:
@@ -22,7 +22,7 @@ jobs:
           npm init -y >/dev/null
           npm i @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
           mkdir www && cp ../index.html ../manifest.webmanifest www/ && cp -r ../icones ../audio www/
-          echo '{"appId":"io.github.gilvangilsiess.chaonovo","appName":"Chão Novo","webDir":"www","android":{"backgroundColor":"#06040a"}}' > capacitor.config.json
+          echo '{"appId":"io.github.gilvangilsiess.chaonovo","appName":"Olive Ridge","webDir":"www","android":{"backgroundColor":"#06040a"}}' > capacitor.config.json
           npx cap add android
           npx cap sync android
       - name: Deitado, tela cheia, ícone e abertura escura
@@ -121,7 +121,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
-          name: Chão Novo 1.${{ github.run_number }}
+          name: Olive Ridge 1.${{ github.run_number }}
           body: "Baixe o arquivo **chao-novo.apk** abaixo e toque nele pra instalar. O **chao-novo.aab** é o arquivo para enviar à Play Store."
           files: |
             chao-novo.apk
