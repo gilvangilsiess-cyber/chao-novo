@@ -14,19 +14,19 @@ function canLado48(C){const r=(x,y,w,h,c)=>{C.fillStyle=c;C.fillRect(x,y,w,h)};
 function canFrente48(C,abre){const r=(x,y,w,h,c)=>{C.fillStyle=c;C.fillRect(x,y,w,h)};const O='#123a5e',B='#2f7fc8',Bl='#62a8e8',Bd='#1f5a96',H='#d8f0ff';
   r(-2,-7,4,1,O);r(-3,-6,1,2,O);r(2,-6,1,2,O);r(-4,-4,8,1,O);r(-5,-3,1,6,O);r(4,-3,1,6,O);r(-4,3,8,1,O);
   r(-4,-3,8,6,B);r(-4,-3,8,1,Bl);r(-4,2,8,1,Bd);r(-3,-2,1,3,H);r(-1,3,2,2+abre,O);r(-2,4+abre,4,2,'#8a96a2');r(-2,4+abre,1,2,'#d0d8de')}
-const SC48=.55;
+const SC48=.74;
 function pose48(dir,k){const t=inclina48(k),side=dir==='left'?-1:1;
-  if(dir==='left'||dir==='right')return{x:S.px+side*7,y:S.py-7.5*DK+t*1,side,ang:t*.6,lado:1};
-  if(dir==='down')return{x:S.px+5,y:S.py-6.5*DK+t*.8,side:1,ang:0,lado:0,abre:Math.round(t*2)};
-  return{x:S.px+4,y:S.py-13*DK-t*1.5,side:1,ang:0,lado:0,abre:Math.round(t*2),cima:1}}
+  if(dir==='left'||dir==='right')return{x:S.px+side*8,y:S.py-6+t*.6,side,ang:t*.6,lado:1};
+  if(dir==='down')return{x:S.px+.5,y:S.py-3.6+t*.8,side:1,ang:0,lado:0,abre:Math.round(t*2)};
+  return{x:S.px+8.5,y:S.py-9-t*2,side:1,ang:0,lado:0,abre:Math.round(t*2),cima:1}}
 function pontaBico48(dir,k){const q=pose48(dir,k);
   if(q.lado){const lx=13.5*SC48,ly=-1*SC48,ca=Math.cos(q.ang),sa=Math.sin(q.ang);return[q.x+q.side*(lx*ca-ly*sa),q.y+(lx*sa+ly*ca)]}
   if(q.cima)return[q.x,q.y-(5+q.abre)*SC48];return[q.x,q.y+(5+q.abre)*SC48]}
 function desenhaCan48(now,camada){const k=regadorK48(now);if(k<0)return;const d=S.dir,up=d==='up';
   if(camada==='atras'&&!up||camada==='frente'&&up)return;const q=pose48(d,k);
   ctx.save();ctx.imageSmoothingEnabled=false;ctx.translate(q.x,q.y);
-  if(q.lado){ctx.scale(q.side*SC48,SC48);ctx.rotate(q.ang);canLado48(ctx);ctx.restore();try{maoW(q.x,q.y-3)}catch(e){}}
-  else if(!q.cima){ctx.scale(SC48,SC48);canFrente48(ctx,q.abre);ctx.restore();try{maoW(q.x-1,q.y-3)}catch(e){}}
+  if(q.lado){ctx.scale(q.side*SC48,SC48);ctx.rotate(q.ang);canLado48(ctx);ctx.restore()}
+  else if(!q.cima){ctx.scale(SC48,SC48);canFrente48(ctx,q.abre);ctx.restore()}
   else{ctx.scale(SC48,-SC48);canFrente48(ctx,q.abre);ctx.restore()}}
 /* água: gotas com gravidade saindo do crivo e caindo no alvo */
 function agua48(now){const k=regadorK48(now);const dt=Math.min(40,now-(ULT48||now));ULT48=now;

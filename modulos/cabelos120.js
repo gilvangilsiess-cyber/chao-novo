@@ -190,7 +190,7 @@ document.head.insertAdjacentHTML('beforeend','<style>#visOps .ab47{background:#1
 /* ---------- harmonia com os enfeites de cabeça (Status > Enfeites) ---------- */
 /* os que ficavam flutuando descem até encostar no cabelo (unidades do desenho) */
 const DESCE120={orelhas:1.4,chifres:1.3,tiara:2.1,espinhos:2.1,boi:.5};
-{const _d=desenhaEq40;desenhaEq40=function(C,id,X,Y,dir,t,camada){return _d.call(this,C,id,X,Y+(DESCE120[id]||0),dir,t,camada)}}
+{const _d=desenhaEq40;desenhaEq40=function(C,id,X,Y,dir,t,camada){return _d.call(this,C,id,X,Y+(DESCE120[id]||(COM_CHAPEU120.has(id)&&S.visual&&S.visual.forma==='nenhum'?1.7:0)),dir,t,camada)}}
 const COM_CHAPEU120=new Set(['laco','flor','coroa']);/* cabem junto do chapéu */
 const TAMPA120=new Set(['morango','lobo','capacete','gorro']);/* cobrem o alto da cabeça: o cabelo não vaza por cima */
 {const _a=aplicaRoupa41;aplicaRoupa41=function(forca){const tela=$('mVisual'),criando=tela&&!tela.classList.contains('hide'),r=S.r40;
