@@ -151,3 +151,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v129: moradores com rotina, atividades visiveis, conversas e guarda-chuva
 # v130: bichos com reacao ao carinho, correm pra dentro, filhote cresce e dormem
 # v131: v131: mundo vivo - colheita salta, árvore tomba com peso, pegadas, rajadas de vento e sons das ações
+# v132: v132: mina e combate - todo golpe avisa antes, cada monstro ataca do seu jeito, chefe com entrada, fúria, pedras e final
