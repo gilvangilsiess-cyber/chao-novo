@@ -83,7 +83,7 @@ function icone44(id){if(IC44.has(id))return IC44.get(id);const a=ART['ic_'+id];i
 const mapaKey44=()=>MAP===S?'fazenda':(MAP&&(MAP.id||MAP.nome))||'?';
 const chao44=()=>{S.chao44=S.chao44||{};const k=mapaKey44();return S.chao44[k]||(S.chao44[k]=[])};
 let QUEDAS44=[],LONGE44=new WeakSet();
-function largar44(slot,q){const it=S.inv[slot];if(!it)return false;const I=ITEMS[it.id]||{};
+function largar44(slot,q){if(S.inv[slot]&&ITEMS[S.inv[slot].id]&&ITEMS[S.inv[slot].id].unico)return;const it=S.inv[slot];if(!it)return false;const I=ITEMS[it.id]||{};
   if(MAP&&(MAP.mina||MAP.cav||MAP.galeria)){toast('Aqui embaixo, o que cai some no escuro. Largue lá em cima.');return false}
   if(I.tool&&!I.place){toast('Ferramenta não se larga por aí.');return false}
   q=Math.min(q,it.q);it.q-=q;if(it.q<=0)S.inv[slot]=null;bar();
@@ -160,8 +160,8 @@ let BAGLARG44=false;
   if(BAGLARG44&&s.q>1){a.innerHTML=`<button class="btn" data-a="larg44_1">Largar 1</button><button class="btn" data-a="larg44_all">Largar ${s.q}</button><button class="btn no" data-a="larg44_x">Cancelar</button>`;return r}
   let h=`<button class="btn go" data-a="use">${BAGSEL<9?'Segurar':'Pra barra'}</button>`;
   if(consumivel44(s.id)){const g=ganhos44(s.id);h+=`<button class="btn go" data-a="come44">${verboCons44(s.id)}</button>`}
-  if(!I.tool)h+=`<button class="btn" data-a="dar44">Dar</button>`;
-  if(!I.tool)h+=`<button class="btn" data-a="larg44">Largar</button>`;
+  if(!I.tool&&!I.unico)h+=`<button class="btn" data-a="dar44">Dar</button>`;
+  if(!I.tool&&!I.unico)h+=`<button class="btn" data-a="larg44">Largar</button>`;
   h+=`<button class="btn" data-a="move">Mover</button>`;a.innerHTML=h;
   try{const L=[...document.querySelectorAll('#dBody *')].find(x=>x.children.length===0&&x.textContent.trim()==='Energia'&&!x.dataset.v44);if(L&&L.nextElementSibling&&!document.getElementById('vrow44')){const a1=L.cloneNode(true),b1=L.nextElementSibling.cloneNode(true);a1.textContent='Vida';a1.id='vrow44';b1.id='vval44';L.nextElementSibling.after(a1,b1)}const vv=document.getElementById('vval44');if(vv)vv.textContent=Math.round(hpOk44())+'/'+hpMax44()}catch(x){}
   const d=$('bagDet');if(d&&consumivel44(s.id)){const g=ganhos44(s.id),sm=d.querySelector('div');if(sm&&!sm.querySelector('.g44')){const x=document.createElement('small');x.className='g44';x.style.cssText='color:#b0283c;font-weight:700';x.textContent=[g.hp>0?(g.hp>=999?'Vida cheia':'+'+g.hp+' de vida'):'',g.en>0?'+'+g.en+' de energia':''].filter(Boolean).join(' · ');sm.appendChild(x)}}

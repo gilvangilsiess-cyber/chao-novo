@@ -159,3 +159,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v137: v137: casa cresce (media com varanda, casarao de dois andares com quintal), obra com o Tiao e moveis novos nas lojas
 # v138: v138: economia refeita (plantacoes, produtos dos bichos, pratos, obras, ferramentas, lojas e projetos)
 # v139: Lojas, Fabricar, Quitanda, Barraca e Bancada em telas novas, com categorias, quantidade e detalhe; preços de bichos e mochila ajustados
+# v140: Árvore da Aurora: semente única, senhora do lume, 4 fases, estações e cochilo
