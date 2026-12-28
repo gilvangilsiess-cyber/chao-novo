@@ -20,4 +20,4 @@ function voltarSave113(){const d=localStorage.getItem(ANTES113);if(!d){toast('N�
 /* abre o painel tocando 7 vezes no título "Olive Ridge", em Ajustes › Ajuda */
 {let n=0,t0=0;document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#mHelp')||(t.textContent||'').trim()!=='Olive Ridge')return;const a=performance.now();if(a-t0>1500)n=0;t0=a;if(++n>=7){n=0;fechar('mHelp');abrirTeste()}},true)}
 /* v114: botão à vista na Ajuda (tirar antes de lançar) */
-{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 141)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}
+{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 142)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}

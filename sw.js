@@ -1,6 +1,6 @@
 /* Olive Ridge — guarda o jogo no aparelho pra abrir sem internet.
    Ao publicar uma versão nova, troque o número da VERSAO. */
-const VERSAO='olive-ridge-141';
+const VERSAO='olive-ridge-142';
 const AUDIO='or-audio-3';/* músicas e sons: guardados à parte, não baixam de novo a cada versão */
 const ARQUIVOS=['./','./index.html','./manifest.webmanifest','./icones/icone-192.png','./icones/icone-512.png','./icones/icone-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting()))});
