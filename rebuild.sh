@@ -148,3 +148,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v126: novo nome (Olive Ridge) e novo ícone (oliveira na serra); appId, endereço, chave e nome do APK continuam os mesmos
 # v127: identificadores novos (app, chaves do aparelho, arquivos, endereço); saves antigos zerados a pedido
 # v128: pesca viva (modulos/pesca127.js): peixe desenhado por espécie, pescador, investida/cabeçada/enrosco, cartão de captura
+# v129: moradores com rotina, atividades visiveis, conversas e guarda-chuva
