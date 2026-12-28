@@ -160,3 +160,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v138: v138: economia refeita (plantacoes, produtos dos bichos, pratos, obras, ferramentas, lojas e projetos)
 # v139: Lojas, Fabricar, Quitanda, Barraca e Bancada em telas novas, com categorias, quantidade e detalhe; preços de bichos e mochila ajustados
 # v140: Árvore da Aurora: semente única, senhora do lume, 4 fases, estações e cochilo
+# v141: Cochilo visível: animação de deitar, dormir e acordar; fica até o comando
