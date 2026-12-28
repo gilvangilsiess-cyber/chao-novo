@@ -18755,6 +18755,9 @@ setInterval(()=>{if(alvo&&(!alvo.isConnected||!alvo.offsetParent))some()},300)}
 /* ====== COMEÇO 107: baú como primeiro objetivo, brilho no baú e energia cheia no dia 1 ====== */
 setTimeout(()=>{try{
   OBJ56.unshift({id:'bau',t:'Abra o baú da casa',d:'Entre na sua casa pela porta e toque no baú velho. As sementes e as lembranças estão lá.',m:S,ok:()=>!!(S.flags&&S.flags.bauAberto)});
+  /* objetivo cumprido não volta: colher esvazia o canteiro e o guia não pode retroceder */
+  for(const o of OBJ56){const f=o.ok;o.ok=()=>{const F=S.flags||(S.flags={}),D=F.obj56||(F.obj56={});if(D[o.id])return true;
+    if(['arar','plantar','regar'].includes(o.id)&&((S.stats||{}).colheitas||0)>0||f()){D[o.id]=1;return true}return false}}
   Object.assign(I18N.en,{'Abra o baú da casa':'Open the chest in your house','Entre na sua casa pela porta e toque no baú velho. As sementes e as lembranças estão lá.':'Go into your house through the door and tap the old chest. The seeds and keepsakes are inside.','Nada plantado aqui. Plante antes de regar.':'Nothing planted here. Plant before watering.','Terra arada · nada plantado':'Tilled soil · nothing planted'});prepara43();
 }catch(e){console.warn('comeco107',e)}},0);
 {const _d=desenharDano44;desenharDano44=function(now){_d.apply(this,arguments);try{
@@ -18876,7 +18879,7 @@ function voltarSave113(){const d=localStorage.getItem(ANTES113);if(!d){toast('N�
 /* abre o painel tocando 7 vezes no título "Olive Ridge", em Ajustes › Ajuda */
 {let n=0,t0=0;document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#mHelp')||(t.textContent||'').trim()!=='Olive Ridge')return;const a=performance.now();if(a-t0>1500)n=0;t0=a;if(++n>=7){n=0;fechar('mHelp');abrirTeste()}},true)}
 /* v114: botão à vista na Ajuda (tirar antes de lançar) */
-{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 132)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}
+{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 133)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}
 /* ================= v115 · MEDIDOR DE TRAVADAS: grava 30 s no próprio celular e mostra um resumo ================= */
 let MED115=null;
 function medir115(){if(MED115)return;
@@ -18893,7 +18896,7 @@ function medir115(){if(MED115)return;
   const fim=()=>{vivo=false;update=u0;drawWorld=d0;if(g0)R.draw=g0;if(po)po.disconnect();tag.remove();MED115=null;
     const med=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,pct=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,a.length*p|0)]:0,f=v=>v.toFixed(1);
     let gpu='?';try{const gl=R.gl,x=gl.getExtension('WEBGL_debug_renderer_info');gpu=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)}catch(e){}
-    const linhas=['Versão 132 · '+(S.mapa||'?')+' · '+Object.keys(S.crops||{}).length+' plantas',
+    const linhas=['Versão 133 · '+(S.mapa||'?')+' · '+Object.keys(S.crops||{}).length+' plantas',
       'Tela: '+Math.round(1000/(pct(M.tela,.5)||16.7))+' Hz · jogo: '+Math.round(1000/(med(M.q)||16.7))+' quadros/s',
       'Travadas: '+M.trav+' (fortes: '+M.fortes+', do jogo: '+M.doJogo+') em '+M.q.length+' quadros',
       'Quadro: 95% '+f(pct(M.q,.95))+' ms · pior '+f(pct(M.q,1))+' ms',
@@ -20221,9 +20224,12 @@ function chefe132(m,now){const meia=m.hp<m.max*.5,st=m.st;
   for(let k=(MAP.pedras132||[]).length-1;k>=0;k--){const q=MAP.pedras132[k];if(now<q.t)continue;MAP.pedras132.splice(k,1);burst(q.x,q.y,10,['#86868e','#5a5a62','#b0b0b8'],{sp:.12,life:400});SHK={t:now+140,a:1};
     if(dentro132(q.x,q.y,11,7)&&b)fere132(Math.round(b.dmg*.6),q.x,q.y)}}catch(e){}}}
 /* o fim dele: três estouros e o chão engole, só depois vem o prêmio */
-{const _f=fimBoss29;fimBoss29=function(){const M=MAP,eu=this,x=M.ult132?M.ult132[0]:S.px,y=M.ult132?M.ult132[1]:S.py;MAP.pedras132=[];MAP.tiros=[];
+{const _f=fimBoss29;fimBoss29=function(){const M=MAP,x=M.ult132?M.ult132[0]:S.px,y=M.ult132?M.ult132[1]:S.py;MAP.pedras132=[];MAP.tiros=[];
+  /* o prêmio entra na hora (sair ou fechar o jogo não perde nada); só o aviso espera a comemoração */
+  let aviso=null;const _r=recado;recado=function(){aviso=arguments};try{_f.apply(this,arguments)}finally{recado=_r}try{salvar()}catch(e){}
   for(let k=0;k<5;k++)setTimeout(()=>{if(MAP!==M)return;const n=performance.now();SHK={t:n+260,a:2.4+k*.3};burst(x+(Math.random()-.5)*18,y-6-Math.random()*24,22,['#c8946a','#a8724a','#ffe6c0','#7a5a3a'],{w:14,h:10,sp:.2,up:.1,life:800});RINGS.push({x,y,t:n});som132(k===4?'rugido':'pisao');vib(40)},k*300);
-  setTimeout(()=>{if(MAP===M){faixa132('VITÓRIA','O Minhocão voltou pro fundo da terra');setTimeout(()=>{if(MAP===M)_f.apply(eu)},1900)}},1500)}}
+  setTimeout(()=>{if(MAP===M)faixa132('VITÓRIA','O Minhocão voltou pro fundo da terra')},1500);
+  setTimeout(()=>{if(aviso)recado.apply(null,aviso)},3400)}}
 {const _mu=mobsUpdate;mobsUpdate=function(dt){const b=MAP.mina&&MAP.mobs&&MAP.mobs.find(m=>m.tipo===9);if(b)MAP.ult132=[b.x,b.y];return _mu.apply(this,arguments)}}
 if(window.I18N&&I18N.en)Object.assign(I18N.en,{'O que mora debaixo da mina':'What lives beneath the mine','ENFURECIDO':'ENRAGED','As pedras do teto começam a cair':'Rocks start falling from the ceiling','VITÓRIA':'VICTORY','O Minhocão voltou pro fundo da terra':'The Great Worm returned to the deep','MINHOCÃO':'GREAT WORM'});
 window._m132=()=>({faixa132,chuvaPedras132});

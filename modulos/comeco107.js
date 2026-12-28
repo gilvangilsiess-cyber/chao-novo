@@ -1,6 +1,9 @@
 /* ====== COMEÇO 107: baú como primeiro objetivo, brilho no baú e energia cheia no dia 1 ====== */
 setTimeout(()=>{try{
   OBJ56.unshift({id:'bau',t:'Abra o baú da casa',d:'Entre na sua casa pela porta e toque no baú velho. As sementes e as lembranças estão lá.',m:S,ok:()=>!!(S.flags&&S.flags.bauAberto)});
+  /* objetivo cumprido não volta: colher esvazia o canteiro e o guia não pode retroceder */
+  for(const o of OBJ56){const f=o.ok;o.ok=()=>{const F=S.flags||(S.flags={}),D=F.obj56||(F.obj56={});if(D[o.id])return true;
+    if(['arar','plantar','regar'].includes(o.id)&&((S.stats||{}).colheitas||0)>0||f()){D[o.id]=1;return true}return false}}
   Object.assign(I18N.en,{'Abra o baú da casa':'Open the chest in your house','Entre na sua casa pela porta e toque no baú velho. As sementes e as lembranças estão lá.':'Go into your house through the door and tap the old chest. The seeds and keepsakes are inside.','Nada plantado aqui. Plante antes de regar.':'Nothing planted here. Plant before watering.','Terra arada · nada plantado':'Tilled soil · nothing planted'});prepara43();
 }catch(e){console.warn('comeco107',e)}},0);
 {const _d=desenharDano44;desenharDano44=function(now){_d.apply(this,arguments);try{

@@ -78,9 +78,12 @@ function chefe132(m,now){const meia=m.hp<m.max*.5,st=m.st;
   for(let k=(MAP.pedras132||[]).length-1;k>=0;k--){const q=MAP.pedras132[k];if(now<q.t)continue;MAP.pedras132.splice(k,1);burst(q.x,q.y,10,['#86868e','#5a5a62','#b0b0b8'],{sp:.12,life:400});SHK={t:now+140,a:1};
     if(dentro132(q.x,q.y,11,7)&&b)fere132(Math.round(b.dmg*.6),q.x,q.y)}}catch(e){}}}
 /* o fim dele: três estouros e o chão engole, só depois vem o prêmio */
-{const _f=fimBoss29;fimBoss29=function(){const M=MAP,eu=this,x=M.ult132?M.ult132[0]:S.px,y=M.ult132?M.ult132[1]:S.py;MAP.pedras132=[];MAP.tiros=[];
+{const _f=fimBoss29;fimBoss29=function(){const M=MAP,x=M.ult132?M.ult132[0]:S.px,y=M.ult132?M.ult132[1]:S.py;MAP.pedras132=[];MAP.tiros=[];
+  /* o prêmio entra na hora (sair ou fechar o jogo não perde nada); só o aviso espera a comemoração */
+  let aviso=null;const _r=recado;recado=function(){aviso=arguments};try{_f.apply(this,arguments)}finally{recado=_r}try{salvar()}catch(e){}
   for(let k=0;k<5;k++)setTimeout(()=>{if(MAP!==M)return;const n=performance.now();SHK={t:n+260,a:2.4+k*.3};burst(x+(Math.random()-.5)*18,y-6-Math.random()*24,22,['#c8946a','#a8724a','#ffe6c0','#7a5a3a'],{w:14,h:10,sp:.2,up:.1,life:800});RINGS.push({x,y,t:n});som132(k===4?'rugido':'pisao');vib(40)},k*300);
-  setTimeout(()=>{if(MAP===M){faixa132('VITÓRIA','O Minhocão voltou pro fundo da terra');setTimeout(()=>{if(MAP===M)_f.apply(eu)},1900)}},1500)}}
+  setTimeout(()=>{if(MAP===M)faixa132('VITÓRIA','O Minhocão voltou pro fundo da terra')},1500);
+  setTimeout(()=>{if(aviso)recado.apply(null,aviso)},3400)}}
 {const _mu=mobsUpdate;mobsUpdate=function(dt){const b=MAP.mina&&MAP.mobs&&MAP.mobs.find(m=>m.tipo===9);if(b)MAP.ult132=[b.x,b.y];return _mu.apply(this,arguments)}}
 if(window.I18N&&I18N.en)Object.assign(I18N.en,{'O que mora debaixo da mina':'What lives beneath the mine','ENFURECIDO':'ENRAGED','As pedras do teto começam a cair':'Rocks start falling from the ceiling','VITÓRIA':'VICTORY','O Minhocão voltou pro fundo da terra':'The Great Worm returned to the deep','MINHOCÃO':'GREAT WORM'});
 window._m132=()=>({faixa132,chuvaPedras132});
