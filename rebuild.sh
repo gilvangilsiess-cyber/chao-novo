@@ -150,3 +150,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v128: pesca viva (modulos/pesca127.js): peixe desenhado por espécie, pescador, investida/cabeçada/enrosco, cartão de captura
 # v129: moradores com rotina, atividades visiveis, conversas e guarda-chuva
 # v130: bichos com reacao ao carinho, correm pra dentro, filhote cresce e dormem
+# v131: v131: mundo vivo - colheita salta, árvore tomba com peso, pegadas, rajadas de vento e sons das ações
