@@ -162,3 +162,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v140: Árvore da Aurora: semente única, senhora do lume, 4 fases, estações e cochilo
 # v141: Cochilo visível: animação de deitar, dormir e acordar; fica até o comando
 # v142: v142: arte nova dos pratos e itens, defumado por peixe, terra arada, cerca, gota de regar e animacao de item pronto
+# v143: v143: itens em uso refeitos (ferramentas por nivel, regador, comida mordida, arma nas costas, maquinas animadas, aspersores)

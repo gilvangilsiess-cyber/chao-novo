@@ -112,7 +112,7 @@ const D={
    for(let x=10;x<56;x+=5){E(x,43,2.6,3,'#c87c14');E(x,42,1.6,2,'#f0b838')}S_(33,33,17,8,20,['#fff0a0','#c87c14'],2,2);PG([[44,30],[54,36],[55,43],[47,42],[42,36]],'#7a3c08');PG([[45,32],[52,37],[53,41],[47,40],[44,36]],rech);R(46,34,3,2,'#fff4c8');R(49,38,3,2,rech);vapor(20,16)}
 };
 D.pastel_queijo=()=>D.pastel('#ffe468');D.pastel_carne=()=>D.pastel('#8a3818');D.pastel_sitio=()=>D.pastel('#6aac3c');
-function fazer(fn,id){const c=document.createElement('canvas');c.width=c.height=64;g=c.getContext('2d');sem=17;for(const ch of id)sem=(sem*31+ch.charCodeAt(0))%2147483000+1;fn();finish(c,{shade:false,line:true});return c}
+function fazer(fn,id,w,h){const c=document.createElement('canvas');c.width=w||64;c.height=h||64;g=c.getContext('2d');sem=17;for(const ch of id)sem=(sem*31+ch.charCodeAt(0))%2147483000+1;fn();finish(c,{shade:false,line:true});return c}
 return{D,fazer,R,E,B,PG,L,S_,folha,vapor,mix,rnd:()=>rnd(),g:()=>g,TOMATE,VERDE,MILHO,QUEIJO,CARNE,MASSA,FEIJAO,ARROZ,BARRO,AZUL,BRANCA,VERM,ESMALTE,CREME}})();
 /* ---------- ícones que eram chapados ---------- */
 {const{D,R,E,B,PG,L,S_,folha,vapor,rnd,g:G,TOMATE,VERDE,MILHO,QUEIJO,CARNE,MASSA,BARRO,BRANCA,CREME}=P142;
