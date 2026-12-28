@@ -134,7 +134,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @keyframes pede57{50%{transform:translateX(-5px)}}
 </style>`);
 const TAGS57={el:$('tags57'),pool:{},vis:{},ctx0:ctx,on:true};
-try{const s=localStorage.getItem('cn_tags57');if(s==='0')TAGS57.on=false}catch(e){}
+try{const s=localStorage.getItem('or_tags57');if(s==='0')TAGS57.on=false}catch(e){}
 let TAGF57=new Map();
 {const _dd=drawDoll;drawDoll=function(id,X,Y,st){const r=_dd.apply(this,arguments);try{if(ctx===TAGS57.ctx0&&id!=='eu'){const m=ctx.getTransform();TAGF57.set(id,[m.a*X+m.c*(Y-19*DK)+m.e,m.b*X+m.d*(Y-19*DK)+m.f])}}catch(e){}return r}}
 const nomeNpc57=id=>{const n=NPCS.find(x=>x.id===id);if(!n)return null;const A=S.amigos&&S.amigos[id];if(!A||!A.conheceu)return null;return typeof T43==='function'?T43(n.nome):n.nome};

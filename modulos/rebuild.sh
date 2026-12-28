@@ -30,7 +30,7 @@ s=s.replace(h12,"if(mina){e.textContent=MAP.galeria?'Galeria':'Andar '+MAP.andar
 for a,b in [("Bom dia! Você é quem comprou o sítio lá de cima, não é?","Bom dia! Você é quem ficou com o sítio lá de cima, não é? A vila inteira quer saber quem foi que te deu aquela escritura."),
   ("Boa tarde. Você deve ser quem comprou o sítio. Fico feliz: terra parada é como livro fechado.","Boa tarde. Você deve ser quem chegou pro sítio parado. Fico feliz: terra parada é como livro fechado."),
   ("Depois de anos abrindo portas e levando os outros aos seus destinos, você juntou o que pôde e comprou um sítio abandonado na <span class=\"nVila\">Vila da Oliveira</span>. A casa é um cômodo só e o mato tomou conta. Mas, pela primeira vez, a terra tem o seu nome.","Na última corrida da noite, um passageiro desconhecido deixou no banco de trás uma escritura com o seu nome: um sítio parado há trinta anos na <span class=\"nVila\">Vila da Oliveira</span>. Quem deu, e por quê, ninguém sabe ainda. A casa é um cômodo só e o mato tomou conta. Mas, pela primeira vez, a terra tem o seu nome."),
-  ("O papel está dobrado com cuidado. Falta só uma coisa: o nome que você vai dar a este chão.","Escritura de doação. No lugar do nome de quem doou, só um lacre com uma araucária. Falta uma coisa: o nome que você vai dar a este chão.")]:
+  ("O papel está dobrado com cuidado. Falta só uma coisa: o nome que você vai dar a esta terra.","Escritura de doação. No lugar do nome de quem doou, só um lacre com uma araucária. Falta uma coisa: o nome que você vai dar a esta terra.")]:
     assert s.count(a)==1,a[:40]
     s=s.replace(a,b)
 s=s.replace(h10,h10+"if(S.mapa==='galeria'||S.mapa==='alto'){MAP=SERRA;S.mapa='serra';S.px=38*TS+8;S.py=11*TS+12}")
@@ -64,5 +64,5 @@ x="D(SPR_MAQ[o],X,Y-4)";assert s.count(x)>=1,'esp49';s=s.replace(x,"(o==='\u00ca
 open(p,'w').write(s)
 P
 bash /tmp/mkdbg.sh
-sed -i "s|<title>|<script>try{localStorage.setItem('cn_iso','0')}catch(e){}</script><title>|" dbg2.html dbg3.html
-sed "s|localStorage.setItem('cn_iso','0')|localStorage.setItem('cn_iso2','1')|" dbg2.html > dbgI.html
+sed -i "s|<title>|<script>try{localStorage.setItem('or_iso','0')}catch(e){}</script><title>|" dbg2.html dbg3.html
+sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" dbg2.html > dbgI.html

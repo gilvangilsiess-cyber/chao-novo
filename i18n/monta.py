@@ -1,10 +1,10 @@
 # junta os .tsv de cada idioma num dicionário pt->tradução e gera /tmp/vida/lang/<l>.js
 import json,glob,os,sys,re
-cat=json.load(open('/home/claude/chao-novo/i18n/cat_pt.json'))
+cat=json.load(open('i18n/cat_pt.json'))
 out='window.I18N=window.I18N||{};\n'
 for l in ['en','es','zh','ja','ko','de','fr','ru']:
     D={}
-    for f in sorted(glob.glob(f'/home/claude/chao-novo/i18n/{l}/*.tsv')):
+    for f in sorted(glob.glob(f'i18n/{l}/*.tsv')):
         for ln in open(f,encoding='utf-8'):
             ln=ln.rstrip('\n')
             if '\t' not in ln: continue

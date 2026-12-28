@@ -22,7 +22,7 @@ jobs:
           npm init -y >/dev/null
           npm i @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
           mkdir www && cp ../index.html ../manifest.webmanifest www/ && cp -r ../icones ../audio www/
-          echo '{"appId":"io.github.gilvangilsiess.chaonovo","appName":"Olive Ridge","webDir":"www","android":{"backgroundColor":"#06040a"}}' > capacitor.config.json
+          echo '{"appId":"io.github.gilvangilsiess.oliveridge","appName":"Olive Ridge","webDir":"www","android":{"backgroundColor":"#06040a"}}' > capacitor.config.json
           npx cap add android
           npx cap sync android
       - name: Deitado, tela cheia, ícone e abertura escura
@@ -35,8 +35,8 @@ jobs:
           sed -i 's#</application>#<property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true"/></application>#' AndroidManifest.xml
           grep -q 'PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY' AndroidManifest.xml || { echo "::error::Não consegui pôr a propriedade de orientação"; exit 1; }
           grep -q 'targetSdkVersion = 36' ../../../variables.gradle || { echo "::error::O app não está mirando o Android 16 (API 36)"; cat ../../../variables.gradle; exit 1; }
-          cat > java/io/github/gilvangilsiess/chaonovo/MainActivity.java <<'FIM'
-          package io.github.gilvangilsiess.chaonovo;
+          cat > java/io/github/gilvangilsiess/oliveridge/MainActivity.java <<'FIM'
+          package io.github.gilvangilsiess.oliveridge;
 
           import android.content.pm.ActivityInfo;
           import android.os.Bundle;
@@ -99,31 +99,32 @@ jobs:
           PKS: ${{ secrets.PLAY_KEYSTORE }}
           PSENHA: ${{ secrets.PLAY_SENHA }}
         run: |
+          alias_de() { keytool -list -keystore "$1" -storepass:env "$2" | grep PrivateKeyEntry | head -1 | cut -d, -f1; }
           BT=$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
           IN=$(ls build/android/app/build/outputs/apk/release/*.apk | head -1)
           $BT/zipalign -f -p 4 "$IN" alinhado.apk
           if [ -z "$KS" ]; then echo "::error::Falta o segredo APK_KEYSTORE nas configurações do repositório."; exit 1; fi
           echo "$KS" | base64 -d > chave.keystore
-          $BT/apksigner sign --ks chave.keystore --ks-pass env:SENHA --key-pass env:SENHA --ks-key-alias chaonovo --out chao-novo.apk alinhado.apk
+          $BT/apksigner sign --ks chave.keystore --ks-pass env:SENHA --key-pass env:SENHA --v1-signing-enabled false --ks-key-alias "$(alias_de chave.keystore SENHA)" --out olive-ridge.apk alinhado.apk
           # AAB para a Play Store, assinado com a chave de upload da loja (PLAY_KEYSTORE); sem ela, usa a chave do APK
           AAB=$(ls build/android/app/build/outputs/bundle/release/*.aab | head -1)
-          cp "$AAB" chao-novo.aab
+          cp "$AAB" olive-ridge.aab
           if [ -n "$PKS" ]; then
             # chave de upload própria da Play Store (o Gilvan tem cópia)
             echo "$PKS" | base64 -d > play.jks
-            jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore play.jks -storepass:env PSENHA -keypass:env PSENHA chao-novo.aab chaonovoloja
+            jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore play.jks -storepass:env PSENHA -keypass:env PSENHA -sigfile OLIVE olive-ridge.aab "$(alias_de play.jks PSENHA)"
             rm -f play.jks
           else
-            jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore chave.keystore -storepass:env SENHA -keypass:env SENHA chao-novo.aab chaonovo
+            jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore chave.keystore -storepass:env SENHA -keypass:env SENHA -sigfile OLIVE olive-ridge.aab "$(alias_de chave.keystore SENHA)"
           fi
-          jarsigner -verify chao-novo.aab | tail -1
+          jarsigner -verify olive-ridge.aab | tail -1
           rm -f chave.keystore
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
           name: Olive Ridge 1.${{ github.run_number }}
-          body: "Baixe o arquivo **chao-novo.apk** abaixo e toque nele pra instalar. O **chao-novo.aab** é o arquivo para enviar à Play Store."
+          body: "Baixe o arquivo **olive-ridge.apk** abaixo e toque nele pra instalar. O **olive-ridge.aab** é o arquivo para enviar à Play Store."
           files: |
-            chao-novo.apk
-            chao-novo.aab
+            olive-ridge.apk
+            olive-ridge.aab
           make_latest: true

@@ -30,7 +30,7 @@ s=s.replace(h12,"if(mina){e.textContent=MAP.galeria?'Galeria':'Andar '+MAP.andar
 for a,b in [("Bom dia! Você é quem comprou o sítio lá de cima, não é?","Bom dia! Você é quem ficou com o sítio lá de cima, não é? A vila inteira quer saber quem foi que te deu aquela escritura."),
   ("Boa tarde. Você deve ser quem comprou o sítio. Fico feliz: terra parada é como livro fechado.","Boa tarde. Você deve ser quem chegou pro sítio parado. Fico feliz: terra parada é como livro fechado."),
   ("Depois de anos abrindo portas e levando os outros aos seus destinos, você juntou o que pôde e comprou um sítio abandonado na <span class=\"nVila\">Vila da Oliveira</span>. A casa é um cômodo só e o mato tomou conta. Mas, pela primeira vez, a terra tem o seu nome.","Na última corrida da noite, um passageiro desconhecido deixou no banco de trás uma escritura com o seu nome: um sítio parado há trinta anos na <span class=\"nVila\">Vila da Oliveira</span>. Quem deu, e por quê, ninguém sabe ainda. A casa é um cômodo só e o mato tomou conta. Mas, pela primeira vez, a terra tem o seu nome."),
-  ("O papel está dobrado com cuidado. Falta só uma coisa: o nome que você vai dar a este chão.","Escritura de doação. No lugar do nome de quem doou, só um lacre com uma araucária. Falta uma coisa: o nome que você vai dar a este chão.")]:
+  ("O papel está dobrado com cuidado. Falta só uma coisa: o nome que você vai dar a esta terra.","Escritura de doação. No lugar do nome de quem doou, só um lacre com uma araucária. Falta uma coisa: o nome que você vai dar a esta terra.")]:
     assert s.count(a)==1,a[:40]
     s=s.replace(a,b)
 s=s.replace(h10,h10+"if(S.mapa==='galeria'||S.mapa==='alto'){MAP=SERRA;S.mapa='serra';S.px=38*TS+8;S.py=11*TS+12}")
@@ -81,7 +81,7 @@ x='Eu queria te dar uma coisa, mas sua mochila tá cheia!';assert s.count(x)>=1,
 x="if(o==='T'||o==='F'||o==='G')list.push({b:Y+16,d:()=>{const fade=";assert s.count(x)==1,'arv61';s=s.replace(x,"if(o==='T'||o==='F'||o==='G')list.push({b:Y+16,d:()=>{if(o!=='G'&&typeof arvMapa61==='function'&&arvMapa61(o,x,y,X,Y,sh,now))return;const fade=")
 x='PG=M.alto?PI2_ALTO[e]:PI33.grama[e]';assert s.count(x)==1,'pg61';s=s.replace(x,'PG=M.pg61?M.pg61[e]:M.alto?PI2_ALTO[e]:PI33.grama[e]')
 x="k=Math.min(4,k+1);col=PG[k]}}";assert s.count(x)==1,'chao62';s=s.replace(x,"k=Math.min(4,k+1);col=M.sitio62?chaoSitio62(wx,wy,k,h,PG):PG[k]}}")
-x="if(z)ZOOMT=z;else ZOOMT=ZOOM==='perto'?7.5:ZOOM==='longe'?14:10";assert s.count(x)==1,'zoom62';s=s.replace(x,"if(z)ZOOMT=localStorage.getItem('cn_z62')?z:Math.min(z,8);else ZOOMT=ZOOM==='perto'?7:ZOOM==='longe'?12:8;localStorage.setItem('cn_z62','1')")
+x="if(z)ZOOMT=z;else ZOOMT=ZOOM==='perto'?7.5:ZOOM==='longe'?14:10";assert s.count(x)==1,'zoom62';s=s.replace(x,"if(z)ZOOMT=localStorage.getItem('or_z62')?z:Math.min(z,8);else ZOOMT=ZOOM==='perto'?7:ZOOM==='longe'?12:8;localStorage.setItem('or_z62','1')")
 x="if((h&15)===0)k=Math.max(0,k-1);col=PI33.trilha[k];";assert s.count(x)>=1,'tr62';s=s.replace(x,"if((h&15)===0)k=Math.max(0,k-1);col=(M.sitio62?TRILHA62[S.est]:PI33.trilha)[k];")
 x='let DK=1.1;';assert s.count(x)==1,'dk66';s=s.replace(x,'let DK=1.5;')
 x="if(g==='w'&&MAP.g[idx(x,y-1)]==='n')D(ART.deck_pe,X,Y);if(CH2ON&&CH2E[g]&&chao2Ativo()){if(g==='w'||g==='q')agua2(x,y,X,Y,now);continue}";assert s.count(x)==1,'pe67';s=s.replace(x,"if(CH2ON&&CH2E[g]&&chao2Ativo()){if(g==='w'||g==='q')agua2(x,y,X,Y,now);if(g==='w'&&MAP.g[idx(x,y-1)]==='n')D(ART.deck_pe,X,Y);continue}if(g==='w'&&MAP.g[idx(x,y-1)]==='n')D(ART.deck_pe,X,Y);")
@@ -121,8 +121,8 @@ else: assert s.count('[42,22],[45,20]')==1,'lamp104'
 open(p,'w').write(s)
 P
 bash /tmp/mkdbg.sh
-sed -i "s|<title>|<script>try{localStorage.setItem('cn_iso','0')}catch(e){}</script><title>|" dbg2.html dbg3.html
-sed "s|localStorage.setItem('cn_iso','0')|localStorage.setItem('cn_iso2','1')|" dbg2.html > dbgI.html
+sed -i "s|<title>|<script>try{localStorage.setItem('or_iso','0')}catch(e){}</script><title>|" dbg2.html dbg3.html
+sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" dbg2.html > dbgI.html
 
 # v105: câmera afastada (resolução cheia + redução suave), luzes da noite (só as visíveis, até 32, teto de soma, poste atrás de árvore) e botão Status. Feito direto no index.html.
 # v106: telas (modulos/telas106.js + ajustes em nome do sítio, atalhos de teclado, nome do lugar e Caderno). Feito direto no index.html.
@@ -132,7 +132,7 @@ sed "s|localStorage.setItem('cn_iso','0')|localStorage.setItem('cn_iso2','1')|" 
 # 110: placas grandes trocadas por símbolo na fachada + nome perto da porta + 'Me leve até' no Mapa; caixote virou a Quitanda (modulos/placas110.js)
 # 111: desempenho (capim sem save/restore, sombras reaproveitadas, textura sem realocar, automático não baixa resolução, sem :has)
 # v112: desempenho 2ª rodada (flores63 sem erro por quadro, paused sem querySelector, sway sem save/restore, camadas de brilho/água só quando usadas)
-# v113: teste geral no painel escondido (Ajustes > Ajuda > 7 toques em 'Chão Novo'), com cópia do save e botão pra voltar
+# v113: teste geral no painel escondido (Ajustes > Ajuda > 7 toques em 'Olive Ridge'), com cópia do save e botão pra voltar
 # v114: botão visível do teste geral na Ajuda
 # v115: medidor de travadas na Ajuda; ritmo de 60 quadros reavaliado o tempo todo em tela de 120 Hz
 # v116: chão em blocos (capim+sombras), distância da margem da água em 2 passadas, texturas antigas da placa liberadas ao mudar o zoom
@@ -146,3 +146,4 @@ sed "s|localStorage.setItem('cn_iso','0')|localStorage.setItem('cn_iso2','1')|" 
 # v124: listas em categorias (modulos/categorias124.js): fabricar, lojas, bancada, amigos
 # v125: ferramentas inteligentes (fila de toques, mira pelo dedo, volta pra ferramenta escolhida) e corpo articulado nos golpes (modulos/ferramentas125.js)
 # v126: novo nome (Olive Ridge) e novo ícone (oliveira na serra); appId, endereço, chave e nome do APK continuam os mesmos
+# v127: identificadores novos (app, chaves do aparelho, arquivos, endereço); saves antigos zerados a pedido
