@@ -153,3 +153,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v131: v131: mundo vivo - colheita salta, árvore tomba com peso, pegadas, rajadas de vento e sons das ações
 # v132: v132: mina e combate - todo golpe avisa antes, cada monstro ataca do seu jeito, chefe com entrada, fúria, pedras e final
 # v133: v133: recompensa do chefe garantida e guia do começo não retrocede
+# v134: v134: virada do dia não quebra com pedidos dos vilões, bichos com Rafael, galinhas fora da água, limite do galinheiro

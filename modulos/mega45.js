@@ -206,8 +206,8 @@ function abrirBest45(){const B=B45();if(!$('mBest45')){const d=document.createEl
 const NOMES45={pata:['Quaquá','Dona Pata','Patrícia','Pipa'],coelho:['Algodão','Paçoca','Orelha','Neve']};
 function ovoDe45(g){if(g&&g.esp==='pata')return'ovo_pata';if(g&&g.esp==='coelho')return Math.random()<.06?'pe_coelho':'pelo_coelho';return'ovo'}
 function loja45(ex){if(!S.coop)return ex;const n=e=>S.galinhas.filter(g=>g.esp===e).length,tot=S.galinhas.length;
-  if(n('pata')<2&&tot<6)ex.push(['pata','Pata',1400,{},'Bota ovo de pata. Na batedeira vira maionese.']);
-  if(n('coelho')<2&&tot<6)ex.push(['coelho','Coelho',2200,{},'Solta pelo macio. Às vezes, um pé de coelho.']);
+  if(n('pata')<2&&tot<8)ex.push(['pata','Pata',1400,{},'Bota ovo de pata. Na batedeira vira maionese.']);
+  if(n('coelho')<2&&tot<8)ex.push(['coelho','Coelho',2200,{},'Solta pelo macio. Às vezes, um pé de coelho.']);
   return ex}
 function compra45(x){if(x==='pata'||x==='coelho'){const L=NOMES45[x],nm=L[S.galinhas.filter(g=>g.esp===x).length%L.length];S.galinhas.push({nome:nm,afeto:0,afagou:false,esp:x});try{chInit()}catch(e){}toast(`${nm} chegou na fazenda!`);return true}
   if(x==='barriga_porco'){if(!addItem('barriga_porco',1)){toast('Mochila cheia!');S.dinheiro+=90;return true}toast('Barriga de porco na mochila. Leve pro defumador.');return true}return false}
