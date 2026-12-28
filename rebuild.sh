@@ -157,3 +157,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v135: v135: peixes defumados com nome no gênero certo
 # v136: Fazenda: receitas de Natal não travam a panela, chocolate quente tem receita própria, caminho de pedra e muda podem ser retirados
 # v137: v137: casa cresce (media com varanda, casarao de dois andares com quintal), obra com o Tiao e moveis novos nas lojas
+# v138: v138: economia refeita (plantacoes, produtos dos bichos, pratos, obras, ferramentas, lojas e projetos)

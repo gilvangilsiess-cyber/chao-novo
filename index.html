@@ -18887,7 +18887,7 @@ function voltarSave113(){const d=localStorage.getItem(ANTES113);if(!d){toast('N�
 /* abre o painel tocando 7 vezes no título "Olive Ridge", em Ajustes › Ajuda */
 {let n=0,t0=0;document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#mHelp')||(t.textContent||'').trim()!=='Olive Ridge')return;const a=performance.now();if(a-t0>1500)n=0;t0=a;if(++n>=7){n=0;fechar('mHelp');abrirTeste()}},true)}
 /* v114: botão à vista na Ajuda (tirar antes de lançar) */
-{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 137)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}
+{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 138)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}
 /* ================= v115 · MEDIDOR DE TRAVADAS: grava 30 s no próprio celular e mostra um resumo ================= */
 let MED115=null;
 function medir115(){if(MED115)return;
@@ -18904,7 +18904,7 @@ function medir115(){if(MED115)return;
   const fim=()=>{vivo=false;update=u0;drawWorld=d0;if(g0)R.draw=g0;if(po)po.disconnect();tag.remove();MED115=null;
     const med=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,pct=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,a.length*p|0)]:0,f=v=>v.toFixed(1);
     let gpu='?';try{const gl=R.gl,x=gl.getExtension('WEBGL_debug_renderer_info');gpu=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)}catch(e){}
-    const linhas=['Versão 137 · '+(S.mapa||'?')+' · '+Object.keys(S.crops||{}).length+' plantas',
+    const linhas=['Versão 138 · '+(S.mapa||'?')+' · '+Object.keys(S.crops||{}).length+' plantas',
       'Tela: '+Math.round(1000/(pct(M.tela,.5)||16.7))+' Hz · jogo: '+Math.round(1000/(med(M.q)||16.7))+' quadros/s',
       'Travadas: '+M.trav+' (fortes: '+M.fortes+', do jogo: '+M.doJogo+') em '+M.q.length+' quadros',
       'Quadro: 95% '+f(pct(M.q,.95))+' ms · pior '+f(pct(M.q,1))+' ms',
@@ -20465,8 +20465,8 @@ function desenharTiaoAndando137(now,list,n,st,p){const X=st.px,Y=st.py,dir=st.ta
 /* ---------- pedir a reforma: prazo maior e nada de duas obras juntas ---------- */
 const DIAS137=[0,3,5];
 function reformaRow137(){const N=S.casa.nivel;if(N>=3)return null;const hz=cor(S.amigos.tiao.pts);
-  const C=N===1?{p:6000,m:{madeira:250,pedra:100},t:'Reforma: casa média com varanda',d:`A casa fica mais larga, com frontão, varanda e canteiros. Por dentro, 12×8. ${DIAS137[1]} dias de obra, com a marcenaria fechada.`}
-    :{p:18000,m:{madeira:400,pedra:150,ferro:10},t:'Reforma: casarão de dois andares',d:`Sobrado com sacada, quintal com pergolado e um segundo andar inteiro. ${DIAS137[2]} dias de obra, com a marcenaria fechada.`,req:4};
+  const C=N===1?{p:30000,m:{madeira:300,pedra:150},t:'Reforma: casa média com varanda',d:`A casa fica mais larga, com frontão, varanda e canteiros. Por dentro, 12×8. ${DIAS137[1]} dias de obra, com a marcenaria fechada.`}
+    :{p:150000,m:{madeira:600,pedra:300,ferro:30},t:'Reforma: casarão de dois andares',d:`Sobrado com sacada, quintal com pergolado e um segundo andar inteiro. ${DIAS137[2]} dias de obra, com a marcenaria fechada.`,req:4};
   return{id:'madeira',nome:C.t,p:C.p,m:C.m,d:C.d,bloq:obraAtual()||S.pend?'Termine a outra obra':C.req&&hz<C.req?`Precisa de ${C.req} ♥`:'',
     fn:()=>{S.casa.obra=diaAbs()+DIAS137[N]+1;S.flags.obraIni=null;fechar('mShop');salvar();toastLongo(`Fechado! Amanhã cedo o Tião vem pro sítio. São ${DIAS137[N]} dias de obra, e a marcenaria fica fechada até acabar.`)}}}
 
@@ -20520,12 +20520,12 @@ function trocarAndar137(){if(SUBINDO137)return;SUBINDO137=true;const f=$('fade')
 
 /* ---------- móveis novos, à venda depois da reforma ---------- */
 const MOVEIS137=[
- ['luminaria_pe',2,900,{madeira:10,ferro:2},{nome:'Luminária de pé',w:1,h:1,sh:60,conf:10,d:'Luz amarela e macia pro canto da leitura.',spr:(g,p)=>{p(9,54,14,5,'#3a2a1a');p(15,16,3,39,'#8a6a3a');p(15,16,1,39,'#c8a060');p(7,4,18,15,'#e8c878');p(9,2,14,3,'#f8e0a0');p(7,4,3,15,'#fff0c0');p(6,19,20,2,'#a8803a')}}],
- ['aparador',2,1500,{madeira:35},{nome:'Aparador com retratos',w:2,h:1,sh:46,conf:14,d:'Retratos da família e um vaso que nunca fica vazio.',spr:(g,p)=>{p(2,20,60,22,'#6a4020');p(2,18,60,4,'#c8925a');p(6,25,24,13,'#8a5a32');p(34,25,24,13,'#8a5a32');p(17,31,3,2,'#f0c040');p(45,31,3,2,'#f0c040');p(5,42,4,4,'#43260f');p(55,42,4,4,'#43260f');p(8,6,12,12,'#d8a83a');p(10,8,8,8,'#a8cce0');p(24,9,10,9,'#d8a83a');p(26,11,6,5,'#f4c8a0');p(46,8,8,10,'#4a7ab0');p(44,1,4,8,'#4c7c24');p(50,2,4,7,'#4c7c24');p(43,0,4,4,'#f06a8a');p(51,0,4,4,'#f8dc60')}}],
- ['tapete_persa',2,2200,{fibra:60},{nome:'Tapete bordado grande',w:3,h:2,tipo:'chao',sh:64,conf:18,d:'Bordado à mão, ponto por ponto. Esquenta a sala inteira.',spr:(g,p)=>{p(2,4,92,56,'#7a1c24');p(6,8,84,48,'#d8b060');p(10,12,76,40,'#8a2830');for(let i=0;i<6;i++){p(16+i*12,18,5,5,'#e8c878');p(16+i*12,41,5,5,'#e8c878')}p(36,24,24,16,'#2e5a7a');p(42,28,12,8,'#e8c878');p(46,30,4,4,'#d8564a');for(let y=6;y<58;y+=5){p(0,y,2,2,'#f4ead2');p(94,y,2,2,'#f4ead2')}}}],
- ['banheira',3,4800,{ferro:12,pedra:60},{nome:'Banheira de louça',w:2,h:1,sh:48,conf:28,d:'Água quente depois de um dia de roça. Não precisa dizer mais nada.',spr:(g,p)=>{p(4,20,56,20,'#e8ecf0');p(2,16,60,7,'#ffffff');p(8,18,48,4,'#8ac4e0');p(14,17,8,3,'#e0f4fc');p(30,16,10,4,'#f4fcff');p(6,36,52,5,'#c0c8d0');p(8,41,6,6,'#d8a83a');p(50,41,6,6,'#d8a83a');p(54,6,3,11,'#d8a83a');p(48,6,9,3,'#d8a83a');p(10,8,6,8,'#f2b8c6')}}],
- ['piano',3,9500,{madeira:120,ferro:8},{nome:'Piano de armário',w:2,h:1,sh:60,conf:36,acao:'txt',d:'Um acorde e a casa inteira parece domingo.',spr:(g,p)=>{p(4,8,56,48,'#2a1a14');p(2,5,60,6,'#4a2e22');p(8,14,48,16,'#3a241a');p(20,16,24,12,'#f4ead2');for(let y=18;y<27;y+=3)p(22,y,20,1,'#8a7a6a');p(4,32,56,8,'#f8f6ee');for(let x=8;x<60;x+=5){p(x,32,1,8,'#a8a098');if((x/5|0)%3)p(x-1,32,3,5,'#1a1210')}p(6,40,6,18,'#2a1a14');p(52,40,6,18,'#2a1a14');p(24,3,4,3,'#d8a83a');p(36,3,4,3,'#d8a83a')}}],
- ['cama_dossel',3,12000,{madeira:150,fibra:80},{nome:'Cama de dossel',w:2,h:2,sh:92,conf:44,acao:'cama',d:'Cortinado branco e colchão alto. Cama de casarão.',spr:(g,p)=>{for(const x of[3,57]){p(x,0,4,88,'#6a4020');p(x,0,1,88,'#c8925a')}p(3,0,58,6,'#f4ead2');for(let x=4;x<60;x+=8)p(x,6,6,5,'#e8dcc0');p(7,6,8,44,'#f4ead2');p(49,6,8,44,'#f4ead2');p(7,28,50,56,'#6a4020');p(9,30,46,50,'#f4efe4');p(13,32,38,12,'#ffffff');p(9,48,46,32,'#8a3a52');p(9,48,46,4,'#c87a90');for(let y=56;y<78;y+=8)for(let x=13;x<52;x+=10)p(x,y,3,3,'#e8c878')}}]];
+ ['luminaria_pe',2,2000,{madeira:10,ferro:2},{nome:'Luminária de pé',w:1,h:1,sh:60,conf:10,d:'Luz amarela e macia pro canto da leitura.',spr:(g,p)=>{p(9,54,14,5,'#3a2a1a');p(15,16,3,39,'#8a6a3a');p(15,16,1,39,'#c8a060');p(7,4,18,15,'#e8c878');p(9,2,14,3,'#f8e0a0');p(7,4,3,15,'#fff0c0');p(6,19,20,2,'#a8803a')}}],
+ ['aparador',2,3500,{madeira:35},{nome:'Aparador com retratos',w:2,h:1,sh:46,conf:14,d:'Retratos da família e um vaso que nunca fica vazio.',spr:(g,p)=>{p(2,20,60,22,'#6a4020');p(2,18,60,4,'#c8925a');p(6,25,24,13,'#8a5a32');p(34,25,24,13,'#8a5a32');p(17,31,3,2,'#f0c040');p(45,31,3,2,'#f0c040');p(5,42,4,4,'#43260f');p(55,42,4,4,'#43260f');p(8,6,12,12,'#d8a83a');p(10,8,8,8,'#a8cce0');p(24,9,10,9,'#d8a83a');p(26,11,6,5,'#f4c8a0');p(46,8,8,10,'#4a7ab0');p(44,1,4,8,'#4c7c24');p(50,2,4,7,'#4c7c24');p(43,0,4,4,'#f06a8a');p(51,0,4,4,'#f8dc60')}}],
+ ['tapete_persa',2,5000,{fibra:60},{nome:'Tapete bordado grande',w:3,h:2,tipo:'chao',sh:64,conf:18,d:'Bordado à mão, ponto por ponto. Esquenta a sala inteira.',spr:(g,p)=>{p(2,4,92,56,'#7a1c24');p(6,8,84,48,'#d8b060');p(10,12,76,40,'#8a2830');for(let i=0;i<6;i++){p(16+i*12,18,5,5,'#e8c878');p(16+i*12,41,5,5,'#e8c878')}p(36,24,24,16,'#2e5a7a');p(42,28,12,8,'#e8c878');p(46,30,4,4,'#d8564a');for(let y=6;y<58;y+=5){p(0,y,2,2,'#f4ead2');p(94,y,2,2,'#f4ead2')}}}],
+ ['banheira',3,10000,{ferro:12,pedra:60},{nome:'Banheira de louça',w:2,h:1,sh:48,conf:28,d:'Água quente depois de um dia de roça. Não precisa dizer mais nada.',spr:(g,p)=>{p(4,20,56,20,'#e8ecf0');p(2,16,60,7,'#ffffff');p(8,18,48,4,'#8ac4e0');p(14,17,8,3,'#e0f4fc');p(30,16,10,4,'#f4fcff');p(6,36,52,5,'#c0c8d0');p(8,41,6,6,'#d8a83a');p(50,41,6,6,'#d8a83a');p(54,6,3,11,'#d8a83a');p(48,6,9,3,'#d8a83a');p(10,8,6,8,'#f2b8c6')}}],
+ ['piano',3,22000,{madeira:120,ferro:8},{nome:'Piano de armário',w:2,h:1,sh:60,conf:36,acao:'txt',d:'Um acorde e a casa inteira parece domingo.',spr:(g,p)=>{p(4,8,56,48,'#2a1a14');p(2,5,60,6,'#4a2e22');p(8,14,48,16,'#3a241a');p(20,16,24,12,'#f4ead2');for(let y=18;y<27;y+=3)p(22,y,20,1,'#8a7a6a');p(4,32,56,8,'#f8f6ee');for(let x=8;x<60;x+=5){p(x,32,1,8,'#a8a098');if((x/5|0)%3)p(x-1,32,3,5,'#1a1210')}p(6,40,6,18,'#2a1a14');p(52,40,6,18,'#2a1a14');p(24,3,4,3,'#d8a83a');p(36,3,4,3,'#d8a83a')}}],
+ ['cama_dossel',3,28000,{madeira:150,fibra:80},{nome:'Cama de dossel',w:2,h:2,sh:92,conf:44,acao:'cama',d:'Cortinado branco e colchão alto. Cama de casarão.',spr:(g,p)=>{for(const x of[3,57]){p(x,0,4,88,'#6a4020');p(x,0,1,88,'#c8925a')}p(3,0,58,6,'#f4ead2');for(let x=4;x<60;x+=8)p(x,6,6,5,'#e8dcc0');p(7,6,8,44,'#f4ead2');p(49,6,8,44,'#f4ead2');p(7,28,50,56,'#6a4020');p(9,30,46,50,'#f4efe4');p(13,32,38,12,'#ffffff');p(9,48,46,32,'#8a3a52');p(9,48,46,4,'#c87a90');for(let y=56;y<78;y+=8)for(let x=13;x<52;x+=10)p(x,y,3,3,'#e8c878')}}]];
 for(const[id,niv,p,m,o]of MOVEIS137){ITEMS[id]={nome:o.nome,movel:1};movel(id,o);iconeMovel(id)}
 /* depois da reforma, cada loja da vila ganha peças novas, cada uma no seu ofício */
 const ONDE137={luminaria_pe:'lia',tapete_persa:'rosa',banheira:'bento'};
@@ -20536,6 +20536,44 @@ function pecas137(loja,titulo){const N=S.casa.nivel;if(N<2)return;
 {const _lr=lojaRosa;lojaRosa=function(){_lr.apply(this,arguments);pecas137('rosa','Pra casa nova · bordados');VENDA_REF=lojaRosa}}
 {const _ll=lojaLia;lojaLia=function(){_ll.apply(this,arguments);pecas137('lia','Pra casa nova · do ateliê');VENDA_REF=lojaLia}}
 {const _lb=lojaBento;lojaBento=function(){_lb.apply(this,arguments);pecas137('bento','Pra casa nova · ferro fundido');VENDA_REF=lojaBento}}
+/* ================= ECONOMIA 138: todo ouro do jogo numa conta só =================
+   Um dia de jogo = 14 min reais. Ano = 112 dias. Poupança esperada por dia, por fase:
+   começo (1–14) ~300 · firmando (15–56) ~600 · meio do ano 1 ~1.700 · ano 2 em diante ~4.000.
+   Cada preço abaixo é "quantos dias de trabalho isso custa" na fase em que se compra. */
+/* 1) plantação: todas rendem por canteiro/dia conforme o preço da semente */
+function plantas138(){for(const k in CROPS){const C=CROPS[k];if(!C.preco||!C.dias)continue;
+  let ppd=C.preco<=25?6:C.preco<=50?7:C.preco<=80?8:C.preco<=120?9.5:11;if(C.trava)ppd+=.5;
+  let v;if(C.regrow){const L=28*C.est.length,n=Math.floor((L-C.dias)/C.regrow)+1;v=Math.round((ppd*L+C.preco)/n)}else v=Math.round(C.preco+ppd*C.dias);
+  C.venda=v;C._e49=1;valor138(k,v)}}
+/* valor de um item e das estrelas dele */
+function valor138(id,v){const poe=(i,x)=>{if(ITEMS[i]){ITEMS[i].venda=Math.round(x);ITEMS[i]._e49=1}};poe(id,v);poe(id+'_p',v*1.25);poe(id+'_o',v*1.5)}
+/* 2) bichos: o produto paga o bicho em poucas semanas */
+const PROD138={ovo:45,leite:90,leite_cabra:115,queijo:260,queijo_cabra:320,la:130,la_preta:190,trufa:300,maionese:240,manteiga:200,iogurte:210,mel:80,mel_hort:140,
+  tecido_cru:190,tecido_vermelho:270,tecido_amarelo:260,tecido_roxo:290,tecido_verde:260,tecido_marrom:250,tecido_preto:330};
+/* 3) comida de panela: vale um quarto a mais que os ingredientes (cozinhar nunca dá prejuízo) */
+function pratos138(){const barato=t=>{if(t[0]!=='#')return (ITEMS[t]&&ITEMS[t].venda)||5;let m=1e9;const f=TAG[t];if(f)for(const id in ITEMS){const v=ITEMS[id].venda;if(v&&v<m){try{if(f(id))m=v}catch(e){}}}return m<1e9?m:10};
+  for(let volta=0;volta<2;volta++)for(const k in PRATOS){const P0=PRATOS[k];if(!ITEMS[k])continue;const soma=P0.r.reduce((a,t)=>a+barato(t),0);ITEMS[k].venda=Math.max(ITEMS[k].venda||0,Math.round(soma*1.25));ITEMS[k]._e49=1}
+  /* o que a Rosa vende pronto nunca pode ser revendido com lucro; o pão de queijo é comida de sorte, não de venda */
+  if(ITEMS.paodequeijo){ITEMS.paodequeijo.venda=100;COMIDAS.paodequeijo.preco=150}
+  if(ITEMS.bolo)COMIDAS.bolo.preco=Math.ceil(ITEMS.bolo.venda*1.4/10)*10}
+function vendas138(){plantas138();for(const k in PROD138)valor138(k,PROD138[k]);pratos138()}
+/* 4) obras, ferramentas, móveis e projetos da vila */
+[400,400,1500,3500].forEach((p,i)=>{if(REFORMAS[i])REFORMAS[i].p=p});
+[2500,9000,25000].forEach((p,i)=>{if(UPMAT[i])UPMAT[i][2]=p});
+{const C={cadeira:300,mesa:800,mesa_toalha:1200,estante:1800,armario:2400,poltrona:1500,sofa:3800,cama_casal:6000,relogio:2800};for(const k in C)if(CATALOGO[k])CATALOGO[k][0]=C[k]}
+{const D={ponte:8000,estrada:5000,jardim:2000,calcada:5000,luz:6000,feira:10000,coreto:20000};for(const P0 of PROJ)if(D[P0.id])P0.din=D[P0.id]}
+/* 5) o resto das lojas, pelo nome do que se vende */
+const PRECO138={'Galinheiro':4000,'Estábulo (e quem vai morar nele)':12000,'Curral caiado':15000,'Estufa de vidro':50000,'Barraca do Sítio':500,'Estilingue':800,
+  'Piso de taco':1400,'Lambri de madeira':1200,'Papel florido':900,'Papel verde-musgo':850,'Parede azul':800,'Ladrilho hidráulico':2000,'Tapete listrado':800,'Rádio de válvula':2500,
+  'Marreta':4000,'Afiar o facão (aço)':3000,'Lampião de ferro':800,'Ferradura da sorte':600,'Fogão a lenha':4500,'Lareira de pedra':15000,'Aliança de ouro com ametista':15000,
+  'Lanterna de carbureto':2500,'Chumbada':1500,'Anzol de aço':5000,'Covo (1)':1200,'Violeta':350,'Samambaia':450,'Vaso de hortênsia':600,'Tapete de retalhos':1600,
+  'Quadro "Serra ao entardecer"':3000,'Quadro "Neblina"':6500,'Quadro "O Dourado"':1200,
+  'Vaca malhada (encomenda)':5000,'Cabra caramelo (encomenda)':4000,'Ovelha (encomenda)':4500,'Porco (encomenda)':6500,'Balde de ordenha':700,'Tesoura de tosquia':900};
+let FEIRA138=false;
+{const _lv=linhasVenda;linhasVenda=function(rows){for(const r of rows){if(!r||r._e138||!r.p)continue;r._e138=1;const n=r.nome||(ITEMS[r.id]||{}).nome;
+      if(FEIRA138){if(MOV[r.id])r.p=Math.round(r.p*1.7/50)*50}else if(PRECO138[n])r.p=PRECO138[n]}return _lv.apply(this,arguments)}}
+{const _lf=lojaFeira;lojaFeira=function(){FEIRA138=true;try{return _lf.apply(this,arguments)}finally{FEIRA138=false}}}
+vendas138();setTimeout(vendas138,1700);setTimeout(vendas138,6300);
 }
 </script>
 <script>/* ================= HUD 68: interface mais enxuta =================
