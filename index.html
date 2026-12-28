@@ -1823,10 +1823,12 @@ function usarAgora(tx,ty){
     if(o||cr||buildingAt(tx,ty)||MAP.g[i]==='w'){toast('Esse lugar está ocupado.');return}
     if(pl==='path'){if(MAP.g[i]!=='g'){toast('Coloque o caminho na grama.');return}MAP.g[i]='p'}
     else{if(pl!=='A'&&pl!=='Z'&&MAP.g[i]==='t'){toast('Não dá em terra arada.');return}MAP.o[i]=pl;if(MAQ[pl]&&MAP===S){if(S.maq)delete S.maq[i];maq(i)}}
+    if(MAP===S&&(pl==='path'||pl==='B')){S.postos=S.postos||{};S.postos[i]=id}
     if(--it.q<=0)S.inv[S.sel]=null;crouch();busy=200;burst(tx*TS+8,ty*TS+12,6,['#d8c8a0','#b89a6a'],{life:300});hud();bar();return}
   if(MAP===S&&MAQ[o]){if(id==='pick'&&!(S.maq&&S.maq[i]&&S.maq[i].out)){if(!addItem(MAQ[o].id,1)){toast('Mochila cheia!');return}MAP.o[i]='';if(S.maq)delete S.maq[i];anim(id);bar();return}usarMaquina(i,tx,ty);return}
   if(ITEMS[id]&&ITEMS[id].adubo){if(MAP!==S||MAP.g[i]!=='t'){toast('O adubo vai na terra arada.');return}if(cr){toast('Adube antes de plantar.');return}S.adubo=S.adubo||{};if(S.adubo[i]>=ITEMS[id].adubo){toast('Essa terra já está adubada.');return}
     S.adubo[i]=ITEMS[id].adubo;if(--it.q<=0)S.inv[S.sel]=null;crouch();busy=200;sfx('tap');burst(tx*TS+8,ty*TS+11,10,ITEMS[id].adubo===2?['#9ad06a','#6a4a2a','#c8e89a']:['#d8c89a','#7c4f2b','#a8843a'],{w:10,sp:.06,up:.03,life:420});bar();return}
+  if(id==='pick'&&MAP===S&&S.postos&&S.postos[i]&&(S.postos[i]==='muda'?o==='B':!o&&!cr&&MAP.g[i]==='p')){const dev=S.postos[i];if(!addItem(dev,1)){toast('Mochila cheia!');return}if(dev==='muda')MAP.o[i]='';else MAP.g[i]='g';delete S.postos[i];anim(id);sfx('tap');bar();return}
   if(quebrarDetrito(id,i,tx,ty,o)){hud();bar();return}
   if(id==='pick'&&(o==='f'||o==='A'||o==='Z')){if(addItem(o==='f'?'cerca':o==='A'?'aspersor':'aspersor2',1)){MAP.o[i]='';anim(id);bar()}else toast('Mochila cheia!');return}
   if(id==='hoe'){if(o){toast(o==='F'?'Isso é a mata.':'Limpe o terreno primeiro.');return}
@@ -7952,9 +7954,9 @@ const GRUPO={horta:['cenoura','batata','tomate','berinjela','abobora','couve','a
   fruta:['morango','melancia','amora','cambuci','jabuticaba','pitanga','araca','coco'],mata:['cogumelo','pinhao','hortela','macela','erva_mate','amora','cambuci','jabuticaba','pitanga','araca'],
   leite:['leite','leite_cabra'],queijo:['queijo','queijo_cabra'],doce:['mel','mel_hort','rapadura'],ovo:['ovo'],grao:['arroz','feijao','milho']};
 const ehPeixe=id=>!!FISHD[id];const ehMar=id=>!!(FISHD[id]&&FISHD[id].mar);
-const TAG={'#peixe':ehPeixe,'#peixe_mar':ehMar,'#fruta':id=>GRUPO.fruta.includes(id),'#leite':id=>GRUPO.leite.includes(id),'#queijo':id=>GRUPO.queijo.includes(id),'#doce':id=>GRUPO.doce.includes(id)};
+const TAG={'#peixe':ehPeixe,'#peixe_mar':ehMar,'#fruta':id=>GRUPO.fruta.includes(id),'#leite':id=>GRUPO.leite.includes(id),'#queijo':id=>GRUPO.queijo.includes(id),'#doce':id=>GRUPO.doce.includes(id),'#grao':id=>GRUPO.grao.includes(id),'#ovo':id=>id==='ovo'||id==='ovo_pata'};
 const casa=(tok,id)=>tok[0]==='#'?TAG[tok](id):tok===id;
-function jeitoDe(tok){if(tok==='#peixe')return'um peixe';if(tok==='#peixe_mar')return'um peixe do mar';if(tok==='#fruta')return'uma fruta';if(tok==='#leite')return'leite';if(tok==='#queijo')return'queijo';if(tok==='#doce')return'algo pra adoçar';
+function jeitoDe(tok){if(tok==='#grao')return'um grão do armazém';if(tok==='#ovo')return'ovo';if(tok==='#peixe')return'um peixe';if(tok==='#peixe_mar')return'um peixe do mar';if(tok==='#fruta')return'uma fruta';if(tok==='#leite')return'leite';if(tok==='#queijo')return'queijo';if(tok==='#doce')return'algo pra adoçar';
   if(GRUPO.leite.includes(tok))return'leite';if(GRUPO.queijo.includes(tok))return'queijo';if(GRUPO.doce.includes(tok))return'algo pra adoçar';if(tok==='ovo')return'ovo';if(tok==='arroz')return'um grão do armazém';
   if(ehPeixe(tok))return'um peixe';if(['cogumelo','pinhao','macela','erva_mate','hortela'].includes(tok))return'alguma coisa da mata';if(GRUPO.fruta.includes(tok))return'uma fruta';
   if(['alho','pimenta'].includes(tok))return'um tempero da horta';if(['milho','feijao','mandioca','batata'].includes(tok))return'algo que enche a barriga, da roça';return'alguma coisa da horta'}
@@ -16837,7 +16839,7 @@ FESTAS.push({id:'natal',nome:'Ceia de Natal',est:3,dia:25,ini:1080,fim:1380,core
 ITEMS.bala53={nome:'Bala de Natal',venda:8,comida:6};
 const NATAL_PRATOS53={rabanada:{r:['pao','#leite','#doce'],e:70,v:160,n:'Rabanada',d:'Pão dormido, leite, ovo e açúcar com canela. Cheiro de Natal.'},
   panetone:{r:['#grao','#ovo','#doce','uva'],e:95,v:280,n:'Panetone',d:'Fofo, com uva passa. Rende uma família inteira.'},
-  chocolate_quente:{r:['#leite','#doce','#leite'],e:50,v:120,n:'Chocolate quente',d:'Grosso e quentinho, pra noite fria da serra.'},
+  chocolate_quente:{r:['#leite','#doce','#doce'],e:50,v:120,n:'Chocolate quente',d:'Grosso e quentinho, pra noite fria da serra.'},
   biscoito_natal:{r:['#grao','#ovo','#doce'],e:40,v:110,n:'Biscoito de Natal',d:'Biscoito em forma de estrela e de pinheiro.'},
   ceia_natal:{r:['batata','cebola','abobora','#ovo'],e:160,v:460,n:'Ceia de Natal',d:'Farofa, batata assada e abóbora no forno. Comida de reunir gente.'}};
 for(const k in NATAL_PRATOS53){const p=NATAL_PRATOS53[k];PRATOS[k]={r:p.r,e:p.e,v:p.v,n:p.n};if(!ITEMS[k])ITEMS[k]={nome:p.n,venda:p.v,comida:p.e,caseira:1};try{DESC[k]=p.d+` Recupera ${p.e} de energia.`}catch(e){}}
@@ -18884,7 +18886,7 @@ function voltarSave113(){const d=localStorage.getItem(ANTES113);if(!d){toast('N�
 /* abre o painel tocando 7 vezes no título "Olive Ridge", em Ajustes › Ajuda */
 {let n=0,t0=0;document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#mHelp')||(t.textContent||'').trim()!=='Olive Ridge')return;const a=performance.now();if(a-t0>1500)n=0;t0=a;if(++n>=7){n=0;fechar('mHelp');abrirTeste()}},true)}
 /* v114: botão à vista na Ajuda (tirar antes de lançar) */
-{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 135)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}
+{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 136)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}
 /* ================= v115 · MEDIDOR DE TRAVADAS: grava 30 s no próprio celular e mostra um resumo ================= */
 let MED115=null;
 function medir115(){if(MED115)return;
@@ -18901,7 +18903,7 @@ function medir115(){if(MED115)return;
   const fim=()=>{vivo=false;update=u0;drawWorld=d0;if(g0)R.draw=g0;if(po)po.disconnect();tag.remove();MED115=null;
     const med=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,pct=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,a.length*p|0)]:0,f=v=>v.toFixed(1);
     let gpu='?';try{const gl=R.gl,x=gl.getExtension('WEBGL_debug_renderer_info');gpu=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)}catch(e){}
-    const linhas=['Versão 135 · '+(S.mapa||'?')+' · '+Object.keys(S.crops||{}).length+' plantas',
+    const linhas=['Versão 136 · '+(S.mapa||'?')+' · '+Object.keys(S.crops||{}).length+' plantas',
       'Tela: '+Math.round(1000/(pct(M.tela,.5)||16.7))+' Hz · jogo: '+Math.round(1000/(med(M.q)||16.7))+' quadros/s',
       'Travadas: '+M.trav+' (fortes: '+M.fortes+', do jogo: '+M.doJogo+') em '+M.q.length+' quadros',
       'Quadro: 95% '+f(pct(M.q,.95))+' ms · pior '+f(pct(M.q,1))+' ms',
@@ -19352,7 +19354,7 @@ const dentro125=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH;
 /* verbos que faltavam: encher com o regador na mão em qualquer água, desfazer terra arada e recolher o que é seu */
 {const _in=intencao;intencao=function(tx,ty){const r=_in.apply(this,arguments);if(r&&r.v!=='Pescar'||MAP.interior||!dentro125(tx,ty)||P.montado)return r;const s=segura(),i=idx(tx,ty),o=MAP.o[i],g=MAP.g[i];
   if(s==='can'&&g==='w'&&!o&&S.agua<capAgua())return{v:'Encher',t:'can',p:5};
-  if(r)return r;if(s==='pick'&&MAP===S){if(g==='t'&&!o&&!(MAP.crops&&MAP.crops[i]))return{v:'Desfazer',p:2};if(o==='f'||o==='A'||o==='Z')return{v:'Recolher',p:4}}
+  if(r)return r;if(s==='pick'&&MAP===S){if(g==='t'&&!o&&!(MAP.crops&&MAP.crops[i]))return{v:'Desfazer',p:2};if(o==='f'||o==='A'||o==='Z')return{v:'Recolher',p:4};const dv=S.postos&&S.postos[i];if(dv&&(dv==='muda'?o==='B':!o&&g==='p'&&!(MAP.crops&&MAP.crops[i])))return{v:'Retirar',p:1}}
   return r}}
 /* o que fazer ali: com o que está na mão, ou com o que VOCÊ escolheu antes de ele trocar sozinho */
 function intenc125(x,y){const it=intencao(x,y),c=P.mao125;if(c&&segura()!==c&&(!it||it.p<=3)){const k=slotDe(c);if(k>=0){const a=S.sel;let j=null;S.sel=k;try{j=intencao(x,y)}finally{S.sel=a}

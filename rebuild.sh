@@ -155,3 +155,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v133: v133: recompensa do chefe garantida e guia do começo não retrocede
 # v134: v134: virada do dia não quebra com pedidos dos vilões, bichos com Rafael, galinhas fora da água, limite do galinheiro
 # v135: v135: peixes defumados com nome no gênero certo
+# v136: Fazenda: receitas de Natal não travam a panela, chocolate quente tem receita própria, caminho de pedra e muda podem ser retirados

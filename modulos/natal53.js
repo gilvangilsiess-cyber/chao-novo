@@ -79,7 +79,7 @@ FESTAS.push({id:'natal',nome:'Ceia de Natal',est:3,dia:25,ini:1080,fim:1380,core
 ITEMS.bala53={nome:'Bala de Natal',venda:8,comida:6};
 const NATAL_PRATOS53={rabanada:{r:['pao','#leite','#doce'],e:70,v:160,n:'Rabanada',d:'Pão dormido, leite, ovo e açúcar com canela. Cheiro de Natal.'},
   panetone:{r:['#grao','#ovo','#doce','uva'],e:95,v:280,n:'Panetone',d:'Fofo, com uva passa. Rende uma família inteira.'},
-  chocolate_quente:{r:['#leite','#doce','#leite'],e:50,v:120,n:'Chocolate quente',d:'Grosso e quentinho, pra noite fria da serra.'},
+  chocolate_quente:{r:['#leite','#doce','#doce'],e:50,v:120,n:'Chocolate quente',d:'Grosso e quentinho, pra noite fria da serra.'},
   biscoito_natal:{r:['#grao','#ovo','#doce'],e:40,v:110,n:'Biscoito de Natal',d:'Biscoito em forma de estrela e de pinheiro.'},
   ceia_natal:{r:['batata','cebola','abobora','#ovo'],e:160,v:460,n:'Ceia de Natal',d:'Farofa, batata assada e abóbora no forno. Comida de reunir gente.'}};
 for(const k in NATAL_PRATOS53){const p=NATAL_PRATOS53[k];PRATOS[k]={r:p.r,e:p.e,v:p.v,n:p.n};if(!ITEMS[k])ITEMS[k]={nome:p.n,venda:p.v,comida:p.e,caseira:1};try{DESC[k]=p.d+` Recupera ${p.e} de energia.`}catch(e){}}

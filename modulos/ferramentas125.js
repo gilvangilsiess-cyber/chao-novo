@@ -9,7 +9,7 @@ const dentro125=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH;
 /* verbos que faltavam: encher com o regador na mão em qualquer água, desfazer terra arada e recolher o que é seu */
 {const _in=intencao;intencao=function(tx,ty){const r=_in.apply(this,arguments);if(r&&r.v!=='Pescar'||MAP.interior||!dentro125(tx,ty)||P.montado)return r;const s=segura(),i=idx(tx,ty),o=MAP.o[i],g=MAP.g[i];
   if(s==='can'&&g==='w'&&!o&&S.agua<capAgua())return{v:'Encher',t:'can',p:5};
-  if(r)return r;if(s==='pick'&&MAP===S){if(g==='t'&&!o&&!(MAP.crops&&MAP.crops[i]))return{v:'Desfazer',p:2};if(o==='f'||o==='A'||o==='Z')return{v:'Recolher',p:4}}
+  if(r)return r;if(s==='pick'&&MAP===S){if(g==='t'&&!o&&!(MAP.crops&&MAP.crops[i]))return{v:'Desfazer',p:2};if(o==='f'||o==='A'||o==='Z')return{v:'Recolher',p:4};const dv=S.postos&&S.postos[i];if(dv&&(dv==='muda'?o==='B':!o&&g==='p'&&!(MAP.crops&&MAP.crops[i])))return{v:'Retirar',p:1}}
   return r}}
 /* o que fazer ali: com o que está na mão, ou com o que VOCÊ escolheu antes de ele trocar sozinho */
 function intenc125(x,y){const it=intencao(x,y),c=P.mao125;if(c&&segura()!==c&&(!it||it.p<=3)){const k=slotDe(c);if(k>=0){const a=S.sel;let j=null;S.sel=k;try{j=intencao(x,y)}finally{S.sel=a}
