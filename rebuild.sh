@@ -167,3 +167,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v145: v145: sons refeitos, desempenho, animacoes de quebrar e colher, comeco novo, queda do corvo, balao e passivas
 # v146: v146: graficos novos (cor, pocas com reflexo, feixes de luz, passos), mochila cheia, seta do guia e cena da goteira
 # v147: v147: sombras das luzes, raios de sol, folhas contra a luz, agua transparente e foco nas conversas
+# v148: neblina viva, lua e estrelas na agua, fogo, luz da janela, arte nova dos animais e monstros, acabamento dos personagens, cavalo com passo trote e galope
