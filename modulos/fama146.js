@@ -1,23 +1,7 @@
-/* ===== v146 · FAMA DO SÍTIO, SEGREDOS DA SERRA E VISITA POR CÓDIGO ===== */
+/* ===== v146 · SEGREDOS DA SERRA E VISITA POR CÓDIGO ===== */
 const R146=()=>S.r146||(S.r146={fama:{},seg:{},ganhos:{},dia:0,hoje:0});
 const esc146=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tr146=s=>window.T43?T43(s):s;
-/* ---------- fama: nasce do que o jogador faz ---------- */
-const FAMAS146=[
- {id:'roca',k:'colheitas',m:[150,600,2000],n:['Roceiro','Farmer'],v:b=>!!CROPS[b],d:['Colheitas vendem mais caro.','Crops sell for more.']},
- {id:'pesca',k:'peixes',m:[30,120,400],n:['Pescador','Angler'],v:b=>!!FISHD[b],d:['Peixes vendem mais caro.','Fish sell for more.']},
- {id:'artes',k:'artes',m:[20,80,250],n:['Mestre de ofício','Master artisan'],v:b=>!!(ITEMS[b]&&ITEMS[b].artes),d:['Queijos, doces e conservas vendem mais caro.','Cheese, sweets and preserves sell for more.']},
- {id:'bicho',k:'bichos',m:[40,160,500],n:['Criador','Rancher'],v:b=>/^(ovo|leite|la)(_|$)/.test(b),d:['Ovos, leite e lã vendem mais caro.','Eggs, milk and wool sell for more.']},
- {id:'coz',k:'cozinhou',m:[25,100,300],n:['Cozinheiro','Cook'],v:b=>typeof PRATOS!=='undefined'&&!!PRATOS[b],d:['Pratos vendem mais caro.','Dishes sell for more.']},
- {id:'gruta',k:'gosmas',m:[50,200,600],n:['Valente da gruta','Cave hero'],v:b=>/^(pedra|cobre|ferro|ouro|cristal|gema)/.test(b),d:['Minérios vendem mais caro.','Ores sell for more.']}];
-const GRAU146=[['','',''],['de respeito','respected'],['afamado','renowned'],['lenda da serra','legend of the hills']];
-for(const f of FAMAS146){tx144(...f.n);tx144(...f.d)}for(let i=1;i<4;i++)tx144(...GRAU146[i]);
-const grau146=f=>{const v=(S.stats&&S.stats[f.k])||0;return v>=f.m[2]?3:v>=f.m[1]?2:v>=f.m[0]?1:0};
-const titulo146=()=>{let m=null,s=0;for(const f of FAMAS146){const g=grau146(f),p=g*10+Math.min(9,((S.stats&&S.stats[f.k])||0)/f.m[2]);if(g&&p>s){s=p;m=f}}return m?tr146(m.n[0])+' '+tr146(GRAU146[grau146(m)][0]):''};
-{const _p=preco;preco=function(id){let p=_p.apply(this,arguments);try{const b=(ITEMS[id]&&ITEMS[id].base)||id;let g=0;for(const f of FAMAS146)if(f.v(b))g=Math.max(g,grau146(f));if(g)p=Math.round(p*(1+.05*g))}catch(e){}return p}}
-setInterval(()=>{try{if(!S||!S.nomeFazenda||CENA)return;const R=R146();for(const f of FAMAS146){const g=grau146(f);if(g>(R.fama[f.id]||0)){R.fama[f.id]=g;sfx('nivel');toast(tr146(tx144('Nova fama do sítio:','New farm renown:'))+' '+tr146(f.n[0])+' '+tr146(GRAU146[g][0]));anotar(tr146(f.n[0])+' '+tr146(GRAU146[g][0]));salvar();break}}}catch(e){}},3000);
-{const _f=falar;falar=function(n){const A=S.amigos[n.id],nova=A&&A.conheceu&&!A.falou;const r=_f.apply(this,arguments);try{const t=titulo146();if(nova&&t&&typeof TK!=='undefined'&&TK&&TK.n===n&&A.falou&&Math.random()<.3){
-  TK.falas.push(tr146(tx144('Na vila já te chamam de','In the village they already call you'))+' '+t+'. '+tr146(tx144('Eu concordo.','I agree.')))}}catch(e){}return r}}
 /* ---------- segredos da serra ---------- */
 const noite146=()=>S.min>=1200||S.min<60;
 const SEG146=[
@@ -45,7 +29,7 @@ const FW146=48,FH146=40,CH146='0123456789';
 const rle146=a=>{const o=[];for(let i=0;i<a.length;){let n=1;while(i+n<a.length&&a[i+n]===a[i])n++;o.push([a[i],n]);i+=n}return o};
 const unrle146=r=>{const a=[];if(!Array.isArray(r))return a;for(const p of r){const n=Math.min(Math.max(0,p[1]|0),FW146*FH146-a.length);for(let i=0;i<n;i++)a.push(typeof p[0]==='string'?p[0].slice(0,1):'')}return a};
 function gerar146(presente){const g=[],o=[],c=[];for(let y=0;y<FH146;y++)for(let x=0;x<FW146;x++){const i=idx(x,y);g.push(S.g[i]||'g');o.push(S.o[i]||'');const cr=S.crops[i];if(cr)c.push([y*FW146+x,cr.tipo,stage(cr)])}
-  const d={v:1,id:Math.random().toString(36).slice(2,10),n:String(S.nomeFazenda||'').slice(0,30),t:titulo146(),e:S.est,g:rle146(g),o:rle146(o),c,p:presente||null};
+  const d={v:1,id:Math.random().toString(36).slice(2,10),n:String(S.nomeFazenda||'').slice(0,30),t:'',e:S.est,g:rle146(g),o:rle146(o),c,p:presente||null};
   return 'OR1.'+btoa(unescape(encodeURIComponent(JSON.stringify(d))))}
 function ler146(txt){try{const s=String(txt).replace(/\s+/g,'');if(!s.startsWith('OR1.')||s.length>120000)return null;const d=JSON.parse(decodeURIComponent(escape(atob(s.slice(4)))));if(d.v!==1||!Array.isArray(d.c))return null;
   d.g=unrle146(d.g);d.o=unrle146(d.o);if(d.g.length!==FW146*FH146)return null;d.n=String(d.n||'').slice(0,30);d.t=String(d.t||'').slice(0,60);d.id=String(d.id||'').slice(0,12);d.e=Math.max(0,Math.min(3,d.e|0));
@@ -70,12 +54,11 @@ function pintar146(d){const c=document.createElement('canvas'),T=16;c.width=FW14
 document.body.insertAdjacentHTML('beforeend',`<div class="modal hide" id="mVisita"><div class="card panel"><span class="ribbon" id="vsTit"></span><div id="vsBody" class="page" style="max-height:66vh;overflow:auto"></div><button class="btn no" id="vsFechar"></button></div></div>`);
 $('vsFechar').addEventListener('click',()=>fechar('mVisita'));
 function abrirSitio146(){const R=R146();$('vsTit').textContent=tr146(tx144('Meu sítio','My farm'));$('vsFechar').textContent=tr146('Fechar');
-  const famas=FAMAS146.map(f=>{const g=grau146(f),v=(S.stats&&S.stats[f.k])||0;return `<p><b>${tr146(f.n[0])}</b> ${g?'· '+tr146(GRAU146[g][0])+' (+'+g*5+'%)':''}<br><small>${tr146(f.d[0])} ${g<3?v+'/'+f.m[g]:'✓'}</small></p>`}).join('');
   const segs=SEG146.map(q=>`<p>${R.seg[q.id]?'✓ <b>'+tr146(q.n[0])+'</b>':'? <i>'+tr146(q.dica[0])+'</i>'}</p>`).join('');
   const opts=S.inv.map((s,i)=>s&&podeDar146(s.id)?`<option value="${i}">${esc146(ITEMS[s.id].nome)} ×${Math.min(5,s.q)}</option>`:'').join('');
   $('vsBody').innerHTML=`<h3>${tr146(tx144('Visitar um sítio','Visit a farm'))}</h3><textarea id="vsCod" rows="3" style="width:100%" placeholder="${tr146(tx144('Cole aqui o código de um amigo','Paste a friend\'s code here'))}"></textarea><button class="btn" id="vsVer">${tr146(tx144('Visitar','Visit'))}</button><div id="vsVista"></div>
    <h3 style="margin-top:12px">${tr146(tx144('Compartilhar o meu','Share mine'))}</h3><select id="vsDar" style="width:100%"><option value="">${tr146(tx144('Sem presente','No gift'))}</option>${opts}</select><button class="btn go" id="vsGerar">${tr146(tx144('Criar código','Create code'))}</button><textarea id="vsMeu" rows="3" style="width:100%" readonly></textarea>
-   <h3 style="margin-top:12px">${tr146(tx144('Fama do sítio','Farm renown'))}</h3>${famas}<h3 style="margin-top:12px">${tr146(tx144('Segredos da serra','Secrets of the hills'))}</h3>${segs}`;
+   <h3 style="margin-top:12px">${tr146(tx144('Segredos da serra','Secrets of the hills'))}</h3>${segs}`;
   $('vsGerar').onclick=()=>{let p=null;const i=$('vsDar').value;if(i!==''){const s=S.inv[+i];if(s&&podeDar146(s.id)){const q=Math.min(5,s.q);p=[s.id,q];s.q-=q;if(s.q<=0)S.inv[+i]=null;bar();salvar();$('vsDar').options[$('vsDar').selectedIndex].remove()}}
     const t=$('vsMeu');t.value=gerar146(p);t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast(tx144('Código copiado. Mande para quem quiser.','Code copied. Send it to whoever you like.'))).catch(()=>{})}catch(e){}};
   $('vsVer').onclick=()=>{const d=ler146($('vsCod').value),v=$('vsVista');if(!d){v.textContent=tr146(tx144('Código inválido.','Invalid code.'));return}
@@ -83,5 +66,5 @@ function abrirSitio146(){const R=R146();$('vsTit').textContent=tr146(tx144('Meu 
     const R=R146();if(R.dia!==diaAbs()){R.dia=diaAbs();R.hoje=0}
     if(d.p&&!R.ganhos[d.id]&&R.hoje<3&&addItem(d.p[0],d.p[1])){R.ganhos[d.id]=1;R.hoje++;bar();salvar();toast(tr146(tx144('Presente recebido:','Gift received:'))+' '+d.p[1]+'× '+ITEMS[d.p[0]].nome)}};
   abrir('mVisita')}
-{const box=document.querySelector('#mAjustes .card');if(box){const b=document.createElement('button');b.className='btn go';b.id='btnSitio146';b.textContent=tx144('Meu sítio: fama, segredos e visitas','My farm: renown, secrets and visits');box.insertBefore(b,$('ajClose'));b.addEventListener('click',()=>{fechar('mAjustes');abrirSitio146()})}}
-window.__t146={gerar146,ler146,pintar146,abrirSitio146,SEG146,onde146,titulo146};
+{const box=document.querySelector('#mAjustes .card');if(box){const b=document.createElement('button');b.className='btn go';b.id='btnSitio146';b.textContent=tx144('Meu sítio: segredos e visitas','My farm: secrets and visits');box.insertBefore(b,$('ajClose'));b.addEventListener('click',()=>{fechar('mAjustes');abrirSitio146()})}}
+window.__t146={gerar146,ler146,pintar146,abrirSitio146,SEG146,onde146};

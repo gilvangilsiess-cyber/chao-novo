@@ -77,13 +77,14 @@ function pedrinha61(v){return FLOR61['p'+v]||(FLOR61['p'+v]=px50(10,7,(set,rnd)=
     else if(est==='serra'){if(h%13===0){const im=flor61(h%4,S.est);list.push({b:Y+4,d:()=>D(im,X+3+(h%6),Y+4+(h%5))})}else if(h%17===0){const im=pedrinha61(h%3);list.push({b:Y+6,d:()=>D(im,X+3+(h%5),Y+6+(h%4))})}}
     else if(est==='restinga'){if(h%14===0){const im=tufo61(1+((h>>3)%2)*2,S.est);list.push({b:Y+12,d:()=>sway(im,X+2+(h%5),Y,Y+12,.06,x+y,now,X+8)})}}}}}catch(e){}return r}}
 
+const POCA145={};function poca145(k,f){if(POCA145[k])return POCA145[k];const c=document.createElement('canvas'),g=c.getContext('2d');c.width=44*AR;c.height=24*AR;g.setTransform(AR,0,0,AR,0,0);f(g,22,12);return POCA145[k]=c}
 /* poças e lama no brejo (enfeite: dá pra pisar) */
 {const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);try{if(MAP===BREJO){
   const x0=Math.max(0,Math.floor(camX/TS)-1),y0=Math.max(0,Math.floor(camY/TS)-1),x1=Math.min(BREJO.W-1,Math.ceil((camX+SW/AR)/TS)+1),y1=Math.min(BREJO.H-1,Math.ceil((camY+SHh/AR)/TS)+1);
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=idx(x,y);if(BREJO.o[i]||BREJO.g[i]!=='g')continue;const h=hz61(x*5,y*3);const X=x*TS,Y=y*TS;
-    if(h%19===0){const w=10+h%9,hh=4+h%3,cx=X+8,cy=Y+9;list.push({b:Y-6,d:()=>{ctx.fillStyle='rgba(40,30,16,.55)';ctx.beginPath();ctx.ellipse(cx,cy,w+1.5,hh+1.2,0,0,7);ctx.fill();ctx.fillStyle=S.est===3?'#b8d0dc':'#2e5a6a';ctx.beginPath();ctx.ellipse(cx,cy,w,hh,0,0,7);ctx.fill();
-      ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(cx-w*.5,cy-hh*.4,w*.5,.8);if(S.est!==3&&h%2){ctx.fillStyle='#4a8a3a';ctx.beginPath();ctx.ellipse(cx+w*.35,cy+.5,2.2,1.3,0,0,7);ctx.fill();if(S.est<2){ctx.fillStyle='#f4c8d8';ctx.fillRect(cx+w*.35-.5,cy,1,1)}}}})}
-    else if(h%23===0){const w=9+h%7,cx=X+8,cy=Y+10;list.push({b:Y-6,d:()=>{ctx.fillStyle='rgba(74,52,30,.5)';ctx.beginPath();ctx.ellipse(cx,cy,w,3.5,0,0,7);ctx.fill();ctx.fillStyle='rgba(50,34,18,.35)';ctx.beginPath();ctx.ellipse(cx-2,cy+.5,w*.5,1.6,0,0,7);ctx.fill()}})}}}}catch(e){}return r}}
+    if(h%19===0){const w=10+h%9,hh=4+h%3,cx=X+8,cy=Y+9;list.push({b:Y-6,d:()=>{if(foraTela145(cx-22,cy-12,44,24))return;ctx.drawImage(poca145('a'+w+','+hh+','+h%2+','+S.est,(ctx,cx,cy)=>{ctx.fillStyle='rgba(40,30,16,.55)';ctx.beginPath();ctx.ellipse(cx,cy,w+1.5,hh+1.2,0,0,7);ctx.fill();ctx.fillStyle=S.est===3?'#b8d0dc':'#2e5a6a';ctx.beginPath();ctx.ellipse(cx,cy,w,hh,0,0,7);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(cx-w*.5,cy-hh*.4,w*.5,.8);if(S.est!==3&&h%2){ctx.fillStyle='#4a8a3a';ctx.beginPath();ctx.ellipse(cx+w*.35,cy+.5,2.2,1.3,0,0,7);ctx.fill();if(S.est<2){ctx.fillStyle='#f4c8d8';ctx.fillRect(cx+w*.35-.5,cy,1,1)}}}),cx-22,cy-12,44,24)}})}
+    else if(h%23===0){const w=9+h%7,cx=X+8,cy=Y+10;list.push({b:Y-6,d:()=>{if(foraTela145(cx-22,cy-12,44,24))return;ctx.drawImage(poca145('b'+w,(ctx,cx,cy)=>{ctx.fillStyle='rgba(74,52,30,.5)';ctx.beginPath();ctx.ellipse(cx,cy,w,3.5,0,0,7);ctx.fill();ctx.fillStyle='rgba(50,34,18,.35)';ctx.beginPath();ctx.ellipse(cx-2,cy+.5,w*.5,1.6,0,0,7);ctx.fill()}),cx-22,cy-12,44,24)}})}}}}catch(e){}return r}}
 /* a araucária da Marta, perto da cerca do sítio: a maior da serra */
 function plantaArauc61(){if(!S||!S.g||!S.flags||S.flags.arauc61!=null)return;for(const[x,y]of[[3,11],[2,11],[3,10],[4,11],[2,12],[3,12],[4,12]]){const i=idx(x,y);if(S.g[i]==='g'&&!S.o[i]&&!(S.crops&&S.crops[i])){S.o[i]='T';S.hp=S.hp||{};S.hp[i]=999;S.flags.arauc61=i;return}}S.flags.arauc61=-1}
 setInterval(()=>{try{if(S.nomeFazenda)plantaArauc61()}catch(e){}},3000);

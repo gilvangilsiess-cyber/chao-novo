@@ -31,11 +31,11 @@ pista144('antonio','A moeda no fundo da gaveta','The coin at the back of the dra
  F144('antonio','Olha ali no canto. Chapéu, bengala. É ele. Do mesmo jeitinho.','Look there in the corner. Hat, cane. It is him. Exactly the same.'),
  {esc:[O144('Deve ser o pai dele.','It must be his father.',30,'antonio','Deve. O pai, com a mesma verruga. Vou acreditar, que eu durmo melhor.','Must be. His father, with the same wart. I will believe that, I sleep better.'),
        O144('Pra quem eram as sementes?','Who were the seeds for?',45,'antonio','Disse que eram pra terra que estava pra acordar. Depois você chegou. Coincidência, né? Né?','He said they were for land that was about to wake up. Then you arrived. Coincidence, right? Right?')]}]);
-pista144('zeca','O trem que não para','The train that does not stop',
- 'Zeca: viu o senhor descer na estação, de um trem que não para lá há anos.','Zeca: he saw the man step off at the station, from a train that has not stopped there in years.',[
+pista144('zeca','O balão sem chama','The balloon with no flame',
+ 'Zeca: viu o senhor descer perto da estação, de um balão sem chama nenhuma.','Zeca: he saw the man step down near the station, from a balloon with no flame at all.',[
  F144('zeca','Você acredita em tudo o que um homem de estação conta? Não devia. Mas essa é verdade.','Do you believe everything a station man tells you? You should not. But this one is true.'),
- F144('zeca','Na véspera de você chegar, o cargueiro passou. Não para aqui. Nunca parou.','The day before you arrived, the freight train came through. It does not stop here. Never has.'),
- F144('zeca','Parou. Desceu um senhor de chapéu, me deu boa noite pelo nome e perguntou se a chave ainda abria a porteira.','It stopped. A man in a hat got off, wished me good night by name and asked whether the key still opened the gate.'),
+ F144('zeca','Na véspera de você chegar, passou um balão no meio da névoa. Sem chama. E balão sem chama não voa.','The day before you arrived, a balloon came through the mist. No flame. And a balloon with no flame does not fly.'),
+ F144('zeca','Voou. Desceu um senhor de chapéu, me deu boa noite pelo nome e perguntou se a chave ainda abria a porteira.','It flew. A man in a hat stepped down, wished me good night by name and asked whether the key still opened the gate.'),
  {esc:[O144('Que chave?','What key?',40,'zeca','Uma chave grande, de ferro. Balançou no dedo e foi subindo a estrada sem lanterna.','A big iron key. He swung it on his finger and went up the road with no lantern.'),
        O144('O senhor não perguntou quem ele era?','Did you not ask who he was?',35,'zeca','Perguntei. Ele respondeu: "um passageiro". E passageiro a gente não segura.','I did. He said: "a passenger". And you do not hold a passenger back.')]}]);
 pista144('luzia','O lenço com uma letra só','The handkerchief with one letter',
@@ -85,15 +85,15 @@ cruzada144({id:'x_musica',npc:'davi',titulo:['A música sem dona','The song with
  F144('lia','Ninguém nunca olhou tanto tempo pra uma coisa minha.','No one has ever looked at something of mine for that long.'),
  {esc:[O144('Pinte a resposta.','Paint your answer.',50,'lia','Uma resposta em azul. Ele vai demorar um mês pra entender.','An answer in blue. It will take him a month to understand.',()=>mais144('davi',60)),
        O144('E o que você sentiu?','And how did you feel?',45,'lia','Vontade de ficar na vila. Não conta pra ninguém ainda.','Like staying in the village. Do not tell anyone yet.',()=>mais144('davi',30))]}]});
-cruzada144({id:'x_trem',npc:'zeca',titulo:['O horário antigo','The old timetable'],cena:[
- F144('zeca','Se a jardineira do Gael esperasse o cargueiro na terça, o povo mandava queijo pra cidade sem pagar frete caro.','If Gael\'s bus waited for the freight train on Tuesdays, people could send cheese to town without paying high freight.'),
- F144('zeca','Mas eu e ele não nos falamos desde o dia em que ele disse que trem era coisa de museu.','But he and I have not spoken since the day he said trains belong in a museum.'),
+cruzada144({id:'x_trem',npc:'zeca',titulo:['Frete pelo céu','Freight by air'],cena:[
+ F144('zeca','Se a jardineira do Gael esperasse o balão na terça, o povo mandava queijo pra cidade sem pagar frete caro.','If Gael\'s bus waited for the balloon on Tuesdays, people could send cheese to town without paying high freight.'),
+ F144('zeca','Mas eu e ele não nos falamos desde o dia em que ele disse que transporte que voa é enfeite de festa.','But he and I have not spoken since the day he said anything that flies is just party decoration.'),
  {esc:[esc144('x_trem','recado',O144('Eu levo o recado.','I will carry the message.',45,'zeca','Leva. Mas não diz que eu pedi por favor.','Take it. But do not say I said please.')),
        esc144('x_trem','ele',O144('O senhor devia ir pessoalmente.','You should go yourself.',30,'zeca','Eu? Atravessar a vila de chapéu na mão? ...Vou pensar.','Me? Cross the village with my hat in my hand? ...I will think about it.'))]}]},
- {id:'x_trem2',npc:'gael',titulo:['Terça na estação','Tuesday at the station'],cena:[
+ {id:'x_trem2',npc:'gael',titulo:['Terça no campo','Tuesday at the field'],cena:[
  se144('gael','x_trem',{recado:['O Zeca mandou você? Aposto que mandou dizer que não pediu por favor.','Zeca sent you? I bet he told you not to say he said please.'],
    ele:['O Zeca veio aqui. De chapéu na mão. Achei que alguém tinha morrido.','Zeca came by. Hat in hand. I thought someone had died.']}),
- F144('gael','Meu pai aprendeu a dirigir porque o trem parou de vir. Eu achava que os dois não cabiam na mesma serra.','My father learned to drive because the train stopped coming. I thought the two could not fit in the same hills.'),
+ F144('gael','Meu pai aprendeu a dirigir porque o trem parou de vir. Agora querem que eu espere um balão. Essa serra não sossega.','My father learned to drive because the train stopped coming. Now they want me to wait for a balloon. These hills never rest.'),
  {esc:[O144('Cabem, se um esperar o outro.','They can, if one waits for the other.',55,'gael','Terça, então. A Esperança espera. Cinco minutos, nem um a mais... dez, vai.','Tuesday, then. The bus will wait. Five minutes, not one more... ten, all right.',()=>mais144('zeca',70))]}]});
 /* ---------- o final: só para quem chamou a vila e juntou as pistas ---------- */
 function velho144(dir,passo){const k='r'+dir+passo;if(AR140.cache[k])return AR140.cache[k];if(dir==='left')return AR140.cache[k]=flipC(velho144('right',passo));

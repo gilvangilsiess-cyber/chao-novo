@@ -218,7 +218,7 @@ loop29=function(now){const g=G29;if(!g)return;const dt=Math.min(.05,(now-g.last)
   g.ten=Math.max(0,g.ten);g.dist=Math.min(100,g.dist);g.maxTen=Math.max(g.maxTen,g.ten);
   const zona=g.ten>=35&&g.ten<=85;g.fol-=dt*(zona?14:g.ten>85?8:2)/(.6+dif*.45)+(corre?3*dt:0);
   if(g.ten<7&&!cans&&!salto&&!cab&&!enr){g.slack+=dt*(av?1.3:1);if(g.slack>.9&&g.slack-dt<=.9)msg29('Linha frouxa! Recolha!','#ffd75a',1)}else g.slack=Math.max(0,g.slack-dt*2);if(g.slack>1)g.frouxo=true;
-  if(g.ten>88&&Math.random()<dt*6)vib(15);
+  if(g.ten>88&&Math.random()<dt*6){vib(15);la152('linha',{rate:1+(g.ten-88)/40})}
   if(g.ten>=100){fim29(false,'A linha arrebentou! Faltou dar linha quando ele puxou.');return}
   if(g.slack>2.5){fim29(false,'A linha ficou frouxa e o peixe cuspiu o anzol.');return}
   if(g.dist<=0){window.T29=g.t;fim29(true);return}

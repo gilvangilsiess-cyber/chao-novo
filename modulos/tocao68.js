@@ -48,7 +48,7 @@ function pareia68(){if(!MAP||!MAP.o||MAP.interior||MAP.mina)return;const O=MAP.o
     if(o!=='u'&&o!=='O')continue;const r=idx(x+1,y);if(O[r]==='%')continue;
     if(livre68(r,x+1,y)){O[r]='%';continue}
     const l=idx(x-1,y);if(x>1&&livre68(l,x-1,y)&&O[idx(x-2,y)]!=='u'&&O[idx(x-2,y)]!=='O'){O[l]=o;if(hp){hp[l]=hp[i];delete hp[i]}O[i]='%';if(MAP.crops)delete MAP.crops[i]}}}
-{let _c68=0;const _d=drawWorld;drawWorld=function(){if((_c68++%30)===0){try{pareia68()}catch(e){}}return _d.apply(this,arguments)}}
+{let _c68=0,_m68=null;const _d=drawWorld;drawWorld=function(){if((_c68++%30)===0||_m68!==MAP){_m68=MAP;try{pareia68()}catch(e){}}return _d.apply(this,arguments)}}
 /* tocar na parte da direita = tocar na peça */
 {const _u=usar;usar=function(tx,ty){if(tx>0&&ty>=0&&tx<MW&&ty<MH&&MAP.o&&MAP.o[idx(tx,ty)]==='%')tx--;const r=_u.call(this,tx,ty,...[].slice.call(arguments,2));try{const i=idx(tx+1,ty);if(MAP.o[i]==='%'){const a=MAP.o[idx(tx,ty)];if(a!=='u'&&a!=='O')MAP.o[i]=''}}catch(e){}return r}}
 {const _i=intencao;intencao=function(tx,ty){if(tx>0&&ty>=0&&tx<MW&&ty<MH&&MAP.o&&MAP.o[idx(tx,ty)]==='%')tx--;return _i.call(this,tx,ty)}}
