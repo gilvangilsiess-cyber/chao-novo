@@ -63,7 +63,7 @@ const FLOCO53=[];for(let i=0;i<90;i++)FLOCO53.push({x:Math.random(),y:Math.rando
 const noelAqui53=()=>natal53()&&S.min>=900&&S.min<1380;
 const presenteHoje53=()=>natal53()&&S.presNatal53!==S.ano*100+S.dia;
 const PREMIO53=[['chocolate_quente',2],['biscoito_natal',3],['panetone',1],['rabanada',2],['s_couve_flor',5],['s_brocolis',5],['s_beterraba',5],['ouro',2],['ametista',1],['mel',2],['queijo',2],['diamante',1]];
-function abrePresente53(lista,txt){const ok=lista.filter(([id])=>ITEMS[id]);const[id,q]=ok[Math.random()*ok.length|0]||['ouro',1];if(!addItem(id,q)){toast('Mochila cheia! Abra espaço pra abrir o presente.');return false}
+function abrePresente53(lista,txt){const ok=lista.filter(([id])=>ITEMS[id]);const[id,q]=ok[Math.random()*ok.length|0]||['ouro',1];if(!ganho156(id,q)){toast('Mochila cheia! Abra espaço pra abrir o presente.');return false}
   sfx('nivel');vib&&vib(30);try{burst(S.px,S.py-14,24,COR53,{sp:.08,up:.09,life:900})}catch(e){}toast(`🎁 ${txt} ${q}× ${ITEMS[id].nome}!`);bar&&bar();salvar();return true}
 {const _ua=usarAgora;usarAgora=function(tx,ty){try{if(natal53()&&busy<=0){
   if(MAP===S&&presenteHoje53()&&tx===FAZ53.pres[0]&&ty===FAZ53.pres[1]){if(abrePresente53(PREMIO53,'Presente de Natal debaixo da árvore:'))S.presNatal53=S.ano*100+S.dia;return}

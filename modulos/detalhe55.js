@@ -42,7 +42,7 @@ function detAqui55(tx,ty){for(const d of dets55()){if(d.m!==MAP)continue;const w
 const DICAS55=['Dizem que o peixe dourado só morde pra quem tem paciência. E que ele mora no rio, não no mar.','Atrás da água que cai, tem escuro. E no escuro tem brilho. Quem tem lanterna, vê.','Cogumelo que nasce em roda é coisa antiga. Volte quando a lua estiver alta.','A passarela do brejo quebrou em três lugares. Madeira resolve.','Quem fala todo dia com a mesma pessoa, um dia ouve um segredo dela.','O Seu Jacó sabe ler a neblina. Pergunte a ele antes de subir.'];
 function marca55(k){S.det55=S.det55||{};return S.det55}
 function interage55(d){const R=marca55(),hoje=diaAbs();sfx('tap');
-  const da=(ids)=>{for(const[id,q]of ids)if(ITEMS[id]){if(!addItem(id,q)){toast('Mochila cheia!');return false}}bar();try{burst(S.px,S.py-12,14,['#fff6c0','#c8a0ff','#ffffff'],{sp:.06,up:.07,life:700})}catch(e){}sfx('nivel');salvar();return true};
+  const da=(ids)=>{for(const[id,q]of ids)if(ITEMS[id]){if(!ganho156(id,q)){toast('Mochila cheia!');return false}}bar();try{burst(S.px,S.py-12,14,['#fff6c0','#c8a0ff','#ffffff'],{sp:.06,up:.07,life:700})}catch(e){}sfx('nivel');salvar();return true};
   switch(d.k){
   case'anel':{const noite=S.min>=1080||S.min<300,sem=Math.floor(hoje/7);if(noite&&R.anel!==sem){if(da([['cogumelo',3],['fruta_lobo',1]])){R.anel=sem;toast('🍄 O anel de cogumelos brilha. No meio dele, alguém deixou um presente: 3 cogumelos e uma fruta-do-lobo.')}}
     else toast(noite?'🍄 O brilho já se apagou esta semana. Volte na semana que vem.':'🍄 Um círculo perfeito de cogumelos. Dizem que, à noite, ele brilha.');break}

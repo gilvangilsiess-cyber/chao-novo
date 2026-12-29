@@ -165,3 +165,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v143: v143: itens em uso refeitos (ferramentas por nivel, regador, comida mordida, arma nas costas, maquinas animadas, aspersores)
 # v144: v144: historias dos moradores e Sr. Raimundo, vila viva, fama do sitio, segredos, visita por codigo, caminhada segurando item
 # v145: v145: sons refeitos, desempenho, animacoes de quebrar e colher, comeco novo, queda do corvo, balao e passivas
+# v146: v146: graficos novos (cor, pocas com reflexo, feixes de luz, passos), mochila cheia, seta do guia e cena da goteira

@@ -53,10 +53,13 @@ function ara149(x,y){const k=S.inv.findIndex(i=>i&&i.id==='hoe');if(k<0)return t
 function alvo149(){const F=S.flags;if(MAP.interior){if(MAP.id!=='minha'||!F.bauAberto||feito('regar'))return null;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(MAP.g[idx(x,y)]==='e')return[x,y];return null}
   if(MAP!==S||!F.bauAberto||feito('regar'))return null;const px=S.px/TS|0,py=S.py/TS|0;
   const quer=!feito('arar')?i=>S.g[i]==='g'&&!S.o[i]&&!S.crops[i]:!feito('plantar')?i=>S.g[i]==='t'&&!S.crops[i]:i=>S.crops[i]&&!S.wet[i];
-  const v=ALVO.v;if(v&&Math.abs(v[0]-px)+Math.abs(v[1]-py)<12&&quer(idx(v[0],v[1])))return v;
-  let best=null,bd=1e9;for(let dy=-14;dy<=14;dy++)for(let dx=-14;dx<=14;dx++){const x=px+dx,y=py+dy,d=Math.abs(dx)+Math.abs(dy);if(d<1||d>=bd)continue;
-    if(x>1&&y>1&&x<S.W-2&&y<S.H-2&&(feito('arar')||y>py+1)&&quer(idx(x,y))&&(feito('arar')||ara149(x,y))){bd=d;best=[x,y]}}
-  return best}
+  /* v146: a seta só aponta pra onde o toque funciona: sem copa de árvore na frente e com caminho até lá */
+  const copa=(x,y)=>[1,2].some(k=>'TFG'.includes(S.o[idx(x,y+k)]||'-')),chega=(x,y)=>{if(Math.max(Math.abs(x-px),Math.abs(y-py))<=1)return true;const c=acharCaminho(px,py,x,y,true);return!!c&&!PARCIAL};
+  const v=ALVO.v;if(v&&Math.abs(v[0]-px)+Math.abs(v[1]-py)<12&&quer(idx(v[0],v[1]))&&!copa(v[0],v[1])&&(P.moving||chega(v[0],v[1])))return v;
+  const L=[];for(let dy=-14;dy<=14;dy++)for(let dx=-14;dx<=14;dx++){const x=px+dx,y=py+dy,d=Math.abs(dx)+Math.abs(dy);if(d<1)continue;
+    if(x>1&&y>1&&x<S.W-2&&y<S.H-2&&(feito('arar')||y>py+1)&&quer(idx(x,y))&&(feito('arar')||ara149(x,y)))L.push([x,y,d+(copa(x,y)?100:0)])}
+  L.sort((p,q)=>p[2]-q[2]);for(const q of L.slice(0,10))if(chega(q[0],q[1]))return[q[0],q[1]];
+  return L.length?[L[0][0],L[0][1]]:null}
 {const _d=desenharDano44;desenharDano44=function(now){_d.apply(this,arguments);try{if(!comecinho()||CENA)return;if(now-ALVO.t>400){ALVO.t=now;ALVO.v=alvo149()}if(ALVO.v)seta(ALVO.v[0]*TS+8,ALVO.v[1]*TS+8,now)}catch(e){}}}
 window.__t149={BAIXO:()=>BAIXO&&1,alvo:()=>alvo149(),VOA:()=>{VOO=performance.now()}};
 }

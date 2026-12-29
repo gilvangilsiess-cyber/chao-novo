@@ -112,7 +112,7 @@ function abrirEspaco137(x0,y0,x1,y1){const guardar={f:'cerca',A:'aspersor',Z:'as
     if(o){if(MAQ[o]){const m=S.maq&&S.maq[i];if(!(m&&m.out)&&addItem(MAQ[o].id,1)){S.o[i]='';delete S.maq[i]}else continue}
       else if(o==='8'||o==='9'){const A=(S.baus21||{})[i];if(A&&A.some(Boolean))continue;if(!addItem(guardar[o],1))continue;S.o[i]=''}
       else if(guardar[o]){if(!addItem(guardar[o],1))continue;S.o[i]=''}else{S.o[i]='';if(S.hp)delete S.hp[i]}}
-    if(S.crops[i]){addItem('s_'+S.crops[i].tipo,1);delete S.crops[i]}
+    if(S.crops[i]){ganho156('s_'+S.crops[i].tipo,1);delete S.crops[i]}
     if(S.g[i]==='t')S.g[i]='g';if(S.postos)delete S.postos[i]}}
 function sincCasa137(){const c=BUILD.find(b=>b.id==='casa');if(!c)return;const grande=largura137(),quintal=S.casa.nivel>=3;
   const qi=BUILD.findIndex(b=>b.id==='quintal137');

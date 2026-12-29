@@ -11,8 +11,7 @@
     if(S.flags.espada72)return _ea.apply(this,arguments);
     const args=arguments;
     window.__cb72=()=>{
-      if(!addItem('facao',1)){toast('Sua mochila está cheia. Esvazie um espaço e volte à porta da mina.');return}
-      S.flags.espada72=1;S.flags.facao=1;bar();
+      ganho156('facao',1);S.flags.espada72=1;S.flags.facao=1;bar();if(!contar('facao')){salvar();return} /* guardado: a tela de mochila cheia abre sozinha */
       toast('O Tião deixou o facão nas suas mãos. Use Esquiva pra escapar do bote das gosmas!');
       _ea.apply(this,args)};
     S.flags.facao=1;

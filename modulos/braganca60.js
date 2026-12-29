@@ -193,8 +193,8 @@ function cena6_60(){const B=B60(),forte=fortes60(),n=forte.length,carta=!!B.cart
   C.push({q:'tomas',f:()=>B.fim==='vila'?'Você não fez isso sem ninguém. É exatamente o que a tia Marta queria.':B.fim==='carta'?'A tia Marta ganhou. Doze anos depois, mas ganhou.':'A gente ganhou hoje. Mas faz amizade com essa vila, que ele volta.'});
   S.amigos.braganca.conheceu=true;
   cena60('brag6','tomas','O último encontro',C,()=>{const f=B.fim||'sozinho';B.c=7;B.t=diaAbs();B.fimDia=diaAbs();
-    if(f==='vila'){mexe60(moradores60(),60);mexe60(['jaco'],150);mexe60(['tomas'],200);addItem('lacre_marta',1);bar()}
-    else if(f==='carta'){mexe60(['jaco'],100);mexe60(['tomas'],150);mexe60(moradores60(),20);addItem('lacre_marta',1);bar()}
+    if(f==='vila'){mexe60(moradores60(),60);mexe60(['jaco'],150);mexe60(['tomas'],200);ganho156('lacre_marta',1);bar()}
+    else if(f==='carta'){mexe60(['jaco'],100);mexe60(['tomas'],150);mexe60(moradores60(),20);ganho156('lacre_marta',1);bar()}
     else{mexe60(['tomas'],80);mexe60(moradores60(),5)}
     fato60('brag_fim_'+f);anotar({vila:'O Bragança foi embora diante da vila inteira na porteira. O sítio é meu, e da serra.',carta:'O Bragança leu a carta da irmã e desistiu. Pediu pra eu cuidar da araucária.',sozinho:'O Bragança recuou, por enquanto. O Tomás ficou do meu lado. Preciso de mais amigos na vila.'}[f]);
     setTimeout(()=>toastLongo({vila:'Naquela noite, a vila acende fogueira na praça. O Tomás fica até o fim, contando histórias da tia Marta.',carta:'Uma semana depois, chega pelo correio do Toninho um envelope sem remetente: a Águas Serranas retirou o cano da Pedra do Sino.',sozinho:'O sítio continua seu. Mas a vila ficou olhando de longe. Da próxima vez, que estejam ao seu lado.'}[f]),1500)})}

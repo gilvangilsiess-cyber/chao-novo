@@ -23,6 +23,6 @@
   /* chegada à serra: o Nonato entrega o estilingue */
   setInterval(()=>{const na=!!(MAP&&MAP.g===SERRA.g);
     if(na&&!estava&&!S.flags.estilingue72&&S.flags.espada72&&$('mTalk').classList.contains('hide')){
-      estava=true;cb=()=>{if(addItem('estilingue',1)){S.flags.estilingue72=1;bar();toast('O Seu Nonato deu o estilingue. Pedra vira munição.')}};
+      estava=true;cb=()=>{if(ganho156('estilingue',1)){S.flags.estilingue72=1;bar();toast('O Seu Nonato deu o estilingue. Pedra vira munição.')}};
       narrar('nonato',FALAS_N)}
     if(!na)estava=false},500)})();
