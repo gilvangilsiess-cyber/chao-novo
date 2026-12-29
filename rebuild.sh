@@ -166,3 +166,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v144: v144: historias dos moradores e Sr. Raimundo, vila viva, fama do sitio, segredos, visita por codigo, caminhada segurando item
 # v145: v145: sons refeitos, desempenho, animacoes de quebrar e colher, comeco novo, queda do corvo, balao e passivas
 # v146: v146: graficos novos (cor, pocas com reflexo, feixes de luz, passos), mochila cheia, seta do guia e cena da goteira
+# v147: v147: sombras das luzes, raios de sol, folhas contra a luz, agua transparente e foco nas conversas
