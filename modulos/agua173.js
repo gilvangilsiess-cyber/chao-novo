@@ -15,6 +15,6 @@ const molhado=()=>{const G=MAP.g,x0=Math.max(0,Math.floor(TI.X/16)-4),x1=Math.mi
 function seca(d){const c0=ctx,m0=MASK71,h=Object.getOwnPropertyDescriptor(mctx,'drawImage');MASK71=0;TI.on=0;TI.seco=1;mctx.save();mctx.globalAlpha=1;mctx.globalCompositeOperation='destination-out';Object.defineProperty(mctx,'globalCompositeOperation',{configurable:true,get:()=>'source-over',set(){}});ectx.save();ectx.beginPath();ectx.rect(0,0,0,0);ectx.clip();ctx=mctx;
   try{d()}catch(e){}finally{ctx=c0;delete mctx.globalCompositeOperation;mctx.restore();ectx.restore();MASK71=m0;TI.seco=0;TI.on=1}}
 window.roda173=function(list){if(!AGUA145||MAP.interior||MAP.mina){for(const o of list)o.d();return}
-  try{for(const o of list){TI.on=1;TI.f=TI.m=TI.s=0;o.d();if(TI.f&&!TI.m&&molhado())seca(o.d)}}finally{TI.on=0}};
+  try{for(const o of list){TI.on=o.nx?0:1;TI.f=TI.m=TI.s=0;o.d();if(!o.nx&&TI.f&&!TI.m&&molhado())seca(o.d)}}finally{TI.on=0}};
 {const _d=desenharDano44;desenharDano44=function(now){if(!AGUA145||!MAP||MAP.interior||MAP.mina)return _d.apply(this,arguments);roda173([{d:()=>_d.call(this,now)}])}}
 }
