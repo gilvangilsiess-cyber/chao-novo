@@ -18,7 +18,7 @@ const ARC=['#12402a','#1d5a36','#2e7a44','#429a52','#6cbc66','#a8e084','#0a2416'
 {const _a=arauca162;arauca162=function(k,neve){const j=k>2?3:k>1.38?2:k>1.2?1:0,c=pinta('arauc'+j,0,1,AR_,neve?ARN:ARC,neve?'n':'v');if(!c)return _a.apply(this,arguments);c.pe162=2.5*[1.15,1.3,1.45,2.3][j];return c}}
 /* ---------- figuras soltas: medida própria, sempre com o pé no ladrilho ---------- */
 const pal=()=>{const e=S.est,M=MAP,p=M.pg61?M.pg61[e]:M.alto?PI2_ALTO[e]:PI33.grama[e];return[window.__c176.oito(p),(M.pg61?S.mapa:M.alto?'alto':'g')+e]};
-const capim=(k,q,n)=>{const[p,c]=pal();return pinta(k,q,n,MC,p,c)};
+const capim=(k,q,n)=>{let[p,c]=pal();if(/^(mato|seca|tufo)$/.test(k)&&S.est<3){p=p.map((v,i)=>{const o=p[Math.min(7,i+1)];return v.map((a,j)=>Math.min(255,Math.round(o[j]*.94+[236,240,150][j]*.10)))});c+='L'}return pinta(k,q,n,MC,p,c)};
 const poe=(c,X,Y,dy,am,x,now)=>{if(!c)return false;const w=c.width/AR,h=c.height/AR;if(am)sway(c,X+8-w/2,Y+16-h+dy,Y+16,am,x,now,X+8);else D(c,X+8-w/2,Y+16-h+dy);return true};
 /* copa grande não pode esconder porta de casa: na frente das portas fica moita baixa */
 const PORTAS=new WeakMap();function baixa(M,x,y){let q=PORTAS.get(M);if(!q||q.n!==(M.build||[]).length){q=new Set();q.n=(M.build||[]).length;for(const b of M.build||[])if(b.w>=3&&b.h>=2&&b.w<=8)for(let j=0;j<=4;j++)for(let i=-1;i<=b.w;i++)q.add((b.y+b.h+j)*64+b.x+i);PORTAS.set(M,q)}return q.has(y*64+x)}
@@ -44,6 +44,8 @@ const parede=(M,x,y)=>{if(x<0||y<0||x>=(M.W||MW)||y>=(M.H||MH))return 0;const g=
 window.falesia177=(x,y,X,Y,g)=>{const M=MAP;if(!IM.paredao2||!IM.paredao1||!IM.escada2||!IM.escada1||!IM.canto2||!IM.canto1||!window.__c176.ok)return false;const cima=!!parede(M,x,y-1),dois=cima||!!parede(M,x,y+1),t=dois?2:1,e=S.est,[p,ch]=pal(),oy=Y-5-(cima?16:0),fx=(k,q,n)=>pinta(k,q,n,MC,p,ch);
   const parte=(c,sx,w,dx)=>{const H=c.height,y0=cima?84:0,y1=cima?H:dois?84:H;ctx.drawImage(c,sx*2,y0,w*2,y1-y0,dx,oy+y0/4,w/2,(y1-y0)/4);if(AGUA145){mctx.globalCompositeOperation='destination-out';mctx.drawImage(c,sx*2,y0,w*2,y1-y0,dx,oy+y0/4,w/2,(y1-y0)/4);mctx.globalCompositeOperation='source-over'}};
   const E=parede(M,x-1,y),R=parede(M,x+1,y);if(g==='s')parte(fx('escada'+t,E!==2&&R!==2?3:E!==2?1:R!==2?2:0,4),0,32,X);else parte(fx('paredao'+t,0,1),(x%12)*32,32,X);
-  if(!E)parte(fx('canto'+t,0,2),0,40,X-9);if(!R)parte(fx('canto'+t,1,2),0,40,X+5);return true};
+  if(!E)PONTA.push(()=>parte(fx('canto'+t,0,2),0,40,X-9));if(!R)PONTA.push(()=>parte(fx('canto'+t,1,2),0,40,X+5));return true};
+/* as pedras das pontas entram depois do paredão inteiro: nenhuma fica cortada pelo bloco vizinho */
+const PONTA=[];{const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);if(PONTA.length){const L=PONTA.splice(0);list.push({b:-9e4,d:()=>{for(const f of L)f()}})}return r}};
 {let D0=null;setInterval(()=>{try{if(IM.deck&&ART.ready){if(!D0){D0=[0,1,2,3].map(k=>pinta('deck',k,4,[],[],''))}if(ART.deck!==D0[0])ART.deck=D0[0]}if(IM.queda&&ART.ready)for(let f=0;f<4;f++){const c=pinta('queda',f,4,[],[],'');if(ART['queda'+f]!==c)ART['queda'+f]=c}}catch(e){}},1100);window.deck177=(x,y)=>D0&&D0[(x*7+y*3)%4]}
 window.__n177={IM,pinta,capim}}
