@@ -5,7 +5,7 @@ let VIVO160=0,MARC160=false;const ROT160=[];/* quem já foi desenhado neste quad
 const on160=()=>R3&&QLV>0;
 const REL160=new WeakMap(),FAU160=new WeakSet();let ASSA160=0,NREL160=0,FAUN160=0;
 const PEQ160=document.createElement('canvas'),PG160=PEQ160.getContext('2d',{willReadFrequently:true});
-function relevo160(im){let r=REL160.get(im);if(r!==undefined)return r;if(ASSA160<=0||!im.width)return null;ASSA160--;NREL160++;r=null;
+function relevo160(im){const z=NOR162.get(im);if(z)return z;let r=REL160.get(im);if(r!==undefined)return r;if(ASSA160<=0||!im.width)return null;ASSA160--;NREL160++;r=null;
   try{const k=Math.min(.5,120/Math.max(im.width,im.height)),q=im.width<=24?1:k,w=Math.max(2,Math.round(im.width*q)),h=Math.max(2,Math.round(im.height*q)),n=w*h;PEQ160.width=w;PEQ160.height=h;PG160.clearRect(0,0,w,h);PG160.imageSmoothingEnabled=q<1;PG160.drawImage(im,0,0,w,h);
     const d=PG160.getImageData(0,0,w,h),D_=d.data,A=new Float32Array(n),L=new Float32Array(n);let sl=0,c=0,x0=w,x1=0,y0=h,y1=0;
     for(let i=0;i<n;i++)if(D_[i*4+3]>110){A[i]=1;const l=(D_[i*4]*.3+D_[i*4+1]*.59+D_[i*4+2]*.11)/255;L[i]=l;sl+=l;c++;const x=i%w,y=(i/w)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
@@ -24,13 +24,16 @@ function marca160(g,im,n,a,b,c,d,e,f,h,i){const sx=n===9;let dx,dy,dw,dh;if(n===
   const r=relevo160(im);if(!r)return false;const k=ESC/RS;mctx.save();mctx.setTransform({a:M.a*k,b:M.b*k,c:M.c*k,d:M.d*k,e:M.e*k,f:M.f*k});mctx.globalAlpha=1;mctx.globalCompositeOperation='source-over';mctx.imageSmoothingEnabled=false;
   if(sx){const p=r.width/im.width,q=r.height/im.height;mctx.drawImage(r,a*p,b*q,c*p,d*q,dx,dy,dw,dh)}else mctx.drawImage(r,dx,dy,dw,dh);mctx.restore();
   const X=[M.a*dx+M.c*dy,M.a*(dx+dw)+M.c*dy,M.a*dx+M.c*(dy+dh),M.a*(dx+dw)+M.c*(dy+dh)],Y=[M.b*dx+M.d*dy,M.b*(dx+dw)+M.d*dy,M.b*dx+M.d*(dy+dh),M.b*(dx+dw)+M.d*(dy+dh)];
-  if(ROT160.length<90)ROT160.push([((Math.min(...X)+M.e)/RS+cxi)/AR,((Math.min(...Y)+M.f)/RS+cyi)/AR,((Math.max(...X)+M.e)/RS+cxi)/AR,((Math.max(...Y)+M.f)/RS+cyi)/AR]);return true}
+  if(ROT160.length<130)ROT160.push([((Math.min(...X)+M.e)/RS+cxi)/AR,((Math.min(...Y)+M.f)/RS+cyi)/AR,((Math.max(...X)+M.e)/RS+cxi)/AR,((Math.max(...Y)+M.f)/RS+cyi)/AR]);return true}
+/* objeto parado: caminho curto, sem contas de recorte (é o que mais aparece na tela) */
+function marca162(g,im,n,a,b,c,d,e,f,h,i,B0){if(g.globalAlpha<.5)return false;const r=NOR162.get(im),M=g.getTransform(),k=ESC/RS,sm=mctx.imageSmoothingEnabled;mctx.imageSmoothingEnabled=false;mctx.setTransform(M.a*k,M.b*k,M.c*k,M.d*k,M.e*k,M.f*k);
+  if(n===9){const p=r.width/im.width,q=r.height/im.height;mctx.drawImage(r,a*p,b*q,c*p,d*q,e,f,h,i)}else if(n===5)mctx.drawImage(r,a,b,c,d);else mctx.drawImage(r,a,b,im.width,im.height);mctx.imageSmoothingEnabled=sm;mctx.setTransform(B0);return true}
 /* fauna solta: reconhecida pela própria imagem */
 function fauna160(){for(const k in ART)if(/^(quati|tucano|carang|capivara|gaivota|morcego|aranha|cascudo|corvo|mob_|boss|n_|eu_)/.test(k)&&ART[k]&&typeof ART[k]==='object')FAU160.add(ART[k]);const junta=v=>{if(!v)return;if(Array.isArray(v))v.forEach(junta);else if(v.getContext||v.src!==undefined)FAU160.add(v)};
   try{junta(SPR_PASS)}catch(e){}try{junta(GSPR)}catch(e){}try{junta(SPC49)}catch(e){}try{junta(NOEL53)}catch(e){}}
 /* desenha a lista do quadro com o relevo ligado */
-function lista160(list){if(!on160()){list.forEach(o=>o.d());return}const g=CTX158,tem=Object.prototype.hasOwnProperty.call(g,'drawImage'),ant=g.drawImage;if((FAUN160++)%240===0)fauna160();
-  g.drawImage=function(im,a,b,c,d,e,f,h,i){const n=arguments.length;if(VIVO160&&im.width===96)im=gente161(im);else if(n===5&&im.width===64&&im.height===48&&FAU160.has(im)){const T=mata161(im);if(T&&T[0]){const q=T[1];im=T[0];a=a+c/2-q[2]*.5;b=b+d-1-q[3]*.5;c=q[0]*.5;d=q[1]*.5;ant.call(g,im,a,b,c,d);MARC160=marca160(g,im,5,a,b,c,d);return}}n===5?ant.call(g,im,a,b,c,d):n===3?ant.call(g,im,a,b):ant.call(g,im,a,b,c,d,e,f,h,i);MARC160=(VIVO160||FAU160.has(im))?marca160(g,im,n,a,b,c,d,e,f,h,i):false};
+function lista160(list){if(!on160()){list.forEach(o=>o.d());return}const g=CTX158,tem=Object.prototype.hasOwnProperty.call(g,'drawImage'),ant=g.drawImage,obj=QLV>1,B0=mctx.getTransform();if((FAUN160++)%240===0)fauna160();
+  g.drawImage=function(im,a,b,c,d,e,f,h,i){const n=arguments.length;if(VIVO160&&im.width===96)im=gente161(im);else if(n===5&&im.width===64&&im.height===48&&FAU160.has(im)){const T=mata161(im);if(T&&T[0]){const q=T[1];im=T[0];a=a+c/2-q[2]*.5;b=b+d-1-q[3]*.5;c=q[0]*.5;d=q[1]*.5;ant.call(g,im,a,b,c,d);MARC160=marca160(g,im,5,a,b,c,d);return}}n===5?ant.call(g,im,a,b,c,d):n===3?ant.call(g,im,a,b):ant.call(g,im,a,b,c,d,e,f,h,i);MARC160=VIVO160||FAU160.has(im)?marca160(g,im,n,a,b,c,d,e,f,h,i):obj&&NOR162.has(im)?marca162(g,im,n,a,b,c,d,e,f,h,i,B0):false};
   const m0=MASK71;MASK71=1;try{list.forEach(o=>o.d())}finally{MASK71=m0;MARC160=false;VIVO160=0;if(tem)g.drawImage=ant;else delete g.drawImage}}
 const toca160=(x,y,w,h)=>{for(const r of ROT160)if(x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1])return true;return false};
 const vive160=f=>function(){VIVO160++;try{return f.apply(this,arguments)}finally{VIVO160=Math.max(0,VIVO160-1)}};

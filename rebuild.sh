@@ -168,3 +168,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v146: v146: graficos novos (cor, pocas com reflexo, feixes de luz, passos), mochila cheia, seta do guia e cena da goteira
 # v147: v147: sombras das luzes, raios de sol, folhas contra a luz, agua transparente e foco nas conversas
 # v148: neblina viva, lua e estrelas na agua, fogo, luz da janela, arte nova dos animais e monstros, acabamento dos personagens, cavalo com passo trote e galope
+# v149: v149: natureza esculpida do zero, construções e móveis com acabamento novo, luz direcional no mundo, tronco e pedra especiais menores
