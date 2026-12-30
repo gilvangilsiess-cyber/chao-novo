@@ -1,5 +1,5 @@
 /* ================= GUIA 56: ninguém fica perdido =================
-   1) o Tião visita o sítio no primeiro dia (13h) e dá uma mochila maior, explicando as próximas;
+   1) o Tião visita o sítio no dia 7 e dá uma mochila maior, explicando as próximas;
    2) "🎯 O que fazer agora": um objetivo sempre na tela, com seta até o lugar;
    3) ao entrar num lugar, aparece o nome dele e pra que ele serve;
    4) a mochila se amplia de dentro dela mesma. */
@@ -22,13 +22,13 @@ setInterval(()=>{try{if(!MAP||MAP.interior||MAP.mina||(typeof T31!=='undefined'&
   S.visto56=S.visto56||{};const k=AREA56().indexOf(a);S.visto56[k]=1;const el=$('area56');el.querySelector('b').textContent=a[1];el.querySelector('span').textContent=jaVi56?'':a[2];mostraArea56(el)}catch(e){}},300);
 /* ---------- 1. o Tião chega com a mochila ---------- */
 const V56={on:false};
-function podeVisita56(){return S&&!(S.flags&&S.flags.tiaoMochila)&&(S.bagLvl||0)===0&&(diaAbs()>1?S.min>=540:S.min>=780)&&S.min<1140&&MAP===S&&!CENA&&busy<=0&&!document.querySelector('.modal:not(.hide)')&&!(typeof T31!=='undefined'&&T31&&T31.modo)}
+function podeVisita56(){return S&&!(S.flags&&S.flags.tiaoMochila)&&(S.bagLvl||0)===0&&diaAbs()>=7&&S.min>=540&&S.min<1140&&MAP===S&&!CENA&&busy<=0&&!document.querySelector('.modal:not(.hide)')&&!(typeof T31!=='undefined'&&T31&&T31.modo)}
 function comecaVisita56(){V56.on=true;V56.x=(S.W-1.5)*TS;V56.y=8*TS+12;V56.st='vem';V56.fase=0;V56.dir='left';sfx('tap');setTimeout(()=>{if(V56.on)toast('Alguém vem pela estrada da vila...')},300)}
 setInterval(()=>{try{if(!V56.on&&podeVisita56())comecaVisita56();
   /* se a conversa for interrompida (desmaio, sono, troca de mapa), ele tenta de novo depois */
   if(V56.on&&V56.st==='fala'&&!CENA){V56.fl=(V56.fl||0)+1;if(V56.fl>2){V56.fl=0;V56.st=S.flags&&S.flags.tiaoMochila?'vai':'vem'}}else V56.fl=0;
-  /* garantia: do 3º dia em diante, se ainda não recebeu, a mochila chega pela manhã de qualquer jeito */
-  if(!V56.on&&!(S.flags&&S.flags.tiaoMochila)&&(S.bagLvl||0)===0&&diaAbs()>=3&&S.min>=360&&S.min<540&&!CENA&&!document.querySelector('.modal:not(.hide)')&&!(typeof T31!=='undefined'&&T31&&T31.modo))entregaMochila56()
+  /* garantia: do 9º dia em diante, se ainda não recebeu, a mochila chega pela manhã de qualquer jeito */
+  if(!V56.on&&!(S.flags&&S.flags.tiaoMochila)&&(S.bagLvl||0)===0&&diaAbs()>=9&&S.min>=360&&S.min<540&&!CENA&&!document.querySelector('.modal:not(.hide)')&&!(typeof T31!=='undefined'&&T31&&T31.modo))entregaMochila56()
 }catch(e){}},1000);
 function entregaMochila56(){S.flags=S.flags||{};S.flags.tiaoMochila=1;S.bagLvl=1;for(let k=0;k<9;k++)S.inv.push(null);try{S.amigos.tiao.conheceu=true;S.amigos.tiao.pts=Math.min(1000,(S.amigos.tiao.pts||0)+60)}catch(e){}bar();salvar();sfx('nivel');
   toastLongo('🎒 Bilhete na porta: "Passei aqui e não te achei. Deixei a mochila de lona do meu menino pra você. Cabe bem mais coisa! Quando encher, a Luzia costura uma maior. Tião, seu vizinho de cerca."')}
@@ -41,7 +41,7 @@ function anda56(dt){if(!V56.on)return;if(MAP!==S){V56.on=false;return}const sp=.
   drawDoll('tiao',V56.x,V56.y,{dir:V56.dir,fase:V56.fase,mov:V56.st!=='fala',t:now,pisca:now%4100<140,olha:0})}})}catch(e){}return r}}
 function conversa56(){P.target=null;P.path=null;const nome=(S.nome||'vizinho');
   CENA={ev:{id:'tiao_mochila',npc:'tiao',titulo:'A mochila do Tião',cena:[
-    {q:'tiao',f:'Ô de casa! Sou o Tião, seu vizinho de cerca, lá do outro lado da estrada. Vi fumaça na chaminé e pensei: chegou gente nova!'},
+    {q:'tiao',f:(S.amigos.tiao&&S.amigos.tiao.conheceu)?'Ô de casa! É o Tião. Uma semana na lida e você ainda de pé! Isso merece um presente.':'Ô de casa! Sou o Tião, seu vizinho de cerca, lá do outro lado da estrada. Faz uma semana que vejo você na lida e ainda não tinha vindo dar as boas-vindas!'},
     {q:'tiao',f:'Olha só pra você, carregando tudo na mão... Essa bolsinha não dá pra nada. Toma: era a mochila de lona do meu menino, antes dele ir pra cidade.'},
     {a:()=>{S.flags=S.flags||{};S.flags.tiaoMochila=1;S.bagLvl=1;for(let k=0;k<9;k++)S.inv.push(null);try{S.amigos.tiao.conheceu=true;S.amigos.tiao.pts=Math.min(1000,(S.amigos.tiao.pts||0)+60)}catch(e){}bar();sfx('nivel');vib&&vib([20,40,20]);try{burst(S.px,S.py-14,18,['#ffe27a','#ffffff','#c8f08a'],{sp:.07,up:.08,life:800})}catch(e){}toast('🎒 Mochila média! Agora cabem '+S.inv.length+' itens.')}},
     {q:'tiao',f:'Quando ela encher de novo, procura a Luzia, na vila. Ela costura uma maior sob medida. Ou abre a mochila e toca em "Ampliar": dá na mesma, ela manda pelo correio.'},

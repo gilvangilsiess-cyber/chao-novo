@@ -172,3 +172,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v150: começo do jogo refeito, oito terrenos e correção das árvores perto da água
 # v152: abertura e capa refeitas em 3D com luz traçada, imagem em alta, capa parada (só água, fumaça e pétalas se mexem)
 # v153: personagem novo começa sem chapéu; o chapéu só aparece pra quem escolher
+# v154: cozinha com geladeira e despensa, baú obrigatório, senhora do lume no começo, energia e cansaço revistos, Tião no dia 7, pinça lisa

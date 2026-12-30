@@ -12,4 +12,4 @@ setTimeout(()=>{try{
   const g=ctx.createRadialGradient(x,y-4,2,x,y-4,20);g.addColorStop(0,'rgba(255,214,90,'+(.28+.2*p)+')');g.addColorStop(1,'rgba(255,214,90,0)');ctx.fillStyle=g;ctx.fillRect(x-20,y-24,40,40);
   const ay=y-26-p*3;ctx.fillStyle='#2a1608';ctx.beginPath();ctx.moveTo(x-6,ay-5);ctx.lineTo(x+6,ay-5);ctx.lineTo(x,ay+3);ctx.closePath();ctx.fill();
   ctx.fillStyle='#ffd65a';ctx.beginPath();ctx.moveTo(x-4,ay-4);ctx.lineTo(x+4,ay-4);ctx.lineTo(x,ay+1);ctx.closePath();ctx.fill();ctx.restore()}catch(e){}}}
-setInterval(()=>{try{if(S&&!S.flags.bauAberto&&!S.flags.eng107&&S.dia===1&&S.ano===1&&S.est===0){const M=energiaMax()+bonusConforto();if(S.energia>=99&&M>100){S.energia=M;S.flags.eng107=1;hud()}}}catch(e){}},600);
+setInterval(()=>{try{if(S&&!S.flags.bauAberto&&!S.flags.eng107&&S.dia===1&&S.ano===1&&S.est===0){const M=energiaMax()+bonusConforto();if(S.energia>=139&&M>140){S.energia=M;S.flags.eng107=1;hud()}}}catch(e){}},600);

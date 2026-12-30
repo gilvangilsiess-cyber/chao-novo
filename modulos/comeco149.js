@@ -9,8 +9,8 @@ const DICA=T('toque para avançar','tap to continue');
 $('tela31').insertAdjacentHTML('beforeend','<div id="dica149" style="position:absolute;right:16px;bottom:2.5vh;z-index:4;color:#f6ecd899;font:600 12px Fira,sans-serif;pointer-events:none;display:none"></div>');
 /* o primeiro dia não acaba sem querer, e começa com a casa clara */
 const CEDO=T('Ainda é cedo pra dormir. O primeiro dia está só começando!','Too early to sleep. Your first day is just starting!'),CAMA=T('Cama','Bed');
-{const _a=abrir;abrir=function(id){if(id==='mSleep'&&um()&&S.min<1080){toast(tr(CEDO));return}return _a.apply(this,arguments)}}
-{const _i=intencao;intencao=function(){const r=_i.apply(this,arguments);if(r&&r.v==='Dormir'&&um()&&S.min<1080)return Object.assign({},r,{v:'Cama'});return r}}
+{const _a=abrir;abrir=function(id){if(id==='mSleep'&&um()&&S.min<1080&&!(window.exausto165&&exausto165())){toast(tr(CEDO));return}return _a.apply(this,arguments)}}
+{const _i=intencao;intencao=function(){const r=_i.apply(this,arguments);if(r&&r.v==='Dormir'&&um()&&S.min<1080&&!(window.exausto165&&exausto165()))return Object.assign({},r,{v:'Cama'});return r}}
 /* aviso de lembrança espera a janela fechar */
 {const _al=album;album=function(k){const eu=this,vai=()=>{if(document.querySelector('.modal:not(.hide)')||CENA)setTimeout(vai,700);else _al.call(eu,k)};setTimeout(vai,250)}}
 /* Seu Tião aparece um pouco depois de as primeiras plantas serem regadas */
@@ -41,15 +41,15 @@ setInterval(()=>{try{if(!S||!S.flags)return;
   if(!comecinho()||CENA||busy>0||document.querySelector('.modal:not(.hide)'))return;
   const P=F.premio149||(F.premio149={});
   for(const[id,v,msg]of PREMIO)if(feito(id)&&!P[id]){P[id]=1;S.dinheiro+=v;sfx('moeda');hud();toast(tr(msg));return}
-  if(P.regar&&!F.balao149&&MAP===S&&S.min>=660&&F.tiaoMochila&&!(typeof V56!=='undefined'&&V56.on)){F.balao149=1;VOO=performance.now();toast(tr(LONGE));buzina148()}
+  if(P.regar&&!F.balao149&&MAP===S&&S.min>=660&&!AR140.v&&!(typeof V56!=='undefined'&&V56.on)){F.balao149=1;VOO=performance.now();toast(tr(LONGE));buzina148()}
 }catch(e){avisoFalha('comeco149: '+e.message)}},900);
 {const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);if(VOO&&MAP===S){const p=(performance.now()-VOO)/22000;if(p>=1)VOO=null;else {const x=camX+VW*(1.22-p*1.44),y=camY+VH*.44+Math.sin(p*9)*3;list.push({b:-1e6,d:()=>{ctx.save();ctx.fillStyle='rgba(16,24,20,.20)';for(const k of[1,.8]){ctx.beginPath();ctx.ellipse(x+26,y+VH*.40,30*k,12*k,0,0,7);ctx.fill()}ctx.restore()}});list.push({b:1e6+7,d:()=>balao148(now,x,y,.95,8,false)})}}return r}}
 /* seta: baú → porta → terra → sementes → regador */
 function seta(x,y,now){const p=(Math.sin(now/220)+1)/2,ay=y-20-p*4;ctx.save();for(const[c,m]of[['#2a1608',2],['#ffd65a',0]]){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x-5-m,ay-6-m);ctx.lineTo(x+5+m,ay-6-m);ctx.lineTo(x,ay+2+m*1.4);ctx.closePath();ctx.fill()}
   ctx.strokeStyle=`rgba(255,214,90,${.45+.45*p})`;ctx.lineWidth=1.5;ctx.strokeRect(x-8,y-8,16,16);ctx.restore()}
-let ALVO={t:0,v:null};
+window.seta149=seta;let ALVO={t:0,v:null};
 function ara149(x,y){const k=S.inv.findIndex(i=>i&&i.id==='hoe');if(k<0)return true;const q=S.sel;S.sel=k;try{const r=intencao(x,y);return!!(r&&r.v==='Arar')}finally{S.sel=q}}
-function alvo149(){const F=S.flags;if(MAP.interior){if(MAP.id!=='minha'||!F.bauAberto||feito('regar'))return null;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(MAP.g[idx(x,y)]==='e')return[x,y];return null}
+function alvo149(){const F=S.flags;if(window.rumo165&&rumo165())return null;if(MAP===S&&S.arv&&S.arv.dada&&!S.arv.plantou&&S.arv.pos&&contar('semente_viajante'))return AR140.v?null:[S.arv.pos[0]+.5,S.arv.pos[1]];if(MAP.interior){if(MAP.id!=='minha'||!F.bauAberto||feito('regar'))return null;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(MAP.g[idx(x,y)]==='e')return[x,y];return null}
   if(MAP!==S||!F.bauAberto||feito('regar'))return null;const px=S.px/TS|0,py=S.py/TS|0;
   const quer=!feito('arar')?i=>S.g[i]==='g'&&!S.o[i]&&!S.crops[i]:!feito('plantar')?i=>S.g[i]==='t'&&!S.crops[i]:i=>S.crops[i]&&!S.wet[i];
   /* v146: a seta só aponta pra onde o toque funciona: sem copa de árvore na frente e com caminho até lá */

@@ -82,7 +82,7 @@ document.head.insertAdjacentHTML('beforeend',`<style id="css140">
 document.body.insertAdjacentHTML('beforeend','<div class="modal hide" id="mArv"><div class="card panel"><canvas id="arvC"></canvas><div id="arvD"></div></div></div><div id="nap140"><div><span><span id="napT">Cochilando…</span><small id="napS"></small></span><button class="btn go" id="napSai">Acordar</button></div></div>');
 const emax140=()=>energiaMax()+(typeof bonusConforto==='function'?bonusConforto():0);
 /* descanso: por hora e teto do dia, em % da energia máxima, conforme a fase */
-const HORA140=[0,8,10,13,16],DIA140=[0,20,30,40,50];
+const HORA140=[0,14,15,17,20],DIA140=[0,35,40,45,55];
 function resta140(){const A=S.arv;if(A.dia!==diaAbs()){A.dia=diaAbs();A.usado=0}return Math.max(0,Math.round(emax140()*DIA140[fase140()]/100)-A.usado)}
 function porque140(){if(typeof V56!=='undefined'&&V56.on)return'Tem alguém vindo falar com você.';if(S.min>=1320)return'Já é tarde: vá dormir na sua cama.';if(['tempestade','nevasca'].includes(tempo()))return'Com esse tempo não dá pra cochilar aqui fora.';if(S.energia>=emax140()-.5)return'Você está descansado.';if(resta140()<=0)return'Por hoje a árvore já deu o que podia. Amanhã tem mais.';return''}
 function painel140(){P.target=null;P.path=null;const f=fase140(),D=$('arvD'),cv=$('arvC');
@@ -203,8 +203,8 @@ function velha140(dir,passo){const k='v'+dir+passo;if(AR140.cache[k])return AR14
   cajado(lado?36:38);R(lado?33:34,36,6,5,'#efc39a');R(lado?31:32,35,3,6,'#8a2a5a')});nitido(c);
   if(dir==='left'){const e=velha140('right',passo);AR140.cache[k]=flipC(e);return AR140.cache[k]}return AR140.cache[k]=c}
 function aura140(x,y,now,a){ctx.save();ctx.globalAlpha=a;for(let k=0;k<9;k++){const t=now/900+k*.7,px=x+Math.cos(t+k)*(11+k%3*4),py=y-14+Math.sin(t*1.3+k*2)*13;ctx.fillStyle=k%3?'#ffe9a0':'#9af0d0';ctx.fillRect(px,py,1,1);ectx.fillStyle='rgba(255,220,130,.5)';ectx.fillRect(px-1,py-1,3,3)}ctx.restore()}
-/* no jogo novo ela não atropela a primeira roça: vem no fim da tarde, ou na manhã seguinte */
-function cedo140(){const F=S.flags||{};if(!F.novo149)return false;if(diaAbs()===1)return S.min<1010||!(F.obj56&&F.obj56.regar);return S.min<480}
+/* v154: no jogo novo ela vem logo que você sai de casa pela primeira vez, com o baú já aberto */
+function cedo140(){const F=S.flags||{};if(!F.novo149)return false;if(MAP!==S){AR140.fora=0;return true}const n=performance.now();if(!AR140.fora)AR140.fora=n;return n-AR140.fora<4200}
 function pode140(){return S&&!cedo140()&&!(S.arv&&S.arv.dada)&&S.flags&&S.flags.bauAberto&&MAP===S&&!CENA&&busy<=0&&S.min>=360&&S.min<1200&&!AR140.nap&&!(typeof V56!=='undefined'&&V56.on)&&!document.querySelector('.modal:not(.hide)')&&!(typeof T31!=='undefined'&&T31&&T31.modo)}
 function chegar140(){AR140.v={x:Math.min((S.W-3)*TS,S.px+9*TS),y:8*TS+12,st:'vem',t:0,dir:'left',a:0};toast('Uma névoa fina sobe da estrada...');sfx('abrir')}
 setInterval(()=>{try{if(!AR140.v&&pode140())chegar140();if(S.arv&&S.arv.pendente&&addItem('semente_viajante',1)){S.arv.pendente=0;bar()}}catch(e){}},900);

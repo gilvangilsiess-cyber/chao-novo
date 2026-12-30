@@ -25,7 +25,7 @@ function poeX49(){for(const m of document.querySelectorAll('.modal')){if(!m.id||
 setInterval(poeX49,300);
 
 /* ---------- 2. energia: gasta menos + explicação no primeiro desmaio ---------- */
-{const _g=gastar;gastar=function(n){const f=(+n||1)*.6+(S.enAcc49||0),k=Math.floor(f);
+{const _g=gastar;gastar=function(n){const f=(+n||1)*.5+(S.enAcc49||0),k=Math.floor(f);
   if(k<1){if(S.energia<1)return _g.call(this,1);S.enAcc49=f;return true}
   const r=_g.call(this,k/(ESF||1));if(r)S.enAcc49=f-k;return r}}
 document.body.insertAdjacentHTML('beforeend',`<div class="modal hide" id="mEn49"><div class="card panel"><h2>⚡ Energia</h2>
