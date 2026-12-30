@@ -174,3 +174,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v153: personagem novo começa sem chapéu; o chapéu só aparece pra quem escolher
 # v154: cozinha com geladeira e despensa, baú obrigatório, senhora do lume no começo, energia e cansaço revistos, Tião no dia 7, pinça lisa
 # v155: fonte termal, TV com comerciais, rotina e falas novas da vila, pelada no campinho, desenhos das lojas refeitos, FPS por mapa
+# v156: boneco nunca mais fica preso; chão, árvores, casas e objetos refeitos

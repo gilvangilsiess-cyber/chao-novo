@@ -37,10 +37,10 @@ function larga61(x,y,X,Y,sh,now,grande,peq){const sp=arv33(hz61(x,y)%6,S.est,gra
 function arvMapa61(o,x,y,X,Y,sh,now){if(MAP===S&&o==='T'&&S.flags&&S.flags.arauc61===idx(x,y)){const perto=Math.abs(S.px-(X+8))<18&&S.py<Y+14&&S.py>Y-30;ctx.globalAlpha=perto?.55:1;arauc61(x,y,X,Y,sh,now,2.3);ctx.globalAlpha=1;return true}if((MAP===S||MAP===VILA)&&o==='F'&&!arauc(x,y,o)){larga61(x,y,X,Y,sh,now,hz61(x,y)%3!==0,false);return true}const est=ESTILO61();if(!est)return false;const h=hz61(x,y),perto=o!=='F'&&Math.abs(S.px-(X+8))<14&&S.py<Y+14&&S.py>Y-14;ctx.globalAlpha=perto?.5:1;
   try{
   if(est==='mata'){/* mata fechada de folha larga: copas grandes no paredão, árvores médias dentro */if(o==='F')larga61(x,y,X,Y,sh,now,h%3!==0,false);else larga61(x,y,X,Y,sh,now,h%4===0,h%4===3);return true}
-  if(est==='serra'){if(o==='F'){D(rocha61(h%4,S.est),X-1,Y+16-28);if(h%7===0)arauc61(x,y,X,Y-6,sh,now,1.15)}else arauc61(x,y,X,Y,sh,now,h%3===0?1.45:1.25);return true}
-  if(est==='restinga'){if(o==='F'||h%5>=2){if(h%3===0){const img=ART['coqueiro'+(h%2)];if(img){sway(img,X-4+sh,Y-24,Y+16,.03,x*.8+y,now,X+8);return true}}larga61(x,y,X,Y,sh,now,false,true)}else{const img=ART['coqueiro'+(h%2)];if(img)sway(img,X-4+sh,Y-24,Y+16,.03,x*.8+y,now,X+8);else larga61(x,y,X,Y,sh,now,false,true)}return true}
-  if(est==='brejo'){if(o==='F'){if(h%6===0)sway(seca61(h%4),X+8-16+sh,Y+16-46,Y+16,.006,x+y,now);else sway(taboa61(h%4,S.est),X-1+sh,Y+16-32,Y+16,.05,x*.9+y*.4,now,X+8)}
-    else{if(h%5<2)sway(seca61(h%4),X+8-16+sh,Y+16-46,Y+16,.006,x+y,now);else larga61(x,y,X,Y,sh,now,false,true)}return true}
+  if(est==='serra'){if(o==='F'){(r=>D(r,X+8-r.width/AR/2,Y+20-r.height/AR))(rocha61(h%4,S.est));if(h%7===0)arauc61(x,y,X,Y-6,sh,now,1.15)}else arauc61(x,y,X,Y,sh,now,h%3===0?1.45:1.25);return true}
+  if(est==='restinga'){if(o==='F'||h%5>=2){if(h%3===0){if(window.nat177&&nat177('C',x,y,X,Y,sh,now)){ctx.globalAlpha=1;return true}const img=ART['coqueiro'+(h%2)];if(img){sway(img,X-4+sh,Y-24,Y+16,.03,x*.8+y,now,X+8);return true}}larga61(x,y,X,Y,sh,now,false,true)}else if(window.nat177&&nat177('C',x,y,X,Y,sh,now)){}else{const img=ART['coqueiro'+(h%2)];if(img)sway(img,X-4+sh,Y-24,Y+16,.03,x*.8+y,now,X+8);else larga61(x,y,X,Y,sh,now,false,true)}return true}
+  if(est==='brejo'){if(o==='F'){if(h%6===0)(r=>sway(r,X+8-r.width/AR/2+sh,Y+19-r.height/AR,Y+16,.006,x+y,now))(seca61(h%4));else{const r=taboa61(h%4,S.est);sway(r,X+8-r.width/AR/2+sh,Y+17-r.height/AR,Y+16,.05,x*.9+y*.4,now,X+8)}}
+    else{if(h%5<2)(r=>sway(r,X+8-r.width/AR/2+sh,Y+19-r.height/AR,Y+16,.006,x+y,now))(seca61(h%4));else larga61(x,y,X,Y,sh,now,false,true)}return true}
   }finally{ctx.globalAlpha=1}return false}
 
 /* ---------- chão de cada lugar ---------- */
