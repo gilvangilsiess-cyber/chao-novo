@@ -26,7 +26,7 @@ function marca160(g,im,n,a,b,c,d,e,f,h,i){const sx=n===9;let dx,dy,dw,dh;if(n===
   const X=[M.a*dx+M.c*dy,M.a*(dx+dw)+M.c*dy,M.a*dx+M.c*(dy+dh),M.a*(dx+dw)+M.c*(dy+dh)],Y=[M.b*dx+M.d*dy,M.b*(dx+dw)+M.d*dy,M.b*dx+M.d*(dy+dh),M.b*(dx+dw)+M.d*(dy+dh)];
   if(ROT160.length<130)ROT160.push([((Math.min(...X)+M.e)/RS+cxi)/AR,((Math.min(...Y)+M.f)/RS+cyi)/AR,((Math.max(...X)+M.e)/RS+cxi)/AR,((Math.max(...Y)+M.f)/RS+cyi)/AR]);return true}
 /* objeto parado: caminho curto, sem contas de recorte (é o que mais aparece na tela) */
-function marca162(g,im,n,a,b,c,d,e,f,h,i,B0){if(g.globalAlpha<.5)return false;const r=NOR162.get(im),M=g.getTransform(),k=ESC/RS,sm=mctx.imageSmoothingEnabled;mctx.imageSmoothingEnabled=false;mctx.setTransform(M.a*k,M.b*k,M.c*k,M.d*k,M.e*k,M.f*k);
+function marca162(g,im,n,a,b,c,d,e,f,h,i,B0){if(g.globalAlpha<.5)return false;const r=NOR162.get(im),M=g.getTransform(),k=ESC/RS,sm=mctx.imageSmoothingEnabled;mctx.imageSmoothingEnabled=false;mctx.setTransform({a:M.a*k,b:M.b*k,c:M.c*k,d:M.d*k,e:M.e*k,f:M.f*k});
   if(n===9){const p=r.width/im.width,q=r.height/im.height;mctx.drawImage(r,a*p,b*q,c*p,d*q,e,f,h,i)}else if(n===5)mctx.drawImage(r,a,b,c,d);else mctx.drawImage(r,a,b,im.width,im.height);mctx.imageSmoothingEnabled=sm;mctx.setTransform(B0);return true}
 /* fauna solta: reconhecida pela própria imagem */
 function fauna160(){for(const k in ART)if(/^(quati|tucano|carang|capivara|gaivota|morcego|aranha|cascudo|corvo|mob_|boss|n_|eu_)/.test(k)&&ART[k]&&typeof ART[k]==='object')FAU160.add(ART[k]);const junta=v=>{if(!v)return;if(Array.isArray(v))v.forEach(junta);else if(v.getContext||v.src!==undefined)FAU160.add(v)};
