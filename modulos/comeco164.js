@@ -5,7 +5,7 @@
 document.head.insertAdjacentHTML('beforeend',`<style>
 /* capa: menu à direita, o píer e o personagem ficam livres */
 #t31toque{display:none!important}
-#tela31.c163.menu::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(18,8,24,.62),rgba(18,8,24,.30) 26%,transparent 44%),linear-gradient(270deg,rgba(14,8,10,.55),rgba(14,8,10,.22) 26%,transparent 42%)}
+#tela31.c163.menu::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(18,8,24,.16),transparent 34%)}
 #tela31.c163 #t31menu{left:auto;right:max(4vw,calc(env(safe-area-inset-right) + 18px));bottom:max(7vh,calc(env(safe-area-inset-bottom) + 12px));transform:none;flex-direction:column;align-items:stretch;gap:15px;width:clamp(200px,27vw,260px)}
 #tela31.c163 #t31menu button{min-width:0;width:100%;padding:10px 14px 11px;font-size:17px}
 #tela31.c163 #t31menu button small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;line-height:1.25;margin-top:2px;opacity:.95}

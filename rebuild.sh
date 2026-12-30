@@ -170,3 +170,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v148: neblina viva, lua e estrelas na agua, fogo, luz da janela, arte nova dos animais e monstros, acabamento dos personagens, cavalo com passo trote e galope
 # v149: v149: natureza esculpida do zero, construções e móveis com acabamento novo, luz direcional no mundo, tronco e pedra especiais menores
 # v150: começo do jogo refeito, oito terrenos e correção das árvores perto da água
+# v152: abertura e capa refeitas em 3D com luz traçada, imagem em alta, capa parada (só água, fumaça e pétalas se mexem)
