@@ -16,7 +16,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 document.body.insertAdjacentHTML('beforeend','<div id="obj56" class="hide"></div><div id="area56"><b></b><span></span></div>');
 /* ---------- 3. nome e foco de cada lugar ---------- */
 const AREA56=()=>[[S,S.nomeFazenda||'Seu Sítio','Plante, regue, colha e cuide dos bichos'],[VILA,'Vila da Oliveira','Lojas, amigos, pedidos e festas'],[MATA,'A Mata','Frutas, cogumelos, bichos e segredos'],[LIT,'Rio e Praia','Pesca no rio e no mar, conchas e o quiosque'],
-  [SERRA,'A Serra','Minério, cristais, a gruta e o mirante'],[typeof BREJO!=='undefined'?BREJO:null,'Brejo do Sabiá','Várzea, garças e a passarela quebrada'],[typeof TRILHA!=='undefined'?TRILHA:null,'Trilha Velha','O caminho antigo que sobe a serra'],[typeof ALTO!=='undefined'?ALTO:null,'Alto da Serra','O ponto mais alto. Vento, neblina e mistério']];
+  [SERRA,'A Serra','Minério, cristais, a gruta e o mirante'],[typeof BREJO!=='undefined'?BREJO:null,'Brejo do Sabiá','Várzea, garças e a passarela quebrada'],[typeof TRILHA!=='undefined'?TRILHA:null,'Trilha Velha','O caminho antigo da serra e a fonte termal'],[typeof ALTO!=='undefined'?ALTO:null,'Alto da Serra','O ponto mais alto. Vento, neblina e mistério']];
 let AREA56ULT=null,AREA56T=0;function mostraArea56(el){el.classList.add('on');clearTimeout(AREA56T);AREA56T=setTimeout(()=>el.classList.remove('on'),2600)}
 setInterval(()=>{try{if(!MAP||MAP.interior||MAP.mina||(typeof T31!=='undefined'&&T31&&T31.modo))return;if(MAP===AREA56ULT)return;AREA56ULT=MAP;const a=AREA56().find(([m])=>m===MAP);if(!a)return;
   S.visto56=S.visto56||{};const k=AREA56().indexOf(a);S.visto56[k]=1;const el=$('area56');el.querySelector('b').textContent=a[1];el.querySelector('span').textContent=jaVi56?'':a[2];mostraArea56(el)}catch(e){}},300);
@@ -78,7 +78,7 @@ function dicaViva56(){try{const ped=(S.pedidos||[])[0];if(ped&&ITEMS[ped.item]){
   if((S.inv||[]).filter(Boolean).length>=S.inv.length-1)return{t:'Mochila cheia',d:'Guarde no baú da fazenda ou venda. Dá pra ampliar dentro da mochila.',m:S}}catch(e){}return null}
 function objAtual56(){const o=OBJ56.find(x=>{try{return x.m&&!x.ok()}catch(e){return false}});if(o)return o;return dicaViva56()}
 /* rota: por onde sair de cada lugar pra chegar no destino */
-function rota56(de,para){const L=[[S,VILA,()=>[S.W-1,8]],[VILA,S,()=>[0,8]],[S,MATA,()=>[12.5,S.H-1]],[MATA,S,()=>[12,0]],[VILA,SERRA,()=>[VLW-1,16.5]],[SERRA,VILA,()=>[0,36]],[VILA,LIT,()=>[17.5,VLH-1]],[LIT,VILA,()=>[17,0]]];
+function rota56(de,para){const L=[[S,VILA,()=>[S.W-1,8]],[VILA,S,()=>[0,8]],[S,TRILHA,()=>[33.5,0]],[TRILHA,S,()=>[6.5,TRH-1]],[S,MATA,()=>[12.5,S.H-1]],[MATA,S,()=>[12,0]],[VILA,SERRA,()=>[VLW-1,16.5]],[SERRA,VILA,()=>[0,36]],[VILA,LIT,()=>[17.5,VLH-1]],[LIT,VILA,()=>[17,0]]];
   const viz=m=>L.filter(l=>l[0]===m);const fila=[[de,null]],vist=new Set([de]);while(fila.length){const[m,primeiro]=fila.shift();for(const[a,b,pos]of viz(m)){if(vist.has(b))continue;const p0=primeiro||pos;if(b===para)return p0();vist.add(b);fila.push([b,p0])}}return null}
 let OBJ56ATUAL=null;
 setInterval(()=>{try{const el=$('obj56');if(!S||!MAP||(typeof T31!=='undefined'&&T31&&T31.modo)||CENA||MAP.mina||S.flags&&S.flags.semObj56){el.classList.add('hide');return}
@@ -86,7 +86,7 @@ setInterval(()=>{try{const el=$('obj56');if(!S||!MAP||(typeof T31!=='undefined'&
   const tx=(typeof T43==='function'?T43(o.t):o.t);el.innerHTML='🎯 <div>'+tx+prog+'</div>';el.classList.remove('hide')}catch(e){}},700);
 $('obj56').addEventListener('click',()=>{const o=OBJ56ATUAL;if(!o)return;sfx('tap');toast('🎯 '+o.t+'. '+o.d)});
 /* seta dourada perto do personagem apontando pro caminho */
-{const _dd=desenharDano44;desenharDano44=function(now){try{const o=OBJ56ATUAL;if(o&&o.m&&!MAP.interior&&!MAP.mina&&!CENA&&MAP!==o.m){const p=rota56(MAP,o.m);if(p){const X=p[0]*TS+8,Y=p[1]*TS+8,a=Math.atan2(Y-(S.py-8),X-S.px),r=22+Math.sin(now/220)*2,cx=S.px+Math.cos(a)*r,cy=S.py-8+Math.sin(a)*r;
+{const _dd=desenharDano44;desenharDano44=function(now){try{const o=OBJ56ATUAL;if(o&&o.m&&!MAP.interior&&!MAP.mina&&!CENA&&MAP!==o.m&&!(window.__fonte166&&__fonte166.on)){const p=rota56(MAP,o.m);if(p){const X=p[0]*TS+8,Y=p[1]*TS+8,a=Math.atan2(Y-(S.py-8),X-S.px),r=22+Math.sin(now/220)*2,cx=S.px+Math.cos(a)*r,cy=S.py-8+Math.sin(a)*r;
   ctx.save();ctx.translate(cx,cy);ctx.rotate(a);ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.moveTo(6,1);ctx.lineTo(-3,-4);ctx.lineTo(-1,1);ctx.lineTo(-3,6);ctx.fill();ctx.fillStyle='#ffd23a';ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(-3,-5);ctx.lineTo(-1,0);ctx.lineTo(-3,5);ctx.fill();ctx.fillStyle='#fff3b0';ctx.fillRect(0,-1,3,1);ctx.restore()}}}catch(e){}return _dd.apply(this,arguments)}}
 /* marca venda feita pela mochila ou pelo baú */
 {const _pc=paraCaixa46;paraCaixa46=function(){const r=_pc.apply(this,arguments);try{if(r!==false){S.flags=S.flags||{};S.flags.vendeu56=1}}catch(e){}return r};window.paraCaixa46=paraCaixa46}

@@ -122,7 +122,7 @@ function desenhar139(host,el,chave,cab){
 </div>
    <div class="lj-vit">${vit}</div><div class="lj-det">${det}</div>`;
   host.querySelector('.lj-vit').scrollTop=M.y;host.querySelector('.lj-cats').scrollTop=M.cy;
-  host._d={el,chave,cab,itens,sel,M,max}}
+  host._d={el,chave,cab,itens,sel,M,max};window.lojaExtra167&&lojaExtra167(host,cab)}
 function refazer139(host){const d=host._d;if(d)desenhar139(host,d.el,d.chave,d.cab)}
 /* comprar: aperta o botão original quantas vezes for pedido */
 function comprar139(host){const d=host._d,it0=d.sel,q=d.M.q,nome=it0.nome;let feitos=0;LJ139.ocupado=true;
