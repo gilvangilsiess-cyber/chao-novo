@@ -171,3 +171,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v149: v149: natureza esculpida do zero, construções e móveis com acabamento novo, luz direcional no mundo, tronco e pedra especiais menores
 # v150: começo do jogo refeito, oito terrenos e correção das árvores perto da água
 # v152: abertura e capa refeitas em 3D com luz traçada, imagem em alta, capa parada (só água, fumaça e pétalas se mexem)
+# v153: personagem novo começa sem chapéu; o chapéu só aparece pra quem escolher
