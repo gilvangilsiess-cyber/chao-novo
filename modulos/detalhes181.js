@@ -1,0 +1,18 @@
+/* ===== v156 · DETALHES 181: campo de futebol, horta, espantalho, barco, guarda-sol, castelo, totem, cristal, ponte de pedra… tudo repintado ===== */
+{const IM={},CV={};
+/* [figura, sobra dos lados, sobra em cima] em unidades; sem sobra = o jogo já centraliza pelo pé */
+const A={v3_trave:['trave'],v3_horta0:['horta0'],v3_horta2:['horta2'],v3_horta3:['horta3'],v3_espantalho:['espantalho'],v3_colmeia:['colmeia'],v3_poste:['poste'],v3_cerca_v:['cerca_v'],v3_canoa:['canoa',6.5,6],lily0:['lily0',2.5,2],lily1:['lily1',2.5,2],luneta:['luneta',3,3],arco_casamento:['arco'],barraca_base:['barraca_base',1,1],barraca_toldo:['barraca_toldo',1,1]},
+B={ANEL55:'anel',TRONCO55:'tronco',TOTEM55:'totem',CAIRN55:'cairn',CRISTAL55:'cristal',PLACAV55:'placav',CASTELO55:'castelo',BARCO55:'barco',SOL55:'sol',PEDRAM55:'pedram'};
+const nomes=new Set([...Object.values(A).map(a=>a[0]),...Object.values(B),'carro','banca','campo','muro']);let falta=nomes.size+1;
+for(const n of nomes){const i=new Image();i.onload=()=>{IM[n]=i;falta--;if(n==='muro')pedra(i);aplica()};i.src='icones/mundo/o_'+n+'.webp'}{const i=new Image();i.onload=()=>{IM.poco=i;falta--;aplica()};i.src='icones/mundo/poco.webp'}
+function cv(n,fx,fy){const inv=S&&S.est===3&&!/lily|campo|sol|barco|castelo|canoa|luneta|cristal/.test(n),k=n+inv;if(CV[k])return CV[k];const i=IM[n];if(!i)return null;const c=document.createElement('canvas');c.width=i.width*2;c.height=i.height*2;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(i,0,0,c.width,c.height);if(fx!=null){c.fx=fx;c.fy=fy}if(inv&&window.neva177)neva177(c,.5);c.novo180=1;FEITO162.add(c);return CV[k]=c}
+function aplica(){if(!S||!ART.ready)return;let c;for(const k in A)if(ART[k]&&(c=cv(...A[k]))&&ART[k]!==c)ART[k]=c;for(const k in B)if(c=cv(B[k]))ART55[k]=c;if(c=cv('poco'))ART55.POCO55=c;if(c=cv('carro',2,0))SPR_CARRO=c;if(c=cv('banca',1,8))SPR_BANCA=c;
+  if(S.est<3&&IM.colmeia&&SPR_MAQ.Y&&!SPR_MAQ.Y.novo180){const q=document.createElement('canvas'),o=cv('colmeia');q.width=o.width;q.height=o.height;q.getContext('2d').drawImage(o,0,0);q.fx=1.5;q.fy=2;q.novo180=1;SPR_MAQ.Y=q}
+  const N=window.__n177;if(N&&S.est<3)for(let v=0;v<3;v++){const w=ART['weed'+v];if(w&&!w.novo180){const m=N.capim('mato',v,4);if(m){const q=document.createElement('canvas');q.width=q.height=64;const g=q.getContext('2d'),e=Math.min(1,62/m.width,64/m.height);g.imageSmoothingEnabled=false;g.drawImage(m,(64-m.width*e)/2,64-m.height*e,m.width*e,m.height*e);q.novo180=1;FEITO162.add(q);ART['weed'+v]=q}}}}
+setInterval(()=>{try{aplica()}catch(e){}},1300);
+/* campinho: grama cortada em faixas, cal gasta, terra batida no gol */
+window.campo181=d=>{const i=IM.campo;if(!i)return false;ctx.globalAlpha=S.est===3?.55:1;ctx.drawImage(i,d.x0-4,d.y0-8,i.width/2,i.height/2);ctx.globalAlpha=1;return true};
+/* pontes de pedra: bloco por bloco, com musgo */
+let PX=null;function pedra(i){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);const d=g.getImageData(0,0,128,128).data;PX=new Array(16384);for(let k=0;k<16384;k++)PX[k]=`rgb(${d[k*4]},${d[k*4+1]},${d[k*4+2]})`;try{for(const M of[VILA,MATA,SERRA,LIT,S])if(M)C118.delete(M);if(typeof BREJO!=='undefined'&&BREJO)C118.delete(BREJO)}catch(e){}}
+const _p=pedras118;pedras118=function(R,x,y,w,h,sem){if(!PX)return _p.apply(this,arguments);const sx=(sem*13)&127,sy=(sem*29)&127;for(let b=0;b<h;b+=.5)for(let a=0;a<w;){const cor=PX[((sy+b*2)&127)*128+((sx+a*2)&127)];let e=a+.5;while(e<w&&PX[((sy+b*2)&127)*128+((sx+e*2)&127)]===cor)e+=.5;R(x+a,y+b,Math.min(e,w)-a,Math.min(.5,h-b),cor);a=e}};
+window.__d181={IM,CV,aplica}}
