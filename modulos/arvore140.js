@@ -203,7 +203,9 @@ function velha140(dir,passo){const k='v'+dir+passo;if(AR140.cache[k])return AR14
   cajado(lado?36:38);R(lado?33:34,36,6,5,'#efc39a');R(lado?31:32,35,3,6,'#8a2a5a')});nitido(c);
   if(dir==='left'){const e=velha140('right',passo);AR140.cache[k]=flipC(e);return AR140.cache[k]}return AR140.cache[k]=c}
 function aura140(x,y,now,a){ctx.save();ctx.globalAlpha=a;for(let k=0;k<9;k++){const t=now/900+k*.7,px=x+Math.cos(t+k)*(11+k%3*4),py=y-14+Math.sin(t*1.3+k*2)*13;ctx.fillStyle=k%3?'#ffe9a0':'#9af0d0';ctx.fillRect(px,py,1,1);ectx.fillStyle='rgba(255,220,130,.5)';ectx.fillRect(px-1,py-1,3,3)}ctx.restore()}
-function pode140(){return S&&!(S.arv&&S.arv.dada)&&S.flags&&S.flags.bauAberto&&MAP===S&&!CENA&&busy<=0&&S.min>=360&&S.min<1200&&!AR140.nap&&!(typeof V56!=='undefined'&&V56.on)&&!document.querySelector('.modal:not(.hide)')&&!(typeof T31!=='undefined'&&T31&&T31.modo)}
+/* no jogo novo ela não atropela a primeira roça: vem no fim da tarde, ou na manhã seguinte */
+function cedo140(){const F=S.flags||{};if(!F.novo149)return false;if(diaAbs()===1)return S.min<1010||!(F.obj56&&F.obj56.regar);return S.min<480}
+function pode140(){return S&&!cedo140()&&!(S.arv&&S.arv.dada)&&S.flags&&S.flags.bauAberto&&MAP===S&&!CENA&&busy<=0&&S.min>=360&&S.min<1200&&!AR140.nap&&!(typeof V56!=='undefined'&&V56.on)&&!document.querySelector('.modal:not(.hide)')&&!(typeof T31!=='undefined'&&T31&&T31.modo)}
 function chegar140(){AR140.v={x:Math.min((S.W-3)*TS,S.px+9*TS),y:8*TS+12,st:'vem',t:0,dir:'left',a:0};toast('Uma névoa fina sobe da estrada...');sfx('abrir')}
 setInterval(()=>{try{if(!AR140.v&&pode140())chegar140();if(S.arv&&S.arv.pendente&&addItem('semente_viajante',1)){S.arv.pendente=0;bar()}}catch(e){}},900);
 if(typeof podeVisita56==='function'){const _pv=podeVisita56;podeVisita56=function(){return!(AR140.v||AR140.nap||pode140())&&_pv.apply(this,arguments)}}
@@ -216,7 +218,7 @@ function anda140(dt){const V=AR140.v;if(!V)return;if(MAP!==S){AR140.v=null;retur
     if(V.t>2200){V.st='some';V.t=0;toast('"Cuide bem dela."')}}
   else if(V.st==='some'){V.a=Math.max(0,1-V.t/1800);if(Math.random()<.35)burst(V.x,V.y-14,3,['#e87ab0','#ffd86a','#ffffff'],{sp:.05,up:.07,life:900});if(!V.a)AR140.v=null}}
 function conversa140(){P.target=null;P.path=null;CENA={ev:{id:'semente_viajante',npc:'tiao',semMemoria:true,titulo:'A semente do viajante',cena:[
-  {q:'narr',f:'Uma senhora muito velha para na sua frente. Na ponta do cajado, um lume aceso em pleno dia.'},
+  {q:'narr',f:'Uma senhora muito velha para na sua frente. Na ponta do cajado, um lume que não faz fumaça.'},
   {q:'velha',f:'Até que enfim. Andei muito pra achar esta porteira. Não pergunte meu nome: hoje eu sou só quem entrega.'},
   {q:'velha',f:'Quem me mandou foi o senhor do banco de trás. Aquele que te deixou a escritura. Ele disse que à terra ainda faltava um coração.'},
   {a:()=>{const A=S.arv||(S.arv={});A.dada=1;lugar140();if(!addItem('semente_viajante',1)){A.pendente=1;toast('Mochila cheia: a semente entra assim que abrir um espaço.')}else toast('Você recebeu: Semente do Viajante');bar();sfx('nivel');salvar()}},

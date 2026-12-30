@@ -66,5 +66,5 @@ function abrirSitio146(){const R=R146();$('vsTit').textContent=tr146(tx144('Meu 
     const R=R146();if(R.dia!==diaAbs()){R.dia=diaAbs();R.hoje=0}
     if(d.p&&!R.ganhos[d.id]&&R.hoje<3&&addItem(d.p[0],d.p[1])){R.ganhos[d.id]=1;R.hoje++;bar();salvar();toast(tr146(tx144('Presente recebido:','Gift received:'))+' '+d.p[1]+'× '+ITEMS[d.p[0]].nome)}};
   abrir('mVisita')}
-{const box=document.querySelector('#mAjustes .card');if(box){const b=document.createElement('button');b.className='btn go';b.id='btnSitio146';b.textContent=tx144('Meu sítio: segredos e visitas','My farm: secrets and visits');box.insertBefore(b,$('ajClose'));b.addEventListener('click',()=>{fechar('mAjustes');abrirSitio146()})}}
+{const box=document.querySelector('#mAjustes .card');if(box){const b=document.createElement('button');b.className='btn go';b.id='btnSitio146';b.textContent=tx144('Meu sítio','My farm');box.insertBefore(b,$('ajClose'));b.addEventListener('click',()=>{fechar('mAjustes');abrirSitio146()})}}
 window.__t146={gerar146,ler146,pintar146,abrirSitio146,SEG146,onde146};

@@ -74,8 +74,8 @@ function raios158(now){const f=SOL158.f;if(f<=.05||!nv158())return;const s=SOL15
 
 /* ---------- conversa: foco em quem fala ---------- */
 document.head.insertAdjacentHTML('beforeend',`<style>
-body.foco158 #mTalk{background:linear-gradient(to top,rgba(4,10,8,.58),rgba(4,10,8,0) 58%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;align-items:flex-end!important;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
-body.foco158.cine #mTalk{padding-bottom:calc(9vh + 6px)!important}
+html body #mTalk{background:linear-gradient(to top,rgba(4,10,8,.58),rgba(4,10,8,0) 58%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;align-items:flex-end!important;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
+html body.cine #mTalk{padding-bottom:calc(9vh + 6px)!important}
 #hud,#bottom{transition:opacity .22s}body.foco158 #hud,body.foco158 #bottom,body.foco158 #label,body.foco158 #joy,body.foco158 #chObj,body.foco158 #objetivo{opacity:0!important}
 </style>`);
 /* a câmera sobe um pouco pra caixa de fala nunca tampar quem está conversando */

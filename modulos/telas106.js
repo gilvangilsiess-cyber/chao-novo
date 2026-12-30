@@ -12,12 +12,12 @@ body:has(.modal:not(.hide)) #obj56,body:has(.modal:not(.hide)) #area56{display:n
 /* o X vermelho vale sozinho: esconde o "Fechar" repetido e não deixa o X ficar em cima da janela */
 function arruma106(){for(const m of document.querySelectorAll('.modal:not(.hide)')){const x=m.querySelector(':scope>.x49');if(!x)continue;
   for(const b of m.querySelectorAll('button:not(.x49):not(.dup106)'))if(/^\s*(fechar|close|✕|×)\s*$/i.test(b.textContent))b.classList.add('dup106');
-  const c=[...m.children].find(e=>e!==x&&e.offsetWidth>100);if(!c)continue;const rx=x.getBoundingClientRect(),rc=c.getBoundingClientRect();
+  const c=[...m.children].find(e=>e!==x&&e.tagName!=='CANVAS'&&e.offsetWidth>100);if(!c)continue;const rx=x.getBoundingClientRect(),rc=c.getBoundingClientRect();
   if(rc.right>rx.left-4&&rc.top<rx.bottom){const max=2*(rx.left-6)-innerWidth;if(max>260){c.style.setProperty('max-width',max+'px','important');c.style.setProperty('min-width','0','important')}}}}
 setInterval(arruma106,200);
 /* teclado aberto: o que se digita aparece numa faixa no alto, sempre visível */
 {let alvo=null,digitou=false,cheia=innerHeight;const cx=document.createElement('div');cx.id='digita106';cx.style.display='none';document.body.appendChild(cx);
-const mostra=()=>{cheia=Math.max(cheia,innerHeight);const h=window.visualViewport?visualViewport.height:innerHeight;if(!alvo||!(digitou||h<cheia*.75)){cx.style.display='none';return}const r=alvo.closest('#mNome')?'Nome do sítio':alvo.id==='petNome'?'Nome do bichinho':'Seu nome';const t=window.T43?T43(r):r;
+const mostra=()=>{cheia=Math.max(cheia,innerHeight);const h=window.visualViewport?visualViewport.height:innerHeight;if(!alvo||!(digitou||h<cheia*.75)){cx.style.display='none';return}const r=alvo.closest('#mNome,#esc163')?'Nome do sítio':alvo.id==='petNome'?'Nome do bichinho':'Seu nome';const t=window.T43?T43(r):r;
   cx.textContent='';const s=document.createElement('small');s.textContent=t;const v=document.createElement('span');v.textContent=alvo.value;cx.append(s,v,document.createElement('i'));
   cx.style.top=((window.visualViewport?visualViewport.offsetTop:0)+8)+'px';cx.style.display='block'};
 const some=()=>{alvo=null;cx.style.display='none'};

@@ -13,38 +13,37 @@ const CEDO=T('Ainda é cedo pra dormir. O primeiro dia está só começando!','T
 {const _i=intencao;intencao=function(){const r=_i.apply(this,arguments);if(r&&r.v==='Dormir'&&um()&&S.min<1080)return Object.assign({},r,{v:'Cama'});return r}}
 /* aviso de lembrança espera a janela fechar */
 {const _al=album;album=function(k){const eu=this,vai=()=>{if(document.querySelector('.modal:not(.hide)')||CENA)setTimeout(vai,700);else _al.call(eu,k)};setTimeout(vai,250)}}
-/* Seu Tião aparece assim que as primeiras plantas são regadas */
+/* Seu Tião aparece um pouco depois de as primeiras plantas serem regadas */
 const feito=id=>!!(S.flags&&S.flags.obj56&&S.flags.obj56[id]);
-{const _p=podeVisita56;podeVisita56=function(){if(comecinho()&&um()&&feito('regar')&&S.min<780){const m=S.min;S.min=780;try{return _p.apply(this,arguments)}finally{S.min=m}}return _p.apply(this,arguments)}}
+{const _p=podeVisita56;podeVisita56=function(){if(comecinho()&&um()&&feito('regar')){const F=S.flags;if(F.regou164==null)F.regou164=S.min;if(S.min<F.regou164+25)return false}if(comecinho()&&um()&&feito('regar')&&S.min<780){const m=S.min;S.min=780;try{return _p.apply(this,arguments)}finally{S.min=m}}return _p.apply(this,arguments)}}
 /* primeiro dinheiro */
-const PREMIO=[['arar',40,T('Terra pronta! Um vizinho deixou umas moedas na porteira: +40 de ouro.','Land ready! A neighbor left some coins at the gate: +40 gold.')],
- ['plantar',40,T('Primeiro plantio! +40 de ouro.','First planting! +40 gold.')],
- ['regar',70,T('Sítio voltando à vida! A vila mandou um agrado: +70 de ouro.','The farm is coming back to life! The village sent a gift: +70 gold.')]];
+/* um agrado só, quando a primeira roça fica pronta: três avisos seguidos atropelavam o jogador */
+const PREMIO=[['regar',150,T('Sítio voltando à vida! A vila mandou um agrado: +150 de ouro.','The farm is coming back to life! The village sent a gift: +150 gold.')]];
 /* o balão passa lá longe: vontade de chegar nele */
 let VOO=null;
-const LONGE=T('Olhe o céu! Um balão lá longe… dizem que toda terça ele cruza a serra.','Look up! A balloon far away… they say it crosses the hills every Tuesday.');
+const LONGE=T('Olhe pra cima! Um balão… dizem que toda terça ele cruza a serra.','Look up! A balloon… they say it crosses the hills every Tuesday.');
 /* a primeira terça: ele passa baixo e perto, mesmo sem o campo pronto */
 const VESPERA=T('Amanhã é terça. Fique de olho no céu pelas dez horas: dizem que o balão vem.','Tomorrow is Tuesday. Watch the sky around ten: they say the balloon is coming.'),HOJE=T('Hoje é terça! Pelas dez, olhe para o céu.','It is Tuesday! Around ten, look at the sky.'),PERTO=T('O BALÃO! Olha o tamanho dele! Com um campo de pouso, ele poderia descer aqui…','THE BALLOON! Look how big it is! With a landing field, it could come down here…');
 let BAIXO=null;
 setInterval(()=>{try{if(!S||!S.flags||T31.modo||!S.nomeFazenda||projOk('trem'))return;const F=S.flags;if(F.balao1a)return;
   if(CENA||busy>0||document.querySelector('.modal:not(.hide)'))return;const d=dSem(),dia=diaAbs();
-  if(d===0&&F.balaoV!==dia&&S.min>=720){F.balaoV=dia;toast(tr(VESPERA));return}
+  if(d===0&&F.balaoV!==dia&&S.min>=(dia===1?1140:720)&&!AR140.v){F.balaoV=dia;toast(tr(VESPERA));return}
   if(d!==1)return;if(S.min<600){if(F.balaoH!==dia){F.balaoH=dia;toast(tr(HOJE))}return}
   if(S.min<960&&(MAP===S||MAP===VILA)){F.balao1a=1;BAIXO={t:performance.now(),m:MAP,b2:false};toast(tr(PERTO));buzina148();salvar()}}catch(e){avisoFalha('balao1a: '+e.message)}},1100);
 {const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);if(BAIXO&&(MAP===S||MAP===VILA)){const p=(performance.now()-BAIXO.t)/26000;
   if(p>=1)BAIXO=null;else{if(!BAIXO.b2&&p>.5){BAIXO.b2=true;buzina148()}const x=camX+VW*(-.2+p*1.4),y=camY+VH*.82+Math.sin(p*11)*5;
     list.push({b:1e6+6,d:()=>{ctx.fillStyle='rgba(10,20,10,.22)';ctx.beginPath();ctx.ellipse(x,y+14,30,9,0,0,7);ctx.fill();balao148(now,x,y,.92,6,false)}})}}return r}}
 setInterval(()=>{try{if(!S||!S.flags)return;
-  const d=$('dica149');if(d){const c=T31.modo==='cine';d.style.display=c?'block':'none';if(c)d.textContent=tr(DICA)}
+  const d=$('dica149');if(d){const c=T31.modo==='cine'&&(!C163.vivo||FILME163.ligado);d.style.display=c?'block':'none';if(c)d.textContent=tr(DICA)}
   if(T31.modo||!S.nomeFazenda)return;const F=S.flags;
   if(F.novo149===undefined)F.novo149=um()&&!F.bauAberto?1:0;
   if(F.novo149&&um()&&!F.bauAberto&&S.min<420){S.min=420;hud()}
   if(!comecinho()||CENA||busy>0||document.querySelector('.modal:not(.hide)'))return;
   const P=F.premio149||(F.premio149={});
   for(const[id,v,msg]of PREMIO)if(feito(id)&&!P[id]){P[id]=1;S.dinheiro+=v;sfx('moeda');hud();toast(tr(msg));return}
-  if(P.regar&&!F.balao149&&MAP===S&&F.tiaoMochila&&!(typeof V56!=='undefined'&&V56.on)){F.balao149=1;VOO=performance.now();toast(tr(LONGE));buzina148()}
+  if(P.regar&&!F.balao149&&MAP===S&&S.min>=660&&F.tiaoMochila&&!(typeof V56!=='undefined'&&V56.on)){F.balao149=1;VOO=performance.now();toast(tr(LONGE));buzina148()}
 }catch(e){avisoFalha('comeco149: '+e.message)}},900);
-{const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);if(VOO&&MAP===S){const p=(performance.now()-VOO)/22000;if(p>=1)VOO=null;else list.push({b:1e6+7,d:()=>balao148(now,camX+VW*(1.12-p*1.24),camY+VH*.56+Math.sin(p*9)*3,.42,8,false)})}return r}}
+{const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);if(VOO&&MAP===S){const p=(performance.now()-VOO)/22000;if(p>=1)VOO=null;else {const x=camX+VW*(1.22-p*1.44),y=camY+VH*.44+Math.sin(p*9)*3;list.push({b:-1e6,d:()=>{ctx.save();ctx.fillStyle='rgba(16,24,20,.20)';for(const k of[1,.8]){ctx.beginPath();ctx.ellipse(x+26,y+VH*.40,30*k,12*k,0,0,7);ctx.fill()}ctx.restore()}});list.push({b:1e6+7,d:()=>balao148(now,x,y,.95,8,false)})}}return r}}
 /* seta: baú → porta → terra → sementes → regador */
 function seta(x,y,now){const p=(Math.sin(now/220)+1)/2,ay=y-20-p*4;ctx.save();for(const[c,m]of[['#2a1608',2],['#ffd65a',0]]){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x-5-m,ay-6-m);ctx.lineTo(x+5+m,ay-6-m);ctx.lineTo(x,ay+2+m*1.4);ctx.closePath();ctx.fill()}
   ctx.strokeStyle=`rgba(255,214,90,${.45+.45*p})`;ctx.lineWidth=1.5;ctx.strokeRect(x-8,y-8,16,16);ctx.restore()}

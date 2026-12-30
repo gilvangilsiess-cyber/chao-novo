@@ -94,7 +94,7 @@ function cores47(g,lista,cor,atual){return`<div class="sw47">${lista.map(k=>`<bu
 function fotos47(g,lista,v){return`<div class="ft47">${lista.map(k=>`<button class="vchip ft ${v[g]===k?'on':''}" data-g="${g}" data-v="${k}"><img src="${thumb47(v,g,k)}" alt=""><span>${(NOMES_OP[g]||{})[k]||k}</span></button>`).join('')}</div>`}
 montarVisual=function(){VIS_TMP=v47(VIS_TMP);const v=VIS_TMP,e=v.estilo==='menina'?'menina':'menino',ela=e==='menina';
   let h=`<div class="ab47">${ABAS47.map(([k,t])=>`<button class="vchip ab ${ABA47===k?'on':''}" data-g="__aba" data-v="${k}">${t}</button>`).join('')}<button class="vchip v46r" data-g="__rand" data-v="1">🎲 Sortear</button></div><div class="pn47">`;
-  if(ABA47==='corpo'){h+=`<div class="vrow"><b>Quem é você</b><div>${['menino','menina'].map(k=>vchipH('estilo',k,v.estilo===k)).join('')}</div></div>`;
+  if(ABA47==='corpo'){h+=`<div class="vrow"><b>Personagem</b><div>${['menino','menina'].map(k=>vchipH('estilo',k,v.estilo===k)).join('')}</div></div>`;
     h+=`<div class="vrow"><b>Pele</b>${cores47('pele',Object.keys(VIS.pele),k=>VIS.pele[k][3],v.pele)}</div>`;
     h+=`<div class="vrow"><b>Rosto</b>${fotos47('rosto',ROSTO47[e],v)}</div>`}
   if(ABA47==='cabelo'){h+=`<div class="vrow"><b>Penteado</b>${fotos47('penteado',PENT47[e],v)}</div>`;h+=`<div class="vrow"><b>Cor do cabelo</b>${cores47('cabelo',Object.keys(VIS.cabelo),k=>VIS.cabelo[k][2],v.cabelo)}</div>`}

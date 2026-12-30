@@ -17,9 +17,9 @@ document.body.insertAdjacentHTML('beforeend','<div id="obj56" class="hide"></div
 /* ---------- 3. nome e foco de cada lugar ---------- */
 const AREA56=()=>[[S,S.nomeFazenda||'Seu Sítio','Plante, regue, colha e cuide dos bichos'],[VILA,'Vila da Oliveira','Lojas, amigos, pedidos e festas'],[MATA,'A Mata','Frutas, cogumelos, bichos e segredos'],[LIT,'Rio e Praia','Pesca no rio e no mar, conchas e o quiosque'],
   [SERRA,'A Serra','Minério, cristais, a gruta e o mirante'],[typeof BREJO!=='undefined'?BREJO:null,'Brejo do Sabiá','Várzea, garças e a passarela quebrada'],[typeof TRILHA!=='undefined'?TRILHA:null,'Trilha Velha','O caminho antigo que sobe a serra'],[typeof ALTO!=='undefined'?ALTO:null,'Alto da Serra','O ponto mais alto. Vento, neblina e mistério']];
-let AREA56ULT=null,AREA56T=0;
+let AREA56ULT=null,AREA56T=0;function mostraArea56(el){el.classList.add('on');clearTimeout(AREA56T);AREA56T=setTimeout(()=>el.classList.remove('on'),2600)}
 setInterval(()=>{try{if(!MAP||MAP.interior||MAP.mina||(typeof T31!=='undefined'&&T31&&T31.modo))return;if(MAP===AREA56ULT)return;AREA56ULT=MAP;const a=AREA56().find(([m])=>m===MAP);if(!a)return;
-  S.visto56=S.visto56||{};const k=AREA56().indexOf(a);S.visto56[k]=1;const el=$('area56');el.querySelector('b').textContent=a[1];el.querySelector('span').textContent=a[2];el.classList.add('on');clearTimeout(AREA56T);AREA56T=setTimeout(()=>el.classList.remove('on'),2600)}catch(e){}},300);
+  S.visto56=S.visto56||{};const k=AREA56().indexOf(a);S.visto56[k]=1;const el=$('area56');el.querySelector('b').textContent=a[1];el.querySelector('span').textContent=jaVi56?'':a[2];mostraArea56(el)}catch(e){}},300);
 /* ---------- 1. o Tião chega com a mochila ---------- */
 const V56={on:false};
 function podeVisita56(){return S&&!(S.flags&&S.flags.tiaoMochila)&&(S.bagLvl||0)===0&&(diaAbs()>1?S.min>=540:S.min>=780)&&S.min<1140&&MAP===S&&!CENA&&busy<=0&&!document.querySelector('.modal:not(.hide)')&&!(typeof T31!=='undefined'&&T31&&T31.modo)}

@@ -78,6 +78,12 @@ jobs:
             convert "$ORIG" -resize ${n}x${n} res/mipmap-$d/ic_launcher.png
             convert "$ORIG" -resize ${n}x${n} \( +clone -alpha extract -fill black -colorize 100 -fill white -draw "circle $((n/2)),$((n/2)) $((n/2)),0" \) -alpha off -compose CopyOpacity -composite res/mipmap-$d/ic_launcher_round.png
           done
+          # Ícone adaptável: sem ele o Android põe a arte numa moldura branca no menu do celular e na abertura do app.
+          mkdir -p res/mipmap-anydpi-v26
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do cp "$GITHUB_WORKSPACE/icones/android/ic_$d.png" res/mipmap-$d/ic_arte.png; done
+          for f in ic_launcher ic_launcher_round; do
+            echo '<?xml version="1.0" encoding="utf-8"?><adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@mipmap/ic_arte"/><foreground android:drawable="@android:color/transparent"/></adaptive-icon>' > res/mipmap-anydpi-v26/$f.xml
+          done
           find res -name 'splash.png' -delete
           mkdir -p res/drawable
           cat > res/drawable/splash.xml <<'FIM'
