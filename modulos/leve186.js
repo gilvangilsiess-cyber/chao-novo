@@ -58,7 +58,7 @@ function pix186(){
  return{refina,relevo,metade,faz}}
 const PIX186=pix186();
 /* cena no tamanho da tela: encolhe cada desenho com suavização, do mesmo jeito que antes se encolhia a cena inteira */
-{const P=CanvasRenderingContext2D.prototype,de=Object.getOwnPropertyDescriptor(P,'imageSmoothingEnabled');let quer=false;
+{const P=Object.getPrototypeOf(CTX158),de=Object.getOwnPropertyDescriptor(P,'imageSmoothingEnabled');let quer=false;
 Object.defineProperty(CTX158,'imageSmoothingEnabled',{configurable:true,get:()=>quer,set(v){quer=v;de.set.call(CTX158,RS<1?true:v)}})}
 resize.k='';resize();
 /* mancha macia pronta (sombra de nuvem): antes era um degradê novo por nuvem, a cada quadro */
@@ -102,16 +102,23 @@ html body.ui2 #toast,html body.ui2 #label,html body.ui2 #notif .nt,html body.ui2
 .nt57{will-change:transform}
 </style>`);
 /* largura da tela guardada: perguntar ao navegador a cada quadro obrigava a refazer a conta da página */
-{const mede=()=>{LCV186=cv.clientWidth||0;LARG186=innerWidth;ALT186=innerHeight};const _r=resize;resize=function(){const r=_r.apply(this,arguments);mede();return r};addEventListener('resize',()=>setTimeout(mede,60));setInterval(mede,1500);mede()}
+{const mede=()=>{LCV186=cv.clientWidth||0;LARG186=innerWidth;ALT186=innerHeight};const _r=resize;resize=function(){const r=_r.apply(this,arguments);mede();return r};addEventListener('resize',()=>setTimeout(mede,60));if(window.ResizeObserver){let o=null,q=null;setInterval(()=>{if(q!==cv){q=cv;if(o)o.disconnect();o=new ResizeObserver(mede);o.observe(cv)}},1500)}else setInterval(mede,1500);mede()}
 /* ---------- troca de mapa ----------
    O chão do outro mapa começa a ser pintado quando você chega perto da saída. Se ainda faltar algum pedaço na hora, a tela segue escura
    mais um instante, em vez de congelar. */
-{let on=false;const F=$('fade'),liga=v=>{if(v!==on){on=v;F.classList.toggle('espera186',v)}};
+{let on=false,CH189=null,N189=0;const F=$('fade'),liga=v=>{if(v!==on){on=v;F.classList.toggle('espera186',v)}};
 document.head.insertAdjacentHTML('beforeend','<style>#fade.espera186{opacity:1!important;transition:none!important}</style>');
-{const _dw=drawWorld;drawWorld=function(now,dt){if(MAP&&!MAP.interior&&!MAP.mina&&CH2ON&&ART.ready&&window.__c176&&!(typeof isoOn==='function'&&isoOn())){let p=true;try{if(ZOOM_FORA!==null){ZOOMT=ZOOM_FORA;ZOOM_FORA=null;resize();snapCam=true}p=__c176.pronto(MAP)}catch(e){avisoFalha('troca186: '+e.message)}liga(!p);if(!p){snapCam=true;return}}else liga(false);return _dw.apply(this,arguments)}}
+{const _dw=drawWorld;drawWorld=function(now,dt){if(MAP&&!MAP.interior&&!MAP.mina&&CH2ON&&ART.ready&&window.__c176&&!(typeof isoOn==='function'&&isoOn())){let p=true;try{if(ZOOM_FORA!==null){ZOOMT=ZOOM_FORA;ZOOM_FORA=null;resize();snapCam=true}p=__c176.pronto(MAP)}catch(e){avisoFalha('troca186: '+e.message)}if(!p){liga(true);snapCam=true;return}}
+  if(M189.on&&ART.ready&&!FUNDO186){const M=MAP;if(CH189!==M){CH189=M;N189=0}if(N189>=0&&N189<40){N189++;const F=M189.FRIO;F.on=true;F.falta=0;F.ate=performance.now()+7;snapCam=true;let r;try{r=_dw.apply(this,arguments)}finally{F.on=false}if(F.falta)liga(true);else{N189=-1;liga(false)}return r}}
+  liga(false);return _dw.apply(this,arguments)}}
 /* [de onde, lado, de, até, para onde, ladrilho da chegada] */
 const L=()=>[[S,'r',6,10,VILA,2,8],[VILA,'l',6,11,S,S.W-2,8],[S,'d',10,14,MATA,12,1],[MATA,'u',9,16,S,12,S.H-2],[VILA,'d',14,21,LIT,17,1],[LIT,'u',14,21,VILA,17,VLH-2],[VILA,'r',14,20,SERRA,1,36],[SERRA,'l',33,40,VILA,VLW-2,16],[S,'u',32,35,TRILHA,6,TRH-3],[TRILHA,'d',4,10,S,33,3],[TRILHA,'r',4,10,ALTO,3,11],[ALTO,'l',8,14,TRILHA,TRW-3,6],[MATA,'d',22,29,BREJO,25,2],[BREJO,'u',22,29,MATA,25,36],[BREJO,'r',20,26,LIT,3,20],[LIT,'l',17,25,BREJO,BRW-3,22],[ALTO,'d',17,24,SERRA,GAL_ENT.x,GAL_ENT.y+1]];
 setInterval(()=>{try{if(!S||!MAP||MAP.interior||MAP.mina||CENA||!window.__c176||!__c176.ok||paused())return;let m=null,md=15;for(const e of L()){if(e[0]!==MAP)continue;const d=dist117(e[1]),t=faixa117(e[1]);if(d<md&&t>e[2]-9&&t<e[3]+9){md=d;m=e}}if(m)__c176.prepara(m[4],m[5]*16+8,m[6]*16+12)}catch(e){}},180)}
+
+/* ---------- capa, criação e filme ----------
+   Eles cobrem a tela inteira. Pintar o mundo 60 vezes por segundo atrás deles só esquentava o celular e tirava fôlego da animação.
+   Agora o mundo vai sendo preparado aos pouquinhos e depois descansa, até a hora de aparecer. */
+{const _dw=drawWorld,el=$('tela31');let n=0,q=0,M=null;drawWorld=function(){if(!T31.modo||!el||el.classList.contains('hide')){n=q=0;return _dw.apply(this,arguments)}if(MAP!==M){M=MAP;n=0}if(window.__c176&&!__c176.ok&&!__c176.falhou&&performance.now()<25000||q++%(n<48?4:90))return;n++;return _dw.apply(this,arguments)}}
 
 /* ---------- agenda dos moradores: o destino só muda com o relógio, não precisa ser perguntado 60 vezes por segundo ---------- */
 {const memo=f=>{const M=new Map();let g=0;return function(n){const t=performance.now(),m=M.get(n.id);if(m&&t<m.t&&m.s===S.min&&m.p===MAP&&m.n===n)return m.v;const v=f.apply(this,arguments);M.set(n.id,{t:t+110+(g++%8)*9,s:S.min,p:MAP,n,v});return v}};
@@ -119,7 +126,7 @@ npcTarget=memo(npcTarget);passeioDe=memo(passeioDe)}
 /* ---------- a caneta da cena ----------
    Cada desenho passava por quatro camadas de conferência (tamanho da cena, fora da tela, recorte da água, relevo da luz), e várias delas
    perguntavam ao navegador onde a caneta estava. Agora é uma camada só, que sempre sabe onde está a caneta. */
-{const c=CTX158,P=CanvasRenderingContext2D.prototype,nDI=P.drawImage,nST=P.setTransform,nSV=P.save,nRE=P.restore,mc=mctx,TI=TI173;
+{const c=CTX158,P=Object.getPrototypeOf(CTX158),nDI=P.drawImage,nST=P.setTransform,nSV=P.save,nRE=P.restore,mc=mctx,TI=TI173;
 /* a matriz mora numa caixa fixa de números: guardar em variáveis soltas criava lixo a cada desenho */const KM=new Float64Array([1,0,0,1,0,0]),PI=new Float64Array(6*64);let np=0;
 const base=()=>{if(KM[0]===AR&&KM[3]===AR&&KM[1]===0&&KM[2]===0&&KM[4]===-cxi&&KM[5]===-cyi){c.bs=true;c.lw=SW;c.lh=SHh}else c.bs=false};
 c.setTransform=function(a,b,d,e,f,g){if(typeof a==='object'||a===undefined){const m=a||{a:1,b:0,c:0,d:1,e:0,f:0};nST.call(c,m.a,m.b,m.c,m.d,m.e,m.f);KM[0]=m.a/RS;KM[1]=m.b/RS;KM[2]=m.c/RS;KM[3]=m.d/RS;KM[4]=m.e/RS;KM[5]=m.f/RS;c.bs=false;return}

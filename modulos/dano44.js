@@ -15,7 +15,7 @@ function desenharDano44(now){if(!MAP)return;const c=ctx;c.save();
   for(let i=DN44.length-1;i>=0;i--){const d=DN44[i],e=now-d.t,dur=d.tipo==='crit'?1150:d.tipo==='xp'?1300:950;if(e>dur){DN44.splice(i,1);continue}const a=e/dur;
     const pop=e<110?(d.tipo==='crit'?2.6:2)-((d.tipo==='crit'?1.6:1)*(e/110)):1+(d.tipo==='crit'?Math.sin(Math.min(1,(e-110)/180)*Math.PI)*.15:0);
     const sobe=d.tipo==='leva'?14:d.tipo==='xp'?16:22,yy=d.y-sobe*(1-Math.pow(1-Math.min(1,a*1.4),3))+(a>.7?(a-.7)*8:0),xx=d.x+d.lado*7*a;
-    c.globalAlpha=a>.72?1-(a-.72)/.28:1;c.save();c.translate(Math.round(xx*AR)/AR,Math.round(yy*AR)/AR);c.scale(pop,pop);
+    c.globalAlpha=a>.72?1-(a-.72)/.28:1;c.save();c.translate(q2(xx),q2(yy));c.scale(pop,pop);
     if(d.tipo==='crit'){estrela44(c,11,8,'rgba(255,250,200,.95)','rgba(255,70,30,.0)',e/260);estrela44(c,7.5,6,'rgba(255,230,120,.9)','rgba(255,120,40,.2)',-e/340)}
     const big=d.tipo==='crit'?9:d.tipo==='xp'||d.tipo==='erra'?5.5:d.tipo==='combo'?8:7.5;
     c.font=`900 ${big}px "Serra","Fira",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';

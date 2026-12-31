@@ -128,7 +128,7 @@ function sincCasa137(){const c=BUILD.find(b=>b.id==='casa');if(!c)return;const g
 
 /* ---------- o desenho ---------- */
 function desenhaCasa137(nivel){const X=4*TS,Yb=7*TS,im=sprCasa137(nivel),w=im.width/AR,h=im.height/AR;ctx.drawImage(im,X,Yb-h,w,h);
-  if(S.est<3){const now=performance.now(),L=nivel>=3?[[19.5,-108],[93.5,-108]]:[[90,-91]];for(const[dx,dy]of L)for(let k=0;k<3;k++){const a=((now/1400+k/3)%1);ctx.fillStyle=`rgba(210,210,215,${.55*(1-a)})`;ctx.beginPath();ctx.arc(X+dx+a*5+Math.sin(now/500+k),Yb+dy-2-a*16,1+a*2.5,0,7);ctx.fill()}}}
+  if(S.est<3){const now=performance.now(),L=nivel>=3?[[19.5,-108],[93.5,-108]]:[[90,-91]];for(const[dx,dy]of L)for(let k=0;k<3;k++){const a=((now/1400+k/3)%1);ctx.fillStyle=cA('rgba(210,210,215,',.55*(1-a));ctx.beginPath();ctx.arc(X+dx+a*5+Math.sin(now/500+k),Yb+dy-2-a*16,1+a*2.5,0,7);ctx.fill()}}}
 /* janelas e lampiões acesos à noite, e as luzinhas de Natal */
 const JAN137={2:[[17,69,15,14],[80,69,15,14],[50,19,10,10],[42,71,4,5],[66,71,4,5]],3:[[17,83,15,13],[80,83,15,13],[47,49,18,19],[18,49,12,12],[82,49,12,12],[26,25,7,7],[78,25,7,7],[42,85,4,5],[66,85,4,5]]};
 const casaGrande137=()=>MAP===S&&S.casa.nivel>=2&&!MAP.interior;

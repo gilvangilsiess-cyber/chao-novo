@@ -179,3 +179,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v158: varredura de desempenho (modulos/leve186.js e ajustes no motor)
 # v159: móveis que faltavam e telas de pesca, cozinha, TV e mapa da região no traço novo (modulos/telas187.js)
 # v160: criação da personagem passo a passo, com conferência no fim (modulos/criacao188.js)
+# v161: motor próprio na placa de vídeo (modulos/motor189.js, num <script> antes do jogo)

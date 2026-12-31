@@ -234,18 +234,18 @@ function conversa140(){P.target=null;P.path=null;CENA={ev:{id:'semente_viajante'
 /* ---------- no mundo ---------- */
 {const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);try{if(MAP===S){
   const V=AR140.v;if(V)list.push({b:V.y,d:()=>{const mov=V.st==='vem'||V.st==='vai',im=velha140(V.dir,mov&&Math.sin(V.fase*6)>0?1:0),bob=mov?Math.abs(Math.sin(V.fase*6))*.8:Math.sin(now/600)*.4;ctx.save();ctx.globalAlpha=V.a;ctx.fillStyle='rgba(20,20,40,.3)';ctx.beginPath();ctx.ellipse(V.x,V.y-.5,9,2.5,0,0,7);ctx.fill();
-    ctx.drawImage(im,V.x-12,V.y-33-bob,24,34);ctx.restore();ectx.fillStyle=`rgba(255,200,90,${.6*V.a})`;ectx.beginPath();ectx.arc(V.x+(V.dir==='left'?-6:7),V.y-24-bob,5,0,7);ectx.fill();aura140(V.x,V.y,now,V.a)}});
+    ctx.drawImage(im,V.x-12,V.y-33-bob,24,34);ctx.restore();ectx.fillStyle=cA('rgba(255,200,90,',.6*V.a);ectx.beginPath();ectx.arc(V.x+(V.dir==='left'?-6:7),V.y-24-bob,5,0,7);ectx.fill();aura140(V.x,V.y,now,V.a)}});
   const A=S.arv;if(A&&A.pos&&(A.aberto||A.plantou||(A.dada&&!V))){const[bx,by]=A.pos,X=(bx+1)*TS,Y=(by+1)*TS-2,f=fase140();
     list.push({b:f>1?Y-1:Y-TS,d:()=>{if(!f){for(let i=0;i<14;i++){const a=i/14*6.283,x=X+Math.cos(a)*13,y=Y-6+Math.sin(a)*6;ctx.fillStyle='#3a3440';ctx.fillRect(x-2.5,y-1.5,5,4);ctx.fillStyle='#a8a0b0';ctx.fillRect(x-2,y-2,4,2.5)}
-        ctx.fillStyle='rgba(60,40,30,.75)';ctx.beginPath();ctx.ellipse(X,Y-6,10,4.5,0,0,7);ctx.fill();const k=.5+.5*Math.sin(now/500);ectx.fillStyle=`rgba(255,210,110,${.18+.3*k})`;ectx.beginPath();ectx.ellipse(X,Y-6,11,5,0,0,7);ectx.fill();aura140(X,Y+4,now,.8);return}
+        ctx.fillStyle='rgba(60,40,30,.75)';ctx.beginPath();ctx.ellipse(X,Y-6,10,4.5,0,0,7);ctx.fill();const k=.5+.5*Math.sin(now/500);ectx.fillStyle=cA('rgba(255,210,110,',.18+.3*k);ectx.beginPath();ectx.ellipse(X,Y-6,11,5,0,0,7);ectx.fill();aura140(X,Y+4,now,.8);return}
       const T=arvore140(f,S.est),w=T.W/2,h=T.H/2,x0=X-w/2,y0=Y-T.base/2;
       const atras=S.py<Y-3&&Math.abs(S.px-X)<w*.46&&S.py>y0+8;ctx.save();
       ctx.fillStyle='rgba(15,20,30,.28)';ctx.beginPath();ctx.ellipse(X,Y,w*.34,Math.max(4,w*.07),0,0,7);ctx.fill();ctx.globalAlpha=atras?.5:1;
       const vento=Math.sin(now/1700)*(f>1?.7:.35),meio=Math.round(T.H*.62);ctx.drawImage(T.c,0,0,T.W,meio,x0+vento,y0,w,meio/2);ctx.drawImage(T.c,0,meio,T.W,T.H-meio,x0,y0+meio/2,w,(T.H-meio)/2);ctx.restore();
-      const noite=S.min>=1080||S.min<390,P2=PAL140[S.est];T.luzes.forEach(([lx,ly,lr],k)=>{const p=.75+.25*Math.sin(now/520+k*1.7);ectx.fillStyle=`rgba(${P2.luz},${(noite?.55:.16)*p})`;ectx.beginPath();ectx.arc(x0+lx/2+(ly<meio?vento:0),y0+ly/2,lr/2*p+1.5,0,7);ectx.fill()});
+      const noite=S.min>=1080||S.min<390,P2=PAL140[S.est];T.luzes.forEach(([lx,ly,lr],k)=>{const p=.75+.25*Math.sin(now/520+k*1.7);ectx.fillStyle=cA('rgba('+P2.luz+',',(noite?.55:.16)*p);ectx.beginPath();ectx.arc(x0+lx/2+(ly<meio?vento:0),y0+ly/2,lr/2*p+1.5,0,7);ectx.fill()});
       /* pétalas, folhas, neve e vagalumes da estação */
       const n=[0,3,7,12,22][f];for(let k=0;k<n;k++){const q=((now/(4200+k*130))+k*.137)%1,px=X+Math.sin(k*2.4)*w*.46+Math.sin(now/700+k)*5,py=y0+h*.25+q*(h*.75);
-        ctx.globalAlpha=Math.sin(q*Math.PI);ctx.fillStyle=[P2.f[3],P2.fr,P2.f[3],'#ffffff'][S.est];ctx.fillRect(px,py,S.est===3?1:2,S.est===1?1:1.5);if(S.est===1||noite){ectx.fillStyle=`rgba(${P2.luz},${.5*Math.sin(q*Math.PI)})`;ectx.fillRect(px-1,py-1,3,3)}}ctx.globalAlpha=1;
+        ctx.globalAlpha=Math.sin(q*Math.PI);ctx.fillStyle=[P2.f[3],P2.fr,P2.f[3],'#ffffff'][S.est];ctx.fillRect(px,py,S.est===3?1:2,S.est===1?1:1.5);if(S.est===1||noite){ectx.fillStyle=cA('rgba('+P2.luz+',',.5*Math.sin(q*Math.PI));ectx.fillRect(px-1,py-1,3,3)}}ctx.globalAlpha=1;
       if(f===4){for(let k=0;k<14;k++){const a=now/2600+k/14*6.283,px=X+Math.cos(a)*w*.3,py=Y-h*.2+Math.sin(a)*7,frente=Math.sin(a)>0;ctx.globalAlpha=frente?1:.35;ctx.fillStyle=k%2?'#fff4c0':'#9af0d0';ctx.fillRect(px,py-2,1,4);ctx.fillRect(px-1,py-1,3,1);ectx.fillStyle='rgba(255,224,140,.45)';ectx.fillRect(px-2,py-3,4,5)}ctx.globalAlpha=1}
       if(f>=3)aura140(X,Y-h*.3,now,.9)}})}
   if(AR140.nap)list.push({b:S.py+1,d:()=>desenharSoneca140(performance.now())})

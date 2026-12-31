@@ -13,8 +13,12 @@ if(!NST.val)NST.val={x:2*TS,y:2*TS,dir:'down',inside:true,anim:0,moving:false,ta
 const V59=()=>S.val59||(S.val59={k:0,ult:0,ajudou:0,recusou:0,fim:0});
 
 /* ---------- o visual: terno preto, gravata, óculos escuros, cabelo engomado (a partir do desenho de terno da arte) ---------- */
-function geraVal59(){if(ART.n_val_down_parado0||!ART.n_otavio_down_parado0)return;
-  for(const k in ART){if(!k.startsWith('n_otavio_'))continue;const src=ART[k],W=src.width,H=src.height,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(src,0,0);
+const OFI189={};function passo189(n){const F={val:fazVal59,brag:fazBrag60,tomas:fazTomas60}[n];let o=OFI189[n];if(!o){const R={};o=OFI189[n]={R,it:F(R)}}if(!o.it.next().done)return false;Object.assign(ART,o.R);OFI189[n]=null;return true}
+const toda189=n=>{while(!passo189(n));};
+{const L=['val','brag','tomas'],iv=setInterval(()=>{if(!ART.ready||performance.now()<9000)return;if(!L.length){clearInterval(iv);return}try{if(passo189(L[0]))L.shift()}catch(e){L.shift()}},40)}
+function geraVal59(){toda189('val')}
+function*fazVal59(R){if(ART.n_val_down_parado0||!ART.n_otavio_down_parado0)return;
+  for(const k of Object.keys(ART)){if(!k.startsWith('n_otavio_'))continue;const src=ART[k],W=src.width,H=src.height,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(src,0,0);
     const im=g.getImageData(0,0,W,H),d=im.data,lum=i=>(d[i]*3+d[i+1]*5+d[i+2]*2)/10,sat=i=>Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2]);
     const put=(i,h)=>{const n=parseInt(h.slice(1),16);d[i]=n>>16;d[i+1]=(n>>8)&255;d[i+2]=n&255};
     const HAIR=['#0c0c12','#16161e','#22222e','#343446','#4e5068'],SUIT=['#08090c','#101218','#181b24','#232733','#30364a'];
@@ -27,7 +31,7 @@ function geraVal59(){if(ART.n_val_down_parado0||!ART.n_otavio_down_parado0)retur
       if(fr.length<2)continue;for(let a=0;a<fr.length-1;a++){const x0=fr[a],x1=fr[a+1];if(x1-x0<3||x1-x0>16)continue;
         let pele=0;for(let x=x0+1;x<x1;x++){const i=(y*W+x)*4;if(d[i]>180)pele++}if(pele<(x1-x0-1)*.5)continue;
         for(let x=x0+1;x<x1;x++){const i=(y*W+x)*4;put(i,(x-x0)<=2&&!(fr.includes(x))&&y%4<2?'#5a6a8a':'#14161e');d[i+3]=255}}}
-    g.putImageData(im,0,0);ART[k.replace('n_otavio_','n_val_')]=c}}
+    g.putImageData(im,0,0);R[k.replace('n_otavio_','n_val_')]=c;yield}}
 {const _dd=drawDoll;drawDoll=function(id){if(id==='val'&&!ART.n_val_down_parado0)try{geraVal59()}catch(e){}return _dd.apply(this,arguments)}}
 {const _bu=bustoEm;bustoEm=function(c,id,boca,pisca,hop){if(id!=='val')return _bu.apply(this,arguments);try{geraVal59()}catch(e){}const fr=pisca&&ART.n_val_down_pisca?ART.n_val_down_pisca:ART.n_val_down_parado0;if(!fr)return _bu.apply(this,arguments);
   const g=c.getContext('2d'),W=c.width,H=c.height,k=W/72;g.imageSmoothingEnabled=false;g.clearRect(0,0,W,H);const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#3a3e4a');gr.addColorStop(1,'#14161c');g.fillStyle=gr;g.fillRect(0,0,W,H);
