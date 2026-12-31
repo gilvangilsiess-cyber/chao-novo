@@ -7,7 +7,7 @@ const _p=planta33;planta33=planta49=function(tipo,st,v){const i=IM['r_'+tipo];if
 /* ---------- móveis ---------- */
 for(const n of MV)pega('m_'+n);const movel=n=>{if(CV[n])return CV[n];const i=IM['m_'+n];if(!i)return null;const c=document.createElement('canvas');c.width=i.width*2;c.height=i.height*2;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(i,0,0,c.width,c.height);c.r183=1;return CV[n]=c};
 const icone=id=>{if(!ART['ic_'+id])return;delete ART['ic_'+id];delete ICON[id];try{iconeMovel(id)}catch(e){}};
-function troca(){if(!S||!ART.ready)return;let vez=6;for(const id in MOV){if(vez<=0)return;const giro=id.includes('~'),s=SPRM[id];if(s&&s.r183)continue;if(!giro&&MV.includes(id)){const c=movel(id);if(c){SPRM[id]=c;icone(id);vez--;for(const k in SPRM)if(k.startsWith(id+'~')){delete SPRM[k];try{__d170.garante(k)}catch(e){}}}continue}
+function troca(){if(!S||!ART.ready)return;let vez=8;const aqui=MAP&&MAP.interior&&MAP.mov?MAP.mov.map(m=>m.id).filter(id=>MOV[id]):[];for(const id of[...aqui,...MV,...Object.keys(MOV)]){if(!MOV[id])continue;if(vez<=0)return;const giro=id.includes('~'),s=SPRM[id];if(s&&s.r183)continue;if(!giro&&MV.includes(id)){const c=movel(id);if(c){SPRM[id]=c;icone(id);vez--;for(const k in SPRM)if(k.startsWith(id+'~')){delete SPRM[k];try{__d170.garante(k)}catch(e){}}}continue}
     if(!s&&!giro){try{sprMov(id)}catch(e){continue}}const a=SPRM[id];if(!a||!a.width||/^tv168/.test(id))continue;const c=refina183(a,'movel');c.r183=1;SPRM[id]=c;vez--;if(!giro){icone(id);for(const k in SPRM)if(k.startsWith(id+'~')&&!(SPRM[k]||{}).r183){delete SPRM[k];try{__d170.garante(k)}catch(e){}}}}
   bichos()}
 /* ---------- bichos ---------- */
