@@ -147,9 +147,9 @@ function titulo163(t){const n='titulo',P=PT163[n],f=fase163(),q=FASE163[f],noite
   return{t,k:[q.k[0],ve163(q.k[1],fl)],fig:F,agua:1,expo:q.expo,tom:q.tom,ceu:q.ceu,zoom:[.5,.5,1,0],vin:q.vin==null?.30:q.vin}}
 /* ---------- quarto: criação do personagem ---------- */
 const POSE163={d:0,t0:0,pulo:-9};
-function quarto163(t){const n='quarto',P=PT163[n],p=P.pe.slice(),dirs=['down','right','up','left'],d=dirs[((POSE163.d%4)+4)%4],an=t-POSE163.t0<1.3&&POSE163.t0>0,sem=ABA47==='cabelo',k=d+(an?'_anda'+(Math.floor(t*7)%4):'_parado'+(Math.floor(t*1.1)%2)),pj=t-POSE163.pulo,pu=pj>0&&pj<.42?Math.sin(pj/.42*Math.PI)*46:0,fl=1+.02*Math.sin(t*9),ne=.75+.25*Math.sin(t*.9),F=[],o={cor:[1.0,.88,.76],gr:[.7,-.4,.42,.14],rim:[.80,.52,.26],rd:[1,-.35],semz:true};
-  if(PET_TMP){const q=Math.floor(t/2.4)%4,fr=['frente','lado','frente','lado'][q],a=P.petP.slice(),im=bicho163(PET_TMP.tipo,PET_TMP.cor,fr+(Math.floor(t*4)%2));a[0]+=ABA47==='bicho'?34:24;F.push(...pet165(a,(ABA47==='bicho'?.60:.50)*(q%2?.86:1),im,{...o,flip:q===3}))}
-  const E=pes165(n,p,1.45,k,{...o,sem});if(E.length)E[E.length-1].y-=pu;F.push(...E);
+function quarto163(t){const n='quarto',P=PT163[n],p=P.pe.slice(),dirs=['down','right','up','left'],d=dirs[((POSE163.d%4)+4)%4],an=t-POSE163.t0<1.3&&POSE163.t0>0,sem=ABA47==='cabelo',k=d+(an?'_anda'+(Math.floor(t*7)%4):'_parado'+(Math.floor(t*1.1)%2)),pj=t-POSE163.pulo,pu=pj>0&&pj<.42?Math.sin(pj/.42*Math.PI)*46:0,fl=1+.02*Math.sin(t*9),ne=.75+.25*Math.sin(t*.9),F=[],o={cor:[1.0,.88,.76],gr:[.7,-.4,.42,.14],rim:[.80,.52,.26],rd:[1,-.35],semz:true};let NAFRENTE=null;
+  if(PET_TMP){const q=Math.floor(t/2.4)%4,fr=['frente','lado','frente','lado'][q],a=P.petP.slice(),im=bicho163(PET_TMP.tipo,PET_TMP.cor,fr+(Math.floor(t*4)%2));const bi=ABA47==='bicho',fr1=pet165(bi?[P.pe[0]-70,P.pe[1]+34,a[2],a[3]]:[a[0]+24,...a.slice(1)],(bi?.98:.50)*(q%2?.86:1),im,{...o,flip:q===3});if(bi)NAFRENTE=fr1;else F.push(...fr1)}
+  if(NAFRENTE){p[0]+=150;p[1]-=26}const E=pes165(n,p,NAFRENTE?1.2:1.45,k,{...o,sem});if(E.length)E[E.length-1].y-=pu;F.push(...E);if(NAFRENTE)F.push(...NAFRENTE);
   return{t,k:[ve163([1.15,1.1,1.05],fl),ve163([1,1,1.05],ne),[1,1,1]],fig:F,expo:1.02,tom:[1.02,1,1],zoom:$('mVisual').classList.contains('hide')?[.5,.5,1.02,0]:[.5,.5,1.005,0],vin:.26}}
 const CEN163=[['rua',cidade163],['carro',carro163],['banco',banco163],['mesa',mesa163],['serra',serra163],['porteira',porteira163]];
 /* ================= as telas do começo ================= */
