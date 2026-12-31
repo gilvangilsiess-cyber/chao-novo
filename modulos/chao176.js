@@ -36,7 +36,7 @@ function pintor176(){const E={M:{},T:null};
    U[o]=c}
   return agua};
  return E}
-{const E=pintor176(),BL=new Map(),SOB=[],B8=8,PX=256;let IDM=0,VER=0,ATUAL=null,W=null,PEND=new Set(),PRONTO=false;const DADOS=new WeakMap();window.__c176={E,BL,oito:(p)=>oito(p),get ok(){return PRONTO}};
+{const E=pintor176(),BL=new Map(),SOB=[],B8=8,PX=256;let IDM=0,VER=0,ATUAL=null,W=null,PEND=new Set(),PRONTO=false;const DADOS=new WeakMap();window.__c176={troca,E,BL,oito:(p)=>oito(p),get ok(){return PRONTO}};
 const u32=c=>(255<<24|c[2]<<16|c[1]<<8|c[0])>>>0,mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k)),U=l=>Uint32Array.from(l.map(u32)),hx=l=>l.map(hx3);
 /* cinco tons viram oito: mais escuro embaixo da folha e a ponta que pega sol */
 const NEVE_=['#8ea2b4','#a8bac8','#c4d2de','#d8e2ea','#e6eef4','#f0f5f9','#f8fbfd','#ffffff'].map(hx3),oito=(p,q)=>S.est===3?NEVE_:[mix(p[0],[10,24,20],.34),p[0],mix(p[1],p[2],.72),mix(p[2],p[3],.55),p[3],p[4],mix(p[4],[255,252,190],.26),mix(p[4],[255,252,200],q==null?.5:q)];
