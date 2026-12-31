@@ -69,7 +69,7 @@ aplicaRoupa41=function(forca){const r=S.r40;const id=r&&r.eq&&r.eq.roupa&&r.tem&
     const fb=FITA_BASE46[v.estilo==='menina'?'menina':'menino'];if(v.fita&&FITA46[v.fita])pares.push([fb,FITA46[v.fita]]);
     if(id){const q=RP41[id].pal;pares.push([VIS.roupa.vermelha,[tom41(q.shirt,.45),tom41(q.shirt,.72),q.shirt,tom41(q.shirt,1.28),tom41(q.shirt,1.5)]]);pares.push([CALCA41,[tom41(q.pants,1.2),q.pants,tom41(q.pants,.6)]]);pares.push([BOTA41,[tom41(q.boot,1.4),tom41(q.boot,1.15),q.boot,tom41(q.boot,.6),tom41(q.boot,.32)]])}
     else{pares.push([VIS.roupa.vermelha,VIS.roupa[v.roupa]||VIS.roupa.vermelha]);pares.push([CALCA41,CALCA46[v.calca]||CALCA41]);pares.push([BOTA41,BOTA46[v.bota]||BOTA41])}
-    const mapa=mapaDe(pares);for(const k in base){const cv=trocaPaleta(base[k],mapa);try{pintaPenteado46(cv,k,v)}catch(e){}ART['eu_'+k]=cv}
+    if(!soFim186(base)){const mapa=mapaDe(pares);for(const k in base){const cv=trocaPaleta(base[k],mapa);try{pintaPenteado46(cv,k,v)}catch(e){}ART['eu_'+k]=cv}}
     for(const k in ICON)if(k.startsWith('eu'))delete ICON[k]}catch(e){console.error(e)}};
 {const _av=aplicarVisual;aplicarVisual=function(v){const r=_av.apply(this,arguments);try{const s=S.visual;S.visual=v||S.visual;aplicaRoupa41(true);S.visual=s}catch(e){}return r}}
 

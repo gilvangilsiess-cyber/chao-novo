@@ -3,7 +3,7 @@
    Zoom com os botões + e − (canto inferior direito) e arrastar o dedo para mover. */
 (()=>{
 const _pa75=pintaAqui32;
-const V75={z:1,px:0,py:0,chave:null,drag:null};
+const V75=window.__v75={z:1,px:0,py:0,chave:null,drag:null};
 const ZMAX75=3;
 const botoes75=(W,H)=>[{id:'mais',x:W-26,y:H-70,t:'+'},{id:'menos',x:W-26,y:H-30,t:'−'}];
 const cv75=()=>document.getElementById('mp32');

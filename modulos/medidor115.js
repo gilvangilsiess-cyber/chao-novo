@@ -14,14 +14,14 @@ function medir115(){if(MED115)return;
   const fim=()=>{vivo=false;update=u0;drawWorld=d0;if(g0)R.draw=g0;if(po)po.disconnect();tag.remove();MED115=null;
     const med=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,pct=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,a.length*p|0)]:0,f=v=>v.toFixed(1);
     let gpu='?';try{const gl=R.gl,x=gl.getExtension('WEBGL_debug_renderer_info');gpu=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)}catch(e){}
-    const linhas=['Versão 150 · '+(S.mapa||'?')+' · '+Object.keys(S.crops||{}).length+' plantas',
+    const linhas=['Versão 158 · '+(S.mapa||'?')+' · '+Object.keys(S.crops||{}).length+' plantas',
       'Tela: '+Math.round(1000/(pct(M.tela,.5)||16.7))+' Hz · jogo: '+Math.round(1000/(med(M.q)||16.7))+' quadros/s',
       'Travadas: '+M.trav+' (fortes: '+M.fortes+', do jogo: '+M.doJogo+') em '+M.q.length+' quadros',
       'Quadro: 95% '+f(pct(M.q,.95))+' ms · pior '+f(pct(M.q,1))+' ms',
       'Lógica: '+f(med(M.up))+' / pior '+f(pct(M.up,1))+' ms',
       'Desenho: '+f(med(M.dr))+' / pior '+f(pct(M.dr,1))+' ms',
       'Envio à placa: '+f(med(M.gl))+' / pior '+f(pct(M.gl,1))+' ms',
-      'Tarefas longas: '+M.longas+' · nível '+QLV+' · cena '+SW+'×'+SHh+' · tela '+cv.width+'×'+cv.height,
+      'Tarefas longas: '+M.longas+' · nível '+QLV+(K186<1?' ('+Math.round(K186*100)+'%)':'')+' · cena '+SW+'×'+SHh+' · tela '+cv.width+'×'+cv.height,
       String(gpu).slice(0,60)];
     nota('Resultado da medição','<p style="font-size:14px;line-height:1.5">'+linhas.join('<br>')+'</p><p class="muted">Tire um print desta tela e mande.</p>','Medidor')};
   tic()}

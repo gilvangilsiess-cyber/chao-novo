@@ -32,19 +32,10 @@ function grade157(U){const now=performance.now(),dt=Math.min(200,now-(GR157.t||n
 const W157={v:0,t:0,g:null,mapa:null,vis:[],ini:false};
 const SIG157='rgb(28,66,84)',PW157=60,PH157=28;
 const PO157=new Map();
-function poca157(forma,nv){const k=forma+'|'+nv;if(PO157.has(k))return PO157.get(k);
-  const W=PW157*AR,H=PH157*AR,c=document.createElement('canvas'),m=document.createElement('canvas');c.width=W;c.height=H;m.width=W>>1;m.height=H>>1;
-  const g=c.getContext('2d'),mg=m.getContext('2d'),im=g.createImageData(W,H),mi=mg.createImageData(W>>1,H>>1),D_=im.data,M_=mi.data;
-  let sd=forma*977+13;const r=()=>(sd=(sd*16807)%2147483647)/2147483647,B=[];const n=3+(r()*3|0);for(let i=0;i<n;i++)B.push([W*(.5+(i/(n-1)-.5)*.62+(r()-.5)*.1),H*(.5+(r()-.5)*.34),W*(.10+r()*.09),H*(.17+r()*.13)]);
-  const ph=r()*9,corte=1.72-nv*.17,F=new Float32Array(W*H);
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=(x>>1)*2,Y=(y>>1)*2;let s=0;for(const b of B){const dx=(X-b[0])/b[2],dy=(Y-b[1])/b[3];s+=1/(.35+dx*dx+dy*dy)}s+=Math.sin(X*.11+Y*.09+ph)*.12+Math.sin(Y*.23-X*.07+ph*2)*.11+Math.sin(X*.31+ph*3)*.05;const bd=Math.min(x,W-1-x,(y)*1.6,(H-1-y)*1.6);if(bd<10)s*=bd/10;F[y*W+x]=s}
-  let x0=W,x1=0,y0=H,y1=0;
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const s=F[y*W+x],i=(y*W+x)*4;if(s>=corte){const cima=y<4||F[(y-4)*W+x]<corte,baixo=y>H-5||F[(y+4)*W+x]<corte;
-      if(cima){D_[i]=30;D_[i+1]=26;D_[i+2]=26;D_[i+3]=150}else if(baixo&&F[Math.min(H-1,y+2)*W+x]<corte){D_[i]=176;D_[i+1]=196;D_[i+2]=206;D_[i+3]=84}
-      else{D_[i]=28;D_[i+1]=66;D_[i+2]=84;D_[i+3]=255;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-      if(!cima){const j=((y>>1)*(W>>1)+(x>>1))*4;M_[j]=0;M_[j+1]=255;M_[j+2]=0;M_[j+3]=255}}
-    else if(s>corte*.62){const a=(s-corte*.62)/(corte*.38);D_[i]=34;D_[i+1]=24;D_[i+2]=20;D_[i+3]=Math.round(a*4)/4*74}}
-  g.putImageData(im,0,0);mg.putImageData(mi,0,0);const q={c,m,x0:x0/AR,x1:x1/AR,y0:y0/AR,y1:y1/AR,vazia:x1<=x0};PO157.set(k,q);return q}
+function poca157(forma,nv){let q=PO157.get(forma+'|'+nv);if(q)return q;const id=forma+'|'+nv;if(q===undefined){PO157.set(id,null);const W=PW157*AR,H=PH157*AR;FILA161.unshift({msg:{poca:1,forma,nv,w:W,h:H},pronto:(b,n,r)=>{if(!b)return;
+  const c=document.createElement('canvas'),m=document.createElement('canvas');c.width=W;c.height=H;m.width=W>>1;m.height=H>>1;c.getContext('2d').drawImage(tela161(b,W,H),0,0);m.getContext('2d').drawImage(tela161(r.r,W>>1,H>>1),0,0);const[x0,x1,y0,y1]=r.cx;PO157.set(id,{c,m,x0:x0/AR,x1:x1/AR,y0:y0/AR,y1:y1/AR,vazia:x1<=x0})}});anda161()}
+  for(let k=nv-1;k>=0;k--){q=PO157.get(forma+'|'+k);if(q)return q}return VAZIA157}
+const VAZIA157={vazia:true};
 const CHAO157=new Set(['g','p','c','h','d']);
 function serve157(x,y){if(x<1||y<1||x>=(MAP.W||MW)-1||y>=(MAP.H||MH)-1)return false;const i=idx(x,y);return CHAO157.has(MAP.g[i])&&!MAP.o[i]&&!(MAP.crops&&MAP.crops[i])&&!buildingAt(x,y)}
 /* cada quadradinho de 5x4 do mapa pode ter uma poça, sempre no mesmo lugar */
@@ -69,9 +60,9 @@ function refletidos157(){const R_=[],V=W157.vis;if(!V.length)return R_;
   const cabe=(x,yb,hw,h)=>{for(const p of V)if(x+hw>p.x0&&x-hw<p.x1&&yb>p.y0-h&&yb<p.y1)return true;return false},add=(x,yb,hw,h,pr)=>{if(cabe(x,yb,hw,h))R_.push([x,yb,hw,h,pr])};
   add(S.px,S.py,8,26*DK,9);
   if(MAP===VILA)for(const n of NPCS){const st=NST[n.id];if(st&&!st.inside)add(st.x,st.y,8,26*DK,7)}
-  const feito=new Set();for(const p of V){const a=Math.floor((p.x0-14)/TS),b=Math.floor((p.x1+14)/TS),c=Math.floor(p.y0/TS)-2,d=Math.floor(p.y1/TS);
+  const feito=new Set();for(const p of V){const a=Math.floor((p.x0-14)/TS),b=Math.floor((p.x1+14)/TS),c=Math.floor(p.y0/TS)-2,d=Math.floor(p.y1/TS),LB=(MAP===S||MAP.interior?[]:MAP.build||[]).filter(k=>k.x<=b&&k.x+k.w>a&&k.y<=d&&k.y+k.h>c);
     for(let y=Math.max(0,c);y<=d;y++)for(let x=Math.max(0,a);x<=b;x++){const i=idx(x,y);if(feito.has(i))continue;feito.add(i);const o=MAP.o[i];if(o==='L')add(x*TS+8,y*TS+16,5,32,6);else if(o==='T'||o==='F'||o==='G')add(x*TS+8,y*TS+16,20,54,4);else if(o==='R'||o==='O'||o==='B'||o==='P'||o==='f')add(x*TS+8,y*TS+15,9,16,2);
-      const k=buildingAt(x,y);if(k&&!feito.has(k)){feito.add(k);add((k.x+k.w/2)*TS,(k.y+k.h)*TS,k.w*TS/2,74,5)}}}
+      const k=MAP===S?buildingAt(x,y):LB.length?ACHA186(LB,x,y):null;if(k&&!feito.has(k)){feito.add(k);add((k.x+k.w/2)*TS,(k.y+k.h)*TS,k.w*TS/2,74,5)}}}
   return R_.sort((a,b)=>b[4]-a[4]).slice(0,10)}
 const CEU157=[[0,[.24,.31,.48]],[340,[.34,.34,.52]],[390,[.76,.60,.62]],[470,[.48,.58,.64]],[900,[.47,.56,.62]],[1040,[.82,.62,.46]],[1110,[.70,.46,.56]],[1180,[.26,.32,.50]],[1600,[.24,.31,.48]]];
 function molhado157(U){U.wet=0;if(MAP.interior||MAP.mina||!W157.vis.length)return;U.wet=1;U.rain=S.chuva?1:0;

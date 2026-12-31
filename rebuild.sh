@@ -176,3 +176,4 @@ sed "s|localStorage.setItem('or_iso','0')|localStorage.setItem('or_iso2','1')|" 
 # v155: fonte termal, TV com comerciais, rotina e falas novas da vila, pelada no campinho, desenhos das lojas refeitos, FPS por mapa
 # v156: boneco nunca mais fica preso; chão, árvores, casas e objetos refeitos
 # v157: plantações, móveis, gente, bichos e menus no traço novo
+# v158: varredura de desempenho (modulos/leve186.js e ajustes no motor)

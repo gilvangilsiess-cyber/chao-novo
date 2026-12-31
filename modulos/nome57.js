@@ -140,7 +140,7 @@ let TAGF57=new Map();
 const nomeNpc57=id=>{const n=NPCS.find(x=>x.id===id);if(!n)return null;const A=S.amigos&&S.amigos[id];if(!A||!A.conheceu)return null;return typeof T43==='function'?T43(n.nome):n.nome};
 function tagsDesenha57(){const T=TAGS57,el=T.el;if(!el)return;
   const esconde=!T.on||paused()||document.body.classList.contains('cine')||!S.nomeFazenda;el.classList.toggle('off',esconde);if(esconde){TAGF57.clear();return}
-  const k=PIX/RS/dpr,fx=(camX*AR-Math.floor(camX*AR)+2)*PIX/dpr,fy=(camY*AR-Math.floor(camY*AR)+2)*PIX/dpr,W=innerWidth,H=innerHeight,usados=new Set();
+  const k=PIX/RS/dpr,fx=(camX*AR-Math.floor(camX*AR)+2)*PIX/dpr,fy=(camY*AR-Math.floor(camY*AR)+2)*PIX/dpr,W=LARG186||innerWidth,H=ALT186||innerHeight,usados=new Set();
   const pos=(id,x,y,txt,eu)=>{if(x<-60||y<-20||x>W+60||y>H+40)return;let t=T.pool[id];if(!t){t=document.createElement('div');t.className='nt57'+(eu?' eu':'');el.appendChild(t);T.pool[id]=t;t._t='';t._x=-1}
     if(t._t!==txt){t.textContent=txt;t._t=txt}const xr=Math.round(x),yr=Math.round(y);if(t._x!==xr||t._y!==yr){t.style.transform=`translate(${xr}px,${yr}px) translate(-50%,-100%)`;t._x=xr;t._y=yr}
     if(t.style.display==='none')t.style.display='';usados.add(id)};

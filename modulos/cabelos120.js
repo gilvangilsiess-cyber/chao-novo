@@ -93,7 +93,7 @@ function pinta120(cv,k,v,base){const dir=k.split('_')[0],view=dir==='left'?'righ
   const a=ancora46(base),dy=a.dy,hex=(d,i)=>'#'+[d[i],d[i+1],d[i+2]].map(n=>n.toString(16).padStart(2,'0')).join('');
   const H=VIS.cabelo[v.cabelo]||VIS.cabelo.castanho,H2=VIS.cabelo[v.cor2]||H,P=VIS.pele[v.pele]||VIS.pele.clara,forma=v.forma||'palha',menina=v.estilo==='menina';
   const orig=base.getContext('2d').getImageData(0,0,W,Hh).data;
-  const cabSet=new Set(H.map(s=>s.toLowerCase()));
+  const cabSet=new Set(H.map(hexInt));
   /* 1. apaga a cabeça antiga */
   g.clearRect(0,0,W,(21+dy)*4);
   const C=(x,y,cor,al)=>{const X=esp?23-x:x;if(X<0||X>=W/4)return;g.globalAlpha=al==null?1:al;g.fillStyle=cor;g.fillRect(X*4,(y+dy)*4,4,4);g.globalAlpha=1};
@@ -106,7 +106,7 @@ function pinta120(cv,k,v,base){const dir=k.split('_')[0],view=dir==='left'?'righ
   else{C(10,16,P[1]);C(11,16,P[1],.6);C(10,17,P[1]);C(11,18,P[1],.6)}
   /* 3. rosto original (olhos, boca, bochecha, piscar) */
   if(view!=='up'){const[fx0,fx1]=view==='down'?[7,16]:[13,18];
-    for(let y=(15+dy)*4;y<(21+dy)*4;y++)for(let X=fx0*4;X<(fx1+1)*4;X++){const x=esp?W-1-X:X,i=(y*W+x)*4;if(orig[i+3]<200||cabSet.has(hex(orig,i)))continue;g.fillStyle=hex(orig,i);g.fillRect(x,y,1,1)}
+    {const Y0=(15+dy)*4,im=g.getImageData(0,Y0,W,24),q=im.data;for(let y=Y0;y<Y0+24;y++)for(let X=fx0*4;X<(fx1+1)*4;X++){const x=esp?W-1-X:X,i=(y*W+x)*4;if(!(orig[i+3]>=200)||cabSet.has(orig[i]<<16|orig[i+1]<<8|orig[i+2]))continue;const j=((y-Y0)*W+x)*4;q[j]=orig[i];q[j+1]=orig[i+1];q[j+2]=orig[i+2];q[j+3]=255}g.putImageData(im,0,Y0)}
     /* sobrancelhas */
     for(const x of view==='down'?[8,9,14,15]:[14,15,16])C(x,14,H[1],.85)}
   /* rosto extra */
@@ -145,10 +145,9 @@ function chapeu120(cv,k,v,base,dy,C){const forma=v.forma||'palha',dir=k.split('_
   const flor=(x,y)=>{const F=FLOR47[v.fita]||FLOR_BASE47;C(x-1,y,F[2]);C(x+1,y,F[2]);C(x,y-1,F[3]);C(x,y+1,F[1]);C(x,y,'#ffe27a')};
   if(forma==='nenhum'){if(menina&&view!=='up'&&!ENF120)flor(view==='right'?9:16,12);return}
   if(forma==='palha'){ /* o chapéu do desenho original, só o que é chapéu (sem cabelo nem pele) */
-    const d=base.getContext('2d').getImageData(0,0,W,(14+dy)*4).data,fora=new Set([...(VIS.cabelo[v.cabelo]||VIS.cabelo.castanho),...(VIS.pele[v.pele]||VIS.pele.clara)].map(s=>s.toLowerCase()));
-    for(let i=0;i<d.length;i+=4){if(d[i+3]<20)continue;const h='#'+[d[i],d[i+1],d[i+2]].map(n=>n.toString(16).padStart(2,'0')).join('');if(fora.has(h))continue;
-      g.fillStyle=h;g.fillRect((i/4)%W,(i/4)/W|0,1,1)}
-    return}
+    const d=base.getContext('2d').getImageData(0,0,W,(14+dy)*4).data,fora=new Set([...(VIS.cabelo[v.cabelo]||VIS.cabelo.castanho),...(VIS.pele[v.pele]||VIS.pele.clara)].map(hexInt)),im=g.getImageData(0,0,W,(14+dy)*4),q=im.data;
+    for(let i=0;i<d.length;i+=4){if(d[i+3]<20||fora.has(d[i]<<16|d[i+1]<<8|d[i+2]))continue;q[i]=d[i];q[i+1]=d[i+1];q[i+2]=d[i+2];q[i+3]=255}
+    g.putImageData(im,0,0);return}
   const HC=CHAPEU46[v.chapeu]||CHAPEU_BASE46,ol=esc57(HC[0],.55),P=[ol,HC[1],HC[2],HC[3],HC[4]||HC[3]],fita=menina?(FLOR47[v.fita]||FLOR_BASE47):(FITA46[v.fita]||FITA_BASE46.menino);
   const x0=5,x1=18,by=13,cx=11,fr=view==='right'?1:0;
   const forma_=(rows,o)=>{const m=new Map(rows.map(r=>[r[0],r])),y0=rows[0][0],y1=rows[rows.length-1][0];for(const[y,a,b]of rows)for(let x=a;x<=b;x++){const ac=m.get(y-1);
@@ -166,11 +165,11 @@ function chapeu120(cv,k,v,base,dy,C){const forma=v.forma||'palha',dir=k.split('_
 
 quadro47=function(v,k,id){const e=v.estilo==='menina'?'menina':'menino',eu=EU_BASE.menino&&EU_BASE.menino[k]?EU_BASE.menino:EU_BASE[e];if(!eu||!eu[k])return null;
   const mapa=mapaDe(pares47(v,id));let fonte=eu[k];const ela=e==='menina'&&EU_BASE.menina[k]?EU_BASE.menina[k]:null;
-  if(ela){const W=fonte.width,Hh=fonte.height,c=document.createElement('canvas');c.width=W;c.height=Hh;const cg=c.getContext('2d');cg.drawImage(fonte,0,0);const i0=cg.getImageData(0,0,W,Hh),s=ela.getContext('2d').getImageData(0,0,W,Hh).data,y0=(23+ancora46(fonte).dy)*4;
+  if(ela){const W=fonte.width,Hh=fonte.height,c=document.createElement('canvas');c.width=W;c.height=Hh;const cg=c.getContext('2d',{willReadFrequently:true});cg.drawImage(fonte,0,0);const i0=cg.getImageData(0,0,W,Hh),s=ela.getContext('2d').getImageData(0,0,W,Hh).data,y0=(23+ancora46(fonte).dy)*4;
     for(let i=y0*W*4;i<s.length;i+=4)if(s[i+3]>200&&s[i+2]>s[i]+18){i0.data[i]=s[i];i0.data[i+1]=s[i+1];i0.data[i+2]=s[i+2];i0.data[i+3]=255}cg.putImageData(i0,0,0);fonte=c}
   const base=trocaPaleta(fonte,mapa),dela=ela?trocaPaleta(ela,mapa):null;
-  const cv=document.createElement('canvas');cv.width=base.width;cv.height=base.height;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(base,0,0);
-  try{if(v.forma==='palha'||!v.forma){const b2=document.createElement('canvas');b2.width=base.width;b2.height=base.height;b2.getContext('2d').drawImage(dela||base,0,0);pinta120(cv,k,v,b2)}else pinta120(cv,k,v,base)}catch(x){console.error(x)}return cv};
+  const cv=document.createElement('canvas');cv.width=base.width;cv.height=base.height;const g=cv.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;g.drawImage(base,0,0);
+  try{if(v.forma==='palha'||!v.forma){const b2=document.createElement('canvas');b2.width=base.width;b2.height=base.height;b2.getContext('2d',{willReadFrequently:true}).drawImage(dela||base,0,0);pinta120(cv,k,v,b2)}else pinta120(cv,k,v,base)}catch(x){console.error(x)}return cv};
 /* miniaturas: cabelo sem chapéu, pra ver o corte */
 thumb47=function(v,prop,val){const key=[v.estilo,v.cabelo,v.cor2,v.mecha,v.pele,v.chapeu,v.fita,v.roupa,v.forma,v.penteado,v.rosto,prop,val].join('|');if(THUMB47[key])return THUMB47[key];
   const vv=Object.assign({},v,{[prop]:val});if(prop!=='forma')vv.forma='nenhum';

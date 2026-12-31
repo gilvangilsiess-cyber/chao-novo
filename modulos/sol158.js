@@ -43,7 +43,7 @@ function sombras158(now){QUEMSOMBRA158=0;const F=fontes158(),sm=ctx.imageSmoothi
     else{for(const p of gente)lanca(p.im,24,32,30.5,p.fl,p.x,p.y,5);for(const p of BICHO158)lanca(bola158(),p.v?30:20,p.v?22:16,p.v?21:15,false,p.x,p.y,8)}
   }finally{ctx.restore();ctx.imageSmoothingEnabled=sm;ctx.setTransform(AR,0,0,AR,-cxi,-cyi);ctx.globalAlpha=1}}
 {const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);try{if(!MAP.interior&&!(typeof isoOn==='function'&&isoOn()))list.push({b:-3.8e5,d:()=>{try{sombras158(now)}catch(e){avisoFalha('sombra158: '+e.message)}}})}catch(e){}return r}}
-{const _dw=drawWorld;drawWorld=function(){GENTE158=GENTE158N;GENTE158N=[];BICHO158=BICHO158N;BICHO158N=[];VEZ158=(++NQ158%3)?0:1;sol158();if(document.body.classList.contains('foco158')&&$('mTalk').classList.contains('hide'))document.body.classList.remove('foco158');return _dw.apply(this,arguments)}}
+{const _dw=drawWorld;drawWorld=function(){GENTE158=GENTE158N;GENTE158N=[];BICHO158=BICHO158N;BICHO158N=[];VEZ158=(++NQ158%3)?0:1;VSOMA186=3;sol158();if(document.body.classList.contains('foco158')&&$('mTalk').classList.contains('hide'))document.body.classList.remove('foco158');return _dw.apply(this,arguments)}}
 
 /* ---------- sol baixo: manhã vem de um lado, tarde do outro ---------- */
 const SOL158={f:0,lado:1,n:0};let VEZ158=1,NQ158=0;
@@ -51,14 +51,13 @@ function sol158(){SOL158.f=0;SOL158.n=0;if(!S||MAP.interior||MAP.mina||S.chuva)r
   SOL158.f=Math.max(man*.85,tar)*neve*(tempoRuim()?.4:1);SOL158.lado=man>tar?1:-1}
 /* folhas contra a luz: a borda da copa virada pro sol fica dourada, e o miolo perto dela clareia */
 const RIM158=[new WeakMap(),new WeakMap()];
-function rim158(im,lado){const M=RIM158[lado>0?1:0];let r=M.get(im);if(r!==undefined)return r;if(VEZ158<=0)return null;VEZ158--;r=null;
-  try{const w=im.width,h=im.height;if(w*h<=170000){const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});c.width=w;c.height=h;g.drawImage(im,0,0);const d=g.getImageData(0,0,w,h),D_=d.data,A=new Uint8Array(w*h);for(let i=0;i<w*h;i++)A[i]=D_[i*4+3]>120?1:0;
-    const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],N=Math.max(8,Math.round(w*.13));
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,o=i*4;if(!A[i]){D_[o+3]=0;continue}let k=1;for(;k<=N;k++){const X=x+lado*k,Y=y-(k*.75|0);if(X<0||X>=w||Y<0||!A[Y*w+X])break}
-      const e=k>N?0:1-(k-1)/N,ver=D_[o+1]>=D_[o+2]*1.05||D_[o]>D_[o+2]*1.2;let a=e*e*.86;if(!ver)a*=.5;a=Math.floor(a*6+B[((y>>1)&3)*4+((x>>1)&3)]/16)/6;const q=e>.72?1:.55;
-      D_[o]=Math.min(255,D_[o]*(1-q*.8)+255*q*.8+20);D_[o+1]=Math.min(255,D_[o+1]*(1-q*.62)+226*q*.62+16);D_[o+2]=Math.min(255,D_[o+2]*(1-q*.5)+112*q*.5);D_[o+3]=Math.max(0,Math.min(255,a*255))}
-    g.putImageData(d,0,0);/* cópia numa tela comum: a de leitura fica na memória e pesaria a cada quadro */r=document.createElement('canvas');r.width=w;r.height=h;r.getContext('2d').drawImage(c,0,0)}}catch(e){r=null}M.set(im,r);return r}
-{const _s=sway;sway=function(img,dx,dy){const r=_s.apply(this,arguments);if(SOL158.f>.05&&img&&img.height>=112&&ctx===CTX158&&nv158()){const m=rim158(img,SOL158.lado);if(m){const a=arguments,ga=ctx.globalAlpha;ctx.globalAlpha=ga*SOL158.f*.9;try{_s(m,a[1],a[2],a[3],a[4],a[5],a[6],a[7])}finally{ctx.globalAlpha=ga}}}return r}}
+function rim158(im,lado){const M=RIM158[lado>0?1:0];let r=M.get(im);if(r!==undefined)return r;if(VEZ158<=0||FILA161.length>12)return null;const w=im.width,h=im.height;if(w*h>170000){M.set(im,null);return null}VEZ158--;
+  let q=PTS186.get(im);if(!q)try{const c=rim158.c||(rim158.c=document.createElement('canvas'));c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);q={d:g.getImageData(0,0,w,h).data,w,h}}catch(e){M.set(im,null);return null}
+  M.set(im,null);FILA161.push({msg:{rim:lado,d:q.d,w:q.w,h:q.h,W:w,H:h},pronto:b=>{if(b){const t=tela161(b,w,h),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(t,0,0);M.set(im,c)}}});anda161();return null}
+/* figura + luz numa tela só, refeita quando o sol anda um degrau (1/32) */
+const SOMA186=new WeakMap();let VSOMA186=0;function soma186(im,m,lado){const k=Math.round(SOL158.f*.9*32)*lado;let c=SOMA186.get(im);if(c&&c.k===k)return c;if(VSOMA186<=0)return c&&c.k*k>0?c:null;VSOMA186--;if(!c){c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.g=c.getContext('2d');SOMA186.set(im,c);for(const p of['fx','fy','pe162'])if(im[p]!=null)c[p]=im[p]}
+  const n=NOR162.get(im);if(n)NOR162.set(c,n);const q=CORTE145.get(im);if(q!==undefined)CORTE145.set(c,q);const g=c.g;g.globalAlpha=1;g.globalCompositeOperation='copy';g.drawImage(im,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=Math.abs(k)/32;g.drawImage(m,0,0);c.k=k;return c}
+{const _s=sway;sway=function(img,dx,dy){if(SOL158.f>.05&&img&&img.height>=112&&ctx===CTX158&&nv158()&&!FAU160.has(img)){const m=rim158(img,SOL158.lado);if(m){const a=arguments,c=soma186(img,m,SOL158.lado);if(c)return _s(c,a[1],a[2],a[3],a[4],a[5],a[6],a[7]);const r=_s.apply(this,a),ga=ctx.globalAlpha;ctx.globalAlpha=ga*SOL158.f*.9;try{_s(m,a[1],a[2],a[3],a[4],a[5],a[6],a[7])}finally{ctx.globalAlpha=ga}return r}}return _s.apply(this,arguments)}}
 /* raios que descem por entre as copas, presos no lugar: a gente anda e passa por eles */
 let RAIO158=null;function raio158(){if(RAIO158)return RAIO158;const c=RAIO158=document.createElement('canvas'),g=c.getContext('2d'),W=c.width=64,H=c.height=192,im=g.createImageData(W,H),D_=im.data,B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=y/(H-1),u=(x+.5)/W*2-1,b=.62+.38*Math.sin(x*.42+1.3)*Math.sin(x*.17),lar=Math.pow(Math.max(0,1-u*u),1.4),q=Math.min(1,v/.14)*Math.pow(1-Math.max(0,(v-.3)/.7),1.35);let a=lar*b*q;a=Math.floor(a*20+B[((y>>1)&3)*4+((x>>1)&3)]/16)/20;const i=(y*W+x)*4;D_[i]=255;D_[i+1]=222;D_[i+2]=146;D_[i+3]=a*255}
