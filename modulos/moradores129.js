@@ -96,7 +96,7 @@ function faz129(n,st,a,now){const X=st.x,Y=st.y,id=n.id,ph=now+id.length*431,vir
    case'serrar':{R129(X+6,Y-7,16,3,'#c89860');R129(X+6,Y-7,16,.8,'#e8c088');R129(X+8,Y-4,1.5,4,'#6a4426');R129(X+19,Y-4,1.5,4,'#6a4426');boneco129(id,X,Y,now,'right');
       const s=Math.sin(now/160)*3;R129(X+9+s,Y-11,7,3,'#b4b8c0');R129(X+6+s,Y-12,3.5,3,'#8a5a32');for(let i=0;i<3;i++){const t=(now/400+i/3)%1;R129(X+12+i*2+t*3,Y-6+t*6,.9,.9,'#e8c088')}return true}
    case'consertar':{R129(X+8,Y-6,9,6,'#8a5a32');R129(X+8,Y-6,9,1.2,'#b08050');const k=(ph%900)/900;ferrNPC(id,X,Y,'right',k,'martelo',now);return true}
-   case'banca':{boneco129(id,X,Y-2,now,'down');banca129(X,Y+3,a.v,now);return true}
+   case'banca':{boneco129(id,X,Y-5,now,'down');banca129(X,Y+3,a.v,now);return true}
    case'pintar':{boneco129(id,X,Y,now,'left');const E=X-14;R129(E-5,Y-9,1,10,'#6a4426');R129(E+4,Y-9,1,10,'#6a4426');R129(E-6,Y-20,12,11,'#6a4426');R129(E-5,Y-19,10,9,'#f8f4e8');
       const p=(S.min%120)/120;R129(E-5,Y-14,10,4*Math.min(1,p*2),'#6ab04a');R129(E-5,Y-19,10*Math.min(1,p*3),5,'#8ac8f0');if(p>.4)B129(E+2,Y-17,1.6,'#ffd24a');if(p>.6)for(let i=0;i<4;i++)R129(E-4+i*2.4,Y-12.5,1,1,['#f06a8a','#fff','#c84a3a','#b48ae8'][i]);
       const br=Math.sin(now/230)*1.8;ctx.strokeStyle='#8a6a3a';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(X-5,Y-11);ctx.lineTo(E+4,Y-15+br);ctx.stroke();B129(E+4,Y-15+br,.8,'#c8453a');return true}

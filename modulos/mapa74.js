@@ -19,15 +19,15 @@
   const _i=info32;
   info32=function(k){_i.apply(this,arguments);try{
     const box=$('mp32i');if(!box||!REG32[k])return;const v=feitos74(),ks=todos74(),vis=ks.filter(x=>v[x]).length,falta=ks.filter(x=>!v[x]).map(x=>REG32[x].nome);
-    const linhas=[];
-    if(k==='mina')linhas.push(`Fundo mais fundo: andar ${S.minaFundo||0}. Atalho liberado até o andar ${S.minaMax||0}.`);
-    if(k==='caverna')linhas.push(typeof contar==='function'&&contar('lanterna')?`Com a lanterna você entra. Andar mais fundo: ${S.cavFundo||0}.`:'Precisa de lanterna para entrar.');
-    if(k==='serra')linhas.push(typeof projOk==='function'&&projOk('ponte')?'Ponte nova do Bento: pronta.':'Ponte nova do Bento: ainda em obra.');
-    if(k==='praia')linhas.push(typeof projOk==='function'&&projOk('estrada')?'Estrada nova do Tião: aberta.':'Estrada nova do Tião: ainda em obra.');
-    const st=v[k]?'Você já esteve aqui.':'Você ainda não esteve aqui.';
-    const fal=falta.length?`<div style="margin-top:8px"><b>Ainda falta conhecer (${falta.length}):</b> ${falta.join(', ')}</div>`:'<div style="margin-top:8px">Você conheceu todos os lugares.</div>';
+    const linhas=[],en=localStorage.getItem('or_lang')==='en',L=(a,b)=>en?b:a,N=x=>en&&window.T43?T43(x):x;
+    if(k==='mina')linhas.push(L(`Fundo mais fundo: andar ${S.minaFundo||0}. Atalho liberado até o andar ${S.minaMax||0}.`,`Deepest floor: ${S.minaFundo||0}. Shortcut open down to floor ${S.minaMax||0}.`));
+    if(k==='caverna')linhas.push(typeof contar==='function'&&contar('lanterna')?L(`Com a lanterna você entra. Andar mais fundo: ${S.cavFundo||0}.`,`With the lantern you can go in. Deepest floor: ${S.cavFundo||0}.`):L('Precisa de lanterna para entrar.','You need a lantern to go in.'));
+    if(k==='serra')linhas.push(typeof projOk==='function'&&projOk('ponte')?L('Ponte nova do Bento: pronta.',"Bento's new bridge: ready."):L('Ponte nova do Bento: ainda em obra.',"Bento's new bridge: still being built."));
+    if(k==='praia')linhas.push(typeof projOk==='function'&&projOk('estrada')?L('Estrada nova do Tião: aberta.',"Tião's new road: open."):L('Estrada nova do Tião: ainda em obra.',"Tião's new road: still being built."));
+    const st=v[k]?L('Você já esteve aqui.','You have been here.'):L('Você ainda não esteve aqui.','You have not been here yet.');
+    const fal=falta.length?`<div style="margin-top:8px"><b>${L('Ainda falta conhecer','Still to discover')} (${falta.length}):</b> ${falta.map(N).join(', ')}</div>`:`<div style="margin-top:8px">${L('Você conheceu todos os lugares.','You have discovered every place.')}</div>`;
     const div=document.createElement('div');div.id='reg74';div.style.marginTop='10px';
-    div.innerHTML=`<div><b>${vis} de ${ks.length}</b> lugares conhecidos. ${st}</div>${linhas.map(l=>`<div style="margin-top:6px">${l}</div>`).join('')}${fal}`;
+    div.innerHTML=`<div><b>${vis} ${L('de','of')} ${ks.length}</b> ${L('lugares conhecidos','places discovered')}. ${st}</div>${linhas.map(l=>`<div style="margin-top:6px">${l}</div>`).join('')}${fal}`;
     const old=document.getElementById('reg74');if(old)old.remove();box.appendChild(div)
   }catch(e){}};
 })();

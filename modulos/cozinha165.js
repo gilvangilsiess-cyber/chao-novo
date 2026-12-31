@@ -161,10 +161,14 @@ let ZF=null;
 const poeZ=()=>{const k=ZF.r/ZF.z;cv.style.transformOrigin='50% 50%';if(Math.abs(k-1)<.004){cv.style.transform='';return}
   /* a imagem anda junto pra terminar no mesmo ponto em que a câmera vai parar */const vw=VW||innerWidth/scale,vh=VH||innerHeight/scale,c=(p,v,t)=>v>=t?t/2:Math.max(v/2,Math.min(t-v/2,p)),W=MW*TS,H=MH*TS,dx=c(S.px,vw/k,W)-c(S.px,vw,W),dy=c(S.py-12,vh/k,H)-c(S.py-12,vh,H),u=innerWidth/vw,v=innerHeight/vh;
   cv.style.transform=`translate(${(-dx*u*k).toFixed(1)}px,${(-dy*v*k).toFixed(1)}px) scale(${k.toFixed(4)})`};
+/* v159 */
+let ALVO187=0,ULTZ187=0;const pede187=z=>{ULTZ187=performance.now();if(!VIVO187&&Math.abs(z-ZOOMT)<.004)return;ALVO187=z;if(!VIVO187){VIVO187=true;try{window.__c176&&__c176.folga&&__c176.folga()}catch(e){}}};
+const passo187=()=>{if(!VIVO187)return;if(MAP&&MAP.interior||!R3){VIVO187=false;resize();return}const d=ALVO187-ZOOMT;if(Math.abs(d)>.003){ZOOMT=Math.abs(d)<.02?ALVO187:ZOOMT+d*.45;resize();snapCam=true}else if(!PINCA&&performance.now()-ULTZ187>140){VIVO187=false;ZOOMT=ALVO187;resize();snapCam=true;try{localStorage.setItem('fz_zoomt',ZOOMT)}catch(e){}}};
+{const _dw=drawWorld;drawWorld=function(){try{passo187()}catch(e){VIVO187=false;avisoFalha('pinca187: '+e.message)}return _dw.apply(this,arguments)}}
 const refaz=z=>{const g=ZOOMT;ZOOMT=z;resize();ZF.r=z;ZF.t=performance.now();snapCam=true};
 window.zoomMax165=()=>{const d=Math.min(window.devicePixelRatio||1,2);let w=innerWidth*d,h=innerHeight*d;if(w*h>2.2e6){const k=Math.sqrt(2.2e6/(w*h));w*=k;h*=k}return Math.max(ZMIN+1,Math.min(ZMAX,Math.min(w,h)/(.6*(w>h*1.15?1.4:1)*16*AR)))};
-zoomPara=function(z,salva){z=Math.max(ZMIN,Math.min(zoomMax165(),z));if(MAP&&MAP.interior){if(salva){ZOOM_FORA=z;try{localStorage.setItem('fz_zoomt',z)}catch(e){}}return}if(!ZF)ZF={r:ZOOMT,z:ZOOMT,t:0};if(Math.abs(z-ZF.z)<.02)return;ZF.z=z;const n=performance.now();
-  if(z>ZF.r+.02){/* afastando: refaz já com folga, no máximo três vezes por segundo */if(n-ZF.t>330)refaz(Math.min(zoomMax165(),z+2.6));else z=ZF.z=ZF.r}
+zoomPara=function(z,salva){z=Math.max(ZMIN,Math.min(zoomMax165(),z));if(MAP&&MAP.interior){if(salva){ZOOM_FORA=z;try{localStorage.setItem('fz_zoomt',z)}catch(e){}}return}if(R3&&!GL_PERDIDO){pede187(z);return}if(!ZF)ZF={r:ZOOMT,z:ZOOMT,t:0};if(Math.abs(z-ZF.z)<.02)return;ZF.z=z;const n=performance.now();
+  if(z>ZF.r+.02){/* (sem placa de vídeo) afastando: refaz já com folga, no máximo três vezes por segundo */if(n-ZF.t>330)refaz(Math.min(zoomMax165(),z+2.6));else z=ZF.z=ZF.r}
   ZOOMT=ZF.r;poeZ();clearTimeout(ZRES);ZRES=setTimeout(fimZ,PINCA?900:160)};
 function fimZ(){if(!ZF)return;if(PINCA){ZRES=setTimeout(fimZ,400);return}const z=ZF.z;clearTimeout(ZRES);cv.style.transform='';ZF=null;ZOOMT=z;resize();snapCam=true;try{localStorage.setItem('fz_zoomt',ZOOMT)}catch(e){}}
 for(const ev of['pointerup','pointercancel'])addEventListener(ev,()=>{if(ZF&&!PINCA)setTimeout(fimZ,30)});
