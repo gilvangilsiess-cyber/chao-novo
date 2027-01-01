@@ -111,7 +111,7 @@ $('mCoz165').addEventListener('click',e=>{const b=e.target.closest('button');if(
     const id=s.id;if(--s.q<=0){A[C.k]=null;C.k=A.findIndex(x=>x&&consumivel44(x.id));if(C.k<0)C.k=A.findIndex(Boolean)}const t=tipoCons44(id);for(let k=0;k<3;k++)setTimeout(()=>somCons44(t==='beber'?'beber':'comer',k),k*150);
     fimCons44({id,tipo:t,en:g.en,hp:g.hp});vib(12);desenha();salvar()}});
 /* a prateleira mostra os potes quando tem o que mostrar */
-setInterval(()=>{try{if(!S||!S.casa||!MAP||MAP.id!=='minha'||!ART.mo_despensa)return;const c=cheio('d')||S.despensa>0;if(c&&SPRM.despensa!==ART.mo_despensa)SPRM.despensa=ART.mo_despensa;else if(!c&&SPRM.despensa===ART.mo_despensa)delete SPRM.despensa}catch(e){}},250);
+setInterval(()=>{try{if(!S||!S.casa||!MAP||MAP.id!=='minha'||!ART.mo_despensa||SPRM.despensa&&SPRM.despensa.r183)return;const c=cheio('d')||S.despensa>0;if(c&&SPRM.despensa!==ART.mo_despensa)SPRM.despensa=ART.mo_despensa;else if(!c&&SPRM.despensa===ART.mo_despensa)delete SPRM.despensa}catch(e){}},250);
 {const _am=acaoMovel;acaoMovel=function(m){const a=(MOV[m.id]||{}).acao;if(MAP.id==='minha'&&(a==='geladeira165'||a==='despensa165'||m.id==='despensa')){abre165(a==='geladeira165'?'g':'d');return}return _am.apply(this,arguments)}}
 {const _i=intencao;intencao=function(tx,ty){const r=_i.apply(this,arguments);if(r&&MAP.interior&&MAP.id==='minha'&&r.v==='Ver'){const m=movAt(tx,ty);if(m&&['geladeira','pia165','despensa'].includes(m.id))return Object.assign({},r,{v:'Abrir'})}return r}}
 /* o fogão usa também o que está guardado na cozinha */

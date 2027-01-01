@@ -45,9 +45,9 @@ function caco132(m,n,v,fase,cor,dmg,vida){const now=performance.now();MAP.tiros=
 {const _co=colide;let passo=0;colide=function(x,y){const r=_co.apply(this,arguments);if(r)return r;if((x!==S.px||y!==S.py)&&MAP.mina&&MAP.pocas132&&!P.dash&&MAP.pocas132.some(p=>dentro132(p.x,p.y,11,6))){passo=(passo+1)%5;if(passo<2)return true}return false}}
 
 /* ---------- avisos desenhados no chão ---------- */
-function zona132(x,y,rx,ry,k,cor){const p=.5+.5*Math.sin(performance.now()/55);ctx.fillStyle=cA('rgba('+cor+',',.13+.12*k);ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,7);ctx.fill();
-  ctx.fillStyle=cA('rgba('+cor+',',.28);ctx.beginPath();ctx.ellipse(x,y,rx*k,ry*k,0,0,7);ctx.fill();ctx.strokeStyle=cA('rgba('+cor+',',.55+.4*p);ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,7);ctx.stroke()}
-function seta132(m,ax,ay,cor){const ang=Math.atan2(ay-m.y,ax-m.x),l=Math.min(70,Math.hypot(ax-m.x,ay-m.y)+10);ctx.strokeStyle=cA('rgba('+cor+',',.5+.3*Math.sin(performance.now()/55));ctx.lineWidth=1.1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(m.x,m.y-3);ctx.lineTo(m.x+Math.cos(ang)*l,m.y-3+Math.sin(ang)*l);ctx.stroke();ctx.setLineDash([])}
+function zona132(x,y,rx,ry,k,cor){const p=.5+.5*Math.sin(performance.now()/55);ctx.fillStyle=`rgba(${cor},${.13+.12*k})`;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,7);ctx.fill();
+  ctx.fillStyle=`rgba(${cor},${.28})`;ctx.beginPath();ctx.ellipse(x,y,rx*k,ry*k,0,0,7);ctx.fill();ctx.strokeStyle=`rgba(${cor},${.55+.4*p})`;ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,7);ctx.stroke()}
+function seta132(m,ax,ay,cor){const ang=Math.atan2(ay-m.y,ax-m.x),l=Math.min(70,Math.hypot(ax-m.x,ay-m.y)+10);ctx.strokeStyle=`rgba(${cor},${.5+.3*Math.sin(performance.now()/55)})`;ctx.lineWidth=1.1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(m.x,m.y-3);ctx.lineTo(m.x+Math.cos(ang)*l,m.y-3+Math.sin(ang)*l);ctx.stroke();ctx.setLineDash([])}
 const clamp01=v=>Math.max(0,Math.min(1,v));
 function avisos132(now,list){
   for(const p of MAP.pocas132||[])list.push({b:-9e4,d:()=>{ctx.globalAlpha=Math.min(1,(p.fim-performance.now())/800);ctx.fillStyle='rgba(90,160,230,.5)';ctx.beginPath();ctx.ellipse(p.x,p.y,11,5.5,0,0,7);ctx.fill();ctx.fillStyle='rgba(200,235,255,.6)';ctx.fillRect(p.x-4+Math.sin(performance.now()/300+p.x)*2,p.y-2,3,1);ctx.globalAlpha=1}});

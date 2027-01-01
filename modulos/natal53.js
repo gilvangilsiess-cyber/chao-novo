@@ -48,17 +48,17 @@ const LUZ53=[];
     for(const[x,y]of VILA53.boneco)list.push({b:y*TS,d:()=>D(BONECO53,x*TS-9,y*TS-24)});
     if(noelAqui53()){const[nx,ny]=VILA53.noel;list.push({b:ny*TS,d:()=>{const bob=Math.sin(now/300)*.5;D(SACO53,nx*TS+5,ny*TS-14);D(NOEL53,nx*TS-9,ny*TS-27+bob)}})}}
   if(MAP===S){const[ax,ay]=FAZ53.arv;list.push({b:ay*TS,d:()=>{D(ARVP53,ax*TS-15,ay*TS-50);luzesArvore53(ax*TS,ay*TS-50,30,50,now)}});
-    if(presenteHoje53()){const[px,py]=FAZ53.pres;list.push({b:(py+1)*TS-2,d:()=>{const k=S.dia%PRES53.length,pulo=Math.abs(Math.sin(now/260))*1.5;D(PRES53[k],px*TS+3,(py+1)*TS-12-pulo);ctx.fillStyle=cA('rgba(255,240,160,',.5+.5*Math.sin(now/200));ctx.fillRect(px*TS+8,(py+1)*TS-16-pulo,1,1)}})}
+    if(presenteHoje53()){const[px,py]=FAZ53.pres;list.push({b:(py+1)*TS-2,d:()=>{const k=S.dia%PRES53.length,pulo=Math.abs(Math.sin(now/260))*1.5;D(PRES53[k],px*TS+3,(py+1)*TS-12-pulo);ctx.fillStyle=`rgba(255,240,160,${.5+.5*Math.sin(now/200)})`;ctx.fillRect(px*TS+8,(py+1)*TS-16-pulo,1,1)}})}
     for(const[x,y]of FAZ53.boneco)list.push({b:y*TS,d:()=>D(BONECO53,x*TS-9,y*TS-24)})}
 }catch(e){}return r}}
 function luzesArvore53(cx,top,W,H,now){for(let k=0;k<Math.round(W*.7);k++){const u=((k*.618)%1),y=top+10+u*(H-20),w=(W/2-3)*((y-top-6)/(H-14)),x=cx+((k*.377)%1-.5)*2*w;const on=((Math.floor(now/380)+k)%4)!==0,c=COR53[k%COR53.length];ctx.fillStyle=on?c:'#2a3a2a';ctx.fillRect(x-.7,y-.7,1.4,1.4);if(on)LUZ53.push([x,y,c,1])}
-  const tw=.6+.4*Math.sin(now/300);ctx.fillStyle=cA('rgba(255,240,150,',.25*tw);ctx.beginPath();ctx.arc(cx,top+4,5+tw*2,0,7);ctx.fill()}
+  const tw=.6+.4*Math.sin(now/300);ctx.fillStyle=`rgba(255,240,150,${.25*tw})`;ctx.beginPath();ctx.arc(cx,top+4,5+tw*2,0,7);ctx.fill()}
 /* de noite as lâmpadas brilham de verdade */
 {const _em=emissive;emissive=function(){const r=_em.apply(this,arguments);try{if(natal53()&&(S.min>=1020||S.min<390)&&!MAP.interior)for(const[x,y,c,on]of LUZ53)if(on){ectx.fillStyle=c;ectx.fillRect(x-1,y-.6,2,2.2)}}catch(e){}return r}}
 {const _ll=lightsList;lightsList=function(){const L=_ll();try{if(natal53()&&!MAP.interior&&!MAP.mina){if(MAP===VILA){const[ax,ay]=VILA53.arv;L.push([ax*TS*AR,(ay*TS-56)*AR,110*AR,1.2,[1.2,.95,.7]])}if(MAP===S){const[ax,ay]=FAZ53.arv;L.push([ax*TS*AR,(ay*TS-26)*AR,50*AR,.9,[1.2,.9,.7]])}}}catch(e){}return L}}
 /* ---------- neve caindo sempre no inverno, lá fora ---------- */
 const FLOCO53=[];for(let i=0;i<90;i++)FLOCO53.push({x:Math.random(),y:Math.random(),z:.4+Math.random()*.9,f:Math.random()*6});
-{const _dd=desenharDano44;desenharDano44=function(now){try{if(natal53()&&!MAP.interior&&!MAP.mina){const t=now/1000;for(const f of FLOCO53){const x=camX+(((f.x*VW+Math.sin(t*.8+f.f)*8*f.z+t*4*f.z)%VW)+VW)%VW,y=camY+((f.y*VH+t*14*f.z)%VH);ctx.fillStyle=cA('rgba(255,255,255,',.45+.4*f.z);ctx.fillRect(x,y,f.z>1?1.4:1,f.z>1?1.4:1)}}}catch(e){}return _dd.apply(this,arguments)}}
+{const _dd=desenharDano44;desenharDano44=function(now){try{if(natal53()&&!MAP.interior&&!MAP.mina){const t=now/1000;for(const f of FLOCO53){const x=camX+(((f.x*VW+Math.sin(t*.8+f.f)*8*f.z+t*4*f.z)%VW)+VW)%VW,y=camY+((f.y*VH+t*14*f.z)%VH);ctx.fillStyle=`rgba(255,255,255,${.45+.4*f.z})`;ctx.fillRect(x,y,f.z>1?1.4:1,f.z>1?1.4:1)}}}catch(e){}return _dd.apply(this,arguments)}}
 /* ---------- Papai Noel na praça (fim de tarde e noite) e presente do dia no sítio ---------- */
 const noelAqui53=()=>natal53()&&S.min>=900&&S.min<1380;
 const presenteHoje53=()=>natal53()&&S.presNatal53!==S.ano*100+S.dia;
@@ -97,9 +97,9 @@ let TREN53={ate:0,ini:0};
   if(!TREN53.ini&&now>TREN53.ate){TREN53.ini=now;TREN53.y=.12+Math.random()*.15}
   if(TREN53.ini){const u=(now-TREN53.ini)/11000;if(u>1){TREN53.ini=0;TREN53.ate=now+60000+Math.random()*90000}else{const x0=camX+VW*(1.15-u*1.4),y0=camY+VH*TREN53.y+Math.sin(u*9)*3;
     ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(x0+40,y0+38,34,3,0,0,7);ctx.fill();ctx.fillStyle='rgba(255,240,180,.10)';ctx.beginPath();ctx.ellipse(x0+40,y0+6,46,12,0,0,7);ctx.fill();
-    for(let k=0;k<4;k++){const bob=Math.sin(now/120+k)*1.2;D(RENA53,x0+k*13,y0+bob);ctx.fillStyle='#e8d0a0';ctx.fillRect(x0+k*13+3,y0+bob+4,5,.8);if(k===0){ctx.fillStyle=cA('rgba(255,40,40,',.7+.3*Math.sin(now/90));ctx.fillRect(x0+.5,y0+3.6+bob,1.4,1.4)}}
+    for(let k=0;k<4;k++){const bob=Math.sin(now/120+k)*1.2;D(RENA53,x0+k*13,y0+bob);ctx.fillStyle='#e8d0a0';ctx.fillRect(x0+k*13+3,y0+bob+4,5,.8);if(k===0){ctx.fillStyle=`rgba(255,40,40,${.7+.3*Math.sin(now/90)})`;ctx.fillRect(x0+.5,y0+3.6+bob,1.4,1.4)}}
     ctx.strokeStyle='rgba(200,160,80,.7)';ctx.lineWidth=.4;ctx.beginPath();ctx.moveTo(x0+12,y0+5);ctx.lineTo(x0+56,y0+9);ctx.stroke();D(TRENO53,x0+54,y0+1);
-    for(let k=0;k<10;k++){const tx=x0+76+k*5+Math.sin(now/100+k)*2,ty=y0+10+Math.sin(k+now/200)*2;ctx.fillStyle=cA('rgba(255,240,170,',.9-k*.07);ctx.fillRect(tx,ty,1.4,1.4)}}}}}catch(e){}return _dd.apply(this,arguments)}}
+    for(let k=0;k<10;k++){const tx=x0+76+k*5+Math.sin(now/100+k)*2,ty=y0+10+Math.sin(k+now/200)*2;ctx.fillStyle=`rgba(255,240,170,${.9-k*.07})`;ctx.fillRect(tx,ty,1.4,1.4)}}}}}catch(e){}return _dd.apply(this,arguments)}}
 /* ---------- dentro das casas: festão na parede, arvorezinha com presentes ---------- */
 function arvInt53(){const M=MAP;if(!M||!M.interior)return null;if(M.arv53!==undefined)return M.arv53;M.arv53=null;
   const ocup=new Set();try{for(const m of M.mov||[])ocup.add(m.x+','+m.y)}catch(e){}

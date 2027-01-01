@@ -40,7 +40,6 @@ jobs:
 
           import android.content.pm.ActivityInfo;
           import android.os.Bundle;
-          import android.view.Display;
           import android.view.WindowManager;
           import androidx.core.view.WindowCompat;
           import androidx.core.view.WindowInsetsCompat;
@@ -55,26 +54,6 @@ jobs:
               super.onCreate(b);
               getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
               esconde();
-              ritmo();
-            }
-
-            /* O jogo desenha 60 quadros por segundo, sempre iguais. Em tela de 90 ou 120 Hz o sistema fica trocando de velocidade
-               (rápida com o dedo na tela, lenta sem), e cada troca é um tremidinho. Aqui a tela fica fixa nos 60 enquanto o jogo está aberto. */
-            private void ritmo() {
-              try {
-                Display d = getWindowManager().getDefaultDisplay();
-                float alvo = 0f;
-                for (Display.Mode m : d.getSupportedModes()) {
-                  if (Math.abs(m.getRefreshRate() - 60f) < 1.5f) alvo = m.getRefreshRate();
-                }
-                if (alvo > 0f) {
-                  WindowManager.LayoutParams p = getWindow().getAttributes();
-                  p.preferredRefreshRate = alvo;
-                  getWindow().setAttributes(p);
-                }
-              } catch (Exception e) {
-                /* sem isso o jogo segue na velocidade da tela */
-              }
             }
 
             @Override

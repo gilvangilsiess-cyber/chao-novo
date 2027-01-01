@@ -32,7 +32,7 @@ function grade157(U){const now=performance.now(),dt=Math.min(200,now-(GR157.t||n
 const W157={v:0,t:0,g:null,mapa:null,vis:[],ini:false};
 const SIG157='rgb(28,66,84)',PW157=60,PH157=28;
 const PO157=new Map();
-function poca157(forma,nv){let q=PO157.get(forma+'|'+nv);if(q)return q;const id=forma+'|'+nv;if(q===undefined){PO157.set(id,null);const W=PW157*AR,H=PH157*AR;FILA161.unshift({msg:{poca:1,forma,nv,w:W,h:H},pronto:(b,n,r)=>{if(!b)return;if(M189.on){const[x0,x1,y0,y1]=r.cx;PO157.set(id,{c:tela161(b,W,H),m:tela161(r.r,W>>1,H>>1),x0:x0/AR,x1:x1/AR,y0:y0/AR,y1:y1/AR,vazia:x1<=x0});return}
+function poca157(forma,nv){let q=PO157.get(forma+'|'+nv);if(q)return q;const id=forma+'|'+nv;if(q===undefined){PO157.set(id,null);const W=PW157*AR,H=PH157*AR;FILA161.unshift({msg:{poca:1,forma,nv,w:W,h:H},pronto:(b,n,r)=>{if(!b)return;
   const c=document.createElement('canvas'),m=document.createElement('canvas');c.width=W;c.height=H;m.width=W>>1;m.height=H>>1;c.getContext('2d').drawImage(tela161(b,W,H),0,0);m.getContext('2d').drawImage(tela161(r.r,W>>1,H>>1),0,0);const[x0,x1,y0,y1]=r.cx;PO157.set(id,{c,m,x0:x0/AR,x1:x1/AR,y0:y0/AR,y1:y1/AR,vazia:x1<=x0})}});anda161()}
   for(let k=nv-1;k>=0;k--){q=PO157.get(forma+'|'+k);if(q)return q}return VAZIA157}
 const VAZIA157={vazia:true};
@@ -113,7 +113,7 @@ function passos157(){if(MAP.interior||!S)return;const dx=S.px-PX157,dy=S.py-PY15
   if(S.chuva&&!MAP.mina||W157.v>.35)return;const C=PUFC157[g]||(g==='g'&&MAP===S&&S.est!==3?['240,216,170']:null);if(!C||(g==='c'&&PN157%2))return;
   for(let i=0;i<(P.montado?3:2);i++)PUF157.push({x:S.px-ux*4+(Math.random()-.5)*4,y:S.py-.5,vx:-ux*.008+(Math.random()-.5)*.006,vy:-.006-Math.random()*.004-uy*.004,r:1.1+Math.random()*.8,t:now+i*40,v:520+Math.random()*220,c:C[0],a:g==='c'?.26:.55,m:MAP});if(PUF157.length>40)PUF157.splice(0,PUF157.length-40)}
 /* a nuvenzinha é pixelada, como o resto da arte */
-const NUV157=new Map();function nuv157(c,r){const k=c+r;if(NUV157.has(k))return NUV157.get(k);const n=r*4+2,q=document.createElement('canvas'),g=q.getContext('2d');q.width=q.height=n;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const d=Math.hypot(x+.5-n/2,(y+.5-n/2)*1.25)/(n/2);if(d<1){g.fillStyle=cA('rgba('+c+',',d<.55?1:d<.8?.7:.35);g.fillRect(x,y,1,1)}}NUV157.set(k,q);return q}
+const NUV157=new Map();function nuv157(c,r){const k=c+r;if(NUV157.has(k))return NUV157.get(k);const n=r*4+2,q=document.createElement('canvas'),g=q.getContext('2d');q.width=q.height=n;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const d=Math.hypot(x+.5-n/2,(y+.5-n/2)*1.25)/(n/2);if(d<1){g.fillStyle=`rgba(${c},${d<.55?1:d<.8?.7:.35})`;g.fillRect(x,y,1,1)}}NUV157.set(k,q);return q}
 function puffs157(now,list){if(!PUF157.length)return;for(let i=PUF157.length-1;i>=0;i--){const p=PUF157[i];if(now-p.t>p.v||p.m!==MAP)PUF157.splice(i,1)}
   list.push({b:S.py-.4,d:()=>{for(const p of PUF157){const e=now-p.t,k=e/p.v;if(k<0)continue;const R0_=p.r*(1+k*1.7),im=nuv157(p.c,Math.max(1,Math.min(4,Math.round(R0_))));ctx.globalAlpha=p.a*(1-k)*(1-k*.3);const X=p.x+p.vx*e,Y=p.y+p.vy*e-k*1.5;ctx.drawImage(im,X-R0_,Y-R0_,R0_*2,R0_*2)}ctx.globalAlpha=1}})}
 {const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);try{pocas157(now,list);puffs157(now,list)}catch(e){avisoFalha('poca157: '+e.message)}return r}}

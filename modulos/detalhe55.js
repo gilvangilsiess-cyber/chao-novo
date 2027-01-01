@@ -35,8 +35,8 @@ function detAqui55(tx,ty){for(const d of dets55()){if(d.m!==MAP)continue;const w
 {const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);try{if(MAP.interior||MAP.mina)return r;const noite=S.min>=1080||S.min<300;
   for(const d of dets55()){if(d.m!==MAP)continue;const im=ART55[d.spr];if(!im)continue;const w=im.width/AR,h=im.height/AR,X=d.x*TS+(d.w||1)*8-w/2,Y=(d.y+1)*TS-2;
     list.push({b:d.k==='anel'?Y-10:Y,d:()=>{D(im,X,Y-h);
-      if(d.k==='anel'&&noite){for(let a=0;a<9;a++){const t=a/9*Math.PI*2,x=X+15+Math.cos(t)*12,y=Y-h+6+Math.sin(t)*4.5,g=.4+.4*Math.sin(now/300+a);ctx.fillStyle=cA('rgba(180,255,200,',g);ctx.fillRect(x-.5,y-3,1,1)}}
-      if(d.k==='cristal'){const g=.25+.2*Math.sin(now/500);ctx.fillStyle=cA('rgba(200,160,255,',g);ctx.beginPath();ctx.arc(X+7,Y-h+6,6,0,7);ctx.fill()}}})}}catch(e){}return r}}
+      if(d.k==='anel'&&noite){for(let a=0;a<9;a++){const t=a/9*Math.PI*2,x=X+15+Math.cos(t)*12,y=Y-h+6+Math.sin(t)*4.5,g=.4+.4*Math.sin(now/300+a);ctx.fillStyle=`rgba(180,255,200,${g})`;ctx.fillRect(x-.5,y-3,1,1)}}
+      if(d.k==='cristal'){const g=.25+.2*Math.sin(now/500);ctx.fillStyle=`rgba(200,160,255,${g})`;ctx.beginPath();ctx.arc(X+7,Y-h+6,6,0,7);ctx.fill()}}})}}catch(e){}return r}}
 {const _ll=lightsList;lightsList=function(){const L=_ll();try{if(!MAP.interior&&!MAP.mina)for(const d of dets55()){if(d.m!==MAP)continue;if(d.k==='cristal')L.push([(d.x*TS+8)*AR,(d.y*TS)*AR,30*AR,.7,[1,.8,1.3]]);if(d.k==='anel'&&(S.min>=1080||S.min<300))L.push([(d.x*TS+16)*AR,(d.y*TS+8)*AR,34*AR,.6,[.8,1.3,.9]])}}catch(e){}return L}}
 /* ---------- o que cada um faz ---------- */
 const DICAS55=['Dizem que o peixe dourado só morde pra quem tem paciência. E que ele mora no rio, não no mar.','Atrás da água que cai, tem escuro. E no escuro tem brilho. Quem tem lanterna, vê.','Cogumelo que nasce em roda é coisa antiga. Volte quando a lua estiver alta.','A passarela do brejo quebrou em três lugares. Madeira resolve.','Quem fala todo dia com a mesma pessoa, um dia ouve um segredo dela.','O Seu Jacó sabe ler a neblina. Pergunte a ele antes de subir.'];

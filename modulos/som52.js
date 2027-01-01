@@ -10,7 +10,7 @@ const NATAL52={geada:'natal_fazenda',praca:'natal_sino',serenata:'natal_noite',l
 const faixa52=id=>(id&&S&&S.est===3&&NATAL52[id])||FAIXA52[id];
 function ac52(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
 function carrega52(nome){if(BUF52[nome])return Promise.resolve(BUF52[nome]);if(location.protocol==='file:')return Promise.reject('file');if(CARR52[nome])return CARR52[nome];const A=ac52();if(!A)return Promise.reject('sem audio');
-  return CARR52[nome]=fetch('audio/'+nome+'.mp3').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>{if(FLU189.serve(nome))try{return FLU189.abre(ab)}catch(e){}return new Promise((ok,ruim)=>{const p=A.decodeAudioData(ab,ok,ruim);if(p&&p.then)p.then(ok,ruim)})}).then(b=>BUF52[nome]=b).catch(e=>{delete CARR52[nome];throw e})}
+  return CARR52[nome]=fetch('audio/'+nome+'.mp3').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>new Promise((ok,ruim)=>{const p=A.decodeAudioData(ab,ok,ruim);if(p&&p.then)p.then(ok,ruim)})).then(b=>BUF52[nome]=b).catch(e=>{delete CARR52[nome];throw e})}
 /* banco de efeitos: carrega no primeiro toque */
 let SFXOK52=false;function prepara52(){if(SFXOK52)return;SFXOK52=true;carrega52('sfx').catch(()=>{SFXOK52=false})}
 ['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,prepara52,{once:false,passive:true,capture:true}));
@@ -52,12 +52,11 @@ trovao=function(forte){if(!SOM)return;ac52();clip52(forte?'trovao_forte':'trovao
 somEsp=function(tipo,m){if(!SOM)return;ac52();const vol=m?Math.max(.15,1-Math.hypot(S.px-m.x,S.py-m.y)/(12*TS)):1;clip52('esp_'+tipo,{vol:.5*vol,var:.08})};
 /* ---------- música: cada estilo toca a sua faixa gravada ---------- */
 const MUS52={src:null,peca:null,nome:null};
-FLU189.aoFalhar=()=>{for(const k of Object.keys(BUF52))if(BUF52[k]&&BUF52[k].fluxo){delete BUF52[k];delete CARR52[k]}MUS52.src=null;MUS52.peca=null;MUS52.ph=1;try{MUSE.peca=null}catch(e){}};
 function paraFaixa52(){const s=MUS52.src;MUS52.src=null;MUS52.peca=null;if(s)try{s.stop(AC.currentTime+.05)}catch(e){}}
 {const _cp=comporPeca;comporPeca=function(nome){try{let id=null;if(String(nome).startsWith('radio:'))id=nome.slice(6);else id=ESTILO_SONG30[nome];const faixa=id&&faixa52(id);
   if(faixa){try{ouviu30(id)}catch(e){}const b=BUF52[faixa];
     if(!b){carrega52(faixa).catch(()=>{});MUS52.ph=1;return{ev:[],dur:1.5,vol:0}}
-    paraFaixa52();let s;if(b.fluxo)s=FLU189.toca(b,BUS.mus,AC.currentTime+.3,0);else{s=AC.createBufferSource();s.buffer=b;s.connect(BUS.mus);s.start(AC.currentTime+.3)}const P0={ev:[],dur:b.duration-.2,vol:faixa==='chefe'?.95:.85};MUS52.src=s;MUS52.peca=P0;MUS52.nome=faixa;return P0}}catch(e){console.warn('som52',e)}
+    paraFaixa52();const s=AC.createBufferSource();s.buffer=b;s.connect(BUS.mus);const P0={ev:[],dur:b.duration-.2,vol:faixa==='chefe'?.95:.85};s.start(AC.currentTime+.3);MUS52.src=s;MUS52.peca=P0;MUS52.nome=faixa;return P0}}catch(e){console.warn('som52',e)}
   return _cp.apply(this,arguments)}}
 {const _mt=musicaTick;musicaTick=function(){const r=_mt.apply(this,arguments);try{if(MUS52.src&&MUSE.peca!==MUS52.peca)paraFaixa52();if(!MUSE.peca&&MUS52.ph){MUS52.ph=0;MUSE.pausaAte=Math.min(MUSE.pausaAte,AC.currentTime+.4)}}catch(e){}return r}}
 /* já deixa a música do lugar carregando antes de precisar */

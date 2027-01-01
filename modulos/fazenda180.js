@@ -6,7 +6,7 @@ const lit=()=>S.min>=1080||S.min<330?1:0;
 function troca(){if(!S)return;const l=lit();let c;if((c=spr('galinheiro',l,12,28))&&ART.coop2)ART.coop2=c;if(c=spr('estabulo',l,12,24))SPR_EST=c;if(c=spr('curral',l,12,20))SPR_CURRAL=c}
 setInterval(()=>{try{troca()}catch(e){}},900);
 const _dc=desenhaCasa137;desenhaCasa137=function(nivel){const g=nivel>=3,im=spr(g?'casa3':'casa2',lit());if(!im)return _dc.apply(this,arguments);const X=4*TS,Y=7*TS,w=im.width/AR,h=im.height/AR;ctx.drawImage(im,X-5,Y+4-h,w,h);
-  const n=performance.now(),L=g?[[19,-113],[93.5,-113]]:[[91,-97]];for(const[dx,dy]of L)for(let k=0;k<5;k++){const a=(n/2600+k/5)%1;ctx.fillStyle=cA('rgba(226,226,234,',.5*Math.sin(Math.min(1,a*1.6)*Math.PI*.5)*(1-a));ctx.beginPath();ctx.arc(X+dx+a*9+Math.sin(n/600+k)*1.4,Y+dy-2-a*24,1.4+a*4,0,7);ctx.fill()}};
+  const n=performance.now(),L=g?[[19,-113],[93.5,-113]]:[[91,-97]];for(const[dx,dy]of L)for(let k=0;k<5;k++){const a=(n/2600+k/5)%1;ctx.fillStyle=`rgba(226,226,234,${.5*Math.sin(Math.min(1,a*1.6)*Math.PI*.5)*(1-a)})`;ctx.beginPath();ctx.arc(X+dx+a*9+Math.sin(n/600+k)*1.4,Y+dy-2-a*24,1.4+a*4,0,7);ctx.fill()}};
 const _q=sprQuintal137;sprQuintal137=function(){return SP.q&&SP.qe===S.est?SP.q:(IM['quintal'+S.est]?(SP.qe=S.est,SP.q=recorta(IM['quintal'+S.est])):_q())};
 /* o jogo desenha o quintal num quadro de 32×48: a figura nova tem folga, então entra na medida certa */
 function recorta(i){const c=document.createElement('canvas');c.width=i.width*2;c.height=i.height*2;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(i,0,0,c.width,c.height);return c}

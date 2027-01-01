@@ -58,7 +58,7 @@ pintaAqui32=function(cv,g,W,H){const M=MAP.interior?null:MAP;
   /* terreno: cores com um tom alternado pra dar textura */
   for(let y=0;y<MHx;y++)for(let x=0;x<MWx;x++){const i=idx(x,y),c=M.g[i],o=M.o[i];let col=corTile32(c,o);if((x+y)%2&&(c==='g'||c==='h'))col=c==='g'?'#63923f':'#477636';
     g.fillStyle=col;g.fillRect(ox+x*k,oy+y*k,Math.ceil(k),Math.ceil(k));
-    if((c==='w'||c==='q')&&k>=3){const s=Math.sin(t/600+x*.8+y*.5);g.fillStyle=cA('rgba(255,255,255,',.08+.06*s);g.fillRect(ox+x*k+k*.2,oy+y*k+k*.45,k*.6,Math.max(1,k*.12))}}
+    if((c==='w'||c==='q')&&k>=3){const s=Math.sin(t/600+x*.8+y*.5);g.fillStyle=`rgba(255,255,255,${.08+.06*s})`;g.fillRect(ox+x*k+k*.2,oy+y*k+k*.45,k*.6,Math.max(1,k*.12))}}
   /* prédios: telhado com borda e nome */
   const blds=(M===S?BUILD:M.build)||[];MP32.hit=[];
   for(const b of blds){if(!b.w||b.id.startsWith('placa'))continue;const nm=TC72(NOME32[b.id]||(b.nome)||''),bx=ox+b.x*k,by=oy+b.y*k,bw=b.w*k,bh=b.h*k;

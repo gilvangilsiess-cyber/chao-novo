@@ -80,8 +80,8 @@ function segura125(e0){if(MAP.interior||P.montado||P.colo||P.carrega||P.place)re
   return it&&TRAB125.has(it.v)?{x,y,v:it.v,ms:it.v==='Arar'||it.v==='Plantar'?420:260}:0}
 /* fila marcada no chão */
 function desenhaFila125(now){if(!FILA125.length||FILA125.map!==MAP)return;const a=.6+.25*Math.sin(now/160);ctx.lineWidth=.8;let n=0;const vis=new Set();
-  for(const q of FILA125){const k=q.x+','+q.y;if(vis.has(k))continue;vis.add(k);const X=q.x*TS,Y=q.y*TS,m=n++?1.5:.5;ctx.fillStyle=cA('rgba(255,236,170,',a*.22);ctx.fillRect(X+m,Y+m,16-2*m,16-2*m);
-    ctx.strokeStyle=cA('rgba(255,244,205,',a);ctx.beginPath();for(const[cx,cy,sx,sy]of[[X+m,Y+m,1,1],[X+16-m,Y+m,-1,1],[X+m,Y+16-m,1,-1],[X+16-m,Y+16-m,-1,-1]]){ctx.moveTo(cx+4*sx,cy);ctx.lineTo(cx,cy);ctx.lineTo(cx,cy+4*sy)}ctx.stroke()}}
+  for(const q of FILA125){const k=q.x+','+q.y;if(vis.has(k))continue;vis.add(k);const X=q.x*TS,Y=q.y*TS,m=n++?1.5:.5;ctx.fillStyle=`rgba(255,236,170,${a*.22})`;ctx.fillRect(X+m,Y+m,16-2*m,16-2*m);
+    ctx.strokeStyle=`rgba(255,244,205,${a})`;ctx.beginPath();for(const[cx,cy,sx,sy]of[[X+m,Y+m,1,1],[X+16-m,Y+m,-1,1],[X+m,Y+16-m,1,-1],[X+16-m,Y+16-m,-1,-1]]){ctx.moveTo(cx+4*sx,cy);ctx.lineTo(cx,cy);ctx.lineTo(cx,cy+4*sy)}ctx.stroke()}}
 
 /* ================= v125 · CORPO ARTICULADO: pernas, tronco, cabeça e braços de verdade em cada golpe ================= */
 /* quadro: [k, mãoX, mãoY, ângulo, inclina, agacha, pulo, pernas, comprimento]; x positivo = pra frente */
@@ -145,8 +145,8 @@ function ferr125(id,p){const b=spr125(id);if(!b)return;const e=ESC125[id],W=b.wi
 function rastro125(id,dir,k,dy){const ar=ARMAS[id]&&id!=='marreta',ini=id==='facao'?(giro125(id)?.2:.3):.47,fim=id==='facao'?(giro125(id)?.8:.74):.72;if(k<ini||k>fim)return;const t0=Math.max(ini,k-(giro125(id)?.24:.15)),N=giro125(id)?16:9,A=[],B=[];
   for(let i=0;i<=N;i++){const p=pose125(id,dir,t0+(k-t0)*i/N);A.push(ponta125(id,p,1));B.push(ponta125(id,p,ar?.42:.6));A[i][1]-=p.pulo-dy;B[i][1]-=p.pulo-dy}
   const ap=Math.min(1,(fim-k)/.12),n=(S.tools&&S.tools.facao)||0,cor=ar?(n>=2?['255,214,90','255,244,190']:n?['150,205,255','235,248,255']:['214,236,255','255,255,255']):['255,250,228','255,255,255'];
-  for(let i=0;i<N;i++){const f=(i+1)/N;ctx.fillStyle=cA('rgba('+cor[0]+',',(ar?.62:.34)*f*f*ap);ctx.beginPath();ctx.moveTo(A[i][0],A[i][1]);ctx.lineTo(A[i+1][0],A[i+1][1]);const m=1-f*.9;ctx.lineTo(B[i+1][0]+(A[i+1][0]-B[i+1][0])*m*.6,B[i+1][1]+(A[i+1][1]-B[i+1][1])*m*.6);const w=1-(i/N)*.9;ctx.lineTo(B[i][0]+(A[i][0]-B[i][0])*w*.6,B[i][1]+(A[i][1]-B[i][1])*w*.6);ctx.closePath();ctx.fill()}
-  ctx.strokeStyle=cA('rgba('+cor[1]+',',(ar?.95:.7)*ap);ctx.lineWidth=ar?1.1:.7;ctx.beginPath();for(let i=N>>1;i<=N;i++)i===N>>1?ctx.moveTo(A[i][0],A[i][1]):ctx.lineTo(A[i][0],A[i][1]);ctx.stroke()}
+  for(let i=0;i<N;i++){const f=(i+1)/N;ctx.fillStyle=`rgba(${cor[0]},${(ar?.62:.34)*f*f*ap})`;ctx.beginPath();ctx.moveTo(A[i][0],A[i][1]);ctx.lineTo(A[i+1][0],A[i+1][1]);const m=1-f*.9;ctx.lineTo(B[i+1][0]+(A[i+1][0]-B[i+1][0])*m*.6,B[i+1][1]+(A[i+1][1]-B[i+1][1])*m*.6);const w=1-(i/N)*.9;ctx.lineTo(B[i][0]+(A[i][0]-B[i][0])*w*.6,B[i][1]+(A[i][1]-B[i][1])*w*.6);ctx.closePath();ctx.fill()}
+  ctx.strokeStyle=`rgba(${cor[1]},${(ar?.95:.7)*ap})`;ctx.lineWidth=ar?1.1:.7;ctx.beginPath();for(let i=N>>1;i<=N;i++)i===N>>1?ctx.moveTo(A[i][0],A[i][1]):ctx.lineTo(A[i][0],A[i][1]);ctx.stroke()}
 /* suor na testa */
 const SUOR125=[];function suor125(n){const s=S.dir==='left'?1:S.dir==='right'?-1:0;for(let i=0;i<n;i++)SUOR125.push({x:S.px+(s||(i%2?1:-1))*(5+Math.random()*3),y:S.py-17-Math.random()*4,vx:(s||(i%2?1:-1))*(.018+Math.random()*.025),vy:-.035-Math.random()*.025,t:performance.now()})}
 function desenhaSuor125(now){for(let i=SUOR125.length-1;i>=0;i--){const q=SUOR125[i],e=now-q.t;if(e>560){SUOR125.splice(i,1);continue}const x=q.x+q.vx*e,y=q.y+q.vy*e+.00016*e*e;ctx.globalAlpha=e>400?(560-e)/160:1;ctx.fillStyle='#3f86c4';ctx.fillRect(x-1,y-1.2,2,2.6);ctx.fillStyle='#d8f2ff';ctx.fillRect(x-.5,y-.8,1,1.4)}ctx.globalAlpha=1}
@@ -154,7 +154,7 @@ const ART125=new Set(['hoe','axe','pick','scythe','marreta','facao']);
 /* em que pose o corpo está agora (null = desenho normal) */
 function estado125(now){if(P.desmaio||P.montado||typeof isoOn==='function'&&isoOn()||!ART.eu_down_ergue)return null;const id=P.swingItem,sw=now-P.swing,k=id?sw/durSwing(id):2;
   if(k>=0&&k<1&&ART125.has(id))return{t:'golpe',id,k};if(k>=0&&k<1&&id==='can')return{t:'rega',k};if(k>=0&&k<1&&id==='estilingue')return{t:'tiro',k};if(P.puxada)return{t:'puxa',k:Math.min(1,(now-P.puxada.t0)/360)};if(P.lanca&&P.fish)return{t:'lanca',k:Math.min(1,(now-P.lanca.t0)/650)};if(P.fish)return{t:'espera',k:0};return null}
-function heroi125(now,E){const dir=S.dir,s=dir==='left'?-1:1,lado=dir==='left'||dir==='right',osT=lado?[1.5,-1.5]:[4,-4];ctx.save();ctx.translate(q2(S.px),q2(S.py));
+function heroi125(now,E){const dir=S.dir,s=dir==='left'?-1:1,lado=dir==='left'||dir==='right',osT=lado?[1.5,-1.5]:[4,-4];ctx.save();ctx.translate(Math.round(S.px*AR)/AR,Math.round(S.py*AR)/AR);
   try{if(E.t==='golpe'){const{id,k}=E,p=pose125(id,dir,k),av=id==='facao'&&k>.3&&k<.85?Math.sin((k-.3)/.55*Math.PI)*3:0,D=DIRS[dir];if(av&&!p.giro)ctx.translate(D[0]*av,D[1]*av*.8);
       /* no impacto o corpo treme um tiquinho; no preparo ele junta força */
       if(PESADA.has(id)&&k>.36&&k<.47)ctx.translate(Math.sin(now/14)*.25,0);
