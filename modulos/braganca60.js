@@ -19,8 +19,9 @@ NPCS.push({id:'tomas',nome:'Tomás',prof:'Sobrinho da Marta',casa:{x:2,y:2},sche
   amou:'Isso aqui é a cara da tia Marta. Obrigado.',gostou:'Que bom. Valeu mesmo.',neutro:'Obrigado!',odiou:'Hã... vou guardar pra depois.',repete:'Já conversamos hoje. Vai lá, que a terra não espera.',valeu:'Valeu!'});
 for(const id of ['braganca','tomas']){if(!S.amigos[id])S.amigos[id]={pts:0,conheceu:false,falou:false,presente:false,sabe:[]};if(!NST[id])NST[id]={x:2*TS,y:2*TS,dir:'down',inside:true,anim:0,moving:false,talking:false}}
 /* Augusto: o desenho de terno, de branco, cabelo branco e gravata verde-escura */
-function geraBrag60(){if(ART.n_braganca_down_parado0||!ART.n_otavio_down_parado0)return;
-  for(const k in ART){if(!k.startsWith('n_otavio_'))continue;const src=ART[k],W=src.width,H=src.height,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(src,0,0);
+function geraBrag60(){toda189('brag')}
+function*fazBrag60(R){if(ART.n_braganca_down_parado0||!ART.n_otavio_down_parado0)return;
+  for(const k of Object.keys(ART)){if(!k.startsWith('n_otavio_'))continue;const src=ART[k],W=src.width,H=src.height,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(src,0,0);
     const im=g.getImageData(0,0,W,H),d=im.data,lum=i=>(d[i]*3+d[i+1]*5+d[i+2]*2)/10,sat=i=>Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2]);
     const put=(i,h)=>{const n=parseInt(h.slice(1),16);d[i]=n>>16;d[i+1]=(n>>8)&255;d[i+2]=n&255};
     const HAIR=['#9a9aa6','#c4c4cc','#dcdce4','#eeeef4','#ffffff'],SUIT=['#8a7a5a','#a8987a','#c8b898','#e0d4b8','#f2eada'];
@@ -29,11 +30,12 @@ function geraBrag60(){if(ART.n_braganca_down_parado0||!ART.n_otavio_down_parado0
       if(s>=28){if(y>=yRosto&&d[i]>140&&d[i+1]<90&&d[i+2]<90)put(i,L>70?'#3a7a4a':'#1e4a2a');continue}
       if(y<yRosto){if(L>=55)put(i,HAIR[Math.min(4,Math.floor((L-55)/38))])}
       else if(L<190)put(i,SUIT[Math.min(4,Math.floor(L/40))])}
-    g.putImageData(im,0,0);ART[k.replace('n_otavio_','n_braganca_')]=c}}
+    g.putImageData(im,0,0);R[k.replace('n_otavio_','n_braganca_')]=c;yield}}
 /* Tomás: feito com o mesmo molde do personagem, pra ser gente da serra de verdade */
-function geraTomas60(){if(ART.n_tomas_down_parado0||typeof quadro47!=='function'||!EU_BASE||!EU_BASE.menino||!Object.keys(EU_BASE.menino).length)return;
+function geraTomas60(){toda189('tomas')}
+function*fazTomas60(R){if(ART.n_tomas_down_parado0||typeof quadro47!=='function'||!EU_BASE||!EU_BASE.menino||!Object.keys(EU_BASE.menino).length)return;
   const v=v47({estilo:'menino',cabelo:'castanho',pele:'clara',roupa:'verde',calca:'jeans',bota:'couro',chapeu:'palha',forma:'nenhum',penteado:'cabeludo',rosto:'barba',fita:'vermelha'});
-  for(const k in EU_BASE.menino){try{const cv=quadro47(v,k,null);if(cv)ART['n_tomas_'+k]=cv}catch(e){}}}
+  for(const k in EU_BASE.menino){try{const cv=quadro47(v,k,null);if(cv)R['n_tomas_'+k]=cv}catch(e){}yield}}
 {const _dd=drawDoll;drawDoll=function(id){try{if(id==='braganca'&&!ART.n_braganca_down_parado0)geraBrag60();if(id==='tomas'&&!ART.n_tomas_down_parado0)geraTomas60()}catch(e){}return _dd.apply(this,arguments)}}
 {const _bu=bustoEm;bustoEm=function(c,id,boca,pisca,hop){if(id!=='braganca'&&id!=='tomas')return _bu.apply(this,arguments);try{id==='braganca'?geraBrag60():geraTomas60()}catch(e){}
   const pre='n_'+id+'_down_',fr=pisca&&ART[pre+'pisca']?ART[pre+'pisca']:ART[pre+'parado0'];if(!fr)return _bu.apply(this,arguments);

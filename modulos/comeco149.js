@@ -46,7 +46,7 @@ setInterval(()=>{try{if(!S||!S.flags)return;
 {const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);if(VOO&&MAP===S){const p=(performance.now()-VOO)/22000;if(p>=1)VOO=null;else {const x=camX+VW*(1.22-p*1.44),y=camY+VH*.44+Math.sin(p*9)*3;list.push({b:-1e6,d:()=>{ctx.save();ctx.fillStyle='rgba(16,24,20,.20)';for(const k of[1,.8]){ctx.beginPath();ctx.ellipse(x+26,y+VH*.40,30*k,12*k,0,0,7);ctx.fill()}ctx.restore()}});list.push({b:1e6+7,d:()=>{balao148(now,x,y,.95,8,false);window.sonho167&&sonho167(x,y,p)}})}}return r}}
 /* seta: baú → porta → terra → sementes → regador */
 function seta(x,y,now){const p=(Math.sin(now/220)+1)/2,ay=y-20-p*4;ctx.save();for(const[c,m]of[['#2a1608',2],['#ffd65a',0]]){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x-5-m,ay-6-m);ctx.lineTo(x+5+m,ay-6-m);ctx.lineTo(x,ay+2+m*1.4);ctx.closePath();ctx.fill()}
-  ctx.strokeStyle=`rgba(255,214,90,${.45+.45*p})`;ctx.lineWidth=1.5;ctx.strokeRect(x-8,y-8,16,16);ctx.restore()}
+  ctx.strokeStyle=cA('rgba(255,214,90,',.45+.45*p);ctx.lineWidth=1.5;ctx.strokeRect(x-8,y-8,16,16);ctx.restore()}
 window.seta149=seta;let ALVO={t:0,v:null};
 function ara149(x,y){const k=S.inv.findIndex(i=>i&&i.id==='hoe');if(k<0)return true;const q=S.sel;S.sel=k;try{const r=intencao(x,y);return!!(r&&r.v==='Arar')}finally{S.sel=q}}
 function alvo149(){const F=S.flags;if(window.rumo165&&rumo165())return null;if(MAP===S&&S.arv&&S.arv.dada&&!S.arv.plantou&&S.arv.pos&&contar('semente_viajante'))return AR140.v?null:[S.arv.pos[0]+.5,S.arv.pos[1]];if(MAP.interior){if(MAP.id!=='minha'||!F.bauAberto||feito('regar'))return null;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(MAP.g[idx(x,y)]==='e')return[x,y];return null}

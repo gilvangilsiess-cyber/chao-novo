@@ -18,7 +18,7 @@ function corre162(){if(!LIDO162)return;const t0=performance.now();while(FILA162.
     let m=null;try{m=J.faz()}catch(e){avisoFalha('mundo162 '+J.id+': '+e.message)}if(!m)continue;VOO162++;const w=m.op.w||m.w,h=m.op.h||m.h;FILA161.push({msg:m,pronto:(b,nn)=>{VOO162--;if(b){try{J.pronto(b,nn,w,h);guarda162(J.id,{b,n:nn,w,h})}catch(e){avisoFalha('mundo162 '+J.id+': '+e.message)}}setTimeout(corre162,W161?6:140)}});anda161()}}
 setInterval(()=>{if(FILA162.length)corre162()},30);
 /* desenho de 2 pontos por unidade vira imagem de 4, como o resto da arte do jogo */
-function dobra162(b,w,h,alvo){const p=tela161(b,w,h),c=alvo||document.createElement('canvas');if(!alvo){c.width=w*2;c.height=h*2}const g=c.getContext('2d');g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;g.drawImage(p,0,0,c.width,c.height);g.restore();return c}
+function dobra162(b,w,h,alvo){if(M189.on&&!alvo){const c=M189.figura(b,w,h,2);guarda186(c,b,w,h);return c}const p=tela161(b,w,h),c=alvo||document.createElement('canvas');if(!alvo){c.width=w*2;c.height=h*2}const g=c.getContext('2d');g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;g.drawImage(p,0,0,c.width,c.height);g.restore();return c}
 function assume162(im,n,w,h){if(n)NOR162.set(im,tela161(n,w,h));try{REL160.delete(im)}catch(e){}try{SIL158.delete(im)}catch(e){}}
 
 /* ---------- árvores ---------- */

@@ -96,7 +96,7 @@ function rota56(de,para){const L=[[S,VILA,()=>[S.W-1,8]],[VILA,S,()=>[0,8]],[S,T
 let OBJ56ATUAL=null;
 setInterval(()=>{try{const el=$('obj56');if(!S||!MAP||(typeof T31!=='undefined'&&T31&&T31.modo)||CENA||MAP.mina||S.flags&&S.flags.semObj56){el.classList.add('hide');return}
   const o=objAtual56();OBJ56ATUAL=o;if(!o){el.classList.add('hide');return}const prog=o.p?' <span class="ok56">'+o.p()+'</span>':'';
-  const tx=(typeof T43==='function'?T43(o.t):o.t);el.innerHTML='🎯 <div>'+tx+prog+'</div>';el.classList.remove('hide')}catch(e){}},700);
+  const tx=(typeof T43==='function'?T43(o.t):o.t);html189(el,'🎯 <div>'+tx+prog+'</div>');el.classList.remove('hide')}catch(e){}},700);
 $('obj56').addEventListener('click',()=>{const o=OBJ56ATUAL;if(!o)return;sfx('tap');toast('🎯 '+o.t+'. '+o.d)});
 /* seta dourada perto do personagem apontando pro caminho */
 {const _dd=desenharDano44;desenharDano44=function(now){try{const o=OBJ56ATUAL;if(o&&o.m&&!MAP.interior&&!MAP.mina&&!CENA&&MAP!==o.m&&!(window.__fonte166&&__fonte166.on)){const p=rota56(MAP,o.m);if(p){const X=p[0]*TS+8,Y=p[1]*TS+8,a=Math.atan2(Y-(S.py-8),X-S.px),r=22+Math.sin(now/220)*2,cx=S.px+Math.cos(a)*r,cy=S.py-8+Math.sin(a)*r;

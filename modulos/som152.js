@@ -98,7 +98,8 @@ const LAC152={};let AMBT152=0;function laco152(k,alvo){let L=LAC152[k];const T=A
   if(alvo>0&&!L.g){const b=BUF52['amb_'+k];if(!b){if(!L.ped){L.ped=1;carrega52('amb_'+k).then(()=>{L.ped=0}).catch(()=>{setTimeout(()=>{L.ped=0},5000)})}return}
     L.g=AC.createGain();L.g.gain.value=0;L.s=AC.createBufferSource();L.s.buffer=b;L.s.loop=true;L.s.loopStart=1;L.s.loopEnd=19;L.s.connect(L.g);L.g.connect(MESA152.amb);L.s.start(T,1+Math.random()*17)}
   if(!L.g)return;if(Math.abs(alvo-L.v)>.004||alvo===0&&L.v){L.v=alvo;L.g.gain.setTargetAtTime(alvo*IND152.amb[k],T,alvo>0?1.1:.7)}
-  if(alvo<=0){if(!L.zero)L.zero=T;else if(T-L.zero>9){try{L.s.stop();L.s.disconnect();L.g.disconnect()}catch(e){}delete LAC152[k];delete BUF52['amb_'+k]}}else L.zero=0}
+  if(alvo<=0){if(!L.zero)L.zero=T;else if(T-L.zero>9){try{L.s.stop();L.s.disconnect();L.g.disconnect()}catch(e){}delete LAC152[k];AMB189.push(k);while(AMB189.length>3){const q=AMB189.shift();if(!LAC152[q]&&!AMB189.includes(q))delete BUF52['amb_'+q]}}}else L.zero=0}
+const AMB189=[];
 const PRX152={ave:0,grilo:0,sapo:0,coruja:0,cig:0,abelha:0,gota:0,asa:0};
 ambienteTempo=function(){};
 ambienteTick=function(){if(!BUS.ok||!mesa152()||!S||!MAP)return;const T=AC.currentTime,on=SOM&&!document.hidden,cine=typeof T31!=='undefined'&&T31&&T31.modo;BUS.amb.gain.setTargetAtTime(on?1:0,T,.3);
@@ -125,7 +126,7 @@ ambienteTick=function(){if(!BUS.ok||!mesa152()||!S||!MAP)return;const T=AC.curre
 {const _c=carrega52;carrega52=function(n){return _c.apply(this,arguments).then(b=>{delete CARR52[n];return b})}}
 {const _mt=musicaTick;musicaTick=function(){const r=_mt.apply(this,arguments);try{if(BUS.ok&&MAP)BUS.filtro.frequency.setTargetAtTime(MAP.interior&&MUSE.est&&MUSE.est!=='casa'&&!String(MUSE.est).startsWith('radio')?1400:18000,AC.currentTime,.4);if(BUF52.intro&&T31.modo!=='cine'&&S&&S.nomeFazenda){delete BUF52.intro;delete CARR52.intro}}catch(e){}return r}}
 trilha38=function(){if(!SOM)return;ac52();mesa152();const go=()=>{const b=BUF52.intro;if(!b)return;const A=AC,T=A.currentTime,M=A.createGain(),vol=Math.max(.05,(typeof MUS_NIV==='number'?MUS_NIV:.8));if(TR38.master){const v=TR38.master,ns=TR38.ns;v.gain.setTargetAtTime(0,T,.12);setTimeout(()=>{for(const o of ns)try{o.stop()}catch(e){}},900)}
-    M.gain.value=0;M.gain.setTargetAtTime(1.05*vol,T,.10);M.connect(MESA152.ok?MESA152.comp:A.destination);const s=A.createBufferSource();s.buffer=b;s.connect(M);const at=Math.max(0,(performance.now()-T31.t0)/1000);s.start(T,Math.min(at,b.duration-1));TR38.master=M;TR38.ns=[s];TR38.t152=T31.t0;TR38.ate=T+b.duration-at};
+    M.gain.value=0;M.gain.setTargetAtTime(1.05*vol,T,.10);M.connect(MESA152.ok?MESA152.comp:A.destination);const at=Math.max(0,(performance.now()-T31.t0)/1000);let s;if(b.fluxo)s=FLU189.toca(b,M,T+.06,Math.min(at+.06,b.duration-1));else{s=A.createBufferSource();s.buffer=b;s.connect(M);s.start(T,Math.min(at,b.duration-1))}TR38.master=M;TR38.ns=[s];TR38.t152=T31.t0;TR38.ate=T+b.duration-at};
   if(BUF52.intro)go();else carrega52('intro').then(()=>{if(T31&&T31.modo==='cine')go()}).catch(()=>{});
   /* quem toca para avançar a cena leva a trilha junto */if(!TR38.iv152)TR38.iv152=setInterval(()=>{try{if(T31.modo!=='cine'){clearInterval(TR38.iv152);TR38.iv152=0;return}if(TR38.master&&Math.abs(T31.t0-TR38.t152)>300)go()}catch(e){}},90)};
 /* celular guardado no bolso: som e bateria descansam */
