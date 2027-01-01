@@ -6,6 +6,7 @@ for(const k in CROPS)pega('r_'+k);const PL={};
 const _p=planta33;planta33=planta49=function(tipo,st,v){const i=IM['r_'+tipo];if(!i)return _p.apply(this,arguments);const q=v===1?1:0,k=tipo+st+q;if(PL[k])return PL[k];const c=document.createElement('canvas');c.width=120;c.height=208;const g=c.getContext('2d');g.imageSmoothingEnabled=false;if(q){g.translate(120,0);g.scale(-1,1)}g.drawImage(i,st*60,0,60,104,0,0,120,208);FEITO162.add(c);return PL[k]=c};
 /* ---------- móveis ---------- */
 for(const n of MV)pega('m_'+n);const movel=n=>{if(CV[n])return CV[n];const i=IM['m_'+n];if(!i)return null;const c=document.createElement('canvas');c.width=i.width*2;c.height=i.height*2;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(i,0,0,c.width,c.height);c.r183=1;return CV[n]=c};
+window.movel184=id=>MV.includes(id)?movel(id):null;
 const icone=id=>{if(!ART['ic_'+id])return;delete ART['ic_'+id];delete ICON[id];try{iconeMovel(id)}catch(e){}};
 /* v158: um de cada vez, e as contas no ajudante. O que está no cômodo em que você entrou passa na frente */
 const lePix=im=>{const w=im.width>>1,h=im.height>>1,c=lePix.c||(lePix.c=document.createElement('canvas'));c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const s=new Uint32Array(g.getImageData(0,0,im.width,im.height).data.buffer),d=new Uint32Array(w*h),W=im.width;for(let y=0;y<h;y++)for(let x=0;x<w;x++)d[y*w+x]=s[y*2*W+x*2];return{d:new Uint8ClampedArray(d.buffer),w,h}};
@@ -17,8 +18,11 @@ let LM=null,IM_=0;function troca(){if(!S||!ART.ready)return;const t0=performance
   if(NOF.size||FILA161.length>6||MAP&&!MAP.interior&&P.moving)return;if(!LM||LM.n!==Object.keys(MOV).length){LM=[...MV,...Object.keys(MOV).filter(k=>!MV.includes(k))];LM.n=Object.keys(MOV).length;IM_=0}
   while(IM_<LM.length&&performance.now()-t0<2)if(umMovel(LM[IM_++],false))break;if(IM_>=LM.length&&(troca.n=(troca.n||0)+1)%40===0)IM_=0;bichos()}
 /* ---------- bichos ---------- */
-const BI=/^(pet_|vc_|capivara|gralha|tucano|gaivota|carang|aranha|visagem|quati|chick)/;let LB=null,NB=0;function bichos(){if(!LB||NB++%60===0)LB=Object.keys(ART).filter(k=>BI.test(k));for(const k of LB){const a=ART[k];if(!a||!a.getContext||a.r183)continue;if(manda(a,'bicho',c=>{if(ART[k]===a)ART[k]=c}))return}
-  try{for(const L of GSPR)for(let j=0;j<L.length;j++)if(L[j]&&L[j].getContext&&!L[j].r183){const a=L[j];if(manda(a,'bicho',c=>{if(L[j]===a)L[j]=c}))return}}catch(e){}}
+const BI=/^(pet_|vc_|capivara|gralha|tucano|gaivota|carang|aranha|visagem|quati|chick)/;let LB=null,NB=0;const GRB=new Set(),grupo=k=>/^(pet|vc)_/.test(k)?k.split('_').slice(0,2).join('_'):k.replace(/\d+$/,'');
+function junto(G,L,bota){/* L: [chave, desenho]; só troca quando o último ficar pronto */const P=[];let falta=L.length;GRB.add(G);for(const[q,im]of L){const ok=c=>{P.push([q,im,c]);if(--falta===0){GRB.delete(G);for(const z of P)bota(z[0],z[1],z[2])}};if(!manda(im,'bicho',ok)&&!im.r183)ok(im)}}
+function bichos(){if(GRB.size)return;if(!LB||NB++%60===0){const m=S.pet&&S.pet.tipo?'pet_'+S.pet.tipo:'?';LB=Object.keys(ART).filter(k=>BI.test(k)).sort((a,b)=>b.startsWith(m)-a.startsWith(m))}
+  for(const k of LB){const a=ART[k];if(!a||!a.getContext||a.r183)continue;const G=grupo(k);junto(G,LB.filter(q=>grupo(q)===G&&ART[q]&&ART[q].getContext&&!ART[q].r183).map(q=>[q,ART[q]]),(q,o,n)=>{if(ART[q]===o)ART[q]=n});return}
+  try{for(const L of GSPR){const F=[];for(let j=0;j<L.length;j++)if(L[j]&&L[j].getContext&&!L[j].r183)F.push([j,L[j]]);if(F.length){junto('g',F,(j,o,n)=>{if(L[j]===o)L[j]=n});return}}}catch(e){}}
 setInterval(()=>{try{troca()}catch(e){}},180);
 
 /* ---------- gente: vale para todo morador e para qualquer cabelo, roupa e chapéu da sua personagem. O acabamento é feito pelo ajudante (v158) ---------- */

@@ -15,7 +15,8 @@ const molhado=()=>{const G=MAP.g,x0=Math.max(0,Math.floor(TI.X/16)-4),x1=Math.mi
 let SECA186=false;{const q=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'globalCompositeOperation');Object.defineProperty(mctx,'globalCompositeOperation',{configurable:true,get(){return SECA186?'source-over':q.get.call(mctx)},set(v){if(!SECA186)q.set.call(mctx,v)}})}
 function seca(d){const c0=ctx,m0=MASK71;MASK71=0;TI.on=0;TI.seco=1;mctx.save();mctx.globalAlpha=1;mctx.globalCompositeOperation='destination-out';SECA186=true;ectx.save();ectx.beginPath();ectx.rect(0,0,0,0);ectx.clip();ctx=mctx;
   try{d()}catch(e){}finally{ctx=c0;SECA186=false;mctx.restore();ectx.restore();MASK71=m0;TI.seco=0;TI.on=1}}
-window.roda173=function(list){if(!AGUA145||MAP.interior||MAP.mina){for(const o of list)o.d();return}
-  try{for(const o of list){TI.on=o.nx?0:1;TI.f=TI.m=TI.s=0;o.d();if(!o.nx&&TI.f&&!TI.m&&molhado())seca(o.d)}}finally{TI.on=0}};
+/* v163: se o desenho de um objeto falhar, só ele falta naquele quadro; os outros continuam na tela */
+window.roda173=function(list){const R=window.remenda163,q=R?R():null;if(!AGUA145||MAP.interior||MAP.mina){for(const o of list)try{o.d()}catch(e){if(!q)throw e;R(q,e)}return}
+  try{for(const o of list){TI.on=o.nx?0:1;TI.f=TI.m=TI.s=0;try{o.d()}catch(e){if(!q)throw e;R(q,e);continue}if(!o.nx&&TI.f&&!TI.m&&molhado())seca(o.d)}}finally{TI.on=0}};
 {const _d=desenharDano44;desenharDano44=function(now){if(!AGUA145||!MAP||MAP.interior||MAP.mina)return _d.apply(this,arguments);roda173([{d:()=>_d.call(this,now)}])}}
 }

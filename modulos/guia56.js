@@ -12,6 +12,19 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #area56 span{display:inline-block;margin-top:6px;font:700 clamp(12px,2.4vw,16px)/1.2 system-ui,sans-serif;color:#ffe6a8;background:rgba(0,0,0,.45);padding:4px 12px;border-radius:12px}
 #bag56{margin:8px 0 2px;padding:8px;border-radius:12px;background:rgba(255,220,150,.12);display:flex;gap:8px;align-items:center;justify-content:space-between}
 #bag56 small{display:block;opacity:.8}
+/* v163: cada linha com a altura do que tem dentro; botões em até três por linha */
+#dBody[data-tab="mochila"]{grid-auto-rows:max-content}
+html body.ui2 #dBody[data-tab="mochila"]>#bagDet{min-height:0;align-self:start;align-items:start}
+#bagDet div:has(>.g44)>.eng{display:none}
+#bagActs{flex-wrap:wrap;align-content:flex-start;margin-top:12px}html body #bagActs .btn{flex:1 1 22%;min-width:0;margin:0;padding-left:6px;padding-right:6px}
+html body #bagActs:has(.btn:nth-child(5)) .btn{flex-basis:30%}html body #bagActs#bagActs#bagActs .btn[data-a=vend54]{flex-basis:100%;min-height:42px}
+html body #bagActs .btn small{color:inherit!important;opacity:.85!important}
+#dBody[data-tab="mochila"] .who .st{grid-template-columns:max-content minmax(0,1fr)!important;column-gap:10px!important}
+@media (orientation:landscape) and (max-width:800px){html body.ui2 #dBody[data-tab="mochila"]>.who{grid-template-columns:62px minmax(0,1fr)!important;gap:10px!important;padding:8px!important}#dBody[data-tab="mochila"] #whoC{width:58px!important;height:auto!important}
+  #dBody[data-tab="mochila"] .who .st{font-size:12.5px!important;row-gap:0!important}#dBody[data-tab="mochila"] #bagDet{grid-template-columns:48px minmax(0,1fr)!important}#dBody[data-tab="mochila"] #bagDet img{width:48px!important;height:48px!important}
+  html body #bagActs .btn{flex-basis:40%;font-size:14.5px}html body #bagDet b{font-size:15px!important}#dBody[data-tab="mochila"] .who .st span{white-space:nowrap}}
+html body #bagDet b{overflow-wrap:anywhere}
+@media (orientation:landscape) and (max-width:700px){html body #bagDet b{font-size:13.5px!important}#dBody[data-tab="mochila"] .who .st{font-size:11.5px!important;column-gap:7px!important}}
 </style>`);
 document.body.insertAdjacentHTML('beforeend','<div id="obj56" class="hide"></div><div id="area56"><b></b><span></span></div>');
 /* ---------- 3. nome e foco de cada lugar ---------- */

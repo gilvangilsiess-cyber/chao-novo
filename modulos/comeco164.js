@@ -36,9 +36,9 @@ document.addEventListener('pointerdown',()=>{try{audio31()}catch(e){}},{once:tru
 const janela164=()=>!!document.querySelector('.modal:not(.hide)');
 {const f=$('fade'),v=()=>{const on=f.classList.contains('show');if(on){document.body.classList.add('troca164');FILA164.pausa=performance.now()+900}else setTimeout(()=>{if(!f.classList.contains('show'))document.body.classList.remove('troca164')},260)};new MutationObserver(v).observe(f,{attributes:true,attributeFilter:['class']});v()}
 const dura164=(m,longo)=>longo?Math.min(8000,Math.max(3000,1800+m.length*45)):Math.min(5000,Math.max(1600,900+m.length*36));
-function mostra164(o){const n=performance.now();FILA164.agora=o;o.t=n;FILA164.ate=n+o.d+(o.tipo==='resposta'?0:420);o.faz()}
+function mostra164(o){const n=performance.now();if(o.tipo==='lembranca')FILA164.lem=n+o.d+200;FILA164.agora=o;o.t=n;FILA164.ate=Math.max(FILA164.lem||0,n+o.d+(o.tipo==='resposta'?0:420));o.faz()}
 function poe164(o){const F=FILA164;o.nasc=performance.now();if(o.chave&&(F.q.some(x=>x.chave===o.chave)||(F.agora&&F.agora.chave===o.chave&&o.nasc<F.ate&&o.tipo!=='resposta')))return;if(o.tipo==='lugar')F.q.unshift(o);else F.q.push(o);anda164()}
-function anda164(){const F=FILA164,n=performance.now();if(!F.q.length||T31.modo||janela164()||CENA||n<F.pausa||n<F.ate)return;
+function anda164(){const F=FILA164,n=performance.now();if(!F.q.length||T31.modo||janela164()||CENA||n<F.pausa||n<F.ate||n<(F.lem||0))return;
   while(F.q.length){const o=F.q.shift();if(o.vence&&n-o.nasc>o.vence)continue;if(o.vale&&!o.vale())continue;mostra164(o);return}}
 setInterval(()=>{try{anda164()}catch(e){avisoFalha('fila164: '+e.message)}},140);
 {const _r=recado;recado=function(m,longo,vale){m=String(m);const eu=this,F=FILA164,n=performance.now(),d=dura164(m,longo),o={chave:'r:'+m,d,vale,faz:()=>_r.call(eu,m,longo)},A=F.agora,ocup=n<F.ate&&A;

@@ -257,7 +257,7 @@ html,body{font-synthesis:none;font-kerning:normal}
 #dTabs button{font-size:10px}
 #dashBtn{position:fixed;right:96px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 150px);width:62px;height:62px;border-radius:50%;display:none;pointer-events:auto;font:700 11px Serra,sans-serif;color:#fff4dc;background:#3e5a8a;border:3px solid #8ab4e6;box-shadow:0 4px 0 #1e2e4a;z-index:6;text-shadow:0 1px 0 #000}
 #dashBtn.on{display:block}#dashBtn.cd{background:conic-gradient(#1e2e4a var(--cd),#3e5a8a 0);opacity:.85}
-#notif{position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 92px);display:flex;flex-direction:column;gap:5px;z-index:15;pointer-events:none}
+#notif{position:fixed;left:max(8px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 130px);display:flex;flex-direction:column;gap:5px;z-index:15;pointer-events:none}
 .nt{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 5px;background:#fff4dccc;border:2px solid #8a5a2e;border-radius:12px;box-shadow:0 3px 0 #5a3a1e55;font:600 13px Fira,sans-serif;color:#3a2414;transform-origin:left center}
 .nt img{width:26px;height:26px;image-rendering:pixelated}.nt b{font:700 15px Serra,sans-serif;color:#2e7a2e;margin-left:2px}
 .nt.pop{animation:ntpop .35s cubic-bezier(.3,1.6,.5,1)}.nt.sai{animation:ntsai .3s ease-in forwards}
@@ -312,7 +312,7 @@ button:active,.slot:active,#act:active,.ibtn:active{transform:scale(.92);transit
 #dTabs{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}#dTabs button{font-size:10px;padding-left:0;padding-right:0;overflow:hidden;text-overflow:clip;white-space:nowrap}#dTabs button img{width:20px;height:20px}
 
 /* recados: faixa discreta embaixo do painel, não cobre o meio da tela, some sozinha ou com um toque */
-#toast{left:10px;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 150px);margin:0 auto;max-width:520px;transform:none;text-align:left;font-size:12.5px;font-weight:600;line-height:1.28;
+#toast{left:10px;right:10px;width:fit-content;top:calc(max(10px,env(safe-area-inset-top)) + 150px);margin:0 auto;max-width:520px;transform:none;text-align:left;font-size:12.5px;font-weight:600;line-height:1.28;
   padding:5px 10px;background:rgba(36,19,10,.78);color:#fff4dc;box-shadow:0 0 0 1.5px #a8743e,0 3px 8px #0005;border-radius:6px;pointer-events:auto;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 #toast.longo{-webkit-line-clamp:4}
@@ -789,7 +789,7 @@ function falaViva(n){const st=S.stats||{},L=[];
     if((S.pedidos||[]).some(p=>p.npc==='rosa'))L.push('Não esquece do meu pedido, hein? Tá anotado no quadro da praça.')}
   if(n.id==='tiao'){const c=conforto();if(c>=60)L.push(`Todo mundo comenta: sua casa tá um brinco! Até eu fiquei com inveja.`);else if(S.casa.nivel===1)L.push('Quando quiser aumentar a casa, me procura. Reforma boa, preço justo.');if(S.casa.obra)L.push('Sua obra tá andando! Tô usando madeira da boa, viu?')}
   if(n.id==='bento'){if(S.forja&&S.forja.pronto<=diaAbs())L.push('Sua ferramenta tá pronta. Passa na forja pra buscar.');else if(S.forja)L.push('Sua ferramenta tá esfriando na tina. Paciência.');if((S.minaFundo||0)>=10)L.push(`Desceu ${S.minaFundo} andares? Respeito. Pouca gente volta de lá.`)}
-  for(const p of PROJ){if(p.lider!==n.id)continue;const e=vilaEstado(p.id);if(e==='ok'&&S.flags['falaProj_'+p.id]){S.flags['falaProj_'+p.id]=0;return p.fala}if(e&&e.obra)L.push(`A obra do ${p.nome.toLowerCase()} tá andando! Obrigado pela ajuda.`);else if(!e&&!(p.pre&&p.pre.some(x=>!projOk(x))))L.push(`Tô juntando material pro ${p.nome.toLowerCase()}. Se puder ajudar, tá no quadro da praça.`)}
+  for(const p of PROJ){if(p.lider!==n.id)continue;const e=vilaEstado(p.id);if(e==='ok'&&S.flags['falaProj_'+p.id]){S.flags['falaProj_'+p.id]=0;return p.fala}if(e&&e.obra)L.push(`A obra d${oa163(p.nome)} ${p.nome.toLowerCase()} tá andando! Obrigado pela ajuda.`);else if(!e&&!(p.pre&&p.pre.some(x=>!projOk(x))))L.push(`Tô juntando material pr${oa163(p.nome)} ${p.nome.toLowerCase()}. Se puder ajudar, tá no quadro da praça.`)}
   if(seresta())L.push(['Que noite bonita pra seresta, né?','Ouve só essa moda de viola... É das antigas.','A vila inteira aqui. Parece festa antiga.'][Math.random()*3|0]);
   if(projOk('feira')&&ehSabado()&&n.id==='antonio')L.push('Hoje tem feira! O Zé trouxe umas coisas que nem eu tenho no armazém.');
   if(S.casa.nivel>=2){if(n.id==='rosa')L.push('Soube que sua casa cresceu! Tem que fazer um chá de casa nova, hein?');if(n.id==='antonio')L.push('Casa reformada, galinheiro... Daqui a pouco você compra o armazém de mim.')}
@@ -836,6 +836,9 @@ function irPara(m,pos){const f=$('fade');f.classList.add('show');
   setTimeout(()=>{if(m==='vila'){MAP=VILA;S.mapa='vila';S.px=2*TS+8;S.py=8*TS+12;S.dir='right';if(pos){S.px=pos[0];S.py=pos[1];S.dir='down'}}else{MAP=S;S.mapa='fazenda';S.px=(S.W-2)*TS+8;S.py=8*TS+12;S.dir='left'}
     P.target=null;snapCam=true;hud();if(m!=='vila'&&S.pend)toast(S.pend==='barraca'?'A barraca está combinada: toque em "Construir" e escolha um lugar perto do caminho.':S.pend==='estufa'?'A estufa está combinada: toque em "Construir" e escolha o lugar.':'Você tem um galinheiro pra construir: toque em "Construir".');setTimeout(()=>f.classList.remove('show'),120)},280)}
 
+/* v163: a enxada, o machado */
+function fem163(n){const p=String(n||'').trim().toLowerCase().split(/[\s,-]/)[0];if(/^(foice|ponte|torre|couve|alface|omelete|maionese|foto|flor|estante|cruz|rede)$/.test(p))return true;if(/^(mapa|chá|guaraná|araçá|cará|acará|maracujá|sofá|jacundá|jundiá|curimbatá|guarda)$/.test(p))return false;return/(a|ã|ção|são|gem|dade)$/.test(p)}
+function oa163(n){return fem163(n)?'a':'o'}
 /* ---------- pesca ---------- */
 const FISHD={lambari:{nome:'Lambari',venda:30,dif:.55,est:[0,1,2,3],w:5},tilapia:{nome:'Tilápia',venda:60,dif:.85,est:[0,1],w:4},
   traira:{nome:'Traíra',venda:90,dif:1.25,est:[1,2],w:3,noite:1},truta:{nome:'Truta',venda:120,dif:1.15,est:[2,3],w:3},
@@ -959,13 +962,14 @@ const PED_TXT={rosa:['Preciso de {q} {i} pra minha sopa de domingo.','Minha neta
   lia:['Quero pintar uma natureza-morta com {q} {i}.','Me arruma {q} {i}? É pra um presente surpresa...','Preciso de {q} {i} pra testar uma tinta natural.']};
 Object.assign(PED_TXT,{bento:['Preciso de {q} {i} pra alimentar a turma da forja.','Me arruma {q} {i}? Ferreiro com fome erra martelada.','Uma encomenda de fora pediu {q} {i}. Você consegue?'],
   tiao:['Tô devendo {q} {i} pra um cliente de Petrópolis. Me ajuda?','Quero fazer um almoço na oficina: {q} {i}.','Me traz {q} {i}? Troco por um bom dinheiro.']});
-function itensPedido(){const L=Object.keys(CROPS).filter(k=>CROPS[k].est.includes(S.est));
-  if(S.inv.some(s=>s&&s.id==='rod')||(S.skill.pesca||0)>0)L.push(...Object.keys(FISHD).filter(k=>k!=='dourado'&&FISHD[k].est.includes(S.est)));
+function itensPedido(){const pl=new Set(Object.values(S.crops||{}).map(c=>c&&c.tipo)),R=S.recorde13||{};/* v163: planta que cresce no prazo, já plantada ou na mochila; peixe comum ou que você já pescou */
+  const L=Object.keys(CROPS).filter(k=>CROPS[k].est.includes(S.est)&&(CROPS[k].dias<=5||pl.has(k)||contar(k)>0));
+  if(S.inv.some(s=>s&&s.id==='rod')||(S.skill.pesca||0)>0)L.push(...Object.keys(FISHD).filter(k=>k!=='dourado'&&FISHD[k].est.includes(S.est)&&(R[k]||FISHD[k].w>=3&&!FISHD[k].noite)));
   if(coopB())L.push('ovo');L.push('madeira','pedra');if((S.minaMax||0)>=1)L.push('cobre');if((S.minaMax||0)>=10)L.push('ferro');return L}
 function gerarPedidos(){S.pedidos=(S.pedidos||[]).filter(p=>p.dias>0);let g=0;
   while(S.pedidos.length<3&&g++<20){const n=NPCS[Math.random()*NPCS.length|0],its=itensPedido(),i=its[Math.random()*its.length|0];
     if(!PED_TXT[n.id]||S.pedidos.some(p=>p.npc===n.id||p.item===i))continue;const base=ITEMS[i].venda;
-    const q=Math.max(1,Math.min(base<20?30:base<70?8:3,Math.round(240/base*(.6+Math.random()*.8))));
+    const q=Math.max(1,Math.min(FISHD[i]?(base<70?5:3):base<20?30:base<70?8:3,Math.round(240/base*(.6+Math.random()*.8))));
     S.pedidos.push({npc:n.id,item:i,q,txt:PED_TXT[n.id][Math.random()*3|0].replace('{q}',q).replace('{i}',ITEMS[i].nome),rec:Math.round((base*q*1.8+80)*(n.id==='antonio'&&S.flags&&S.flags.parceria?1.25:1)),dias:3+(Math.random()*4|0)})}}
 /* ---------- itens novos ---------- */
 Object.assign(ITEMS,{muda:{nome:'Muda de hortênsia',place:'B'},cobre:{nome:'Cobre',venda:15},ferro:{nome:'Ferro',venda:30},ouro:{nome:'Ouro',venda:60},cristal:{nome:'Cristal',venda:120},
@@ -1124,8 +1128,8 @@ function retrato(q){const c=$('tkP'),g=c.getContext('2d');g.imageSmoothingEnable
 function mostrarFala(q,f){const n=NPCS.find(x=>x.id===q);if(q==='narr'){const c=$('tkP');c.getContext('2d').clearRect(0,0,c.width,c.height);$('tkN').textContent='';$('tkH').innerHTML='';$('tkOpt').innerHTML='';TK={falas:[f],k:0,i:0,timer:null,cena:true};escrever();return}retrato(q);$('tkN').textContent=n?n.nome:'Você';$('tkH').innerHTML=n?coracoes(S.amigos[q].pts):'';$('tkOpt').innerHTML='';
   TK={falas:[f],k:0,i:0,timer:null,cena:true};escrever()}
 function proximaCena(){const C=CENA;C.k++;const s=C.ev.cena[C.k];if(!s){fimCena();return}
-  if(s.a){s.a();proximaCena();return}
-  if(s.f){mostrarFala(s.q,typeof s.f==='function'?s.f():s.f);return}
+  if(s.a){try{s.a()}catch(e){console.warn('[cena]',C.ev&&C.ev.id,e)}proximaCena();return}
+  if(s.f){let f;try{f=typeof s.f==='function'?s.f():s.f}catch(e){console.warn('[cena]',C.ev&&C.ev.id,e);proximaCena();return}mostrarFala(s.q,f);return}
   if(s.esc){retrato('eu');$('tkN').textContent='O que você responde?';$('tkH').innerHTML='';$('tkT').textContent='';TK=null;
     $('tkOpt').innerHTML=s.esc.map((o,i)=>`<button class="btn" data-o="${i}">${typeof o.t==='function'?o.t():o.t}</button>`).join('')}}
 $('tkOpt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!CENA)return;e.stopPropagation();
@@ -1135,6 +1139,8 @@ $('tkOpt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 function fimCena(){const ev=CENA.ev;fechar('mTalk');document.body.classList.remove('cine');NST[ev.npc].talking=false;
   ev.cena=ev.cena.filter((s,i,a)=>!(s.q&&i>0&&a[i-1].esc));CENA=null;TK=null;salvar();if(!ev.semMemoria)toast('Memória guardada: '+ev.titulo);if(ev.fim)ev.fim()}
 
+/* v163: cena no meio, tela de cinema e nenhuma janela por 12 segundos: a fala volta pra tela */
+{let n=0;setInterval(()=>{try{const t=$('mTalk');n=CENA&&!document.hidden&&document.body.classList.contains('cine')&&t.classList.contains('hide')&&!document.querySelector('.modal:not(.hide)')&&!$('fade').classList.contains('show')?n+1:0;if(n>=12){n=0;abrir('mTalk');if(!TK&&!$('tkOpt').children.length)proximaCena()}}catch(e){}},1000)}
 /* ---------- ícones da interface (pixel art) ---------- */
 const UIC={},UIMG={};
 function uiIcons(){const D2=(n,w,h,fn)=>{if(ART['ui_'+n]){UIC[n]=ART['ui_'+n].toDataURL();const im=new Image();im.onload=()=>desenharDial();im.src=UIC[n];UIMG[n]=im;return}UIC[n]=finish(mk(w,h,fn)).toDataURL();const im=new Image();im.onload=()=>desenharDial();im.src=UIC[n];UIMG[n]=im};
@@ -1158,7 +1164,13 @@ function descricao(id){const it=ITEMS[id];if(DESC[id])return DESC[id];
   if(it.seed){const c=CROPS[it.seed];return `Planta ${c.nome}. Fica pronta em ${c.dias} dias${c.regrow?' e produz de novo':''}. Estação: ${c.est.map(e=>EST[e]).join(', ')}.`}
   if(CROPS[id])return 'Colheita fresca da sua fazenda.';if(FISHD[id])return id==='dourado'?'O lendário peixe do lago. A Lia sonha com ele.':'Peixe do lago da fazenda.';
   if(['cobre','ferro','ouro','cristal'].includes(id))return 'Minério da Mina Velha. Usado em melhorias e receitas.';
-  const r=RECEITAS.find(x=>x.id===id);if(r)return r.d;return ''}
+  const r=RECEITAS.find(x=>x.id===id);if(r)return r.d;return descricao163(id)}
+const ART163={doce:'Doce apurado no tacho de cobre. Vale bem mais do que a colheita fresca.',suco:'Suco tirado no barril de carvalho. Dá energia e vende bem.',licor:'Licor de fruta curtido no barril. Coisa fina: vende caro.',seco:'Seco ao sol no secador de bambu. Não estraga e vale mais.'};
+const TXT163={hortela:'Cheirosa, nasce no mato na primavera e no verão. Boa de dar de presente.',cogumelo:'Nasce na sombra, no chão úmido. Dá pra comer, cozinhar ou secar.',amora:'Amora madura do mato, só no verão. Doce e bem roxa.',macela:'Flor amarela do mato. Seca, vira um chá que acalma.',
+  pinhao:'Semente da araucária. Aparece no outono e no inverno.',mel:'Mel das abelhas do sítio. Adoça qualquer receita.',mel_hort:'Mel com perfume de hortênsia: as abelhas tinham flores por perto.',buque:'Flores do campo com fita de cetim. Dar um buquê é pedir em namoro.',
+  alianca:'Ouro da serra e ametista da gruta. É com ela que se pede alguém em casamento.',pipa:'A pipa reserva do Pedrinho. Ele deu pra você treinar.'};
+function descricao163(id){const it=ITEMS[id];if(TXT163[id])return TXT163[id];for(const L of[COMIDAS,ARMAS,MOV])if(L[id]&&L[id].d)return L[id].d;if(it.estilo)return'Pra aplicar no modo Decorar.';const pf=id.split('_')[0];if(ART163[pf]&&it.venda)return ART163[pf];
+  const b=QBASE(id);if(b!==id&&ITEMS[b]){const d=descricao(b),q=QNIV(id)===2?'Qualidade ouro.':'Qualidade prata.';return d?q+' '+d:q}return ''}
 const chip=(id,q)=>{const t=contar(id);return `<span class="chip ${t>=q?'ok':'no'}"><img src="${iconURL(id)}" alt="">${t}/${q}</span>`};
 let BAGSEL=-1,BAGMV=-1,BAGDEL=false;
 function abrirMochila(){BAGDEL=false;abrirDiario('mochila')}
@@ -1746,15 +1758,27 @@ let R3=null;
 try{R3=makeGL(cv)}catch(e){console.warn('WebGL falhou, usando modo simples:',e);const n=cv.cloneNode();cv.replaceWith(n);cv=n;R3=null}
 let m2=R3?null:cv.getContext('2d');
 /* ---- resiliência gráfica: celular pode derrubar o WebGL ao trocar de app ---- */
-let GL_PERDIDO=0,GL_FALHAS=0;
+let GL_PERDIDO=0,GL_FALHAS=0,GL_VIVO=0,GL_TENT=0,GL_ULT=0,GL_VOLTA=0,GL_PRETO=0;const CV0=cv;/* a tela original: os toques estão ligados nela */
 function modo2D(motivo){try{const n=cv.cloneNode();cv.replaceWith(n);cv=n;R3=null;m2=cv.getContext('2d');cv.addEventListener('pointerdown',cvDown);resize();console.warn('modo simples:',motivo)}catch(e){console.warn(e)}}
 function ligarGL(c){
-  c.addEventListener('webglcontextlost',e=>{e.preventDefault();GL_PERDIDO=performance.now()},false);
-  c.addEventListener('webglcontextrestored',()=>{GL_PERDIDO=0;try{R3=makeGL(cv);if(R3)R3.resize();else modo2D('restore nulo')}catch(e){modo2D(e)}},false)}
+  c.addEventListener('webglcontextlost',e=>{e.preventDefault();if(c===cv)glPerdeu()},false);
+  c.addEventListener('webglcontextrestored',()=>{if(c!==cv){glSolta(c);return}GL_PERDIDO=0;GL_TENT=0;try{R3=makeGL(cv);if(R3)R3.resize();else modo2D('restore nulo')}catch(e){modo2D(e)}},false)}
 if(R3)ligarGL(cv);
-function checarGL(now){if(!R3)return;
-  if(GL_PERDIDO){if(now-GL_PERDIDO>2500){GL_PERDIDO=0;modo2D('contexto não voltou')}return}
-  const gl=R3.gl;if(gl&&gl.isContextLost&&gl.isContextLost())GL_PERDIDO=now}
+/* v163: o celular derruba a placa de vídeo quando se troca de aplicativo. Antes, se ela demorasse 2,5 s (contando o tempo fora do jogo), o jogo
+   ficava no modo simples, lento, até ser fechado. Agora o tempo só conta com o jogo na tela, e a primeira saída é abrir uma tela nova com placa nova. */
+function glPerdeu(){if(!GL_PERDIDO){GL_PERDIDO=GL_ULT=performance.now();GL_VIVO=0}}
+function glSolta(c){try{const g=c.getContext('webgl2')||c.getContext('webgl'),e=g&&g.getExtension('WEBGL_lose_context');if(e&&!g.isContextLost())e.loseContext()}catch(e){}}
+function glEncaminha(n){if(n===CV0)return;for(const tp of['pointerdown','pointermove','pointerup','pointercancel','wheel','contextmenu'])n.addEventListener(tp,e=>{try{const c=new e.constructor(e.type,e);CV0.dispatchEvent(c);if(c.defaultPrevented)e.preventDefault()}catch(er){}},{capture:true,passive:tp!=='wheel'&&tp!=='contextmenu'})}
+function glRenasce(){const velho=cv,n=cv.cloneNode();let r=null;try{cv=n;r=makeGL(n)}catch(e){console.warn('placa nova:',e);r=null}
+  if(!r){cv=velho;return false}velho.replaceWith(n);glEncaminha(n);ligarGL(n);glSolta(velho);R3=r;m2=null;GL_PERDIDO=GL_FALHAS=GL_VIVO=GL_TENT=GL_VOLTA=0;
+  try{R3.resize()}catch(e){}resize.k='';resize();try{VIGIA.ok=VIGIA.n=VIGIA.strikes=0;VIGIA.prox=performance.now()+1500}catch(e){}return true}
+/* tela preta de verdade: primeiro uma placa nova; só se ela também ficar preta vem o modo simples */
+function glPreto(){if(++GL_PRETO===1&&glRenasce())return;modo2D('tela preta')}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&GL_VOLTA)GL_VOLTA=performance.now()+1200});
+function checarGL(now){
+  if(!R3){/* no modo simples sem ninguém ter escolhido: de tempos em tempos tenta sair dele */if(GL_VOLTA&&now>GL_VOLTA&&!document.hidden){GL_VOLTA=now+30000;try{glRenasce()}catch(e){}}return}
+  if(GL_PERDIDO){const d=now-GL_ULT;GL_ULT=now;if(d>0&&d<300)GL_VIVO+=d;if(GL_VIVO>1500){GL_VIVO=0;if(glRenasce())return;if(++GL_TENT>=6){GL_TENT=0;GL_PERDIDO=0;modo2D('contexto não voltou');GL_VOLTA=now+15000}}return}
+  const gl=R3.gl;if(gl&&gl.isContextLost&&gl.isContextLost())glPerdeu()}
 /* ---------- qualidade adaptativa ---------- */
 let QPREF='auto',QLV=2,K186=1,IN186=3;const NIV186=[[1,.72],[1,.85],[2,.85],[2,1]];/* [efeitos, tamanho da imagem] */try{QPREF=localStorage.getItem('fz_q')||'auto';if(QPREF==='auto'){const n=localStorage.getItem('fz_n186');if(n!=null)IN186=Math.max(0,Math.min(3,+n|0));[QLV,K186]=NIV186[IN186]}else QLV=+QPREF}catch(e){}
 let VIB=true;try{VIB=localStorage.getItem('fz_vib')!=='0'}catch(e){}
@@ -1949,14 +1973,15 @@ function usarAgora(tx,ty){
 }
 function splash(tx,ty){burst(tx*TS+8,ty*TS+9,10,['#9fd4ff','#cfeaff','#5ea8f0'],{w:10,sp:.1,up:.05,life:350})}
 function colher(i,tx,ty){const cr=MAP.crops[i],c=CROPS[cr.tipo];ORIGEM=[tx*TS+8,ty*TS+4];const QL=rolarQualidade(i),QID=QL?cr.tipo+(QL===2?'_o':'_p'):cr.tipo;
+  if(!addItem(QID,1)){toast('Mochila cheia!');return}
   if(QL){setTimeout(()=>{addFx(tx,ty-.6,QL===2?'★ Ouro!':'☆ Prata!',QL===2?'#ffcc33':'#e6eaf0');burst(tx*TS+8,ty*TS+2,QL===2?18:10,QL===2?['#ffcc33','#fff6b0','#ffffff']:['#e6eaf0','#ffffff'],{sp:.12,up:.1,life:700});if(QL===2){sfx('nivel');vib([15,30,15])}},80)}
-  if(!addItem(QID,1)){toast('Mochila cheia!');return}if(!c.regrow&&S.adubo)delete S.adubo[i];
+  if(!c.regrow&&S.adubo)delete S.adubo[i];
   burst(tx*TS+8,ty*TS+6,10,['#fff6b0','#ffe066','#ffffff'],{w:12,sp:.1,up:.08,g:.0002,life:500});burst(tx*TS+8,ty*TS+12,5,['#7c4f2b','#93623a'])
   addFx(tx,ty,c.nome+'!','#ffe066');sfx('pop');vib(12);crouch();segurar(QID);xp('cultivo',Math.max(3,Math.round(c.venda/8)));S.stats.colheitas=(S.stats.colheitas||0)+1;{const D=diario();D.col[cr.tipo]=(D.col[cr.tipo]||0)+1}if(c.regrow)cr.idade=c.dias-c.regrow;else delete MAP.crops[i];busy=150;bar()}
 function vender(tx,ty){const it=S.inv[S.sel];
   if(!it||!ITEMS[it.id].venda){toast('Escolha uma colheita na mochila pra colocar na caixa.');return}
   const QB=QBASE(it.id);let v=0;for(let k=0;k<it.q;k++){v+=preco(it.id);S.mercado[QB]=Math.max(.75,((S.mercado[QB])||1)*.992)}
-  if(S.mercado[QB]<.85)toast(`Muita ${ITEMS[QB].nome} no mercado: o preço caiu pra ${preco(QB)} de ouro.`);
+  if(S.mercado[QB]<.85)toast(`Muit${oa163(ITEMS[QB].nome)} ${ITEMS[QB].nome} no mercado: o preço caiu pra ${preco(QB)} de ouro.`);
   S.caixa.push({id:it.id,q:it.q,v});S.inv[S.sel]=null;addFx(tx,ty,'+'+v+' de ouro amanhã','#ffe066');anim(null);bar()}
 
 /* ---------- loja ---------- */
@@ -1977,7 +2002,7 @@ let LOJA_FULL=false;
 $('shopList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.x){const x=b.dataset.x,p=+b.dataset.p;if(S.dinheiro<p)return;
     if(x==='bag'){const bl=S.bagLvl||0;if(bl&&contar('ouro')<5)return;if(bl)tirar('ouro',5);S.bagLvl=bl+1;for(let k=0;k<9;k++)S.inv.push(null);toast('Mochila ampliada! Agora cabem '+S.inv.length+' itens.')}
-    else if(x.startsWith('up_')){const k=x.slice(3),l=S.tools[k]||0,[m,q]=UPMAT[l];if(contar(m)<q)return;tirar(m,q);S.tools[k]=l+1;if(k==='can')S.agua=capAgua();toast(`${UPG[k]} melhorado!`)}
+    else if(x.startsWith('up_')){const k=x.slice(3),l=S.tools[k]||0,[m,q]=UPMAT[l];if(contar(m)<q)return;tirar(m,q);S.tools[k]=l+1;if(k==='can')S.agua=capAgua();toast(`${UPG[k]} melhorad${oa163(UPG[k])}!`)}
     else if(x==='coop'){if(contar('madeira')<150||contar('pedra')<60)return;tirar('madeira',150);tirar('pedra',60);S.pend='coop';toast('Comprado! Na fazenda, toque em "Construir" e escolha o lugar.')}
     else if(window.compra45&&compra45(x)){}else{S.galinhas.push({nome:NOMES[S.galinhas.filter(g=>!g.esp).length],afeto:0,afagou:false});chInit();toast(NOMES[S.galinhas.length-1]+' chegou na fazenda!')}
     S.dinheiro-=p;hud();bar();salvar();abrirLoja(LOJA_FULL);return}
@@ -2040,7 +2065,7 @@ function fimDoDia(desmaio){
   for(const k in S.mercado){S.mercado[k]+=(1-S.mercado[k])*.35;if(S.mercado[k]>.99)delete S.mercado[k]}escolherAlta();
   for(const p of S.pedidos||[])p.dias--;gerarPedidos();
   let obraMsg='';if(S.casa.obra&&diaAbs()>=S.casa.obra){S.casa.nivel++;S.casa.obra=null;obraMsg=`O Tião terminou a reforma! Sua casa agora tem ${CASA_TAM[S.casa.nivel-1].join('×')} de espaço.`}
-  const vilaMsg=obrasDoDia(),bc=bonusConforto(),forjaMsg=S.forja&&S.forja.pronto===diaAbs()?`Sua ${ITEMS[S.forja.k].nome.toLowerCase()} está pronta na ferraria do Bento.`:'';
+  const vilaMsg=obrasDoDia(),bc=bonusConforto(),forjaMsg=S.forja&&S.forja.pronto===diaAbs()?`${fem163(ITEMS[S.forja.k].nome)?'Sua':'Seu'} ${ITEMS[S.forja.k].nome.toLowerCase()} está pront${oa163(ITEMS[S.forja.k].nome)} na ferraria do Bento.`:'';
   S.wet=w;S.energia=desmaio?Math.round(energiaMax()/2):energiaMax()+bc;S.min=360;S.px=7*16+8;S.py=7*16+12;S.dir='down';P.target=null;tAcc=0;snapCam=true;P.decor=false;acordarEmCasa();
   if(S.galinhas&&S.galinhas.length)botarOvos();npcInit();chInit();salvar();
   setTimeout(()=>{
@@ -2049,7 +2074,7 @@ function fimDoDia(desmaio){
     $('dList').innerHTML=(ks.length?ks.map(id=>`<div class="li"><span>${ITEMS[id].nome} ×${lin[id]}</span><span>${val[id]} de ouro</span></div>`).join(''):'<div class="li"><span>Nada foi vendido.</span></div>')
       +(extraVar?`<div class="li"><span>Bônus de variedade (${tipos} tipos, +${Math.round(bvar*100)}%)</span><span>${extraVar} de ouro</span></div>`:'')+`<div class="li tot"><span>Total</span><span>${total} de ouro</span></div>`;
     $('dMsg').textContent=[desmaio?`Alguém te achou e cobrou ${perda} de ouro pelo resgate. Você acordou com metade da energia.`:'',
-      nova?`Chegou o ${EST[S.est]}!`:'',!desmaio&&bc?`Conforto da casa ${conforto()}: você acordou com +${bc} de energia.`:'',obraMsg,forjaMsg,vilaMsg,ehSabado()&&projOk('feira')?'Hoje é sábado: tem feira na praça até as 14h!':'',murchas?`${murchas} planta(s) murcharam com a troca de estação.`:'',
+      nova?`Chegou ${oa163(EST[S.est])} ${EST[S.est]}!`:'',!desmaio&&bc?`Conforto da casa ${conforto()}: você acordou com +${bc} de energia.`:'',obraMsg,forjaMsg,vilaMsg,ehSabado()&&projOk('feira')?'Hoje é sábado: tem feira na praça até as 14h!':'',murchas?`${murchas} planta(s) murcharam com a troca de estação.`:'',
       `Hoje: dia ${S.dia}, ${tempoHoje()}. Em alta no mercado: ${ITEMS[S.alta].nome} (+50%). Veja os pedidos da vila no Diário.`].filter(Boolean).join(' ');
     abrir('mDay');hud();bar();
   },550);
@@ -2173,7 +2198,7 @@ const ICOM={cafe:(g,p)=>{p(7,12,16,14,'#f4efe4');p(23,15,4,8,'#f4efe4');g.clearR
 for(const k in COMIDAS){ITEMS[k]={nome:COMIDAS[k].nome,venda:COMIDAS[k].venda,comida:COMIDAS[k].comida};ART['ic_'+k]=pxa(32,32,ICOM[k])}
 /* ---------- cache de sprites ---------- */
 const SPRM={},SPRP={},SPRW={};
-const sprMov=id=>SPRM[id]||(SPRM[id]=pxa(MOV[id].w*32,MOV[id].sh,MOV[id].spr));
+const sprMov=id=>SPRM[id]||(SPRM[id]=window.movel184&&window.movel184(id)||pxa(MOV[id].w*32,MOV[id].sh,MOV[id].spr));
 const sprPiso=k=>SPRP[k]||(SPRP[k]=s2x(finish(mk(32,32,PISOS[k].fn),{line:false})));
 const sprParede=k=>SPRW[k]||(SPRW[k]=s2x(finish(mk(32,64,PAREDES[k].fn),{line:false})));
 function iconeMovel(id){if(ART['ic_'+id])return;const s=sprMov(id),c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
@@ -2343,11 +2368,11 @@ function lojaLia(){const st=S.stats||{},un=id=>S.flags['quadro_'+id];
   const q=(id,p,req,extra)=>({id,p,d:MOV[id].d,bloq:un(id)?'Já é seu':(req&&cor(S.amigos.lia.pts)<req?`Precisa de ${req} ♥`:extra||''),fn:()=>{if(compraItem(id)()===false)return false;S.flags['quadro_'+id]=1}});
   abrirVenda('Ateliê da Lia',`Você tem ${S.dinheiro} de ouro. "Cada quadro é único. Quando vende, vende."`,[['Quadros',[q('quadro_serra',1600,2),q('quadro_neblina',2800,4),q('quadro_dourado',600,0,st.dourado?'':'Pesque o Peixe Dourado')]]],lojaLia)}
 function lojaBento(){const F=S.forja,rows=[];let info=`Você tem ${S.dinheiro} de ouro. "Ferro bom não tem pressa."`;
-  if(F){const falta=F.pronto-diaAbs();if(falta>0)info=`Seu ${ITEMS[F.k].nome.toLowerCase()} está na forja. Fica pronto em ${falta} dia(s).`;
-    else rows.push({id:F.k,nome:`Buscar ${ITEMS[F.k].nome.toLowerCase()} melhorado`,d:'Novinho, temperado e afiado.',btn:'Buscar',fn:()=>{if(!addItem(F.k,1)){toast('Mochila cheia!');return false}S.tools[F.k]=F.l;if(F.k==='can')S.agua=capAgua();S.forja=null;toast(`${UPG[F.k]} melhorado! "Cuida bem dele."`);vib([20,40,20])}})}
+  if(F){const falta=F.pronto-diaAbs();if(falta>0)info=`${fem163(ITEMS[F.k].nome)?'Sua':'Seu'} ${ITEMS[F.k].nome.toLowerCase()} está na forja. Fica pront${oa163(ITEMS[F.k].nome)} em ${falta} dia(s).`;
+    else rows.push({id:F.k,nome:`Buscar ${ITEMS[F.k].nome.toLowerCase()} melhorad${oa163(ITEMS[F.k].nome)}`,d:'Novinho, temperado e afiado.',btn:'Buscar',fn:()=>{if(!addItem(F.k,1)){toast('Mochila cheia!');return false}S.tools[F.k]=F.l;if(F.k==='can')S.agua=capAgua();S.forja=null;toast(`${UPG[F.k]} melhorad${oa163(UPG[F.k])}! "Cuida bem del${fem163(UPG[F.k])?'a':'e'}."`);vib([20,40,20])}})}
   const up=[];for(const k in UPG){const l=S.tools[k]||0;if(l>=3)continue;const[m,q,p,nm]=UPMAT[l];
     up.push({id:k,nome:`${UPG[k]} ${nm}`,p,m:{[m]:q},d:(k==='can'?`Rega ${REGA[l+1].length} casas de uma vez e leva ${40+30*(l+1)} de água.`:'Quebra mais rápido e gasta menos força.')+' Fica 2 dias na forja.',bloq:F?'Forja ocupada':(contar(k)<1?'Traga a ferramenta':''),
-      fn:()=>{tirar(k,1);S.forja={k,l:l+1,pronto:diaAbs()+2};toast(`O Bento pegou seu ${UPG[k].toLowerCase()}. "Volta daqui a dois dias."`)}})}
+      fn:()=>{tirar(k,1);S.forja={k,l:l+1,pronto:diaAbs()+2};toast(`O Bento pegou ${fem163(UPG[k])?'sua':'seu'} ${UPG[k].toLowerCase()}. "Volta daqui a dois dias."`)}})}
   const ar=[{id:'marreta',p:2400,m:{ferro:12},d:ARMAS.marreta.d,bloq:contar('marreta')?'Já tem':'',fn:compraItem('marreta')}];
   {const l=S.tools.facao||0;if(l<2){const C=l?{p:5000,m:{ouro:5}}:{p:1200,m:{ferro:8}};ar.push({id:'facao',nome:l?'Facão de ouro':'Afiar o facão (aço)',p:C.p,m:C.m,d:`Dano ${ARMAS.facao.dano+2*l} → ${ARMAS.facao.dano+2*(l+1)}. Na hora, sem esperar.`,bloq:contar('facao')<1?'Traga o facão':'',fn:()=>{S.tools.facao=l+1;toast('Facão afiado! "Corta até pensamento."')}})}}
   const pc=[{id:'abajur',p:450,m:{ferro:3}},{id:'ferradura',p:300,m:{cobre:5}},{id:'fogao',p:2800,m:{ferro:8,pedra:30}},{id:'lareira',p:6500,m:{pedra:80,ouro:5},req:S.casa.nivel<2?'Casa maior (reforma)':''}].map(o=>({id:o.id,p:o.p,m:o.m,d:MOV[o.id].d,bloq:o.req||'',fn:compraItem(o.id)}));
@@ -2526,7 +2551,7 @@ function doarProjeto(id){const p=PRJ(id);let e=vilaEstado(id);if(e==='ok'||(e&&e
   if(!deu){toast('Você ainda não tem nada do que falta.');return}
   sfx('moeda');vib(15);const n=NPCS.find(n=>n.id===p.lider);
   if(!Object.keys(falta(p)).length){S.vila[id]={obra:diaAbs()+p.dias};toast(`${p.nome}: tudo arrecadado! A obra começa amanhã e leva ${p.dias} dias.`);S.amigos[p.lider].pts=Math.min(1000,S.amigos[p.lider].pts+80);aplicarVila()}
-  else toast(`Doação feita pro ${p.nome}. ${n.nome} agradece!`);
+  else toast(`Doação feita pr${oa163(p.nome)} ${p.nome}. ${n.nome} agradece!`);
   S.amigos[p.lider].pts=Math.min(1000,S.amigos[p.lider].pts+15);hud();bar();salvar();abrirDiario('pedidos')}
 function htmlProjetos(){return `<p class="muted" style="margin-top:4px"><b>Projetos da Vila</b> · Prosperidade ${prosperidade()}/${PROJ.length} (preços +${Math.min(7,prosperidade())*3}%)</p>`+PROJ.map(p=>{const e=vilaEstado(p.id),n=NPCS.find(n=>n.id===p.lider);
   const bloq=p.pre&&p.pre.some(x=>!projOk(x));
@@ -2546,7 +2571,7 @@ function lojaFeira(){const r=rng(Math.floor(diaAbs()/7)*977+3),pick=(a,n)=>a.sli
   const peixes=Object.keys(FISHD).filter(k=>contar(k)>0).map(k=>{const q=contar(k),v=Math.round(FISHD[k].venda*1.25);return{id:k,nome:`Vender ${q}× ${FISHD[k].nome}`,d:`O Zé paga ${v} de ouro cada (25% a mais).`,btn:'Vender',fn:()=>{tirar(k,q);S.dinheiro+=v*q;S.stats.vendas=(S.stats.vendas||0)+v*q;toast(`Vendeu ${q}× ${FISHD[k].nome} por ${v*q} de ouro!`)}}});
   abrirVenda('Feira de Sábado · Seu Zé',`Você tem ${S.dinheiro} de ouro. "Cada sábado uma coisa, freguês! O que tem hoje, semana que vem não tem."`,[['Ofertas da semana',ofertas],['Materiais',mat],['O Zé compra peixe',peixes]],lojaFeira)}
 /* ---------- fim do dia: obras ---------- */
-function obrasDoDia(){const msgs=[];for(const p of PROJ){const e=vilaEstado(p.id);if(e&&e.obra&&diaAbs()>=e.obra){S.vila[p.id]='ok';msgs.push(`A vila amanheceu diferente: ${p.nome} ficou pronto!`);S.flags['falaProj_'+p.id]=1}}aplicarVila();return msgs.join(' ')}
+function obrasDoDia(){const msgs=[];for(const p of PROJ){const e=vilaEstado(p.id);if(e&&e.obra&&diaAbs()>=e.obra){S.vila[p.id]='ok';msgs.push(`A vila amanheceu diferente: ${p.nome} ficou pront${oa163(p.nome)}!`);S.flags['falaProj_'+p.id]=1}}aplicarVila();return msgs.join(' ')}
 aplicarVila();
 
 /* ================= COMBATE ÁGIL: esquiva, armas com estilo, inimigos que avisam ================= */
@@ -2814,7 +2839,7 @@ const prodIcone={doce:(c)=>(g,p)=>{p(8,8,16,20,'#e8f0f4');p(9,12,14,15,c);p(9,12
   seco:(c)=>(g,p)=>{for(const[x,y]of[[10,18],[16,15],[21,19],[13,23],[19,24]]){ell(p,x,y,4,3,c);p(x-1,y-1,2,1,'#ffffff44')}p(6,26,20,3,'#c8a46a')},
   mel:(c)=>(g,p)=>{p(9,9,14,19,'#f4efe4');p(10,13,12,14,c);p(10,13,3,14,'#ffffff55');p(8,6,16,4,'#8a5a2e');p(14,2,4,4,'#8a5a2e')}};
 function itemProduto(tipo,src){const b=QBASE(src),q=QNIV(src),id=`${tipo}_${b}${q?'_'+q:''}`;if(ITEMS[id])return id;const v=ITEMS[b].venda,qm=[1,1.25,1.5][q];
-  const tab={doce:[`Doce de ${nomeBase(b).toLowerCase()}`,Math.round((v*2+50)*qm)],suco:[`Suco de ${nomeBase(b).toLowerCase()}`,Math.round(v*2.25*qm)],licor:[`Licor de ${nomeBase(b).toLowerCase()}`,Math.round(v*3*qm)],seco:[`${nomeBase(b)} seco`,Math.round((v*7.5+25)*qm)]};
+  const tab={doce:[`Doce de ${nomeBase(b).toLowerCase()}`,Math.round((v*2+50)*qm)],suco:[`Suco de ${nomeBase(b).toLowerCase()}`,Math.round(v*2.25*qm)],licor:[`Licor de ${nomeBase(b).toLowerCase()}`,Math.round(v*3*qm)],seco:[`${nomeBase(b)} sec${oa163(nomeBase(b))}`,Math.round((v*7.5+25)*qm)]};
   const[nome,venda]=tab[tipo];ITEMS[id]={nome:nome+(q?(q===2?' ★':' ☆'):''),venda,artes:1};ART['ic_'+id]=ART['ip_'+tipo+'_'+b]||pxa(32,32,prodIcone[tipo](corDe(b)));return id}
 ITEMS.mel={nome:'Mel silvestre',venda:100,artes:1};ITEMS.mel_hort={nome:'Mel de hortênsia',venda:180,artes:1};
 ART.ic_mel=pxa(32,32,prodIcone.mel('#e8a030'));ART.ic_mel_hort=pxa(32,32,prodIcone.mel('#8a9ad8'));
@@ -2864,9 +2889,9 @@ function produtoDe(tipo,id){const b=QBASE(id);if(tipo==='J')return CROPS[b]||b==
   if(tipo==='D')return(['cogumelo','amora'].includes(b)||FRUTAS.includes(b))?{out:itemProduto('seco',id),n:5,t:1440}:null;return null}
 function usarMaquina(i,tx,ty){const o=MAP.o[i],m=maq(i),it=S.inv[S.sel],now=tAbs();
   if(m.out&&now>=m.pronto){ORIGEM=[tx*TS+8,ty*TS];if(!addItem(m.out,1)){toast('Mochila cheia!');return}const nm=ITEMS[m.out].nome;sfx('moeda');vib(14);burst(tx*TS+8,ty*TS,14,['#ffe066','#ffffff','#ffb04a'],{sp:.1,up:.08,life:600});
-    xp(o==='D'||o==='Y'?'coleta':'cultivo',8);S.stats.artes=(S.stats.artes||0)+1;delete m.out;delete m.in;if(o==='Y')m.pronto=now+4*1440;else delete m.pronto;toast(nm+' pronto!');bar();return}
+    xp(o==='D'||o==='Y'?'coleta':'cultivo',8);S.stats.artes=(S.stats.artes||0)+1;delete m.out;delete m.in;if(o==='Y')m.pronto=now+4*1440;else delete m.pronto;toast(nm+' pront'+oa163(nm)+'!');bar();return}
   if(o==='Y'){toast(S.est===3?'As abelhas estão quietas no inverno.':`Mel em ${faltaTxt(m)}.`);return}
-  if(m.out){toast(`${ITEMS[m.out].nome} fica pronto em ${faltaTxt(m)}.`);return}
+  if(m.out){toast(`${ITEMS[m.out].nome} fica pront${oa163(ITEMS[m.out].nome)} em ${faltaTxt(m)}.`);return}
   if(!it){toast({J:'Coloque uma colheita no tacho pra fazer doce.',K:'Coloque uma colheita no barril. Fruta vira licor.',D:'Coloque 5 cogumelos, amoras ou frutas iguais.'}[o]);return}
   const pr=produtoDe(o,it.id);if(!pr){toast('Isso não serve aqui.');return}if(it.q<pr.n){toast(`Precisa de ${pr.n} iguais.`);return}
   it.q-=pr.n;if(it.q<=0)S.inv[S.sel]=null;m.in=it.id;m.out=pr.out;m.pronto=now+pr.t;sfx('pop');vib(10);crouch();burst(tx*TS+8,ty*TS+4,10,[corDe(it.id),'#ffffff'],{sp:.06,up:.06,life:500});toast(`${ITEMS[pr.out].nome} em ${faltaTxt(m)}.`);bar()}
@@ -2967,7 +2992,7 @@ function desenharDescoberta(now){if(now-DESCB>900)return;const a=(now-DESCB)/900
   ctx.fillStyle='#e0503a';ctx.font='700 6px "Serra",sans-serif';ctx.textAlign='center';ctx.fillText('!',S.px+6,y+2.2);ctx.globalAlpha=1}
 /* ---------- cartão de bom dia ---------- */
 function cartaoDia(){const el=$('cartaoDia');if(!el)return;const DS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
-  el.innerHTML=`<div class="sol"></div><b>${DS[(S.dia-1)%7]}</b><span>${S.dia} de ${EST[S.est]} · Ano ${S.ano}</span>`;el.classList.remove('mostra');void el.offsetWidth;el.classList.add('mostra')}
+  el.innerHTML=`<div class="sol"></div><b>${DS[(S.dia-1)%7]}</b><span>${S.dia} de ${EST[S.est]} · Ano ${S.ano}</span>`;el.classList.remove('mostra');void el.offsetWidth;el.classList.add('mostra');clearTimeout(el.t163);el.t163=setTimeout(()=>el.classList.remove('mostra'),4700)}
 
 /* ================= HISTÓRIA ORIGINAL · OLIVE RIDGE =================
    Da falta de paredes ao chão próprio. Emoção sem melodrama: gestos quietos. */
@@ -3044,7 +3069,7 @@ const ALB_IC={};
 function album(k){if(!ALB[k]||S.album[k])return;S.album[k]={d:S.dia,e:S.est,a:S.ano,o:Object.keys(S.album).length};salvar();
   mostraLembr(k)}
 function mostraLembr(k){const el=$('lembrBanner');if(!el)return;if(!ALB_IC[k])ALB_IC[k]=pxa(32,32,IALB[k]).toDataURL();
-  el.innerHTML=`<img src="${ALB_IC[k]}" alt=""><div><small>Nova lembrança no álbum</small><b>${ALB[k][0]}</b></div>`;el.classList.remove('mostra');void el.offsetWidth;el.classList.add('mostra')}
+  el.innerHTML=`<img src="${ALB_IC[k]}" alt=""><div><small>Nova lembrança no álbum</small><b>${ALB[k][0]}</b></div>`;el.classList.remove('mostra');void el.offsetWidth;el.classList.add('mostra');clearTimeout(el.t163);el.t163=setTimeout(()=>el.classList.remove('mostra'),4700)}
 
 /* ---------- caderno pela metade ---------- */
 const PAG_VELHAS=14,PAG_TOTAL=60;
@@ -4800,7 +4825,7 @@ function posteTapado(x,y){for(let dy=1;dy<=3;dy++)for(let dx=-1;dx<=1;dx++){cons
 function present(now){const nf=Math.max(0,Math.min(1,(S.min-1020)/150)),gold=!S.chuva&&S.min>=900&&S.min<1150?Math.max(0,Math.sin((S.min-900)/250*Math.PI)):0;
   const fog=MAP.mina||MAP.interior?0:Math.max(S.min<510?Math.min(.2,(510-S.min)/150*.2):0,S.chuva?.12:0);
   const U={t:now/1000,amb:ambient(),lights:luzesNaTela(lightsList()),th:MAP.interior?.94:nf>.3?.9:.84,fog,rays:MAP.mina||MAP.interior?0:gold,sat:1.13+gold*.1-nf*.25-(S.chuva?.15:0),con:1.06,bloom:.3+nf*.7,tint:MAP.mina||MAP.interior?[1,1,1]:[1.03,1.005,.955]};tempoU(U);U.agua=MAP.interior||!PISOK186?null:AGB186;if(FUNDO186){U.menu=1;U.dof=1.11;U.foco=[-1e5,-1e5,1,1]}
-  if(R3&&!GL_PERDIDO){try{R3.draw(U);GL_FALHAS=0;return}catch(e){if(++GL_FALHAS>3)modo2D(e);return}}
+  if(R3&&!GL_PERDIDO){try{R3.draw(U);GL_FALHAS=0;return}catch(e){if(R3.gl&&R3.gl.isContextLost&&R3.gl.isContextLost()){glPerdeu();return}if(++GL_FALHAS>3){modo2D(e);GL_VOLTA=performance.now()+15000}return}}
   if(!m2)return;
   const fx=Math.round((camX*AR-Math.floor(camX*AR)+2)*PIX),fy=Math.round((camY*AR-Math.floor(camY*AR)+2)*PIX);
   m2.imageSmoothingEnabled=PIX<1;m2.imageSmoothingQuality='high';m2.setTransform(1,0,0,1,0,0);m2.drawImage(scene,-fx,-fy,SW*PIX,SHh*PIX);
@@ -5258,7 +5283,7 @@ function destravarCasa(){const M=MAP;if(!M||!M.interior||M.id!=='minha')return;M
   M.mov.push({id,x,y});recalcBlk(M);const[px,py]=ptile(),r=alcancaPorta(M,px,py);M.mov.pop();recalcBlk(M);return r}}
 /* pegar móvel com a mochila cheia: fica guardado e volta quando abrir espaço */
 {const _dt=decorTap;decorTap=function(tx,ty){const it=S.inv[S.sel];if(!(it&&(MOV[it.id]||ITEMS[it.id].estilo))&&!S.inv.some(s=>!s)&&MAP.interior){const m=movAt(tx,ty);if(m&&MAP.id==='minha'){MAP.mov.splice(MAP.mov.indexOf(m),1);recalcBlk(MAP);guardarMovel(m.id);sfx('pop');
-    toast(`Mochila cheia: ${MOV[m.id].nome} ficou guardado e volta pra mochila assim que tiver espaço.`);salvar();return}}return _dt.apply(this,arguments)}}
+    toast(`Mochila cheia: guardei ${MOV[m.id].nome} e devolvo assim que tiver espaço.`);salvar();return}}return _dt.apply(this,arguments)}}
 {const _u=update;update=function(dt){_u.apply(this,arguments);if(MAP&&MAP.interior&&MAP.id==='minha'&&!MAP._ok)destravarCasa();
   if(S.casa&&S.casa.guardados&&S.casa.guardados.length&&((performance.now()/1000|0)%2===0))devolverGuardados()}}
 /* ================= PASSEIOS DOS MORADORES E LUAU NA PRAIA ================= */
@@ -5471,7 +5496,7 @@ function sincObra(){const i=BUILD.findIndex(b=>b.id==='obra');if(i>=0)BUILD.spli
   if(diaAbs()>=o.ini&&!o.limpo){for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++){const j=idx(x,y);if(!MAQ[S.o[j]])S.o[j]='';delete S.crops[j]}S.flags.obraIni.limpo=1}
   BUILD.push({id:'obra',x:o.x,y:o.y,w:o.w,h:o.h})}
 function tocarObra(){const o=obraAtual();if(!o)return;const p=obraProg(o),falta=Math.max(1,o.last+1-diaAbs()),aqui=!!tiaoObra();
-  toast(`Obra do ${o.nome}: ${Math.round(p*100)}% feito. ${aqui?'O Tião está aqui trabalhando.':diaAbs()<o.ini?'O Tião começa amanhã às 8h.':'O Tião trabalha aqui das 8h às 17h.'} Fica pronto em ${falta} dia(s).`);sfx('tap')}
+  toast(`Obra d${oa163(o.nome)} ${o.nome}: ${Math.round(p*100)}% feito. ${aqui?'O Tião está aqui trabalhando.':diaAbs()<o.ini?'O Tião começa amanhã às 8h.':'O Tião trabalha aqui das 8h às 17h.'} Fica pronto em ${falta} dia(s).`);sfx('tap')}
 function erguerCoop(){const c=S.obraCoop;S.obraCoop=null;S.coop={x:c.x,y:c.y};S.flags.coop43=1;for(let y=c.y;y<c.y+3;y++)for(let x=c.x;x<c.x+4;x++){const j=idx(x,y);if(!MAQ[S.o[j]])S.o[j]='';delete S.crops[j]}
   chInit();S.flags.obraAviso='O Tião terminou o galinheiro! Telha nova, poleiro firme. Agora compre galinhas com o Rafael, o veterinário.'}
 {const _fd=fimDoDia;fimDoDia=function(d){if(S.obraCoop&&diaAbs()>=S.obraCoop.fim)erguerCoop();return _fd.apply(this,arguments)}}
@@ -6340,7 +6365,7 @@ function atualizarCacos(dt){const now=performance.now();for(let k=CACOS.length-1
   c.x+=c.vx*dt;c.y+=c.vy*dt;if(c.k==='poeira'){c.z+=c.vz*dt;continue}c.z+=c.vz*dt;c.vz-=.00032*dt;if(c.rot!=null)c.rot+=c.vr*dt;
   if(c.z<=0){if(c.quica&&c.vz<-.02){c.vz*=-.35;c.vx*=.5;c.vy*=.5;c.quica=0;c.z=0}else{c.z=0;c.vz=0;c.vx*=.85;c.vy*=.85;c.vr=0}}}}
 function desenharCacos(now,list){for(const c of CACOS){const a=1-Math.max(0,(now-c.t)/c.vida-.6)/.4;list.push({b:c.y,d:()=>{ctx.globalAlpha=Math.max(0,a);
-  if(c.k==='poeira'){const e=(now-c.t)/c.vida;ctx.fillStyle=`rgba(210,200,180,${.45*(1-e)})`;ctx.beginPath();ctx.arc(c.x,c.y-c.z,c.r*(1+e),0,7);ctx.fill()}
+  if(c.k==='poeira'){const e=Math.max(0,(now-c.t)/c.vida);ctx.fillStyle=`rgba(210,200,180,${.45*(1-e)})`;ctx.beginPath();ctx.arc(c.x,c.y-c.z,c.r*(1+e),0,7);ctx.fill()}
   else if(c.k==='galho'&&c.spr){const e=Math.min(1,(now-c.t)/c.vida);ctx.save();ctx.translate(c.x,c.y-c.z);ctx.rotate(c.rot);const sc=1-e*.6;ctx.scale(sc,sc);D(c.spr,-8,-12);ctx.restore()}
   else{ctx.fillStyle='rgba(10,8,6,.25)';ctx.fillRect(c.x-c.w/2,c.y-.4,c.w,.8);ctx.save();ctx.translate(c.x,c.y-c.z);ctx.rotate(c.rot||0);ctx.fillStyle=c.c;ctx.fillRect(-c.w/2,-c.h/2,c.w,c.h);ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(-c.w/2,-c.h/2,c.w,.5);ctx.restore()}
   ctx.globalAlpha=1}})}}
@@ -7352,7 +7377,7 @@ const VIGIA={prox:0,strikes:0,n:0};
   try{const gl=R3.gl,W=gl.drawingBufferWidth,H=gl.drawingBufferHeight,px=new Uint8Array(4);let preto=0,tot=0;
     for(const[fx,fy]of[[.3,.3],[.7,.35],[.5,.6],[.25,.75],[.75,.8]]){gl.readPixels(Math.floor(W*fx),Math.floor(H*fy),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);tot++;if(px[0]+px[1]+px[2]<6)preto++}
     /* não lê mais pixel da cena: ler a cena fazia o navegador tirar ela da placa de vídeo, e todo quadro ficava mais caro */const cena=MAP.interior?0:255;
-    if(preto===tot&&cena>30&&!MAP.mina){VIGIA.ok=0;if(++VIGIA.strikes>=3){VIGIA.strikes=0;modo2D('tela preta')}}else{VIGIA.strikes=0;if(cena>30)VIGIA.ok=(VIGIA.ok||0)+1}}catch(e){}return r}}
+    if(preto===tot&&cena>30&&!MAP.mina){VIGIA.ok=0;if(++VIGIA.strikes>=3){VIGIA.strikes=0;glPreto()}}else{VIGIA.strikes=0;if(cena>30)VIGIA.ok=(VIGIA.ok||0)+1}}catch(e){}return r}}
 /* o vigia lê pixels da placa de vídeo, o que dá um tranco: depois de ver a tela certa 8 vezes ele para, e só volta quando o jogo volta do segundo plano */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){VIGIA.ok=0;VIGIA.n=0;VIGIA.prox=performance.now()+1500}});
 let MODO_SIMPLES=false;try{MODO_SIMPLES=localStorage.getItem('fz_2d')==='1'}catch(e){}
@@ -7533,7 +7558,7 @@ function htmlColecoes(){const V=vistos8(),st=colStatus();const feitas=COLS.filte
   const T=S.tesouro||{},pd=['mapa_p1','mapa_p2','mapa_p3'].filter(k=>V[k]).length;
   const mapa=T.feito?'<p class="muted" style="margin-top:4px">O mapa do tesouro: encontrado. Ele está emoldurado na sua mochila ou na sua parede.</p>'
     :pd?`<p class="muted" style="margin-top:4px"><b style="color:#8a3a12!important">Mapa rasgado ${pd}/3</b> — ${pd<3?'cave pela praia, pela serra e pela mata. Os outros pedaços estão por aí.':'o X fica na mata, perto da figueira. Procure o brilho no chão.'}</p>`:'';
-  return `<p class="muted"><b style="color:#8a3a12!important">Coleções ${feitas}/${COLS.length}</b> — tudo que passa pela sua mão fica marcado aqui. Complete uma coleção pra ganhar o prêmio.</p>${mapa}<div style="margin-top:8px">${cards}</div>`}
+  return `<p class="muted"><b>Coleções ${feitas}/${COLS.length}</b> — tudo que passa pela sua mão fica marcado aqui. Complete uma coleção pra ganhar o prêmio.</p>${mapa}<div style="margin-top:8px">${cards}</div>`}
 {const _hs=htmlSaber;htmlSaber=function(){return htmlColecoes()+_hs.apply(this,arguments)}}
 $('dBody').addEventListener('click',e=>{const b=e.target.closest('button[data-col]');if(!b)return;e.stopPropagation();receberColecao(b.dataset.col)});
 
@@ -7885,6 +7910,9 @@ html body.ui2 #tkOpt .btn{text-align:left;padding-left:14px}
 html body.ui2 .modal .card.panel.nota{border-radius:18px;border:1px solid #d8c49a;box-shadow:0 22px 60px rgba(0,0,0,.5)}
 html body.ui2 .modal .card.panel.nota h2{color:#5a3a1a;border-bottom-color:rgba(90,58,26,.18)}
 html body.ui2 .modal .card.panel.nota p{color:#3a2a1a}
+html body.ui2 .modal .card.panel.nota .muted{color:#75522f!important;text-shadow:none}
+html body.ui2 .modal .card.panel .notas p{color:#3a2414}html body.ui2 .modal .card.panel .notas p small{color:#5e4426;opacity:1}
+html body.ui2 #dBody .seg26 .muted{color:#75522f!important}
 html body.ui2 .modal .card.panel.nota .btn{background:#5a3a1a;color:#fff4dc;border-color:#5a3a1a}
 
 /* ---------- ajustes: interruptores e segmentados ---------- */
@@ -8079,11 +8107,11 @@ const GRUPO={horta:['cenoura','batata','tomate','berinjela','abobora','couve','a
 const ehPeixe=id=>!!FISHD[id];const ehMar=id=>!!(FISHD[id]&&FISHD[id].mar);
 const TAG={'#peixe':ehPeixe,'#peixe_mar':ehMar,'#fruta':id=>GRUPO.fruta.includes(id),'#leite':id=>GRUPO.leite.includes(id),'#queijo':id=>GRUPO.queijo.includes(id),'#doce':id=>GRUPO.doce.includes(id),'#grao':id=>GRUPO.grao.includes(id),'#ovo':id=>id==='ovo'||id==='ovo_pata'};
 const casa=(tok,id)=>tok[0]==='#'?TAG[tok](id):tok===id;
-function jeitoDe(tok){if(tok==='#grao')return'um grão do armazém';if(tok==='#ovo')return'ovo';if(tok==='#peixe')return'um peixe';if(tok==='#peixe_mar')return'um peixe do mar';if(tok==='#fruta')return'uma fruta';if(tok==='#leite')return'leite';if(tok==='#queijo')return'queijo';if(tok==='#doce')return'algo pra adoçar';
+function jeitoDe(tok){if(tok==='pao')return'pão';if(tok==='#grao')return'um grão do armazém';if(tok==='#ovo')return'ovo';if(tok==='#peixe')return'um peixe';if(tok==='#peixe_mar')return'um peixe do mar';if(tok==='#fruta')return'uma fruta';if(tok==='#leite')return'leite';if(tok==='#queijo')return'queijo';if(tok==='#doce')return'algo pra adoçar';
   if(GRUPO.leite.includes(tok))return'leite';if(GRUPO.queijo.includes(tok))return'queijo';if(GRUPO.doce.includes(tok))return'algo pra adoçar';if(tok==='ovo')return'ovo';if(tok==='arroz')return'um grão do armazém';
   if(ehPeixe(tok))return'um peixe';if(['cogumelo','pinhao','macela','erva_mate','hortela'].includes(tok))return'alguma coisa da mata';if(GRUPO.fruta.includes(tok))return'uma fruta';
   if(['alho','pimenta'].includes(tok))return'um tempero da horta';if(['milho','feijao','mandioca','batata'].includes(tok))return'algo que enche a barriga, da roça';return'alguma coisa da horta'}
-const PODE_IR=id=>{const b=QBASE(id);return !!(CROPS[b]||FISHD[b]||Object.values(GRUPO).some(g=>g.includes(b))||b==='ovo')};
+const PODE_IR=id=>{const b=QBASE(id);return !!(CROPS[b]||FISHD[b]||Object.values(GRUPO).some(g=>g.includes(b))||b==='ovo'||b==='ovo_pata'||Object.values(PRATOS).some(p=>p.r.includes(b)))};
 
 /* ---------- os pratos ---------- */
 /* ef: efeito do dia — sorte (colheita e achados melhores), pesca (barra maior), pressa (anda mais rápido), forca (ferramenta cansa menos), mato (coleta em dobro) */
@@ -8227,9 +8255,9 @@ function servir(k,usa){const P=PRATOS[k];const q=Math.round(usa.reduce((a,id)=>a
   const novo=!conhece(k);S.receitas[k]=1;S.despensa=(S.despensa||0)+1;S.stats.cozinhou=(S.stats.cozinhou||0)+1;SPRM.despensa=null;album('refeicao');
   if(PAN)PAN.sel=[];bar();sfx(novo?'nivel':'pop');vib(novo?[20,40,20]:12);xp('cultivo',novo?20:5);
   const n=Object.keys(PRATOS).filter(conhece).length;if(n>=10)album('cozinheira');if(n>=Object.keys(PRATOS).length)album('banquete');
-  if(PAN){PAN.dica=novo?`<b>Receita nova: ${P.n}!</b> Ela fica guardada em Receitas.`:`${P.n} pronto. Já está na mochila.`;desenharPanela();
+  if(PAN){PAN.dica=novo?`<b>Receita nova: ${P.n}!</b> Ela fica guardada em Receitas.`:`${P.n} pront${oa163(P.n)}. Já está na mochila.`;desenharPanela();
     const pote=$('panPote');pote.insertAdjacentHTML('beforeend',`<div id="panRev"><img src="${iconURL(id)}" alt=""><b>${P.n}</b><small>${novo?'Receita nova!':'Pronto!'}${P.ef?' · '+EF[P.ef].n:''}</small></div>`);setTimeout(()=>{const r=$('panRev');if(r)r.remove()},1600)}
-  else toast(`${P.n} pronto!`)}
+  else toast(`${P.n} pront${oa163(P.n)}!`)}
 ALB.cozinheira=['Mão boa de cozinha','Dez receitas descobertas na panela. A casa cheira a domingo.'];IALB.cozinheira=(g,p)=>{p(6,14,20,12,'#5a4a3a');p(4,12,24,3,'#6e5a44');p(8,10,16,3,'#e8782a');p(12,4,2,6,'#e8e2d8');p(18,5,2,5,'#e8e2d8')};
 ALB.banquete=['Banquete','Todas as receitas da serra, uma por uma. A vila inteira quer um prato.'];IALB.banquete=(g,p)=>{p(2,18,28,4,'#8a5a32');p(4,12,7,6,'#f2c84a');p(13,10,7,8,'#e8782a');p(22,12,7,6,'#c8202a');p(4,22,2,6,'#6a4426');p(26,22,2,6,'#6a4426')};
 
@@ -8479,8 +8507,9 @@ const BANCA11={corrida:['Correr',corrida],pesca:['Torneio',festPesca],folia:['Pr
 
 /* ---------- calendário no Caderno (aba Vila) ---------- */
 function diasAte(f){const hoje=S.est*28+S.dia,alvo=f.est*28+f.dia;return(alvo-hoje+112)%112}
+IALB.festa_natal=(g,p)=>{p(14,25,4,4,'#6a4426');for(let k=0;k<9;k++)p(15-k,5+k,2+k*2,1,'#2f8a4a');for(let k=0;k<7;k++)p(12-k,11+k,8+k*2,1,'#267a40');for(let k=0;k<7;k++)p(10-k,18+k,12+k*2,1,'#1f6a36');p(15,2,2,4,'#ffe060');p(14,3,4,2,'#ffe060');for(const[x,y,c]of[[12,10,'#e8483a'],[18,12,'#ffd23a'],[10,16,'#7ac8ff'],[16,16,'#e8483a'],[21,17,'#ffd23a'],[8,22,'#e8483a'],[14,21,'#ffd23a'],[19,22,'#7ac8ff'],[23,23,'#e8483a']])p(x,y,2,2,c)};
 function htmlCalendario(){const L=FESTAS.map(f=>({f,d:diasAte(f)})).sort((a,b)=>a.d-b.d);
-  return `<p class="muted"><b>Calendário de festas</b></p><div class="cal11">${L.map(({f,d})=>`<div class="ce${d===0?' hoje':''}"><img src="${(ALB_IC['festa_'+f.id]||(ALB_IC['festa_'+f.id]=pxa(32,32,IALB['festa_'+f.id]).toDataURL()))}" alt=""><div><b>${f.nome}</b><small>${EST[f.est]}, dia ${f.dia} · ${String(Math.floor(f.ini/60)).padStart(2,'0')}h às ${String(Math.floor(f.fim/60)).padStart(2,'0')}h</small></div><span>${d===0?'hoje':d===1?'amanhã':'em '+d+' dias'}</span></div>`).join('')}</div>
+  return `<p class="muted"><b>Calendário de festas</b></p><div class="cal11">${L.map(({f,d})=>`<div class="ce${d===0?' hoje':''}"><img src="${(ALB_IC['festa_'+f.id]||(ALB_IC['festa_'+f.id]=pxa(32,32,IALB['festa_'+f.id]||IALB.festa_flores).toDataURL()))}" alt=""><div><b>${f.nome}</b><small>${EST[f.est]}, dia ${f.dia} · ${String(Math.floor(f.ini/60)).padStart(2,'0')}h às ${String(Math.floor(f.fim/60)).padStart(2,'0')}h</small></div><span>${d===0?'hoje':d===1?'amanhã':'em '+d+' dias'}</span></div>`).join('')}</div>
     ${S.folia&&S.folia.ano===S.ano&&!S.folia.entregue?`<p class="muted" style="margin-top:6px">Amigo oculto da Folia: <b>${(NPCS.find(n=>n.id===S.folia.alvo)||{}).nome}</b></p>`:''}`}
 {const st=document.createElement('style');st.textContent=`.cal11{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin:6px 0 12px}
 .cal11 .ce{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 10px 6px 6px;border-radius:12px;background:rgba(0,0,0,.18)}
@@ -8731,7 +8760,7 @@ const tosq12=a=>a.la!=null&&diaAbs()-a.la<2;
 
 /* ---------- itens ---------- */
 Object.assign(ITEMS,{la:{nome:'Lã',venda:110},la_preta:{nome:'Lã preta',venda:170},trufa:{nome:'Trufa',venda:380,artes:1},tesoura:{nome:'Tesoura de tosquia'},
-  tear:{nome:'Tear de pedal',place:'6'},defumador:{nome:'Defumador',place:'7'},queijo_defumado:{nome:'Queijo defumado',venda:430,artes:1},
+  tear:{nome:'Tear de pedal',place:'6'},defumador:{nome:'Defumador',place:'7'},queijo_defumado:{nome:'Queijo defumado',venda:540,artes:1},
   bicho_ovelha:{nome:'Ovelha'},bicho_porco:{nome:'Porco'}});
 const TEC12={tecido_cru:['Tecido cru',190],tecido_vermelho:['Tecido vermelho',280],tecido_amarelo:['Tecido amarelo',270],tecido_roxo:['Tecido roxo',300],tecido_verde:['Tecido verde',270],tecido_marrom:['Tecido marrom',260],tecido_preto:['Tecido preto',340]};
 for(const k in TEC12)ITEMS[k]={nome:TEC12[k][0],venda:TEC12[k][1],artes:1};
@@ -9022,7 +9051,7 @@ function corDoTecido(b){return DYE12[b]||'tecido_cru'}
     xp(o==='6'?'coleta':'pesca',8);S.stats.artes=(S.stats.artes||0)+1;let extra='';
     if(o==='6'&&m.cor){S.cores12=S.cores12||{};const novo=S.cores12[m.cor]==null;S.cores12[m.cor]=m.out;if(novo)extra=m.out==='tecido_cru'?` ${ITEMS[m.cor].nome} não pega cor nenhuma. Anotado.`:` Então ${ITEMS[m.cor].nome.toLowerCase()} tinge de ${ITEMS[m.out].nome.split(' ')[1]}! Anotado.`}
     toast(`${q>1?q+'× ':''}${ITEMS[m.out].nome}!${extra}`);delete m.out;delete m.in;delete m.pronto;delete m.n;delete m.cor;bar();return}
-  if(m.out){toast(`${ITEMS[m.out].nome.split(' ')[0]} pronto em ${faltaTxt(m)}.`);return}
+  if(m.out){toast(`${ITEMS[m.out].nome.split(' ')[0]} pront${oa163(ITEMS[m.out].nome)} em ${faltaTxt(m)}.`);return}
   if(o==='6'){const b=it&&QBASE(it.id);if(b!=='la'&&b!=='la_preta'){toast('O tear pede lã. Segure um novelo e toque no tear.');return}
     const ql=QNIV(it.id),n=ql===2?2:1,slot=S.sel;
     const comecar=(cor,out)=>{const s=S.inv[slot];if(!s||QBASE(s.id)!==b){toast('Cadê a lã?');return}s.q--;if(s.q<=0)S.inv[slot]=null;if(cor)tirar(cor,1);m.in=b;m.cor=cor;m.out=out;m.n=n;m.pronto=tAbs()+720;sfx('pop');vib(10);crouch();
@@ -9039,6 +9068,7 @@ function corDoTecido(b){return DYE12[b]||'tecido_cru'}
   /* defumador */
   const b=it&&QBASE(it.id),peixe=b&&FISHD[b]&&b!=='dourado',queijo=b==='queijo'||b==='queijo_cabra';
   if(!peixe&&!queijo){toast(b==='dourado'?'Defumar o Peixe Dourado? Nem pensar. Esse vai pra parede.':'O defumador pede peixe ou queijo. E queima 1 madeira por fornada.');return}
+  {const sai=ITEMS[peixe?'defumado_'+b:'queijo_defumado'];if(!sai||ITEMS[it.id].venda>=sai.venda){toast('Esse já vale mais assim do que defumado.');return}}
   if(contar('madeira')<1){toast('Falta lenha: precisa de 1 madeira na mochila pra fazer fumaça.');return}
   it.q--;if(it.q<=0)S.inv[S.sel]=null;tirar('madeira',1);m.in=b;m.out=peixe?'defumado_'+b:'queijo_defumado';m.n=1;m.pronto=tAbs()+(peixe?720:1440);sfx('pop');vib(10);crouch();
   toast(`Lenha acesa, porta fechada. ${ITEMS[m.out].nome} em ${faltaTxt(m)}.`);bar()}}
@@ -9240,7 +9270,7 @@ const DICA_DES=k=>{const f=PX13[k];if(f)return`Procura em: ${f.onde}.`;const o=F
 {const _fv=falaViva;falaViva=function(n){try{if(n.id==='nonato'){const T=tralha(),r=Math.random();
     if(T.boia&&r<.45){const D=desafio13();if(D&&!D.ok)return`Desafio da semana: ${FISHD[D.k].nome} de ${D.cm} cm pra cima. ${DICA_DES(D.k)}`;if(D&&D.ok&&D.pago)return'Desafio da semana cumprido. Semana que vem tem outro, e mais difícil.'}
     if(cor(S.amigos.nonato.pts)>=2&&r<.75){const Dd=diario(),K=S.iscaOk13||{},ks=Object.keys(PX13).filter(k=>PX13[k].isca&&!K[k]&&PX13[k].est.includes(S.est));
-      if(ks.length){const k=ks[Math.random()*ks.length|0],f=PX13[k];return Dd.peixe[k]?`${f.nome}? Esse peixe olha mais pra ${iscaNome(f.isca).toLowerCase()} do que pra qualquer outra coisa.`:`Já pescou ${f.nome}? Mora em ${f.onde}.${f.fundo?' Só com chumbada, que ele não sobe.':''}${f.so?' E só morde isca viva... ou quase isso.':''}`}}}}catch(e){}return _fv.apply(this,arguments)}}
+      if(ks.length){const k=ks[Math.random()*ks.length|0],f=PX13[k];return Dd.peixe[k]?`${f.nome}? Esse peixe olha mais pra ${iscaNome(f.isca).toLowerCase()} do que pra qualquer outra coisa.`:`Já pescou ${f.nome}? O ponto é este: ${f.onde}.${f.fundo?' Só com chumbada, que ele não sobe.':''}${f.so?' E só morde isca viva... ou quase isso.':''}`}}}}catch(e){}return _fv.apply(this,arguments)}}
 {const N=NPCS.find(n=>n.id==='nonato');if(N){for(const k of['tucunare','pintado','camarao'])if(!N.gosta.includes(k))N.gosta.push(k);if(!N.ama.includes('pintado'))N.ama.push('pintado')}}
 
 /* ---------- noite: covos ---------- */
@@ -9289,8 +9319,8 @@ const FATO={
     re:['Vida nova no curral é a coisa mais bonita que tem.','Já escolheu o nome? Escolhe nome bonito.'],livro:p=>`Nasceu um filhote ${do14x(p.mae)} no curral${p.rara?', de pelagem rara':''}.`},
   dourado:{quem:p=>['lia'],c:p=>'você pescou o Peixe Dourado',eu:p=>'Eu ainda não acredito no dourado. Sonhei com ele essa noite. Ele piscava pra mim.',
     re:['Dizem que dá sorte pra vila inteira.','O meu avô procurou a vida inteira e nunca viu.'],livro:p=>'O Peixe Dourado saiu do lago do sítio. Ninguém via um desde o tempo dos antigos.'},
-  peixao:{quem:p=>['nonato'],c:p=>`você tirou um ${p.nome.toLowerCase()} de ${p.cm} centímetros d'água`,eu:p=>`${p.cm} centímetros de ${p.nome.toLowerCase()}... Fiquei sabendo e fui conferir na régua da memória. Peixe de respeito.`,
-    re:['Pescador mente, mas esse aí tem testemunha.','Daqui a pouco tá maior que o Seu Nonato.'],livro:p=>`Um ${p.nome.toLowerCase()} de ${p.cm} cm saiu d'água pela sua linha.`},
+  peixao:{quem:p=>['nonato'],c:p=>`você tirou um${fem163(p.nome)?'a':''} ${p.nome.toLowerCase()} de ${p.cm} centímetros d'água`,eu:p=>`${p.cm} centímetros de ${p.nome.toLowerCase()}... Fiquei sabendo e fui conferir na régua da memória. Peixe de respeito.`,
+    re:['Pescador mente, mas esse aí tem testemunha.','Daqui a pouco tá maior que o Seu Nonato.'],livro:p=>`Um${fem163(p.nome)?'a':''} ${p.nome.toLowerCase()} de ${p.cm} cm saiu d'água pela sua linha.`},
   gigante:{quem:p=>['toninho'],c:p=>`nasceu uma ${p.nome.toLowerCase()} gigante na sua roça`,eu:p=>`Passei de bicicleta na sua cerca e quase caí: uma ${p.nome.toLowerCase()} do tamanho de um fusca!`,
     re:['Terra boa, mão boa.','Isso dá pra vila inteira comer uma semana.'],livro:p=>`Uma ${p.nome.toLowerCase()} gigante brotou na roça do sítio.`},
   colheita:{quem:p=>['antonio'],c:p=>`você já colheu mais de ${p.n} coisas desde que chegou`,eu:p=>`Fiz as contas: mais de ${p.n} colheitas. Teve ano que a serra inteira não colheu isso.`,
@@ -9299,7 +9329,7 @@ const FATO={
     re:['A vila inteira ficou falando.','Ano que vem vão querer revanche.'],livro:p=>`Você ganhou ${PREMIO14[p.k]||'um prêmio de festa'}.`},
   casa:{quem:p=>['tiao'],c:p=>'sua casa cresceu',eu:p=>'Cada tábua daquela casa nova eu sei onde está. Fiquei orgulhoso. Do serviço e de você.',
     re:['Casa grande pede visita, viu?','Agora falta o chá de casa nova.'],livro:p=>'A casa do sítio ganhou mais espaço.'},
-  obra:{quem:p=>['tiao'],c:p=>`o Tião ergueu ${p.o} no seu sítio`,eu:p=>`${p.o[0].toUpperCase()+p.o.slice(1)} ficou bonito, né? Usei a madeira mais seca que eu tinha.`,
+  obra:{quem:p=>['tiao'],c:p=>`o Tião ergueu ${p.o} no seu sítio`,eu:p=>`${p.o[0].toUpperCase()+p.o.slice(1)} ficou bonit${/^(a|uma) /i.test(p.o)?'a':'o'}, né? Usei a madeira mais seca que eu tinha.`,
     re:['O sítio tá virando fazenda de verdade.','Daqui a pouco precisa de placa na porteira.'],livro:p=>`O Tião ergueu ${p.o} no sítio.`},
   rico:{quem:p=>['antonio'],c:p=>`você tá com mais de ${p.n.toLocaleString('pt-BR')} de ouro guardado`,eu:p=>'Tá com dinheiro, hein? Não sou de perguntar. Mas o fiado tá liberado.',
     re:['Não esquece dos amigos, viu?','Dinheiro bom é dinheiro que volta pra vila.'],livro:p=>`O sítio passou de ${p.n.toLocaleString('pt-BR')} de ouro guardados.`},
@@ -9555,9 +9585,9 @@ function correio15(){const gratis20=S.flags.toninho20==='abaixo';if(S.dinheiro<2
 /* ---------- Dona Helena: aula da semana ---------- */
 const EST15=['Primavera','Verão','Outono','Inverno'];
 function perguntaAula(){const w=sem15(),r=(w*7919)%4,emb=a=>a.map(v=>[v,Math.random()]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
-  if(r===0){const ks=Object.keys(FISHD).filter(k=>FISHD[k].est&&FISHD[k].est.length===1);if(ks.length){const k=ks[w%ks.length],c=EST15[FISHD[k].est[0]];return{q:`Em que estação aparece ${FISHD[k].nome.toLowerCase()==='pacu'?'o pacu':'o peixe '+FISHD[k].nome}?`,c,o:emb(EST15.slice()),ex:`${FISHD[k].nome} só aparece no ${c.toLowerCase()}.`}}}
+  if(r===0){const ks=Object.keys(FISHD).filter(k=>FISHD[k].est&&FISHD[k].est.length===1);if(ks.length){const k=ks[w%ks.length],c=EST15[FISHD[k].est[0]];return{q:`Em que estação aparece ${FISHD[k].nome.toLowerCase()==='pacu'?'o pacu':'o peixe '+FISHD[k].nome}?`,c,o:emb(EST15.slice()),ex:`${FISHD[k].nome} só aparece n${oa163(c)} ${c.toLowerCase()}.`}}}
   if(r===1){const ks=Object.keys(CROPS).filter(k=>CROPS[k].dias);const k=ks[w%ks.length],d=CROPS[k].dias,o=emb([d,d+3,Math.max(2,d-2),d+6].map(String));return{q:`Quantos dias ${CROPS[k].nome.toLowerCase()} leva pra ficar boa de colher?`,c:String(d),o,ex:`${CROPS[k].nome}: ${d} dias, se regar todo dia.`}}
-  if(r===2&&typeof PX13==='object'){const ks=Object.keys(PX13).filter(k=>PX13[k].isca);const k=ks[w%ks.length],c=iscaNome(PX13[k].isca),o=emb([...new Set([c,...Object.values(ISCAS13)])].slice(0,4));if(!o.includes(c))o[0]=c;return{q:`Qual isca o ${PX13[k].nome.toLowerCase()} prefere?`,c,o:emb(o),ex:`O ${PX13[k].nome} gosta de ${c.toLowerCase()}.`}}
+  if(r===2&&typeof PX13==='object'){const ks=Object.keys(PX13).filter(k=>PX13[k].isca);const k=ks[w%ks.length],c=iscaNome(PX13[k].isca),o=emb([...new Set([c,...Object.values(ISCAS13)])].slice(0,4));if(!o.includes(c))o[0]=c;return{q:`Qual isca ${oa163(PX13[k].nome)} ${PX13[k].nome.toLowerCase()} prefere?`,c,o:emb(o),ex:`${fem163(PX13[k].nome)?'A':'O'} ${PX13[k].nome} gosta de ${c.toLowerCase()}.`}}
   const ns=NPCS.filter(n=>n.ama&&n.ama.length&&S.amigos[n.id]&&S.amigos[n.id].conheceu),n=ns[w%Math.max(1,ns.length)]||NPCS[0],c=ITEMS[n.ama[0]]?ITEMS[n.ama[0]].nome:n.ama[0];
   const outros=NPCS.filter(x=>x!==n&&x.odeia&&x.odeia.length).map(x=>x.odeia[0]).filter(k=>ITEMS[k]&&!n.ama.includes(k)).map(k=>ITEMS[k].nome);
   return{q:`Do que ${n.nome} mais gosta de ganhar?`,c,o:emb([c,...[...new Set(outros)].slice(w%3,w%3+3)]),ex:`${n.nome} ama ${c.toLowerCase()}. Anota aí.`}}
@@ -10712,7 +10742,7 @@ function vilaNova3(){const G=VILA.g,O=VILA.o;if(!G)return;
       list.push({b:by-(opt.fundo?8:0)+(opt.db||0),d:()=>{if(opt.flip){ctx.save();ctx.translate(X+lw,Y);ctx.scale(-1,1);ctx.drawImage(img,0,0,lw,lh);ctx.restore()}else if(opt.sway)sway(img,X,Y,by,opt.sway,x*.7+y*.3,now,X+lw/2);else D(img,X,Y);if(opt.depois)opt.depois(X,Y,lw,lh,now)}})}};
     if(!opt.passa&&okAnt===null)okAnt=alcanca();VILA.build.push(b);if(!opt.passa&&!(okAnt&&naoFecha(x,y,w,h))&&!alcanca()){VILA.build.pop();return false}if(opt.passa)res.add(x+','+y);T3.push([tipo,x,y]);return true};
   const C=()=>'v3_canteiro'+Math.min(3,S.est||0),ipe=()=>'v3_ipe'+(S.est===3?1:0),laranja=()=>'v3_laranja'+(S.est>=2?1:0),vaso=k=>['mo_vaso_hortensia','mo_vaso_samambaia','mo_vaso_violeta'][k%3];
-  const banco=(x,y,flip)=>{res.delete(x+','+y);const i=idx(x,y);if(O[i]||!['g','c','p'].includes(G[i])||ocupado(x,y))return false;const b={id:'d3_banco_'+(nb++),spr:'_',x,y,w:0,h:0,draw:(list,contact,now,bx,by)=>{by+=TS;const img=ART.mo_banco_quintal;if(!img)return;const lw=img.width/4,lh=img.height/4,X=bx+(TS-lw)/2,Y=by-lh;contact.push([bx+8,by-1,7]);list.push({b:by-2,d:()=>{if(flip){ctx.save();ctx.translate(X+lw,Y);ctx.scale(-1,1);ctx.drawImage(img,0,0,lw,lh);ctx.restore()}else D(img,X,Y)}})}};VILA.build.push(b);res.add(x+','+y);return true};
+  const banco=(x,y,flip)=>{res.delete(x+','+y);const i=idx(x,y);if(O[i]||!['g','c','p'].includes(G[i])||ocupado(x,y))return false;const b={id:'d3_banco_'+(nb++),spr:'_',x,y,w:0,h:0,draw:(list,contact,now,bx,by)=>{by+=TS;const img=ART.mo_banco_quintal;if(!img)return;const lw=img.width/4,lh=img.height/4,X=bx+(TS-lw)/2,Y=by-lh;contact.push([bx+8,by-1,7]);list.push({b:by-7,d:()=>{if(flip){ctx.save();ctx.translate(X+lw,Y);ctx.scale(-1,1);ctx.drawImage(img,0,0,lw,lh);ctx.restore()}else D(img,X,Y)}})}};VILA.build.push(b);res.add(x+','+y);(VILA.bancos163||(VILA.bancos163=new Set())).add(x+','+y);return true};
   /* ---------- fachadas: nenhuma parede encosta pelada na grama ---------- */
   const B=id=>VILA.build.find(b=>b.id===id);
   const fachada=(id,itens)=>{const b=B(id);if(!b)return;for(const[dx,dy,arte,opt]of itens)por(id,b.x+dx,b.y+dy,1,1,arte,opt||{})};
@@ -10874,7 +10904,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .bau21 .acts .btn{margin-top:8px;min-height:40px;font-size:14px}
 @media (orientation:portrait){.b21{grid-template-columns:1fr}}
 </style>`);
-$('mBau21').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const A=caixa21();if(!A)return;
+$('mBau21').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('x49'))return;e.stopPropagation();const A=caixa21();if(!A)return;
   if(b.id==='b21Ok'){fechar21();return}
   if(b.id==='b21Tudo'){let n=0;for(let k=0;k<A.length;k++){const s=A[k];if(!s)continue;if(addItem(s.id,s.q)){A[k]=null;n++}}sfx(n?'pop':'tap');if(A.some(Boolean))toast('A mochila encheu. O resto ficou no baú.');render21();bar();return}
   if(b.id==='b21Junta'){let n=0;for(let k=0;k<S.inv.length;k++){const s=S.inv[k];if(!s||ITEMS[s.id].tool)continue;if(A.some(x=>x&&x.id===s.id)&&colocarEm21(A,s)){S.inv[k]=null;n++}}sfx(n?'pop':'tap');toast(n?`${n} ${n>1?'montes guardados':'monte guardado'} junto com o que já estava no baú.`:'Nada na mochila combina com o que está no baú.');render21();bar();return}
@@ -11309,7 +11339,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>.exp25{width:min(820px,96vw
 .rc .t25{display:inline-block;margin-left:6px;font-size:11px;padding:1px 6px;border-radius:9px;background:#3e5a26;color:#d8f0b0}.rc .t25.m{background:#7a5a10;color:#fff0b0}</style>`);
 function materiais25(){const vistos={},L=[];for(const s of S.inv){if(!s||vistos[s.id])continue;const it=ITEMS[s.id];if(!it||it.tool||it.movel||it.place)continue;vistos[s.id]=1;L.push([s.id,contar(s.id)])}return L}
 function abrirExp25(){EXP25.sel=[];renderExp25('Experimente. O que dá errado também ensina.');abrir('mExp25')}
-function renderExp25(msg){$('e25Grid').innerHTML=materiais25().map(([id,q])=>`<button data-m="${id}" class="${EXP25.sel.includes(id)?'on':''}"><img src="${iconURL(id)}" alt=""><i>${q}</i>${ITEMS[id].nome}</button>`).join('')||'<p class="muted" style="padding:8px">Sem material na mochila.</p>';if(msg!=null)$('e25Res').innerHTML=msg}
+function renderExp25(msg){$('e25Grid').innerHTML=materiais25().map(([id,q])=>`<button data-m="${id}" class="${EXP25.sel.includes(id)?'on':''}"><img src="${iconURL(id)}" alt=""><i>${q}</i>${ITEMS[id].nome}</button>`).join('')||'<p class="muted" style="padding:8px;grid-column:1/-1">Sem material na mochila.</p>';if(msg!=null)$('e25Res').innerHTML=msg}
 function testar25(){const sel=EXP25.sel.slice();if(!sel.length){renderExp25('Escolha pelo menos um material.');return}
   for(const id of sel)tirar(id,1);bar();const F=S.flags,igual=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
   const achou=SEGREDO25.find(R=>igual(Object.keys(R.mat),sel));
@@ -11320,7 +11350,7 @@ function testar25(){const sel=EXP25.sel.slice();if(!sel.length){renderExp25('Esc
   let best=0,extra=false;for(const R of SEGREDO25){if(F['desc25_'+R.id])continue;const ks=Object.keys(R.mat),c=sel.filter(x=>ks.includes(x)).length;if(c>best){best=c;extra=sel.length>ks.length}}
   const T=best===0?'Nada encaixou. Esses materiais não conversam entre si.':best===1?'Um dos materiais parece certo. O resto não.':best===2?(extra?'Dois estão certos, mas tem material sobrando.':'Dois certos. Falta acertar o resto.'):'Tá quase. A mistura é essa, mas falta algo.';
   sfx('tap');EXP25.sel=[];renderExp25(`<b>Não deu liga.</b> ${T}<br><small>Os moradores às vezes soltam pistas. Repare no que eles falam.</small>`)}
-$('mExp25').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();
+$('mExp25').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('x49'))return;e.stopPropagation();
   if(b.id==='e25Sai'){fechar('mExp25');salvar();return}
   if(b.id==='e25Ok'){testar25();return}
   if(b.id==='e25Lista'){const F=S.flags,L=SEGREDO25.map(R=>F['desc25_'+R.id]?`<li><b>${ITEMS[R.id].nome}</b>: ${Object.keys(R.mat).map(k=>ITEMS[k].nome.toLowerCase()).join(' + ')}</li>`:'<li style="opacity:.55">??? (ainda não descoberto)</li>').join('');renderExp25(`<ul style="margin:0 0 0 16px">${L}</ul>`);return}
@@ -11683,9 +11713,11 @@ const bom6=()=>{try{return !tempoFeio()}catch(e){return !S.chuva}};
       if(a.tipo==='bola'){const t=performance.now()/1000,dx=Math.sin(t*.55+a.k*2.1)*1.6,dy=Math.cos(t*.4+a.k)*.7;const q=[a.x+dx,a.y+dy];return livre5(q[0],q[1])?q:[a.x,a.y]}
       return[a.x,a.y]}
     st.at6=null}catch(e){}return r}}
+/* v163: o banco fica atrás e a pessoa na frente, com o assento na altura certa */
+const noBanco163=(X,Y)=>!!(VILA.bancos163&&VILA.bancos163.has(Math.floor(X/TS)+','+Math.floor(Y/TS)));
 /* sentado, pescando, de costas na missa */
 {const _dd=drawDoll;drawDoll=function(id,X,Y,o){try{const st=NST[id];if(MAP===VILA&&o&&!o.g&&st&&st.at6&&!st.moving&&!st.talking){const a=st.at6;if(Math.abs(X-a.x*TS)<2.5&&Math.abs(Y-a.y*TS)<2.5){
-    if(a.tipo==='senta')return _dd.call(this,id,X,Y+1.4,Object.assign({},o,{sy:.84,dir:'down',olha:0}));
+    if(a.tipo==='senta')return _dd.call(this,id,X,Y+(noBanco163(X,Y)?3.8:1.4),Object.assign({},o,{sy:.84,dir:'down',olha:0}));
     if(a.tipo==='pesca')return _dd.call(this,id,X,Y,Object.assign({},o,{dir:a.dir,pose:'pesca',olha:0}));
     if(a.tipo==='missa')return _dd.call(this,id,X,Y,Object.assign({},o,{dir:'up',olha:0}))}}}catch(e){}return _dd.apply(this,arguments)}}
 /* vara de pesca e a bola */
@@ -11747,7 +11779,7 @@ ART.ic_fruta_lobo=pxa(32,32,(g,p)=>{p(9,10,14,15,'#4a7a2a');p(10,11,12,13,'#6aa0
 ART.ic_brasa_azul=pxa(32,32,(g,p)=>{p(10,14,12,10,'#1a3a8a');p(11,15,10,8,'#2a6ae0');p(13,11,6,8,'#6ac0ff');p(14,8,4,5,'#c8f0ff');p(15,6,2,3,'#ffffff')});
 ART.ic_muiraquita=pxa(32,32,(g,p)=>{p(8,12,16,12,'#1e6a4a');p(9,13,14,10,'#2e9a6a');p(10,10,4,4,'#2e9a6a');p(18,10,4,4,'#2e9a6a');p(11,11,2,2,'#0a2a1a');p(19,11,2,2,'#0a2a1a');p(12,19,8,2,'#1e6a4a');p(15,6,2,5,'#8a6a3a');p(11,14,3,2,'#6ad0a0')});
 ART.ic_pag_tropeiro=pxa(32,32,(g,p)=>{p(7,6,18,20,'#c8b07a');p(8,7,16,18,'#e8d6a8');p(10,10,9,1,'#6a4a2a');p(10,14,12,1,'#6a4a2a');p(12,18,6,1,'#6a4a2a');p(19,16,3,3,'#a83020');p(24,8,1,6,'#c8b07a')});
-try{movel('esporas_prata',{nome:'Esporas de prata do tropeiro',tipo:'parede',sh:24,conf:8,d:'Achadas no baú enterrado. Contam de um tropeiro que passou por aqui há mais de cem anos.',spr:(g,p)=>{p(6,10,20,2,'#5a3a1a');for(const x of[9,19]){p(x,12,4,8,'#9aa0aa');p(x+1,13,2,6,'#e8ecf2');p(x-1,19,6,6,'#7a7a82');p(x,20,4,4,'#c8ccd4');p(x+1,21,2,2,'#7a7a82')}}})}catch(e){}
+try{movel('esporas_prata',{nome:'Esporas de prata do tropeiro',tipo:'parede',sh:24,conf:8,d:'Achadas no baú enterrado. Contam de um tropeiro que passou por aqui há mais de cem anos.',spr:(g,p)=>{p(6,10,20,2,'#5a3a1a');for(const x of[9,19]){p(x,12,4,8,'#9aa0aa');p(x+1,13,2,6,'#e8ecf2');p(x-1,19,6,6,'#7a7a82');p(x,20,4,4,'#c8ccd4');p(x+1,21,2,2,'#7a7a82')}}});ITEMS.esporas_prata={nome:MOV.esporas_prata.nome,movel:1};DESC.esporas_prata=MOV.esporas_prata.d;iconeMovel('esporas_prata')}catch(e){}
 
 const MIST26={
   tropeiro:{nome:'O mapa do tropeiro',icone:'pag_tropeiro',
@@ -11843,7 +11875,8 @@ function toca26(it){const g=SG();sfx('tap');
   if(it.k==='buraco'){toast('O buraco onde estava o baú do tropeiro. A terra já começou a fechar.');return}
   if(it.k==='lobo'){const lb=lobo26();if(!lb||g.lobo===diaAbs())return;g.lobo=diaAbs();if(!ganha26('fruta_lobo',3))return;resolve26('lobo');if(g.achou.lobo!==diaAbs())recado('O rastro termina num pé de lobeira carregado. O lobo já foi, mas deixou as frutas.',true);return}
   if(it.k==='brasa'){if(!ganha26('brasa_azul'))return;B26.brasa=null;SG().boi=diaAbs();resolve26('boitata');return}}
-function achaTesouro26(){busy=.8;sfx('pop');setTimeout(()=>{const ok=ganha26('moeda_imperio',4);if(!ok)return;S.dinheiro+=600*(1+(SG().ciclo||0));if(!(SG().ciclo>0))try{ganha26('esporas_prata')}catch(e){}resolve26('tropeiro')},700)}
+{const _dm=diaMundo;diaMundo=function(){const r=_dm.apply(this,arguments);try{const g=SG();if(g.achou.tropeiro&&!(g.ciclo>0)&&!S.flags.espora163){S.flags.espora163=1;if(!contar('esporas_prata'))S.flags.pend14=(S.flags.pend14||[]).concat('esporas_prata')}}catch(e){}return r}}
+function achaTesouro26(){S.flags.espora163=1;busy=.8;sfx('pop');setTimeout(()=>{const ok=ganha26('moeda_imperio',4);if(!ok)return;S.dinheiro+=600*(1+(SG().ciclo||0));if(!(SG().ciclo>0))try{ganha26('esporas_prata')}catch(e){}resolve26('tropeiro')},700)}
 /* ---------- o paredão: a cantiga é a ordem dos versos ---------- */
 document.body.insertAdjacentHTML('beforeend',`<div class="modal hide" id="mPar26"><div class="card panel" style="max-width:420px"><h2 style="margin:0 0 6px">O paredão pintado</h2><p class="muted" id="par26t" style="margin:0 0 10px">Quatro desenhos na pedra. Toque na ordem da cantiga.</p><div id="par26b" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div><p id="par26s" style="min-height:22px;margin:10px 0 0;font-weight:700"></p><button class="btn" id="par26x" style="margin-top:6px">Sair</button></div></div>`);
 $('par26x').addEventListener('click',()=>fechar('mPar26'));
@@ -14257,7 +14290,7 @@ try{REG32.galeria={nome:'Galeria da Pedra do Sino',x:.8,y:.24,cor:'#5a4a3a',sub:
   LIG32.push(['serra','galeria'],['galeria','alto']);
   const _ra=regiaoAtual32;regiaoAtual32=function(){if(MAP&&MAP.galeria)return 'galeria';if(MAP===ALTO)return 'alto';return _ra.apply(this,arguments)};}catch(e){console.error(e)}
 /* ---------- o lago frio do Alto: a truta-arco-íris do pico ---------- */
-FISHD.truta_pico={nome:'Truta-arco-íris do pico',venda:240,dif:1.35,est:[0,1,2,3],w:0};ITEMS.truta_pico={nome:'Truta-arco-íris',venda:240};
+FISHD.truta_pico={nome:'Truta-arco-íris do pico',venda:240,dif:1.35,est:[0,1,2,3],w:0};ITEMS.truta_pico={nome:'Truta-arco-íris do pico',venda:240};ITEMS.defumado_truta_pico={nome:'Truta do pico defumada',venda:Math.round(240*1.8+40),artes:1};if(typeof DESC!=='undefined')DESC.defumado_truta_pico='Defumado devagar na fumaça de lenha. Dura e vale quase o dobro do fresco.';
 if(typeof DESC!=='undefined')DESC.truta_pico='Só dá no lago gelado do Alto da Serra. As escamas brilham em faixas cor-de-rosa e verdes, como um arco-íris na água fria.';
 {const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d'),p=(x,y,w,h,k)=>{g.fillStyle=k;g.fillRect(x*4,y*4,w*4,h*4)};
   p(2,6,11,4,'#2a3a4a');p(3,5,9,6,'#7a8e5a');p(3,7,9,1,'#e87a9a');p(3,8,9,1,'#d86a8a');p(3,9,9,1,'#c8d0b8');p(3,10,8,1,'#e8ecd8');p(12,4,3,8,'#6a7e4a');p(13,5,2,6,'#8a9e6a');
@@ -14632,6 +14665,12 @@ document.head.insertAdjacentHTML('beforeend',`<style>.til38{position:relative;di
 let PETSKIP39=false;
 {const _pa=petAt;petAt=function(tx,ty){if(PETSKIP39)return false;if(!_pa(tx,ty))return false;
   return Math.abs(PETP.x-(tx*TS+8))<9&&Math.abs(PETP.y-5-(ty*TS+8))<9}}
+/* v163: com semente, regador ou enxada trabalhando no canteiro, o toque vale para a roça e o bichinho sai de cima */
+{const _pa=petAt,roca=(tx,ty)=>{if(MAP!==S||P.montado||tx<1||ty<1||tx>=MW-1||ty>=MH-1)return false;const i=idx(tx,ty),it=S.inv[S.sel],g=S.g[i],c=S.crops[i];if(c&&c.idade>=CROPS[c.tipo].dias)return true;if(!it)return false;
+  if(ITEMS[it.id]&&ITEMS[it.id].seed)return g==='t'&&!c&&!S.o[i];if(it.id==='can')return g==='t'&&!!c&&!S.wet[i];if(it.id==='hoe')return g==='g'&&!S.o[i]&&(S.g[i-1]==='t'||S.g[i+1]==='t'||S.g[i-MW]==='t'||S.g[i+MW]==='t');return false};
+petAt=function(tx,ty){if(!_pa(tx,ty))return false;if(!roca(tx,ty))return true;
+  if(!PETP.sai163){PETP.sai163=performance.now();for(const[a,b]of[[-34,6],[34,6],[0,34],[0,-30],[-52,20],[52,20]]){const x=PETP.x+a,y=PETP.y+b;if(petLivre(x,y)&&S.g[idx(Math.floor(x/TS),Math.floor(y/TS))]!=='t'){PETP.alvo=[x,y];PETP.espera=4000;break}}}else if(performance.now()-PETP.sai163>2500)PETP.sai163=0;
+  return false}}
 {const _al=alvo;alvo=function(){
   const r=_al();const it=intencao(r[0],r[1]);
   if(!it||!(it.v==='Carinho'||it.v==='Pegar')||!petAt(r[0],r[1]))return r;
@@ -15616,7 +15655,7 @@ const BAT45={leite:['manteiga',480],leite_cabra:['iogurte',720],ovo_pata:['maion
   const m=maq(i),now=tAbs();
   if(m.out&&now>=m.pronto){ORIGEM=[tx*TS+8,ty*TS];if(!addItem(m.out,m.n||1)){toast('Mochila cheia!');return}sfx('moeda');vib(14);burst(tx*TS+8,ty*TS,14,['#ffe066','#ffffff','#f4e8c8'],{sp:.1,up:.08,life:600});xp('coleta',8);S.stats.artes=(S.stats.artes||0)+1;
     toast(`${(m.n||1)>1?m.n+'× ':''}${ITEMS[m.out].nome}!`);delete m.out;delete m.in;delete m.pronto;delete m.n;bar();return}
-  if(m.out){toast(`${ITEMS[m.out].nome} pronto em ${faltaTxt(m)}.`);return}
+  if(m.out){toast(`${ITEMS[m.out].nome} pront${oa163(ITEMS[m.out].nome)} em ${faltaTxt(m)}.`);return}
   const rec=b&&BAT45[b];if(!rec){toast('A batedeira pede leite, leite de cabra ou ovo de pata.');return}
   const n=QNIV(it.id)===2?2:1;it.q--;if(it.q<=0)S.inv[S.sel]=null;m.in=b;m.out=rec[0];m.n=n;m.pronto=tAbs()+rec[1];sfx('pop');vib(10);crouch();
   burst(tx*TS+8,ty*TS+4,8,['#fffaf0','#f4e8c8'],{sp:.05,up:.05,life:450});toast(`Manivela girando... ${ITEMS[m.out].nome} em ${faltaTxt(m)}.`);bar()}}
@@ -15639,7 +15678,7 @@ RECEITAS.push(
   {id:'acc_pe',q:1,mat:{pe_coelho:1,fibra:2},req:['coleta',2],d:'Acessório de rosto: +4% de colheita em dobro e +3% de crítico.'},
   {id:'amolar',q:1,mat:{dente_minhocao:1,pedra:10},req:['guerreiro',25],d:'Deixa seus golpes 10% mais fortes. Até 3 vezes.'});
 /* adubo de geleia vale como adubo forte */
-{const _a=addItem;addItem=function(id,q){if(id==='adubo_geleia'||id==='adubo_guano'||id==='adubo_rubro')id='adubo2';else if(id==='isca_geleia')id='isca';return _a.call(this,id,q)}}
+{const _a=addItem;addItem=function(id,q){if(id==='adubo_geleia'||id==='adubo_guano'||id==='adubo_rubro')id='adubo2';else if(id==='isca_geleia')id='massa_isca';return _a.call(this,id,q)}}
 
 /* ---------- acessórios fabricados ---------- */
 const AC45={
@@ -15666,7 +15705,7 @@ for(const id in AC45){const[n,s,e,b,bt]=AC45[id];EQ40[id]={n,s,e,b,bt,ok:r=>[!!(
       if(id==='olhos'){for(const x of lado?[-.8]:[-1.4,0,1.4]){el(x,y,.6,.55,'#f4ecdc');el(x+.08,y,.28,.28,'#a8203a')}}else{el(lado?-.6:0,y+.3,.55,.8,'#e8e0d4');el(lado?-.6:0,y+.95,.28,.2,'#f4c0c8')}}}
   C.restore()}}
 function vestir45(slot){const it=S.inv[slot];if(!it)return;const eq=ITEMS[it.id].eq45;if(!eq)return;S.acc45=S.acc45||{};S.acc45[eq]=1;if(--it.q<=0)S.inv[slot]=null;bar();try{checar40()}catch(e){}
-  sfx('moeda');toast(`${AC45[eq][0]} guardado. Vista em Status › Acessórios.`)}
+  sfx('moeda');toast(`${AC45[eq][0]} guardad${oa163(AC45[eq][0])}. Vista em Status › Acessórios.`)}
 function amolar45(slot){const it=S.inv[slot];if(!it)return;if((S.afia45||0)>=3){toast('A lâmina já está no fio máximo.');return}S.afia45=(S.afia45||0)+1;if(--it.q<=0)S.inv[slot]=null;bar();sfx('moeda');burst(S.px,S.py-10,10,['#ffffff','#f4ead0'],{sp:.08,up:.05,life:400});toast(`Lâmina amolada! Golpes +${S.afia45*10}% (de 30%).`)}
 /* botão na mochila */
 {const _rb=renderBag;renderBag=function(){const r=_rb.apply(this,arguments);try{const s=S.inv[BAGSEL];if(!s||BAGMV>=0)return r;const I=ITEMS[s.id]||{},a=$('bagActs');if(!a)return r;
@@ -16195,6 +16234,7 @@ const NOVAS50={
   girassol:{nome:'Girassol',est:[1,2],preco:60,venda:160,dias:10,cor:'#f8c818',luz:'#fff070',forma:'espiga',alto:1},
   batata_doce:{nome:'Batata-doce',est:[2],preco:50,venda:150,dias:10,cor:'#a8405a',luz:'#d87890',forma:'raiz'}};
 for(const k in NOVAS50){const c=CROPS[k]=NOVAS50[k];ITEMS['s_'+k]={nome:'Sementes de '+c.nome,seed:k};ITEMS[k]={nome:c.nome,venda:c.venda};
+  {const s='s_'+k+'_sel',n=c.nome.toLowerCase();ITEMS[s]={nome:'Selecionadas de '+n,seed:k,sel:1};DESC[s]=`Sementes tiradas de uma colheita ouro de ${n}. A planta que nasce delas puxa a qualidade da mãe: muito mais chance de prata e ouro.`}
   ITEMS[k+'_p']={nome:c.nome+' prata',venda:Math.round(c.venda*1.25),base:k,ql:1};ITEMS[k+'_o']={nome:c.nome+' ouro',venda:Math.round(c.venda*1.5),base:k,ql:2}}
 ITEMS.s_batata_doce.nome='Ramas de batata-doce';ITEMS.s_abacaxi.nome='Coroas de abacaxi';ITEMS.s_uva.nome='Mudas de videira';ITEMS.s_maracuja.nome='Mudas de maracujá';
 try{Object.assign(DESC,{alface:'Alface crespa, colhida de manhã com orvalho ainda.',rabanete:'Redondinho e ardido. Fica pronto rapidinho.',beterraba:'Roxa por dentro e por fora. Mancha a mão e a tábua.',
@@ -17144,6 +17184,19 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #area56 span{display:inline-block;margin-top:6px;font:700 clamp(12px,2.4vw,16px)/1.2 system-ui,sans-serif;color:#ffe6a8;background:rgba(0,0,0,.45);padding:4px 12px;border-radius:12px}
 #bag56{margin:8px 0 2px;padding:8px;border-radius:12px;background:rgba(255,220,150,.12);display:flex;gap:8px;align-items:center;justify-content:space-between}
 #bag56 small{display:block;opacity:.8}
+/* v163: cada linha com a altura do que tem dentro; botões em até três por linha */
+#dBody[data-tab="mochila"]{grid-auto-rows:max-content}
+html body.ui2 #dBody[data-tab="mochila"]>#bagDet{min-height:0;align-self:start;align-items:start}
+#bagDet div:has(>.g44)>.eng{display:none}
+#bagActs{flex-wrap:wrap;align-content:flex-start;margin-top:12px}html body #bagActs .btn{flex:1 1 22%;min-width:0;margin:0;padding-left:6px;padding-right:6px}
+html body #bagActs:has(.btn:nth-child(5)) .btn{flex-basis:30%}html body #bagActs#bagActs#bagActs .btn[data-a=vend54]{flex-basis:100%;min-height:42px}
+html body #bagActs .btn small{color:inherit!important;opacity:.85!important}
+#dBody[data-tab="mochila"] .who .st{grid-template-columns:max-content minmax(0,1fr)!important;column-gap:10px!important}
+@media (orientation:landscape) and (max-width:800px){html body.ui2 #dBody[data-tab="mochila"]>.who{grid-template-columns:62px minmax(0,1fr)!important;gap:10px!important;padding:8px!important}#dBody[data-tab="mochila"] #whoC{width:58px!important;height:auto!important}
+  #dBody[data-tab="mochila"] .who .st{font-size:12.5px!important;row-gap:0!important}#dBody[data-tab="mochila"] #bagDet{grid-template-columns:48px minmax(0,1fr)!important}#dBody[data-tab="mochila"] #bagDet img{width:48px!important;height:48px!important}
+  html body #bagActs .btn{flex-basis:40%;font-size:14.5px}html body #bagDet b{font-size:15px!important}#dBody[data-tab="mochila"] .who .st span{white-space:nowrap}}
+html body #bagDet b{overflow-wrap:anywhere}
+@media (orientation:landscape) and (max-width:700px){html body #bagDet b{font-size:13.5px!important}#dBody[data-tab="mochila"] .who .st{font-size:11.5px!important;column-gap:7px!important}}
 </style>`);
 document.body.insertAdjacentHTML('beforeend','<div id="obj56" class="hide"></div><div id="area56"><b></b><span></span></div>');
 /* ---------- 3. nome e foco de cada lugar ---------- */
@@ -17337,12 +17390,13 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(!n&&!S.nome){e.stopImmediatePropagation();e.preventDefault();if(ABA47!=='corpo'){ABA47='corpo';montarVisual()}setTimeout(()=>{const i=$('nomeEu57');if(i){i.focus();i.classList.add('pede57');setTimeout(()=>i.classList.remove('pede57'),900)}},50);toast('Escreva o seu nome primeiro.');return}
   if(n)S.nome=n},true);
 
+const nomes163=()=>{try{return(S.fam&&S.fam.filhos||[]).map(f=>f.nome)}catch(e){return[]}};
 /* quem já tinha jogo salvo sem nome: pergunta uma vez, com calma */
 document.body.insertAdjacentHTML('beforeend',`<div class="modal hide" id="mNome57"><div class="card panel"><h2>Como você se chama?</h2><p>A vila quer saber quem é o novo morador de <b class="nf57"></b>.</p><input id="nome57In" maxlength="16" placeholder="Seu nome" autocomplete="off"><button class="btn go" id="nome57Ok">Pronto</button></div></div>`);
 $('nome57Ok').onclick=()=>{const n=($('nome57In').value||'').trim().slice(0,16);if(!n){toast('Escreva o seu nome primeiro.');$('nome57In').focus();return}S.nome=n;fechar('mNome57');salvar();toast('Que bom te conhecer, '+n+'!')};
 setInterval(()=>{try{
-  /* nome do jogador e do sítio passam direto pela tradução (são nomes próprios) */
-  try{if(typeof DIC43!=='undefined'&&DIC43){let mudou=0;for(const n of [S.nome,S.nomeFazenda])if(n&&!DIC43.has(n)){DIC43.set(n,n);mudou=1}if(mudou&&typeof CACHE43!=='undefined')CACHE43.clear()}}catch(e){}
+  /* nomes próprios passam direto pela tradução */
+  try{if(typeof DIC43!=='undefined'&&DIC43){let mudou=0;for(const n of [S.nome,S.nomeFazenda,S.pet&&S.pet.nome,S.cavalo&&S.cavalo.nome,...(S.animais||[]).map(a=>a.nome),...(S.galinhas||[]).map(a=>a.nome),...nomes163()])if(n&&!DIC43.has(n)){DIC43.set(n,n);mudou=1}if(mudou&&typeof CACHE43!=='undefined')CACHE43.clear()}}catch(e){}
   if(typeof REG32!=='undefined'&&REG32.sitio&&S.nomeFazenda)REG32.sitio.nome=S.nomeFazenda;
   if(!S.nome&&S.nomeFazenda&&S.dia&&!paused()&&!document.body.classList.contains('cine')&&(S.ano>1||S.dia>1||S.min>420)){const e=document.querySelector('#mNome57 .nf57');if(e)e.textContent=S.nomeFazenda;abrir('mNome57');setTimeout(()=>$('nome57In').focus(),300)}
 }catch(e){}},2500);
@@ -17361,7 +17415,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 const TAGS57={el:$('tags57'),pool:{},vis:{},ctx0:ctx,on:true};
 try{const s=localStorage.getItem('or_tags57');if(s==='0')TAGS57.on=false}catch(e){}
-let TAGF57=new Map();
+let TAGF57=new Map();const FALANDO163=new Set();/* quem está com balão de fala neste quadro */
 {const _dd=drawDoll;drawDoll=function(id,X,Y,st){const r=_dd.apply(this,arguments);try{if(ctx===TAGS57.ctx0&&id!=='eu'){const m=ctx.getTransform();TAGF57.set(id,[m.a*X+m.c*(Y-19*DK)+m.e,m.b*X+m.d*(Y-19*DK)+m.f])}}catch(e){}return r}}
 const nomeNpc57=id=>{const n=NPCS.find(x=>x.id===id);if(!n)return null;const A=S.amigos&&S.amigos[id];if(!A||!A.conheceu)return null;return typeof T43==='function'?T43(n.nome):n.nome};
 function tagsDesenha57(){const T=TAGS57,el=T.el;if(!el)return;
@@ -17370,10 +17424,10 @@ function tagsDesenha57(){const T=TAGS57,el=T.el;if(!el)return;
   const pos=(id,x,y,txt,eu)=>{if(x<-60||y<-20||x>W+60||y>H+40)return;let t=T.pool[id];if(!t){t=document.createElement('div');t.className='nt57'+(eu?' eu':'');el.appendChild(t);T.pool[id]=t;t._t='';t._x=-1}
     if(t._t!==txt){t.textContent=txt;t._t=txt}const xr=Math.round(x),yr=Math.round(y);if(t._x!==xr||t._y!==yr){t.style.transform=`translate(${xr}px,${yr}px) translate(-50%,-100%)`;t._x=xr;t._y=yr}
     if(t.style.display==='none')t.style.display='';usados.add(id)};
-  for(const[id,[sx,sy]]of TAGF57){const nm=nomeNpc57(id);if(nm)pos(id,sx*k-fx,sy*k-fy,nm)}
+  for(const[id,[sx,sy]]of TAGF57){const nm=FALANDO163.has(id)?null:nomeNpc57(id);if(nm)pos(id,sx*k-fx,sy*k-fy,nm)}
   for(const id in T.pool)if(!usados.has(id)&&T.pool[id].style.display!=='none')T.pool[id].style.display='none';
   TAGF57.clear()}
-{const _dw=drawWorld;drawWorld=function(){TAGF57.clear();const r=_dw.apply(this,arguments);try{tagsDesenha57()}catch(e){}return r}}
+{const _dw=drawWorld;drawWorld=function(){TAGF57.clear();FALANDO163.clear();const r=_dw.apply(this,arguments);try{tagsDesenha57()}catch(e){}return r}}
 
 /* ================= FAZENDA 58: cinco terrenos pra escolher na escritura, cada um com o seu jeito de jogar ================= */
 const TIPOS58={
@@ -17493,7 +17547,7 @@ if(typeof ganha29==='function'){const _g=ganha29;ganha29=function(p,o){const r=_
 DOLLPAL.val={skin:'#f0c8a0',skinS:'#d0a07a',hair:'#1a1a22',hairD:'#0c0c10',hairL:'#3a3a4a',shirt:'#1c1e26',shirtS:'#121318',pants:'#1c1e26',pantsD:'#121318',pantsL:'#2e3140',boot:'#0e0e10',bootD:'#050506',btn:'#c8a030',eye:'#0e0e12'};
 FALA_COR.val=['#f0f0f4','#1c1e26'];NPC_PASSO.val=1.15;MASC14.add('val');
 NPCS.push({id:'val',nome:'Ricardo Valente',prof:'Grupo Valente · Construções e Indústria',casa:{x:2,y:2},sched:[[0,'casa']],regiao:1,visitante:1,
-  ama:[],gosta:['cafe'],odeia:['flor','gosma','minhoca'],intro:['Ricardo Valente. Não vim fazer amizade.'],l0:['...'],l1:['...'],l2:['...'],chuva:'Chuva. Atrasa obra.',inverno:'Frio. Ninguém vende casa no frio.',
+  ama:[],gosta:['cafe'],odeia:['gosma','minhoca'],intro:['Ricardo Valente. Não vim fazer amizade.'],l0:['...'],l1:['...'],l2:['...'],chuva:'Chuva. Atrasa obra.',inverno:'Frio. Ninguém vende casa no frio.',
   amou:'Hum. Presente não muda preço.',gostou:'Café. Pelo menos isso presta aqui.',neutro:'Pode deixar aí.',odiou:'Lixo. Igual essa vila.',repete:'Tempo é dinheiro. O meu vale mais que o seu.',valeu:'Certo.'});
 if(!S.amigos.val)S.amigos.val={pts:0,conheceu:false,falou:false,presente:false,sabe:[]};
 if(!NST.val)NST.val={x:2*TS,y:2*TS,dir:'down',inside:true,anim:0,moving:false,talking:false};
@@ -18817,7 +18871,7 @@ function prepara43(){DIC43=null;MOL43=null;CACHE43=new Map();if(LANG==='pt')retu
 function T(s,fundo){if(LANG==='pt'||!DIC43||typeof s!=='string')return s;const c=CACHE43.get(s);if(c!==undefined)return c;
   const ini=s.match(/^\s*/)[0],fim=s.match(/\s*$/)[0],t=s.trim();let r=null;
   if(!t||!/[A-Za-zÀ-ú]/.test(t))r=s;else{const d=DIC43.get(t);if(d!==undefined)r=ini+d+fim;
-    else if(/^["“”·:—→←↑↓♪📖🎂\s]/u.test(t)&&/[A-Za-zÀ-ú]/.test(t.replace(/^["“”·:—→←↑↓♪📖🎂\s]+/u,''))&&(fundo||0)<8){const p=t.match(/^["“”·:—→←↑↓♪📖🎂\s]+/u)[0],q=t.slice(p.length),q2=q.replace(/["“”]+$/,''),fq=q.slice(q2.length),tr=T43ok(q2,(fundo||0)+1);if(tr!==null)r=ini+p+tr+fq+fim}
+    else if(/^["“”·:—→←↑↓♪📖🎂🔒🎒🎯⚡★💧✓⚔💰🗿🎄🎣🔨🍳🧪🪙\s]/u.test(t)&&/[A-Za-zÀ-ú]/.test(t.replace(/^["“”·:—→←↑↓♪📖🎂🔒🎒🎯⚡★💧✓⚔💰🗿🎄🎣🔨🍳🧪🪙\s]+/u,''))&&(fundo||0)<8){const p=t.match(/^["“”·:—→←↑↓♪📖🎂🔒🎒🎯⚡★💧✓⚔💰🗿🎄🎣🔨🍳🧪🪙\s]+/u)[0],q=t.slice(p.length),q2=q.replace(/["“”]+$/,''),fq=q.slice(q2.length),tr=T43ok(q2,(fundo||0)+1);if(tr!==null)r=ini+p+tr+fq+fim}
     if(r===null&&d===undefined&&(fundo||0)<8){const lista=(MOL43.por.get(t.slice(0,3))||[]).concat(MOL43.livres);
       for(const m of lista){const mm=m.re.exec(t);if(!mm)continue;let v=m.v,ok=1;for(let i=0;i<m.nomes.length&&ok;i++){const g=mm[i+1],tr=T43ok(g,(fundo||0)+1);if(tr===null)ok=0;else v=v.split('{'+m.nomes[i]+'}').join(tr)}if(!ok)continue;r=ini+v+fim;break}}}
   if(r===null){r=s;if(window.FALTA43)FALTA43.F=1}if(window.FALTA43&&!fundo){if(FALTA43.F&&!(VAL43||(VAL43=new Set(Object.values(I18N[LANG])))).has(t))FALTA43.add(t);FALTA43.F=0}if(CACHE43.size>20000)CACHE43.clear();CACHE43.set(s,r);return r}
@@ -18945,7 +18999,7 @@ $('puxa109').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropaga
 {const st=document.createElement('style');st.textContent='html body .ps40{opacity:1!important;color:#2b1c0e!important;text-shadow:none!important}html body .ps40:not(.ok){color:#4b3a28!important}html body .ps40 *{color:inherit!important}';document.head.appendChild(st)}
 /* ====== ROÇA 109: no sítio, um resumo do que a plantação precisa agora ====== */
 {const st=document.createElement('style');st.textContent=`#roca109{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 40px);z-index:14;display:none;pointer-events:none;white-space:nowrap;padding:2px 12px;border-radius:11px;background:rgba(20,14,8,.78);border:1px solid #e0b05099;color:#fff3d6;font:700 12px Fira,sans-serif}
-body.m111 #roca109,body.m111 #notif,body.a111 #roca109{display:none!important}body.r111 #toast{margin-top:20px}`;document.head.appendChild(st)}
+body.m111 #roca109,body.m111 #notif,body.a111 #roca109,body.cine #roca109{display:none!important}body.r111 #toast{margin-top:20px}`;document.head.appendChild(st)}
 document.body.insertAdjacentHTML('beforeend','<div id="roca109"></div>');
 setInterval(()=>{const el=$('roca109');let t='';if(S&&MAP===S&&!paused()){let seca=0,pronta=0;for(const i in S.crops){const c=S.crops[i],C=c&&CROPS[c.tipo];if(!C||c.morta)continue;if(c.idade>=C.dias)pronta++;else if(!S.wet[i]&&!S.chuva)seca++}
   const en=LANG==='en',p=[];if(seca)p.push('💧 '+seca+(en?' to water':' pra regar'));if(pronta)p.push('🧺 '+pronta+(en?' to harvest':' pra colher'));t=p.join('  ·  ')}
@@ -19028,7 +19082,7 @@ function voltarSave113(){const d=localStorage.getItem(ANTES113);if(!d){toast('N�
 /* abre o painel tocando 7 vezes no título "Olive Ridge", em Ajustes › Ajuda */
 {let n=0,t0=0;document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#mHelp')||(t.textContent||'').trim()!=='Olive Ridge')return;const a=performance.now();if(a-t0>1500)n=0;t0=a;if(++n>=7){n=0;fechar('mHelp');abrirTeste()}},true)}
 /* v114: botão à vista na Ajuda (tirar antes de lançar) */
-{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 162)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}
+{const h=document.querySelector('#mHelp h2');if(h){h.insertAdjacentHTML('afterend','<button class="btn go" id="teste114" style="width:100%;margin:4px 0 10px">Teste geral (versão 163)</button>');$('teste114').addEventListener('click',()=>{fechar('mHelp');abrirTeste()})}}
 /* ================= v115 · MEDIDOR DE TRAVADAS: grava 30 s no próprio celular e mostra um resumo ================= */
 let MED115=null;
 function medir115(){if(MED115)return;
@@ -19045,7 +19099,7 @@ function medir115(){if(MED115)return;
   const fim=()=>{vivo=false;update=u0;drawWorld=d0;if(g0)R.draw=g0;if(po)po.disconnect();tag.remove();MED115=null;
     const med=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,pct=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,a.length*p|0)]:0,f=v=>v.toFixed(1);
     let gpu='?';try{const gl=R.gl,x=gl.getExtension('WEBGL_debug_renderer_info');gpu=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)}catch(e){}
-    const linhas=['Versão 162 · '+(S.mapa||'?')+' · '+Object.keys(S.crops||{}).length+' plantas',
+    const linhas=['Versão 163 · '+(S.mapa||'?')+' · '+Object.keys(S.crops||{}).length+' plantas',
       'Tela: '+Math.round(1000/(pct(M.tela,.5)||16.7))+' Hz · jogo: '+Math.round(1000/(med(M.q)||16.7))+' quadros/s',
       'Travadas: '+M.trav+' (fortes: '+M.fortes+', do jogo: '+M.doJogo+') em '+M.q.length+' quadros',
       'Quadro: 95% '+f(pct(M.q,.95))+' ms · pior '+f(pct(M.q,1))+' ms',
@@ -19946,7 +20000,7 @@ const PLANO129={
  rosa:[[H(9),H(12),12.5,15.7,'down','banca',{v:'flor'}],[H(17),H(20),7.6,17.4,'left','regar']],
  antonio:[[H(18),H(20),22.4,24.7,'right','domino'],[H(20),H(22),...bco(20,13,0),'down','senta']],
  zeca:[[H(7,30),H(12),55.6,14.6,'down','jornal'],[H(14),H(17),55.6,14.6,'down','jornal'],[H(17),H(20),24.4,24.7,'left','domino']],
- lia:[[H(7),H(11),17.3,18.8,'left','pintar'],[H(11),H(14),...bco(13,19,0),'down','ler'],[H(18),H(21),31.3,12.8,'up','pintar']],
+ lia:[[H(7),H(11),17.3,18.8,'left','pintar'],[H(11),H(14),...bco(13,19,0),'down','ler'],[H(18),H(21),29.5,12.8,'up','pintar']],
  bento:[[H(7),H(9),10.5,24.6,'right','bigorna'],[H(17),H(19),7.2,33.6,'right','bigorna2'],[H(19),H(20,20),16.3,21.8,'down','ronda'],[H(20,20),H(21,40),28.5,18.2,'down','ronda'],[H(21,40),H(23),20.3,19.4,'down','ronda']],
  tiao:[[H(17,30),H(20,30),23.3,14.4,'right','serrar']],
  marina:[[H(10),H(13),38.4,20.7,'right','regar'],[H(16),H(19),41.3,23.7,'down','cha']],
@@ -19955,16 +20009,18 @@ const PLANO129={
  cida:[[H(10),H(13),16.6,11.7,'down','banca',{v:'doce'}],[H(15),H(18),13.8,14.6,'down','banca',{v:'doce'}]],
  inacio:[[H(8),H(11,30),35.5,9.4,'left','varrer'],[H(16),H(18,30),...bco(20,13,1),'down','ler']],
  julia:[[H(7),H(11),6.4,26.4,'left','abelha'],[H(11),H(14),12.7,18.8,'down','banca',{v:'mel'}],[H(16),H(19,30),31.2,12.8,'up','anotar']],
- beto:[[H(8),H(13),18.3,21.6,'down','banca',{v:'pastel'}],[H(16),H(20),18.3,21.6,'down','banca',{v:'pastel'}]],
+ beto:[[H(8),H(13),17.7,21.6,'down','banca',{v:'pastel'}],[H(16),H(20),17.7,21.6,'down','banca',{v:'pastel'}]],
  gael:[[H(7),H(11,30),50.4,13.8,'right','consertar'],[H(11,30),H(13,30),57.4,14.7,'left','espera'],[H(13,30),H(18,30),50.4,13.8,'right','consertar'],[H(18,30),H(21),...bco(52,19,0),'down','senta']],
  toninho:[[H(8,30),H(9,30),14.6,11.7,'up','carta'],[H(9,30),H(10,30),32.3,25.6,'up','carta'],[H(10,30),H(11,30),58.6,16.4,'up','carta'],[H(11,30),H(12,30),27.8,41.6,'up','carta'],[H(12,30),H(13,30),9.3,20.8,'up','carta'],[H(13,30),H(15),29.6,36.7,'up','carta'],[H(17),H(20),...bco(39,8,0),'down','jornal']],
  helena:[[H(8),H(12),36,41.6,'down','ler'],[H(15),H(18),...bco(15,13,0),'down','ler']],
- luzia:[[H(8),H(12,30),31.6,19.8,'down','bordar'],[H(14,30),H(17,30),31.6,19.8,'down','bordar'],[H(17,30),H(19,30),...bco(25,20,1),'down','bordar']],
+ luzia:[[H(8),H(12,30),29.3,18.8,'down','bordar'],[H(14,30),H(17,30),29.3,18.8,'down','bordar'],[H(17,30),H(19,30),...bco(25,20,1),'down','bordar']],
  ana:[[H(6),H(10),42.3,8.8,'right','anotar'],[H(10),H(13),40.3,28,'right','anotar'],[H(15),H(18,30),29.3,7.8,'up','anotar'],[H(18,30),H(20,30),...bco(25,20,1),'down','anotar']],
  /* crianças: em dia de aula, escola de manhã (com recreio) */
  bia:[[H(9),H(12),16.4,17.8,'right','pular'],[H(14),H(15),41.3,25.8,'right','olhar'],[H(15),H(17),34.5,31.6,'right','bola',{k:0}],[H(17),H(19),14.3,19.8,'right','pular']],
  pedro:[[H(9),H(12),21.3,17.8,'left','piao'],[H(14),H(15),45.3,26.8,'left','olhar'],[H(15),H(17),37.5,32.4,'left','bola',{k:1}],[H(17),H(19),21.8,20.8,'left','piao']],
- tete:[[H(9),H(12),18.3,19.7,'down','bolha'],[H(14),H(15),16.4,18.8,'down','bolha'],[H(15),H(17),36,30.6,'right','bola',{k:2}],[H(17),H(19),16.4,18.8,'down','bolha']]};
+ tete:[[H(9),H(12),21,19.5,'down','bolha'],[H(14),H(15),16.4,18.8,'down','bolha'],[H(15),H(17),36,30.6,'right','bola',{k:2}],[H(17),H(19),16.4,18.8,'down','bolha']]};
+/* v163: o pedaço da praça que fica atrás da árvore de Natal */
+const atrasArvore163=(x,y)=>{try{return natal53()&&x>21.2&&x<26.3&&y>11.4&&y<17}catch(e){return false}};
 const RONDA_DOM=[[31.6,9.5],[32.8,9.7],[34,9.4],[37,9.5],[38.2,9.7],[39.4,9.4],[33.4,8.9],[38,8.9]];
 const SEM_SNAP={senta:1,domino:1};
 const VAGA129={};let VG129=-1;
@@ -19995,7 +20051,7 @@ const manda129=(n,r)=>{try{
 {const _nt=npcTarget;npcTarget=function(n){const r=_nt.apply(this,arguments);const st=n&&NST[n.id];if(!st||!n.sched)return r;
   if(!manda129(n,r)){st.a129=null;return r}
   try{let a=atividade129(n);if(a&&S.chuva&&!['banca','carta','ronda','missa'].includes(a.tipo))a=null;st.a129=a;st.at6=null;if(!a)return'casa';
-    if(!a.fixo&&!SEM_SNAP[a.tipo]){const q=vaga129(a.x,a.y);a.x=q[0];a.y=q[1]}
+    if(!a.fixo&&!SEM_SNAP[a.tipo]){if(atrasArvore163(a.x,a.y)){a.x=19.4;a.y=19}const q=vaga129(a.x,a.y);a.x=q[0];a.y=q[1]}
     if(a.tipo==='senta'||a.tipo==='pesca'||a.tipo==='missa'||a.tipo==='bola')st.at6=a;
     if(a.tipo==='ler'||a.tipo==='jornal'||a.tipo==='cha'||a.tipo==='comer'||a.tipo==='bordar'||a.tipo==='domino'||(a.tipo==='anotar'&&n.id==='ana'&&S.min>=1110))st.at6={x:a.x,y:a.y,tipo:'senta',dir:a.dir};
     if(a.tipo==='bola'){const t=performance.now()/1000,dx=Math.sin(t*.55+a.k*2.1)*1.6,dy=Math.cos(t*.4+a.k)*.7;const q=[a.x+dx,a.y+dy];return livre5(q[0],q[1])?q:[a.x,a.y]}
@@ -20019,7 +20075,7 @@ function banca129(X,Y,v,now){const[c,c2]=COR_BANCA[v]||COR_BANCA.pastel;
   if(v==='pastel'){R129(X-10,Y-8,8,3,'#3a3a44');R129(X-9,Y-9,6,1.2,'#f0c060');for(let i=0;i<4;i++){const t=(now/600+i*.27)%1;B129(X-6+Math.sin(i*2+now/300)*2,Y-10-t*10,1+t*1.6,`rgba(255,255,255,${.4*(1-t)})`)}
     for(let i=0;i<3;i++)R129(X+1+i*3.4,Y-7.5,3,2,'#e0a040')}}
 /* desenha a pessoa fazendo a atividade; devolve false quando é só o desenho normal */
-function faz129(n,st,a,now){const X=st.x,Y=st.y,id=n.id,ph=now+id.length*431,vira=a.dir;
+function faz129(n,st,a,now){const X=st.x,Y=st.y,id=n.id,ph=now+id.length*431,vira=a.dir,B=st.at6&&noBanco163(X,Y)?2.4:0;
   switch(a.tipo){
    case'regar':{const k=(ph%2200)/2200;ferrNPC(id,X,Y,vira,k,'can',now);if(k>.45&&k<.85){const d=vira==='left'?-1:1,dv=vira==='up'?-1:1;for(let i=0;i<4;i++){const t=(now/220+i/4)%1,gx=vira==='up'||vira==='down'?X+(i-1.5)*1.4:X+d*(9+t*5+i),gy=vira==='up'?Y-9+dv*t*6:Y-9+t*8;R129(gx,gy,.8,1.4,'rgba(150,210,255,.9)')}}return true}
    case'varrer':{const d=vira==='left'?-1:1,v=Math.sin(now/230),bx=X+d*(9+v*4.5);boneco129(id,X,Y,now,vira);ctx.strokeStyle='#8a6a3a';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(X+d*1.5,Y-12);ctx.lineTo(bx,Y-3);ctx.stroke();
@@ -20034,11 +20090,11 @@ function faz129(n,st,a,now){const X=st.x,Y=st.y,id=n.id,ph=now+id.length*431,vir
       const br=Math.sin(now/230)*1.8;ctx.strokeStyle='#8a6a3a';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(X-5,Y-11);ctx.lineTo(E+4,Y-15+br);ctx.stroke();B129(E+4,Y-15+br,.8,'#c8453a');return true}
    case'viola':{boneco129(id,X,Y,now,'down');const m=Math.sin(now/120)*.6;B129(X-2.5,Y-9,3.6,'#b87a3a');B129(X+.6,Y-10.4,2.8,'#b87a3a');B129(X-2,Y-9.2,1.2,'#3a2212');R129(X+2,Y-12.4,7,1.3,'#6a4426');R129(X+8.5,Y-13,2,2.4,'#3a2212');B129(X-1+m,Y-9+m,1,'#f0c8a0');
       ctx.fillStyle='#fff4dc';ctx.font='700 5px sans-serif';ctx.textAlign='center';for(let i=0;i<3;i++){const t=(now/1700+i/3)%1;ctx.globalAlpha=1-t;ctx.fillText(i%2?'♪':'♫',X+(i-1)*8+Math.sin(t*6+i)*3,Y-22-t*14)}ctx.globalAlpha=1;return true}
-   case'ler':case'jornal':case'anotar':{const j=a.tipo==='jornal';if(st.at6)boneco129(id,X,Y,now,'down');else boneco129(id,X,Y,now,a.dir);const by=Y-(st.at6?9:11),d=st.at6?'down':a.dir;if(d==='up')return true;const bx=d==='left'?X-5:d==='right'?X+5:X,w=j?11:7,h=j?7:5,vir=(ph%6000)<300;
-      R129(bx-w/2-.5,by-.5,w+1,h+1,'#2a2a30');R129(bx-w/2,by,w,h,j?'#e8e4d8':'#f8f2e0');R129(bx-.3,by,.6,h,'#a89870');for(let i=1;i<h-1;i+=1.4){R129(bx-w/2+1,by+i,w/2-1.8,.5,'#8a8478');R129(bx+1,by+i,w/2-1.8,.5,'#8a8478')}if(vir)R129(bx,by-1.5,w/2-.5,h,'#fffaf0');return true}
-   case'bordar':{boneco129(id,X,Y,now,'down');const s=Math.sin(now/260);B129(X,Y-7,4,'#8a5a32');B129(X,Y-7,3,'#f8f2e0');R129(X-1.5,Y-8,1,1,'#f06a8a');R129(X+.5,Y-6.5,1,1,'#6ab04a');R129(X-.3,Y-7.4,1,1,'#ffd24a');
-      ctx.strokeStyle='#c84a7a';ctx.lineWidth=.35;ctx.beginPath();ctx.moveTo(X,Y-7);ctx.quadraticCurveTo(X+6,Y-12-s*3,X+4+s,Y-9-s*2);ctx.stroke();B129(X+7,Y-2,2,'#c84a7a');return true}
-   case'cha':case'comer':{boneco129(id,X,Y,now,'down');const gole=(ph%5200)<1100,cy=gole?Y-14:Y-8;if(a.tipo==='cha'){R129(X+1.5,cy,3.6,3,'#f4efe4');R129(X+5,cy+.6,1,1.6,'#f4efe4');if(!gole)for(let i=0;i<2;i++){const t=(now/900+i/2)%1;B129(X+3.3+Math.sin(t*7)*.8,cy-t*5,.7,`rgba(255,255,255,${.7*(1-t)})`)}}else{R129(X+1,cy,5,2.5,'#e0a860');R129(X+1,cy+1,5,.8,'#6ab04a')}return true}
+   case'ler':case'jornal':case'anotar':{const j=a.tipo==='jornal';if(st.at6)boneco129(id,X,Y,now,'down');else boneco129(id,X,Y,now,a.dir);const by=Y-(st.at6?9:11),d=st.at6?'down':a.dir;if(d==='up')return true;const bx=d==='left'?X-5:d==='right'?X+5:X,w=j?11:7,h=j?7:5,vir=(ph%6000)<300;if(B){ctx.save();ctx.translate(0,B)}
+      R129(bx-w/2-.5,by-.5,w+1,h+1,'#2a2a30');R129(bx-w/2,by,w,h,j?'#e8e4d8':'#f8f2e0');R129(bx-.3,by,.6,h,'#a89870');for(let i=1;i<h-1;i+=1.4){R129(bx-w/2+1,by+i,w/2-1.8,.5,'#8a8478');R129(bx+1,by+i,w/2-1.8,.5,'#8a8478')}if(vir)R129(bx,by-1.5,w/2-.5,h,'#fffaf0');if(B)ctx.restore();return true}
+   case'bordar':{boneco129(id,X,Y,now,'down');if(B){ctx.save();ctx.translate(0,B)}const s=Math.sin(now/260);B129(X,Y-7,4,'#8a5a32');B129(X,Y-7,3,'#f8f2e0');R129(X-1.5,Y-8,1,1,'#f06a8a');R129(X+.5,Y-6.5,1,1,'#6ab04a');R129(X-.3,Y-7.4,1,1,'#ffd24a');
+      ctx.strokeStyle='#c84a7a';ctx.lineWidth=.35;ctx.beginPath();ctx.moveTo(X,Y-7);ctx.quadraticCurveTo(X+6,Y-12-s*3,X+4+s,Y-9-s*2);ctx.stroke();B129(X+7,Y-2,2,'#c84a7a');if(B)ctx.restore();return true}
+   case'cha':case'comer':{boneco129(id,X,Y,now,'down');const gole=(ph%5200)<1100,cy=(gole?Y-14:Y-8)+B;if(a.tipo==='cha'){R129(X+1.5,cy,3.6,3,'#f4efe4');R129(X+5,cy+.6,1,1.6,'#f4efe4');if(!gole)for(let i=0;i<2;i++){const t=(now/900+i/2)%1;B129(X+3.3+Math.sin(t*7)*.8,cy-t*5,.7,`rgba(255,255,255,${.7*(1-t)})`)}}else{R129(X+1,cy,5,2.5,'#e0a860');R129(X+1,cy+1,5,.8,'#6ab04a')}return true}
    case'domino':{boneco129(id,X,Y,now,vira);if(id==='antonio'||!domino129){const M=X+(vira==='right'?15.5:-15.5);R129(M-8,Y-9,16,3,'#a87848');R129(M-8,Y-9,16,.8,'#c89860');R129(M-6,Y-6,1.5,6,'#6a4426');R129(M+4.5,Y-6,1.5,6,'#6a4426');for(let i=0;i<5;i++){R129(M-6+i*2.7,Y-10-(i%2)*.6,2.2,1.6,'#f8f4e8');R129(M-5.2+i*2.7,Y-9.6-(i%2)*.6,.6,.6,'#1e1e26')}}return true}
    case'cuidar':{const d=vira==='left'?-1:1,D=X+d*13,w=Math.sin(now/110)*2.5;sombra129(D,Y,6,1.8);boneco129(id,X,Y,now,vira);
       R129(D-4.5,Y-7,9,5,'#b87a3a');B129(D-d*4.5,Y-8,3.2,'#b87a3a');R129(D-d*7,Y-11,2,3.5,'#7a4a22');R129(D-d*6,Y-8.6,1,1,'#1e1e26');R129(D-d*8,Y-7.4,1.4,1,'#3a2212');for(const q of[-3.5,-1,1,3])R129(D+q,Y-2.5,1.3,2.5,'#8a5a32');
@@ -20101,12 +20157,12 @@ function vida129(list){if(MAP!==VILA)return;const now=performance.now(),L=[];if(
     if(VIRA129[st.a129.tipo]!==0&&(st.a129.tipo==='olhar'||BAL129[k]&&BAL129[k].ate>now))olhar129(st,S.px,S.py)}
   /* dupla que está perto conversa, um de cada vez; no máximo dois balões longe um do outro */
   const ditos=[],cabe=(x,y)=>ditos.length<2&&!ditos.some(q=>Math.abs(q[0]-x)<90&&Math.abs(q[1]-y)<30);
-  for(const[n,st]of L){const B=BAL129[n.id];if(B&&B.ate>now&&cabe(st.x,st.y)){ditos.push([st.x,st.y]);list.push({b:1e7+1,d:()=>balao129(st.x,st.y,B.txt)})}}
+  for(const[n,st]of L){const B=BAL129[n.id];if(B&&B.ate>now&&cabe(st.x,st.y)){ditos.push([st.x,st.y]);FALANDO163.add(n.id);list.push({b:1e7+1,d:()=>balao129(st.x,st.y,B.txt)})}}
   for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const[A,a]=L[i],[B,b]=L[j];if(usado[A.id]||usado[B.id]||Math.hypot(a.x-b.x,a.y-b.y)>44)continue;usado[A.id]=usado[B.id]=1;
     const par=[A.id,B.id].sort(),k=par.join('+'),Ls=PAPO_PAR[k]||PAPO129;let T=PAPO_T[k];if(!T)T=PAPO_T[k]={i:H5(NID5(k),DIA129(),3)%Ls.length,t:now};
     let e=now-T.t;if(e>11000){T.t=now;T.i=(T.i+1)%Ls.length;e=0}
     const fala=Ls[T.i%Ls.length],um=(PAPO_PAR[k]?[NPCS.find(x=>x.id===par[0]),NPCS.find(x=>x.id===par[1])]:[A,B]);
-    const quem=e<3000?0:e>=3400&&e<6400?1:-1;if(quem>=0&&!(BAL129[um[quem].id]&&BAL129[um[quem].id].ate>now)){const s=NST[um[quem].id];if(cabe(s.x,s.y)){ditos.push([s.x,s.y]);list.push({b:1e7,d:()=>balao129(s.x,s.y,fala[quem])})}}
+    const quem=e<3000?0:e>=3400&&e<6400?1:-1;if(quem>=0&&!(BAL129[um[quem].id]&&BAL129[um[quem].id].ate>now)){const s=NST[um[quem].id];if(cabe(s.x,s.y)){ditos.push([s.x,s.y]);FALANDO163.add(um[quem].id);list.push({b:1e7,d:()=>balao129(s.x,s.y,fala[quem])})}}
     for(const[s,o]of[[a,b],[b,a]])if((s.a129.tipo==='olhar'||s.a129.tipo==='espera'))olhar129(s,o.x,o.y)}
 }
 {const _dc=desenharColeta;desenharColeta=function(now,list){const r=_dc.apply(this,arguments);try{vida129(list)}catch(e){}return r}}
@@ -20726,7 +20782,8 @@ document.head.insertAdjacentHTML('beforeend',`<style id="css139">
 .lj139{display:grid;grid-template-columns:122px minmax(0,1fr) minmax(190px,30%);grid-template-rows:auto minmax(0,1fr);gap:8px;min-height:0;height:100%;flex:1;text-align:left;font-family:"Fira",sans-serif;color:#f3ead2}
 .lj139.emfab{grid-column:2;grid-row:1 / span 2;grid-template-columns:96px minmax(0,1fr) minmax(170px,33%)}
 .lj-topo{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-width:0;border-bottom:2px solid rgba(240,200,110,.18);padding:0 2px 7px}
-.lj-topo h3{margin:0;font:700 19px "Serra","Fira",sans-serif;color:var(--gold);text-shadow:0 2px 0 #3a2210;white-space:nowrap}
+.lj-topo h3{margin:0;font:700 19px "Serra","Fira",sans-serif;color:var(--gold);text-shadow:0 2px 0 #3a2210;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.lj-topo h3{font-size:16px}.lj-topo p{display:none}}
 .lj-topo p{margin:0;flex:1;min-width:0;font-size:12px;opacity:.72;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lj-ouro{display:flex;align-items:center;gap:6px;background:linear-gradient(#4a3418,#2e1f0c);border:2px solid #a8783a;border-radius:20px;padding:3px 13px 3px 7px;font:700 15px "Serra","Fira",sans-serif;color:#ffe08a;white-space:nowrap}
 .lj-ouro img{width:19px;height:19px;image-rendering:pixelated}
@@ -20734,8 +20791,8 @@ document.head.insertAdjacentHTML('beforeend',`<style id="css139">
 .lj-cats::-webkit-scrollbar,.lj-vit::-webkit-scrollbar,.lj-det::-webkit-scrollbar{display:none}
 .lj-cats{display:flex;flex-direction:column;gap:5px}
 .lj139 button{font-family:"Serra","Fira",sans-serif;cursor:pointer;color:inherit}
-.lj-cat{flex:0 0 auto;display:flex;align-items:center;gap:7px;min-height:38px;padding:4px 7px;border-radius:10px;border:2px solid rgba(255,255,255,.08);background:rgba(0,0,0,.2);font-size:11.5px;line-height:1.15;text-align:left}
-.lj-cat img{width:22px;height:22px;flex:0 0 22px;object-fit:contain;image-rendering:pixelated}
+.lj-cat{flex:0 0 auto;display:flex;align-items:center;gap:5px;min-height:38px;padding:4px 5px;border-radius:10px;border:2px solid rgba(255,255,255,.08);background:rgba(0,0,0,.2);font-size:11.5px;line-height:1.15;text-align:left}
+.lj-cat img{width:20px;height:20px;flex:0 0 20px;object-fit:contain;image-rendering:pixelated}
 .lj-cat span{flex:1;min-width:0}.lj-cat i{font-style:normal;font-size:10px;opacity:.6}
 .lj-cat.on{background:linear-gradient(#e0ac50,#b9822e);border-color:#ffe09a;color:#2a1804}.lj-cat.on i{opacity:.75}
 .emfab .lj-cat{flex-direction:column;gap:2px;text-align:center;font-size:10px}.emfab .lj-cat i{display:none}
@@ -23983,9 +24040,9 @@ document.addEventListener('pointerdown',()=>{try{audio31()}catch(e){}},{once:tru
 const janela164=()=>!!document.querySelector('.modal:not(.hide)');
 {const f=$('fade'),v=()=>{const on=f.classList.contains('show');if(on){document.body.classList.add('troca164');FILA164.pausa=performance.now()+900}else setTimeout(()=>{if(!f.classList.contains('show'))document.body.classList.remove('troca164')},260)};new MutationObserver(v).observe(f,{attributes:true,attributeFilter:['class']});v()}
 const dura164=(m,longo)=>longo?Math.min(8000,Math.max(3000,1800+m.length*45)):Math.min(5000,Math.max(1600,900+m.length*36));
-function mostra164(o){const n=performance.now();FILA164.agora=o;o.t=n;FILA164.ate=n+o.d+(o.tipo==='resposta'?0:420);o.faz()}
+function mostra164(o){const n=performance.now();if(o.tipo==='lembranca')FILA164.lem=n+o.d+200;FILA164.agora=o;o.t=n;FILA164.ate=Math.max(FILA164.lem||0,n+o.d+(o.tipo==='resposta'?0:420));o.faz()}
 function poe164(o){const F=FILA164;o.nasc=performance.now();if(o.chave&&(F.q.some(x=>x.chave===o.chave)||(F.agora&&F.agora.chave===o.chave&&o.nasc<F.ate&&o.tipo!=='resposta')))return;if(o.tipo==='lugar')F.q.unshift(o);else F.q.push(o);anda164()}
-function anda164(){const F=FILA164,n=performance.now();if(!F.q.length||T31.modo||janela164()||CENA||n<F.pausa||n<F.ate)return;
+function anda164(){const F=FILA164,n=performance.now();if(!F.q.length||T31.modo||janela164()||CENA||n<F.pausa||n<F.ate||n<(F.lem||0))return;
   while(F.q.length){const o=F.q.shift();if(o.vence&&n-o.nasc>o.vence)continue;if(o.vale&&!o.vale())continue;mostra164(o);return}}
 setInterval(()=>{try{anda164()}catch(e){avisoFalha('fila164: '+e.message)}},140);
 {const _r=recado;recado=function(m,longo,vale){m=String(m);const eu=this,F=FILA164,n=performance.now(),d=dura164(m,longo),o={chave:'r:'+m,d,vale,faz:()=>_r.call(eu,m,longo)},A=F.agora,ocup=n<F.ate&&A;
@@ -24111,10 +24168,12 @@ function desenha(){const m=$('mCoz165'),A=coz()[C.a],s=A[C.k],mx=energiaMax()+bo
   m.querySelector('.dir').innerHTML=`<div class="en"><span>⚡ ${Math.round(S.energia)}/${mx}</span><u><b style="width:${e}%"></b><s style="left:${e}%;width:${mais}%"></s></u></div>
     <div class="det">${s?`<div class="t"><img src="${iconURL(s.id)}" alt=""><div><b>${ITEMS[s.id].nome}</b><small class="g">${ok?`+${g.en} ⚡`+(g.hp?` · +${g.hp} ♥`:''):tr(X.ing)}</small><small>${DESC[s.id]&&!/^Recupera/.test(DESC[s.id])?DESC[s.id]:''}</small></div></div><div class="bt">${ok?`<button class="btn go" data-b="come">${tr(bebe?X.beber:X.comer)}</button>`:''}<button class="btn" data-b="leva">${tr(X.levar)}</button></div>`:`<small>${tr(A.some(Boolean)?X.toque:X.vazia)}</small>`}</div>
     <p class="rot">${tr(X.moch)}</p><div class="mch">${M.length?M.map(([s,k])=>`<button data-m="${k}" title="${ITEMS[s.id].nome}">${q(s)}</button>`).join(''):`<p class="nada">${tr(X.nada)}</p>`}</div>`}
-function abre165(a){const A=coz()[a];C={a,k:A.findIndex(s=>s&&consumivel44(s.id))};if(C.k<0)C.k=A.findIndex(Boolean);sfx('abrir');SPRM.geladeira=a==='g'?GA:GF;desenha();abrir('mCoz165')}
-{const _f=fechar;fechar=function(id){const r=_f.apply(this,arguments);if(id==='mCoz165'){SPRM.geladeira=GF;bar();salvar()}return r}}
+/* a geladeira pintada à mão fica; só a antiga abre e fecha */
+const gela=ab=>{const s=SPRM.geladeira;if(!s||!s.r183)SPRM.geladeira=ab?GA:GF};
+function abre165(a){const A=coz()[a];C={a,k:A.findIndex(s=>s&&consumivel44(s.id))};if(C.k<0)C.k=A.findIndex(Boolean);sfx('abrir');gela(a==='g');desenha();abrir('mCoz165')}
+{const _f=fechar;fechar=function(id){const r=_f.apply(this,arguments);if(id==='mCoz165'){gela(false);bar();salvar()}return r}}
 $('mCoz165').addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target.id==='mCoz165')fechar('mCoz165');return}if(b.classList.contains('x49'))return;e.stopPropagation();const A=coz()[C.a];
-  if(b.dataset.a){C={a:b.dataset.a,k:coz()[b.dataset.a].findIndex(Boolean)};SPRM.geladeira=C.a==='g'?GA:GF;sfx('abrir');desenha();return}
+  if(b.dataset.a){C={a:b.dataset.a,k:coz()[b.dataset.a].findIndex(Boolean)};gela(C.a==='g');sfx('abrir');desenha();return}
   if(b.dataset.k!=null){if(A[+b.dataset.k]){C.k=+b.dataset.k;sfx('tap');desenha()}return}
   if(b.dataset.m!=null){const s=S.inv[+b.dataset.m];if(!s)return;if(!guarda(A,s)){toast(tr(X.cheia));return}S.inv[+b.dataset.m]=null;C.k=A.findIndex(x=>x&&x.id===s.id);sfx('pop');bar();desenha();return}
   const s=A[C.k];if(!s)return;
@@ -24421,7 +24480,7 @@ window.sonho167=(x,y,p)=>{const F=[[.16,.36],[.39,.66],[.69,.86]];F.forEach(([a,
 /* ---------- a vara de pescar: ninguém fica sem saber ---------- */
 const semVara=()=>!contar('rod')&&!(S.bau&&JSON.stringify(S.bau).includes('"rod"'));
 const VT=T('Vara eu não vendo, não. Quem tem uma guardada é a <b>Lia</b>, da biblioteca: era do pai dela. Faça amizade com ela e, com <b>2 corações</b>, ela te dá de presente.','I don\'t sell rods. <b>Lia</b>, at the library, keeps her father\'s. Befriend her: at <b>2 hearts</b> she will give it to you.'),VC=T('Converse com ela todo dia e leve um agrado: morango, tomate, melancia ou um peixe.','Talk to her every day and bring her a gift: strawberry, tomato, watermelon or a fish.'),VJ=T('Você e a Lia','You and Lia');
-document.head.insertAdjacentHTML('beforeend','<style>.vara167{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,#fff6dc,#f6e2b4);border:3px solid #c8862e;border-radius:14px;padding:10px 12px;margin:4px 0 12px;color:#3a2410;font-size:15px;line-height:1.35}.vara167 canvas{width:76px;height:76px;flex:none;border-radius:10px;background:#8fd0d8;border:2px solid #7a4c26;image-rendering:pixelated}.vara167 small{display:block;margin-top:5px;font-size:13px;color:#6a4220}.vara167 .h{white-space:nowrap;font-weight:800;color:#8a1e14}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>.vara167{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,#fff6dc,#f6e2b4);border:3px solid #c8862e;border-radius:14px;padding:10px 12px;margin:4px 0 12px;color:#3a2410;font-size:15px;line-height:1.35}.vara167 canvas{width:76px;height:76px;flex:none;border-radius:10px;background:#8fd0d8;border:2px solid #7a4c26;image-rendering:pixelated}.vara167 small{display:block;margin-top:5px;font-size:13px;color:#6a4220}.vara167 .h{white-space:nowrap;font-weight:800;color:#8a1e14}@media (max-width:800px){.vara167{display:block;font-size:13px;padding:8px 10px}.vara167 canvas{float:left;width:50px;height:50px;margin:2px 9px 2px 0}.vara167 small{font-size:12px}.vara167::after{content:"";display:block;clear:both}}</style>');
 function cartaVara(){const A=S.amigos.lia||{pts:0},d=document.createElement('div');d.className='vara167';d.innerHTML=`<canvas width="152" height="152"></canvas><div>“${tr(VT)}”<small>${tr(VC)}</small><small class="h">${tr(VJ)}: ${'♥'.repeat(Math.min(2,cor(A.pts)))}${'♡'.repeat(Math.max(0,2-cor(A.pts)))}</small></div>`;try{bustoEm(d.firstChild,'nonato',0,0,0)}catch(e){try{retratoDoll(d.firstChild,'nonato')}catch(e2){}}return d}
 window.lojaExtra167=(host,cab)=>{try{if(cab&&/Nonato/.test(cab.titulo)&&semVara()){const c=cartaVara();c.style.gridColumn='1/-1';host.querySelector('.lj-vit').prepend(c)}}catch(e){avisoFalha('vara167: '+e.message)}};
 const ehAgua=(x,y)=>{const g=MAP.g&&MAP.g[idx(x,y)];return(g==='w'||g==='q')&&!MAP.interior&&!MAP.mina};let avisoV=0;
@@ -24978,8 +25037,9 @@ const molhado=()=>{const G=MAP.g,x0=Math.max(0,Math.floor(TI.X/16)-4),x1=Math.mi
 let SECA186=false;{const q=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'globalCompositeOperation');Object.defineProperty(mctx,'globalCompositeOperation',{configurable:true,get(){return SECA186?'source-over':q.get.call(mctx)},set(v){if(!SECA186)q.set.call(mctx,v)}})}
 function seca(d){const c0=ctx,m0=MASK71;MASK71=0;TI.on=0;TI.seco=1;mctx.save();mctx.globalAlpha=1;mctx.globalCompositeOperation='destination-out';SECA186=true;ectx.save();ectx.beginPath();ectx.rect(0,0,0,0);ectx.clip();ctx=mctx;
   try{d()}catch(e){}finally{ctx=c0;SECA186=false;mctx.restore();ectx.restore();MASK71=m0;TI.seco=0;TI.on=1}}
-window.roda173=function(list){if(!AGUA145||MAP.interior||MAP.mina){for(const o of list)o.d();return}
-  try{for(const o of list){TI.on=o.nx?0:1;TI.f=TI.m=TI.s=0;o.d();if(!o.nx&&TI.f&&!TI.m&&molhado())seca(o.d)}}finally{TI.on=0}};
+/* v163: se o desenho de um objeto falhar, só ele falta naquele quadro; os outros continuam na tela */
+window.roda173=function(list){const R=window.remenda163,q=R?R():null;if(!AGUA145||MAP.interior||MAP.mina){for(const o of list)try{o.d()}catch(e){if(!q)throw e;R(q,e)}return}
+  try{for(const o of list){TI.on=o.nx?0:1;TI.f=TI.m=TI.s=0;try{o.d()}catch(e){if(!q)throw e;R(q,e);continue}if(!o.nx&&TI.f&&!TI.m&&molhado())seca(o.d)}}finally{TI.on=0}};
 {const _d=desenharDano44;desenharDano44=function(now){if(!AGUA145||!MAP||MAP.interior||MAP.mina)return _d.apply(this,arguments);roda173([{d:()=>_d.call(this,now)}])}}
 }
 /* ===== v156 · TOQUE 175: o boneco nunca mais fica preso =====
@@ -25193,7 +25253,7 @@ window.__n177={IM,pinta,capim}}
 /* nome no jogo: [figura, quadros, quadro, sobra dos lados, sobra em cima] em pontos da pintura; sem sobra = objeto que o jogo já centraliza */
 for(const n of['house','houseA','houseG','houseK','houseL','houseP','houseR','houseS','houseV','v4ate','v4cli','v4esc','v4est','ferraria','marcenaria','cabana_jaco','casa_jurema','casa_nonato'])for(const l of[0,1])T178[n+l]=['c_'+n+l,1,0,12,46-4];
 for(const l of[0,1]){T178['capela'+l]=['c_capela'+l,1,0,12,42-2];T178['base_ana'+l]=['c_base_ana'+l,1,0,12,30-2];T178['base_iris'+l]=['c_base_iris'+l,1,0,12,30-2];T178['lamp'+l]=['poste'+l,1,0,4,16]}
-Object.assign(T178,{quiosque:['c_quiosque',1,0,12,26],quitanda:['c_quitanda',1,0,6,12],fountain:['fonte',1,0,20,46],bench:['banco',1,0,4,2],mo_banco_quintal:['banco'],v3_poco:['poco'],v3_barris:['barris'],mo_barril:['barril'],mo_barril_agua:['barril_agua'],mo_feno_fardo:['feno'],v3_lenha:['lenha'],v3_placa:['mural'],mo_caixa_correio:['correio'],mo_vaso_hortensia:['vasos',3,0],mo_vaso_samambaia:['vasos',3,1],mo_vaso_violeta:['vasos',3,2],v3_canteiro0:['floreira',3,0],v3_canteiro1:['floreira',3,1],v3_canteiro2:['floreira',3,2],v3_cerca_h:['cerca_h'],v3_mesa_sol:['mesa_sol'],v3_colmeia:['colmeia'],v3_forno:['forno']});
+Object.assign(T178,{quiosque:['c_quiosque',1,0,12,26],quitanda:['c_quitanda',1,0,6,12],fountain:['fonte',1,0,20,46],bench:['banco',1,0,4,2],mo_banco_quintal:['banco'],v3_poco:['poco'],v3_barris:['barris'],mo_barril:['barril'],mo_barril_agua:['barril_agua'],mo_feno_fardo:['feno'],v3_lenha:['lenha'],v3_placa:['mural'],mo_caixa_correio:['correio'],mo_vaso_hortensia:['vasos',3,0],mo_vaso_samambaia:['vasos',3,1],mo_vaso_violeta:['vasos',3,2],v3_canteiro0:['floreira',3,0],v3_canteiro1:['floreira',3,1],v3_canteiro2:['floreira',3,2],v3_cerca_h:['cerca_h'],v3_mesa_sol:['mesa_sol'],v3_forno:['forno']});
 const FEITO={},VELHO=new WeakSet();for(const k of new Set(Object.values(T178).map(a=>a[0]))){const i=new Image();i.onload=()=>{IM[k]=i;aplica()};i.src='icones/mundo/'+k+'.webp'}
 let EST=-1;function faz(k){if(FEITO[k])return FEITO[k];const[n,q=1,j=0,sx,sy]=T178[k],i=IM[n];if(!i)return null;const w=i.width/q,c=document.createElement('canvas');c.width=w*2;c.height=i.height*2;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(i,j*w,0,w,i.height,0,0,w*2,i.height*2);if(sx!=null){c.fx=sx/2;c.fy=sy/2}if(EST===3&&k!=='fountain'&&window.neva177)telhadoNeve(c,k);FEITO162.add(c);return FEITO[k]=c}
 /* telhado branco no Natal: neve nas telhas, mais grossa na cumeeira */
@@ -25347,6 +25407,7 @@ for(const k in CROPS)pega('r_'+k);const PL={};
 const _p=planta33;planta33=planta49=function(tipo,st,v){const i=IM['r_'+tipo];if(!i)return _p.apply(this,arguments);const q=v===1?1:0,k=tipo+st+q;if(PL[k])return PL[k];const c=document.createElement('canvas');c.width=120;c.height=208;const g=c.getContext('2d');g.imageSmoothingEnabled=false;if(q){g.translate(120,0);g.scale(-1,1)}g.drawImage(i,st*60,0,60,104,0,0,120,208);FEITO162.add(c);return PL[k]=c};
 /* ---------- móveis ---------- */
 for(const n of MV)pega('m_'+n);const movel=n=>{if(CV[n])return CV[n];const i=IM['m_'+n];if(!i)return null;const c=document.createElement('canvas');c.width=i.width*2;c.height=i.height*2;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(i,0,0,c.width,c.height);c.r183=1;return CV[n]=c};
+window.movel184=id=>MV.includes(id)?movel(id):null;
 const icone=id=>{if(!ART['ic_'+id])return;delete ART['ic_'+id];delete ICON[id];try{iconeMovel(id)}catch(e){}};
 /* v158: um de cada vez, e as contas no ajudante. O que está no cômodo em que você entrou passa na frente */
 const lePix=im=>{const w=im.width>>1,h=im.height>>1,c=lePix.c||(lePix.c=document.createElement('canvas'));c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const s=new Uint32Array(g.getImageData(0,0,im.width,im.height).data.buffer),d=new Uint32Array(w*h),W=im.width;for(let y=0;y<h;y++)for(let x=0;x<w;x++)d[y*w+x]=s[y*2*W+x*2];return{d:new Uint8ClampedArray(d.buffer),w,h}};
@@ -25358,8 +25419,11 @@ let LM=null,IM_=0;function troca(){if(!S||!ART.ready)return;const t0=performance
   if(NOF.size||FILA161.length>6||MAP&&!MAP.interior&&P.moving)return;if(!LM||LM.n!==Object.keys(MOV).length){LM=[...MV,...Object.keys(MOV).filter(k=>!MV.includes(k))];LM.n=Object.keys(MOV).length;IM_=0}
   while(IM_<LM.length&&performance.now()-t0<2)if(umMovel(LM[IM_++],false))break;if(IM_>=LM.length&&(troca.n=(troca.n||0)+1)%40===0)IM_=0;bichos()}
 /* ---------- bichos ---------- */
-const BI=/^(pet_|vc_|capivara|gralha|tucano|gaivota|carang|aranha|visagem|quati|chick)/;let LB=null,NB=0;function bichos(){if(!LB||NB++%60===0)LB=Object.keys(ART).filter(k=>BI.test(k));for(const k of LB){const a=ART[k];if(!a||!a.getContext||a.r183)continue;if(manda(a,'bicho',c=>{if(ART[k]===a)ART[k]=c}))return}
-  try{for(const L of GSPR)for(let j=0;j<L.length;j++)if(L[j]&&L[j].getContext&&!L[j].r183){const a=L[j];if(manda(a,'bicho',c=>{if(L[j]===a)L[j]=c}))return}}catch(e){}}
+const BI=/^(pet_|vc_|capivara|gralha|tucano|gaivota|carang|aranha|visagem|quati|chick)/;let LB=null,NB=0;const GRB=new Set(),grupo=k=>/^(pet|vc)_/.test(k)?k.split('_').slice(0,2).join('_'):k.replace(/\d+$/,'');
+function junto(G,L,bota){/* L: [chave, desenho]; só troca quando o último ficar pronto */const P=[];let falta=L.length;GRB.add(G);for(const[q,im]of L){const ok=c=>{P.push([q,im,c]);if(--falta===0){GRB.delete(G);for(const z of P)bota(z[0],z[1],z[2])}};if(!manda(im,'bicho',ok)&&!im.r183)ok(im)}}
+function bichos(){if(GRB.size)return;if(!LB||NB++%60===0){const m=S.pet&&S.pet.tipo?'pet_'+S.pet.tipo:'?';LB=Object.keys(ART).filter(k=>BI.test(k)).sort((a,b)=>b.startsWith(m)-a.startsWith(m))}
+  for(const k of LB){const a=ART[k];if(!a||!a.getContext||a.r183)continue;const G=grupo(k);junto(G,LB.filter(q=>grupo(q)===G&&ART[q]&&ART[q].getContext&&!ART[q].r183).map(q=>[q,ART[q]]),(q,o,n)=>{if(ART[q]===o)ART[q]=n});return}
+  try{for(const L of GSPR){const F=[];for(let j=0;j<L.length;j++)if(L[j]&&L[j].getContext&&!L[j].r183)F.push([j,L[j]]);if(F.length){junto('g',F,(j,o,n)=>{if(L[j]===o)L[j]=n});return}}}catch(e){}}
 setInterval(()=>{try{troca()}catch(e){}},180);
 
 /* ---------- gente: vale para todo morador e para qualquer cabelo, roupa e chapéu da sua personagem. O acabamento é feito pelo ajudante (v158) ---------- */
@@ -25527,6 +25591,7 @@ setInterval(()=>{try{if(!S||!MAP||MAP.interior||MAP.mina||CENA||!window.__c176||
 
 /* ---------- agenda dos moradores: o destino só muda com o relógio, não precisa ser perguntado 60 vezes por segundo ---------- */
 {const memo=f=>{const M=new Map();let g=0;return function(n){const t=performance.now(),m=M.get(n.id);if(m&&t<m.t&&m.s===S.min&&m.p===MAP&&m.n===n)return m.v;const v=f.apply(this,arguments);M.set(n.id,{t:t+110+(g++%8)*9,s:S.min,p:MAP,n,v});return v}};
+{const _n=npcTarget;npcTarget=function(n){const r=_n.apply(this,arguments);return Array.isArray(r)&&!n.regiao&&atrasArvore163(r[0],r[1])?[r[0],17.5+(NID5(n.id)%4)*.2]:r}}
 npcTarget=memo(npcTarget);passeioDe=memo(passeioDe)}
 /* ---------- a caneta da cena ----------
    Cada desenho passava por quatro camadas de conferência (tamanho da cena, fora da tela, recorte da água, relevo da luz), e várias delas
@@ -25542,6 +25607,9 @@ const mul=(a,b,d,e,f,g)=>{const a2=KM[0]*a+KM[2]*b,b2=KM[1]*a+KM[3]*b,c2=KM[0]*d
 {const f=P.translate;c.translate=function(x,y){mul(1,0,0,1,x,y);f.call(c,x,y)}}{const f=P.scale;c.scale=function(x,y){mul(x,0,0,y,0,0);f.call(c,x,y)}}
 {const f=P.rotate;c.rotate=function(r){const s=Math.sin(r),k=Math.cos(r);mul(k,s,-s,k,0,0);f.call(c,r)}}{const f=P.transform;c.transform=function(a,b,d,e,g,h){mul(a,b,d,e,g,h);f.call(c,a,b,d,e,g,h)}}
 {const f=P.resetTransform;c.resetTransform=function(){KM[0]=KM[3]=1/RS;KM[1]=KM[2]=KM[4]=KM[5]=0;c.bs=false;f.call(c)}}
+/* v163: guarda onde a caneta estava e, se um desenho falhar no meio, põe tudo de volta */
+{const visto=new Set();window.remenda163=function(q,e){if(!q)return{n:np,k:Array.from(KM),m:mc.getTransform()};while(np>q.n)c.restore();const k=q.k;c.setTransform(k[0],k[1],k[2],k[3],k[4],k[5]);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.filter='none';c.shadowBlur=0;mc.setTransform(q.m);mc.globalAlpha=1;
+  const t=String(e&&e.message||e);if(!visto.has(t)&&visto.size<20){visto.add(t);console.warn('[objeto]',t,e&&e.stack)}}}
 c.getTransform=function(){return{a:KM[0]*RS,b:KM[1]*RS,c:KM[2]*RS,d:KM[3]*RS,e:KM[4]*RS,f:KM[5]*RS}};
 /* quem cair numa troca de tamanho recomeça do zero, como o navegador faz */
 {const _r=resize;resize=function(){const w=scene.width,h=scene.height,r=_r.apply(this,arguments);np=0;if(scene.width!==w||scene.height!==h||resize.novo!==scene){KM[0]=KM[3]=1/RS;KM[1]=KM[2]=KM[4]=KM[5]=0;c.bs=false;resize.novo=scene}return r}}
@@ -25961,6 +26029,8 @@ body.tec164 #mVisual.passos188 :is(.t188,.tr188,.b188,.mais188),body.tec164 #mVi
 </style>`);
 }
 
+/* ===== v163 · INGLÊS 163: frases que ainda apareciam em português na versão em inglês ===== */
+{Object.assign(window.I18N.en,{"♥ Memória: {0}": "♥ Memory: {0}", "Mais vida e mais força nas passivas do Status.": "More health and strength in the Status passives.", "(automática)": "(automatic)", "{0} dias · {1} · semente {2} de ouro": "{0} days · {1} · seed {2} gold", "{0} dias · dá de novo a cada {1} · {2} · semente {3} de ouro": "{0} days · regrows every {1} · {2} · seed {3} gold", "Hoje vende por {0} de ouro · você colheu {1}": "Sells for {0} gold today · you harvested {1}", "Hoje vende por {0} de ouro · EM ALTA · você colheu {1}": "Sells for {0} gold today · IN DEMAND · you harvested {1}", "Hoje vende por {0} de ouro (normal {1} de ouro) · você colheu {2}": "Sells for {0} gold today (usually {1}) · you harvested {2}", "Hoje vende por {0} de ouro (normal {1} de ouro) · EM ALTA · você colheu {2}": "Sells for {0} gold today (usually {1}) · IN DEMAND · you harvested {2}", "Achado pela primeira vez no andar {0}. Vende por {1} de ouro.": "First found on floor {0}. Sells for {1} gold.", "(Guardei {0} na sua mochila pra não atrapalhar a obra.)": "(I put {0} in your backpack to keep the site clear.)", "{0} páginas novas desde que você chegou.": "{0} new pages since you arrived.", "{0} página nova desde que você chegou.": "{0} new page since you arrived.", "O resto, em branco. Por enquanto.": "The rest is blank. For now.", "Lembranças do baú": "Keepsakes from the chest", "dia {0} de {1}, ano {2}": "day {0} of {1}, year {2}", "Barraca do Sítio: {0} de ouro ({1} cliente na beira do caminho).": "Farm Stand: {0} gold ({1} customer by the road).", "Barraca do Sítio: {0} de ouro ({1} clientes na beira do caminho).": "Farm Stand: {0} gold ({1} customers by the road).", "Barraca do Sítio: {0} de ouro ({1} itens que a carroça do Antônio levou pra cidade de madrugada).": "Farm Stand: {0} gold ({1} items Antônio's wagon took to town before dawn).", "Barraca do Sítio: {0} de ouro ({1} item que a carroça do Antônio levou pra cidade de madrugada).": "Farm Stand: {0} gold ({1} item Antônio's wagon took to town before dawn).", "Pôr {0}": "Put {0}", "Pôr tudo": "Put all", "Pôr {0} · até {1}": "Put {0} · up to {1}", "Amigo oculto da Folia:": "Secret friend for the Kings' Feast:", "Amigo oculto da Folia: {0}.": "Secret friend for the Kings' Feast: {0}.", "· assembleia em {0} dia(s), às 18h, na praça da capela": "· assembly in {0} day(s), at 6 pm, in the chapel square", "· assembleia hoje, às 18h, na praça da capela": "· assembly today, at 6 pm, in the chapel square", "Terceira via: {0}  {1}  {2} · investimento 15.000 de ouro": "Third way: {0}  {1}  {2} · 15,000 gold to invest", "✓ Marina": "✓ Marina", "✓ Bento": "✓ Bento", "✓ Tião": "✓ Tião", "· Marina": "· Marina", "· Bento": "· Bento", "· Tião": "· Tião", "{0} Placar: {1} a {2}.": "{0} Final count: {1} to {2}.", "· fale com {0} · {1}/{2}": "· talk to {0} · {1}/{2}", "Aluno de {0}: {1}. Chegou de longe e ficou. É a nota que eu mais gosto de dar.": "A student of the \"{0}\" kind: {1}. Came from far away and stayed. That is the grade I most like to give.", "Aluno que ainda está descobrindo o próprio jeito. Isso é bom: quem já sabe tudo para de aprender. Chegou de longe e ficou. É a nota que eu mais gosto de dar.": "A student still finding their own way. That is good: whoever already knows everything stops learning. Came from far away and stayed. That is the grade I most like to give.", "mão na massa": "hands-on", "coração aberto": "open heart", "pé na raiz": "deep roots", "de tudo um pouco": "a bit of everything", "resolve as coisas fazendo": "solves things by doing them", "abre espaço pros outros crescerem": "makes room for others to grow", "guarda o que a serra tem de mais antigo": "keeps the oldest things these mountains have", "faz, acolhe e guarda, cada coisa na hora certa": "makes, welcomes and keeps, each thing in its time", ": alguém que {0}.": ": someone who {0}.", "alguém que {0}.": "someone who {0}.", "Ainda não decidiram. Você não cabe numa palavra só.": "They have not decided yet. One word is not enough for you.", "Agora: {0} (dia {1} de {2}). Passe na vila: o pessoal está se juntando.": "Now: {0} (day {1} of {2}). Stop by the village: everyone is gathering.", "Amanhã: {0}. Prepare o sítio.": "Tomorrow: {0}. Get the farm ready.", "A vila inteira cobrou, e você entregou.": "The whole village was counting on it, and you delivered.", "Não deu": "Not this time", "({0} de {1}). A vila não cobra. Muito.": "({0} of {1}). The village will not hold it against you. Much.", "O que a vila vai lembrar:": "What the village will remember:", "Estação da Oliveira. O trem de passageiro parou de vir faz anos; O Seu Zeca ainda varre a plataforma todo dia.": "Oliveira Station. The passenger train stopped coming years ago; Mr. Zeca still sweeps the platform every day.", "Estação da Oliveira. O trem de passageiro parou de vir faz anos; Tem sempre um senhor de boné varrendo a plataforma.": "Oliveira Station. The passenger train stopped coming years ago; there is always an old man in a cap sweeping the platform.", "Dorme, mama e observa tudo. O que você faz com ela agora já começa a contar.": "She sleeps, feeds and watches everything. What you do with her now already counts.", "Dorme, mama e observa tudo. O que você faz com ele agora já começa a contar.": "He sleeps, feeds and watches everything. What you do with him now already counts.", "{0} vive pedindo uma irmãzinha ou um irmãozinho... E eu fico pensando que essa casa ainda tem lugar pra mais um. O que você acha?": "{0} keeps asking for a little sister or brother... And I keep thinking this house still has room for one more. What do you think?", "{0} vive pedindo um irmãozinho ou uma irmãzinha... E eu fico pensando que essa casa ainda tem lugar pra mais um. O que você acha?": "{0} keeps asking for a little brother or sister... And I keep thinking this house still has room for one more. What do you think?", "Sabe o que eu fico pensando, quando a casa fica quieta assim de noite? Que ela tem espaço pra mais gente. Uma criança correndo por aqui. O que você acha?": "You know what I think about when the house goes quiet at night? That it has room for more people. A child running around here. What do you think?", "O balão do Capitão Ventania virou parte da terça. Seu Zeca cuida do campo de pouso como se fosse a estação.": "Captain Windbag's balloon became part of every Tuesday. Mr. Zeca looks after the landing field as if it were the station.", "{0} obras de pé por causa de você: {1}.": "{0} projects standing because of you: {1}.", "{0} obra de pé por causa de você: {1}.": "{0} project standing because of you: {1}.", "{0} obras de pé por causa de você: {1}. Quem passa pela estrada nova pergunta como uma vila tão pequena ficou tão bonita.": "{0} projects standing because of you: {1}. People passing on the new road ask how such a small village became so beautiful.", "A vila continua parecida com o dia em que você chegou. As obras esperam alguém que as comece.": "The village still looks much like the day you arrived. Its projects are waiting for someone to start them.", "{0} dos segredos da serra foram descobertos. Os outros continuam lá, esperando quem escute os boatos certos.": "{0} of the mountain's secrets were found. The others are still out there, waiting for someone who listens to the right rumors.", "A serra guarda segredos que ninguém descobriu ainda. Dizem que quem conversa com os moradores escuta boatos.": "The mountain keeps secrets no one has found yet. They say whoever talks to the villagers hears rumors.", "pra próxima Festa do Ciclo (último dia do inverno do Ano {0}). O jogo nunca acaba: a cada 3 anos, um capítulo novo.": "until the next Cycle Festival (last day of winter, Year {0}). The game never ends: every 3 years, a new chapter.", "A Festa do Ciclo é hoje, ao anoitecer. O jogo nunca acaba: a cada 3 anos, um capítulo novo.": "The Cycle Festival is today, at nightfall. The game never ends: every 3 years, a new chapter.", "Prezado(a),": "Dear friend,", "variedade máxima!": "maximum variety!", "{0} Você já desceu até o andar {1}.": "{0} You have been down to floor {1}.", "{0} Você ainda não entrou.": "{0} You have not been inside yet.", "{0} Andar mais fundo: {1}.": "{0} Deepest floor: {1}.", "Prazo: {0} dia(s).": "Time left: {0} day(s).", "História · agora": "Story · now", "· termina em {0} dia(s)": "· ends in {0} day(s)", "Desafio da semana · cooperativa · termina em {0} dia(s)": "Weekly challenge · co-op · ends in {0} day(s)", "Desafio da semana · cooperativa · cumprido ✓": "Weekly challenge · co-op · done ✓", "{0}, nível {1} num caminho": "{0}, level {1} on a path", "Mais {0} espaços ({1} no total).": "{0} more slots ({1} in total).", "Você bebeu {0}": "You drank {0}", "Você usou {0}": "You used {0}", "Você comeu {0}": "You ate {0}", "Você comeu {0}. +{1} de energia.": "You ate {0}. +{1} energy.", "de vida": "health", "de energia": "energy", "🗿 Pedra antiga com riscos. Parece dizer: \"{0}\"": "🗿 An old scratched stone. It seems to say: \"{0}\"", "O caminho antigo da serra e a fonte termal": "The old mountain path and the hot spring", "🎒 Mochila média! Agora cabem {0} itens.": "🎒 Medium backpack! It now holds {0} items.", "🎒 Mochila grande! Agora cabem {0} itens.": "🎒 Large backpack! It now holds {0} items.", "Entregue pra {0} na vila. Paga {1} de ouro.": "Deliver to {0} in the village. Pays {1} gold.", "Pedido: {0}× {1}": "Order: {0}× {1}", "🎯 Pedido: {0}× {1}. Entregue pra {2} na vila. Paga {3} de ouro.": "🎯 Order: {0}× {1}. Deliver to {2} in the village. Pays {3} gold.", "Faltam {0} plantas sem água hoje.": "{0} plants still need water today.", "🎯 Regue as plantas. Faltam {0} plantas sem água hoje.": "🎯 Water the plants. {0} plants still need water today.", "Hoje: {0}": "Today: {0}", "Que bom te conhecer, {0}!": "Nice to meet you, {0}!", "O ribeirão tá farto: veio mais um {0}!": "The stream is generous: one more {0}!", "Augusto Bragança. Bom dia, {0}. Sei o seu nome, sei de onde você veio e sei o que você fazia antes de subir a serra.": "Augusto Bragança. Good morning, {0}. I know your name, I know where you came from, and I know what you did before you came up the mountain.", "O passageiro": "The passenger", "Você toca o sino da porteira. Demora. Aparecem só {0} pessoas. O Bragança sorri.": "You ring the gate bell. It takes a while. Only {0} people show up. Bragança smiles.", "⚔ Automático: ligado": "⚔ Auto: on", "⚔ Automático: desligado": "⚔ Auto: off", "{0} pra regar": "{0} to water", "{0} pra colher": "{0} to harvest", "💧 {0} pra regar": "💧 {0} to water", "Seu quintal. Sombra, mesa posta e cheiro de flor.": "Your backyard. Shade, a set table and the smell of flowers.", "Vou indo. Amanhã cedo tô aqui de novo.": "I'm off. I'll be back here early tomorrow.", "Por hoje chega. Serrote guardado, amanhã a gente continua.": "That's enough for today. Saw put away, we go on tomorrow.", "Bom dia! Deixei a marcenaria fechada. Enquanto a obra não acaba, sou todo seu.": "Good morning! I closed the workshop. Until the job is done, I'm all yours.", "Cheguei cedo. Parede boa se levanta com o sol ainda fraco.": "I came early. Good walls go up while the sun is still soft.", "Mais {0} dia(s) e fica pronto.": "{0} more day(s) and it's done.", "Placa no balcão: “Fechado pra obra na fazenda. Volto só pra dormir. Tião”.": "Sign on the counter: “Closed for work at the farm. Back only to sleep. Tião”.", "Reforma: casa média com varanda": "Renovation: medium house with a porch", "A casa fica mais larga, com frontão, varanda e canteiros. Por dentro, 12×8. {0} dias de obra, com a marcenaria fechada.": "The house gets wider, with a gable, a porch and flower beds. Inside, 12×8. {0} days of work, with the workshop closed.", "Reforma: casarão de dois andares": "Renovation: two-story manor", "Sobrado com sacada, quintal com pergolado e um segundo andar inteiro. {0} dias de obra, com a marcenaria fechada.": "Two stories with a balcony, a backyard with a pergola and a whole second floor. {0} days of work, with the workshop closed.", "Fechado! Amanhã cedo o Tião vem pro sítio. São {0} dias de obra, e a marcenaria fica fechada até acabar.": "Deal! Tião comes to the farm early tomorrow. It takes {0} days, and the workshop stays closed until it's done.", "Guardei na mochila o que estava no lugar da escada: {0}.": "I put what was in the way of the stairs in your backpack: {0}.", "Luminária de pé": "Floor lamp", "Luz amarela e macia pro canto da leitura.": "Soft yellow light for the reading corner.", "Aparador com retratos": "Sideboard with portraits", "Retratos da família e um vaso que nunca fica vazio.": "Family portraits and a vase that is never empty.", "Bordado à mão, ponto por ponto. Esquenta a sala inteira.": "Embroidered by hand, stitch by stitch. Warms the whole room.", "Banheira de louça": "Porcelain bathtub", "Água quente depois de um dia de roça. Não precisa dizer mais nada.": "Hot water after a day in the fields. Enough said.", "Piano de armário": "Upright piano", "Um acorde e a casa inteira parece domingo.": "One chord and the whole house feels like Sunday.", "Cama de dossel": "Canopy bed", "Cortinado branco e colchão alto. Cama de casarão.": "White curtains and a tall mattress. A bed fit for a manor.", "Pra casa nova · peças sob medida": "For the new house · made to measure", "Pra casa nova · bordados": "For the new house · embroidery", "Pra casa nova · do ateliê": "For the new house · from the studio", "Pra casa nova · ferro fundido": "For the new house · cast iron", "pronto pra fazer": "ready to make", "grátis": "free", "Nada que dê pra levar agora nesta categoria.": "Nothing you can get right now in this category.", "Escolha um item na vitrine.": "Pick an item from the display.", "Não dá tempo de colher: faltam {0} dia(s) pro fim da estação.": "Not enough time to harvest: {0} day(s) left in the season.", "🎒 Mochila cheia: libere um espaço ou amplie no armazém.": "🎒 Backpack full: free a slot or upgrade it at the store.", "Você tem {0}": "You have {0}", "Máx": "Max", "Falta ouro": "Not enough gold", "Só o que dá": "Only what I can get", "Falta material": "Missing materials", "Colocar na fazenda: segure o item e use no chão.": "To place on the farm: hold the item and use it on the ground.", "Nada pra vender na mochila.": "Nothing to sell in your backpack.", "Colheita, peixe, ovo, leite, mel e minério: a cooperativa compra tudo.": "Crops, fish, eggs, milk, honey and ore: the co-op buys it all.", "No caixote": "In the crate", "vazio: escolha o que vai pra cidade": "empty: choose what goes to town", "Pedido de hoje já pago.": "Today's order is already paid.", "{0}× {1} · bônus {2} ✓": "{0}× {1} · bonus {2} ✓", "{0}× {1} · bônus {2} · falta {3}": "{0}× {1} · bonus {2} · {3} to go", "{0} tipo(s) · com {1} dá +{2}%": "{0} type(s) · {1} gives +{2}%", "{0} tipo(s) +{1}% · com {2} dá +{3}%": "{0} type(s) +{1}% · {2} gives +{3}%", "{0} tipo(s) +{1}% · máxima": "{0} type(s) +{1}% · maximum", "Toque num item da mochila pra mandar, ou num item do caixote pra tirar.": "Tap a backpack item to send it, or a crate item to take it out.", "Na mochila: {0} · {1}": "In backpack: {0} · {1}", "Na mochila: {0}": "In backpack: {0}", "Na mochila: {0} · ★ em falta na vila": "In backpack: {0} · ★ scarce in the village", "▲ Em alta hoje.": "▲ In demand today.", "▼ Mercado cheio: o preço está caindo.": "▼ Market flooded: the price is falling.", "Conta pro pedido do dia.": "Counts toward today's order.", "No caixote: {0}": "In the crate: {0}", "Vai na carroça de madrugada.": "Leaves on the wagon before dawn.", "Tirar de volta": "Take back", "O dinheiro chega quando você acordar.": "The money arrives when you wake up.", "Sai rápido e agrada quem compra.": "Sells fast and pleases buyers.", "Preço de vila: vende bem.": "Village price: sells well.", "Ganha mais, mas demora e desagrada.": "Earns more, but sells slowly and annoys people.", "Toque num item da mochila pra pôr na prateleira.": "Tap a backpack item to put it on the shelf.", "Prateleira cheia. O Tião faz uma extra.": "Shelf full. Tião can build an extra one.", "Na prateleira: {0}": "On the shelf: {0}", "hoje · {0} cliente(s)": "today · {0} customer(s)", "Quem passa compra. O que sobrar, a carroça leva de madrugada e o dinheiro cai quando você acorda.": "Passers-by buy. Whatever is left goes on the wagon before dawn, and the money arrives when you wake up.", "Semente do Viajante": "Traveler's Seed", "A única que existe. Não se vende nem se joga fora. Plante no canteiro de pedras ao lado da casa.": "The only one there is. It cannot be sold or thrown away. Plant it in the stone bed beside the house.", "Broto da Aurora": "Dawn Sprout", "Muda da Aurora": "Dawn Sapling", "Árvore da Aurora": "Dawn Tree", "Árvore da Aurora em esplendor": "Dawn Tree in full splendor", "Tem alguém vindo falar com você.": "Someone is coming to talk to you.", "Já é tarde: vá dormir na sua cama.": "It's late: go sleep in your bed.", "Com esse tempo não dá pra cochilar aqui fora.": "You can't nap out here in this weather.", "Você está descansado.": "You are well rested.", "Por hoje a árvore já deu o que podia. Amanhã tem mais.": "The tree has given all it could today. More tomorrow.", "As pedras estão mornas, como se esperassem. Aqui a roça não chega e a casa não encosta.": "The stones are warm, as if waiting. The fields do not reach here and the house does not touch it.", "Plantar a semente": "Plant the seed", "Cresce de novo em {0} dia(s).": "Grows again in {0} day(s).", "Chegou ao esplendor. Não existe outra igual.": "It reached full splendor. There is no other like it.", "Fase {0} de 4.": "Stage {0} of 4.", "+{0}% de energia por hora, até {1}% por dia.": "+{0}% energy per hour, up to {1}% a day.", "Hoje ainda pode recuperar:": "Today you can still recover:", "O tempo passa enquanto você descansa. Toque na tela quando quiser acordar.": "Time passes while you rest. Tap the screen when you want to wake up.", "Plantei a Semente do Viajante no canteiro ao lado da casa.": "I planted the Traveler's Seed in the bed beside the house.", "A terra se fecha sozinha e um broto de luz aparece. Toque nele quando quiser cochilar.": "The earth closes by itself and a sprout of light appears. Tap it whenever you want a nap.", "Você levanta renovado: +{0} de energia.": "You get up refreshed: +{0} energy.", "Você se levanta.": "You get up.", "Alguém chamou: você se levanta.": "Someone called: you get up.", "A {0} cresceu durante a noite. Vá ver.": "The {0} grew overnight. Go and see.", "Plante a semente primeiro.": "Plant the seed first.", "Plantas sem água": "Plants without water", "Estação da Ana": "Ana's Station", "Parar a chuva (as poças secam devagar)": "Stop the rain (puddles dry slowly)", "Ceia de Natal": "Christmas Supper", "Sem material na mochila.": "No materials in your backpack.", "{0} E no mercado de Petrópolis, {1} continua em alta.": "{0} And at the Petrópolis market, {1} is still in demand.", "Estação: {0}.": "Season: {0}.", "Semente boa, preço justo. Fiado, só pra quem eu conheço.": "Good seeds, fair price. Credit only for people I know.", "Bicho bem cuidado devolve em dobro.": "A well-kept animal gives back double.", "{0} Recupera {1} de energia.": "{0} Restores {1} energy.", "Planta {0}. Fica pronta em {1} dias. Estação: {2}.": "Plant {0}. Ready in {1} days. Season: {2}.", "Sementes tiradas de uma colheita ouro de {0}. A planta que nasce delas puxa a qualidade da mãe: muito mais chance de prata e ouro.": "Seeds taken from a gold harvest of {0}. The plant that grows from them takes after its mother: a much better chance of silver and gold.", "Selecionadas de {0}": "Selected {0} seeds", "{0} defumada": "Smoked {0}", "Truta do pico defumada": "Smoked peak rainbow trout", "Tapete bordado grande": "Large embroidered rug", "Qualidade ouro.": "Gold quality.", "Qualidade prata.": "Silver quality.", "Qualidade ouro. {0}": "Gold quality. {0}", "Qualidade prata. {0}": "Silver quality. {0}", "Cheirosa, nasce no mato na primavera e no verão. Boa de dar de presente.": "Fragrant, it grows wild in spring and summer. Makes a nice gift.", "Nasce na sombra, no chão úmido. Dá pra comer, cozinhar ou secar.": "Grows in the shade, on damp ground. You can eat, cook or dry it.", "Amora madura do mato, só no verão. Doce e bem roxa.": "Ripe wild blackberry, summer only. Sweet and deep purple.", "Flor amarela do mato. Seca, vira um chá que acalma.": "A yellow wild flower. Dried, it makes a calming tea.", "Semente da araucária. Aparece no outono e no inverno.": "Seed of the araucaria pine. Shows up in fall and winter.", "Mel das abelhas do sítio. Adoça qualquer receita.": "Honey from the farm's bees. Sweetens any recipe.", "Mel com perfume de hortênsia: as abelhas tinham flores por perto.": "Honey with a hint of hydrangea: the bees had flowers nearby.", "Flores do campo com fita de cetim. Dar um buquê é pedir em namoro.": "Wildflowers with a satin ribbon. Giving a bouquet is asking someone to date you.", "Ouro da serra e ametista da gruta. É com ela que se pede alguém em casamento.": "Gold from the mountains and amethyst from the cave. It is what you propose with.", "A pipa reserva do Pedrinho. Ele deu pra você treinar.": "Pedrinho's spare kite. He gave it to you to practice with.", "Esse já vale mais assim do que defumado.": "That one is already worth more as it is than smoked.", "alho": "garlic", "batata": "potato", "berinjela": "eggplant", "cenoura": "carrot", "couve": "collard greens", "feijão": "beans", "mandioca": "cassava", "melancia": "watermelon", "milho": "corn", "morango": "strawberry", "pimenta": "chili pepper", "tomate": "tomato", "alface": "lettuce", "cebola": "onion", "Doce apurado no tacho de cobre. Vale bem mais do que a colheita fresca.": "Preserve simmered in the copper pot. Worth much more than the fresh crop.", "Suco tirado no barril de carvalho. Dá energia e vende bem.": "Juice from the oak barrel. Gives energy and sells well.", "Licor de fruta curtido no barril. Coisa fina: vende caro.": "Fruit liqueur aged in the barrel. Fine stuff: sells high.", "Seco ao sol no secador de bambu. Não estraga e vale mais.": "Sun-dried on the bamboo rack. Keeps well and is worth more.", "rabanete": "radish", "beterraba": "beet", "brócolis": "broccoli", "couve-flor": "cauliflower", "ervilha": "pea", "pepino": "cucumber", "quiabo": "okra", "pimentão": "bell pepper", "maracujá": "passion fruit", "uva": "grape", "abacaxi": "pineapple", "girassol": "sunflower", "batata-doce": "sweet potato", "A obra da {0} tá andando! Obrigado pela ajuda.": "The {0} project is coming along! Thanks for the help.", "Tô juntando material pra {0}. Se puder ajudar, tá no quadro da praça.": "I'm gathering materials for the {0}. If you can help, it's on the board in the square.", "Muito {0} no mercado: o preço caiu pra {1} de ouro.": "Too much {0} on the market: the price dropped to {1} gold.", "{0} melhorada!": "{0} upgraded!", "Seu {0} está pronto na ferraria do Bento.": "Your {0} is ready at Bento's forge.", "Chegou a {0}!": "{0} is here!", "Sua {0} está na forja. Fica pronta em {1} dia(s).": "Your {0} is in the forge. Ready in {1} day(s).", "Buscar {0} melhorada": "Pick up upgraded {0}", "{0} melhorada! \"Cuida bem dela.\"": "{0} upgraded! \"Take good care of it.\"", "O Bento pegou sua {0}. \"Volta daqui a dois dias.\"": "Bento took your {0}. \"Come back in two days.\"", "Doação feita pra {0}. {1} agradece!": "Donation made to the {0}. {1} says thanks!", "A vila amanheceu diferente: {0} ficou pronta!": "The village woke up different: {0} is done!", "{0} seca": "Dried {0}", "{0} fica pronta em {1}.": "{0} will be ready in {1}.", "Mochila cheia: guardei {0} e devolvo assim que tiver espaço.": "Backpack full: I put away {0} and will give it back as soon as there's room.", "Obra da {0}: {1}% feito. {2} Fica pronto em {3} dia(s).": "{0} build: {1}% done. {2} Ready in {3} day(s).", "{0} pronta. Já está na mochila.": "{0} ready. It's already in your backpack.", "{0} pronta!": "{0} ready!", "{0} pronta em {1}.": "{0} ready in {1}.", "você tirou uma {0} de {1} centímetros d'água": "you pulled a {1}-centimeter {0} out of the water", "Uma {0} de {1} cm saiu d'água pela sua linha.": "A {1} cm {0} came out of the water on your line.", "{0} ficou bonita, né? Usei a madeira mais seca que eu tinha.": "{0} came out nice, right? I used the driest wood I had.", "{0} só aparece na {1}.": "{0} only shows up in {1}.", "Qual isca a {0} prefere?": "Which bait does {0} prefer?", "A {0} gosta de {1}.": "{0} likes {1}.", "{0} guardada. Vista em Status › Acessórios.": "{0} added. Wear it in Status › Accessories.", "Já pescou {0}? O ponto é este: {1}.": "Caught {0} yet? This is the spot: {1}.", "Já pescou {0}? O ponto é este: {1}. Só com chumbada, que ele não sobe.": "Caught {0} yet? This is the spot: {1}. Only with a sinker, it never comes up.", "Já pescou {0}? O ponto é este: {1}. E só morde isca viva... ou quase isso.": "Caught {0} yet? This is the spot: {1}. And it only takes live bait... or close to it.", "Já pescou {0}? O ponto é este: {1}. Só com chumbada, que ele não sobe. E só morde isca viva... ou quase isso.": "Caught {0} yet? This is the spot: {1}. Only with a sinker, it never comes up. And it only takes live bait... or close to it.", "{0} Preciso de {1} peças. Se tiver, me traz.": "{0} I need {1} pieces. If you have any, bring them to me.", "Tô bordando um coração pra festa. Preciso de pano da cor de brasa de fogão. Preciso de {0} peças. Se tiver, me traz.": "I'm embroidering a heart for the festival. I need fabric the color of stove embers. I need {0} pieces. If you have any, bring them to me."});/* "da Bia" -> "Bia's"; nomes das obras no meio da frase */try{const D=window.I18N.en;for(const n of NPCS){const e=(D[n.nome]||n.nome)+"'s";for(const a of["da ","do "])if(!D[a+n.nome])D[a+n.nome]=e}for(const p of PROJ){const k=p.nome.toLowerCase();if(!D[k])D[k]=(D[p.nome]||p.nome).toLowerCase()}}catch(e){console.error(e)}try{prepara43();if(LANG!=='pt')setTimeout(()=>{try{trNo43(document.body)}catch(e){}},0)}catch(e){}}
 }
 </script>
 <script>/* ================= HUD 68: interface mais enxuta =================

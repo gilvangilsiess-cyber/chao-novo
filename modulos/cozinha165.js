@@ -99,10 +99,12 @@ function desenha(){const m=$('mCoz165'),A=coz()[C.a],s=A[C.k],mx=energiaMax()+bo
   m.querySelector('.dir').innerHTML=`<div class="en"><span>⚡ ${Math.round(S.energia)}/${mx}</span><u><b style="width:${e}%"></b><s style="left:${e}%;width:${mais}%"></s></u></div>
     <div class="det">${s?`<div class="t"><img src="${iconURL(s.id)}" alt=""><div><b>${ITEMS[s.id].nome}</b><small class="g">${ok?`+${g.en} ⚡`+(g.hp?` · +${g.hp} ♥`:''):tr(X.ing)}</small><small>${DESC[s.id]&&!/^Recupera/.test(DESC[s.id])?DESC[s.id]:''}</small></div></div><div class="bt">${ok?`<button class="btn go" data-b="come">${tr(bebe?X.beber:X.comer)}</button>`:''}<button class="btn" data-b="leva">${tr(X.levar)}</button></div>`:`<small>${tr(A.some(Boolean)?X.toque:X.vazia)}</small>`}</div>
     <p class="rot">${tr(X.moch)}</p><div class="mch">${M.length?M.map(([s,k])=>`<button data-m="${k}" title="${ITEMS[s.id].nome}">${q(s)}</button>`).join(''):`<p class="nada">${tr(X.nada)}</p>`}</div>`}
-function abre165(a){const A=coz()[a];C={a,k:A.findIndex(s=>s&&consumivel44(s.id))};if(C.k<0)C.k=A.findIndex(Boolean);sfx('abrir');SPRM.geladeira=a==='g'?GA:GF;desenha();abrir('mCoz165')}
-{const _f=fechar;fechar=function(id){const r=_f.apply(this,arguments);if(id==='mCoz165'){SPRM.geladeira=GF;bar();salvar()}return r}}
+/* a geladeira pintada à mão fica; só a antiga abre e fecha */
+const gela=ab=>{const s=SPRM.geladeira;if(!s||!s.r183)SPRM.geladeira=ab?GA:GF};
+function abre165(a){const A=coz()[a];C={a,k:A.findIndex(s=>s&&consumivel44(s.id))};if(C.k<0)C.k=A.findIndex(Boolean);sfx('abrir');gela(a==='g');desenha();abrir('mCoz165')}
+{const _f=fechar;fechar=function(id){const r=_f.apply(this,arguments);if(id==='mCoz165'){gela(false);bar();salvar()}return r}}
 $('mCoz165').addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target.id==='mCoz165')fechar('mCoz165');return}if(b.classList.contains('x49'))return;e.stopPropagation();const A=coz()[C.a];
-  if(b.dataset.a){C={a:b.dataset.a,k:coz()[b.dataset.a].findIndex(Boolean)};SPRM.geladeira=C.a==='g'?GA:GF;sfx('abrir');desenha();return}
+  if(b.dataset.a){C={a:b.dataset.a,k:coz()[b.dataset.a].findIndex(Boolean)};gela(C.a==='g');sfx('abrir');desenha();return}
   if(b.dataset.k!=null){if(A[+b.dataset.k]){C.k=+b.dataset.k;sfx('tap');desenha()}return}
   if(b.dataset.m!=null){const s=S.inv[+b.dataset.m];if(!s)return;if(!guarda(A,s)){toast(tr(X.cheia));return}S.inv[+b.dataset.m]=null;C.k=A.findIndex(x=>x&&x.id===s.id);sfx('pop');bar();desenha();return}
   const s=A[C.k];if(!s)return;

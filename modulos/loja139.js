@@ -10,7 +10,8 @@ document.head.insertAdjacentHTML('beforeend',`<style id="css139">
 .lj139{display:grid;grid-template-columns:122px minmax(0,1fr) minmax(190px,30%);grid-template-rows:auto minmax(0,1fr);gap:8px;min-height:0;height:100%;flex:1;text-align:left;font-family:"Fira",sans-serif;color:#f3ead2}
 .lj139.emfab{grid-column:2;grid-row:1 / span 2;grid-template-columns:96px minmax(0,1fr) minmax(170px,33%)}
 .lj-topo{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-width:0;border-bottom:2px solid rgba(240,200,110,.18);padding:0 2px 7px}
-.lj-topo h3{margin:0;font:700 19px "Serra","Fira",sans-serif;color:var(--gold);text-shadow:0 2px 0 #3a2210;white-space:nowrap}
+.lj-topo h3{margin:0;font:700 19px "Serra","Fira",sans-serif;color:var(--gold);text-shadow:0 2px 0 #3a2210;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.lj-topo h3{font-size:16px}.lj-topo p{display:none}}
 .lj-topo p{margin:0;flex:1;min-width:0;font-size:12px;opacity:.72;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lj-ouro{display:flex;align-items:center;gap:6px;background:linear-gradient(#4a3418,#2e1f0c);border:2px solid #a8783a;border-radius:20px;padding:3px 13px 3px 7px;font:700 15px "Serra","Fira",sans-serif;color:#ffe08a;white-space:nowrap}
 .lj-ouro img{width:19px;height:19px;image-rendering:pixelated}
@@ -18,8 +19,8 @@ document.head.insertAdjacentHTML('beforeend',`<style id="css139">
 .lj-cats::-webkit-scrollbar,.lj-vit::-webkit-scrollbar,.lj-det::-webkit-scrollbar{display:none}
 .lj-cats{display:flex;flex-direction:column;gap:5px}
 .lj139 button{font-family:"Serra","Fira",sans-serif;cursor:pointer;color:inherit}
-.lj-cat{flex:0 0 auto;display:flex;align-items:center;gap:7px;min-height:38px;padding:4px 7px;border-radius:10px;border:2px solid rgba(255,255,255,.08);background:rgba(0,0,0,.2);font-size:11.5px;line-height:1.15;text-align:left}
-.lj-cat img{width:22px;height:22px;flex:0 0 22px;object-fit:contain;image-rendering:pixelated}
+.lj-cat{flex:0 0 auto;display:flex;align-items:center;gap:5px;min-height:38px;padding:4px 5px;border-radius:10px;border:2px solid rgba(255,255,255,.08);background:rgba(0,0,0,.2);font-size:11.5px;line-height:1.15;text-align:left}
+.lj-cat img{width:20px;height:20px;flex:0 0 20px;object-fit:contain;image-rendering:pixelated}
 .lj-cat span{flex:1;min-width:0}.lj-cat i{font-style:normal;font-size:10px;opacity:.6}
 .lj-cat.on{background:linear-gradient(#e0ac50,#b9822e);border-color:#ffe09a;color:#2a1804}.lj-cat.on i{opacity:.75}
 .emfab .lj-cat{flex-direction:column;gap:2px;text-align:center;font-size:10px}.emfab .lj-cat i{display:none}

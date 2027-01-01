@@ -111,12 +111,13 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(!n&&!S.nome){e.stopImmediatePropagation();e.preventDefault();if(ABA47!=='corpo'){ABA47='corpo';montarVisual()}setTimeout(()=>{const i=$('nomeEu57');if(i){i.focus();i.classList.add('pede57');setTimeout(()=>i.classList.remove('pede57'),900)}},50);toast('Escreva o seu nome primeiro.');return}
   if(n)S.nome=n},true);
 
+const nomes163=()=>{try{return(S.fam&&S.fam.filhos||[]).map(f=>f.nome)}catch(e){return[]}};
 /* quem já tinha jogo salvo sem nome: pergunta uma vez, com calma */
 document.body.insertAdjacentHTML('beforeend',`<div class="modal hide" id="mNome57"><div class="card panel"><h2>Como você se chama?</h2><p>A vila quer saber quem é o novo morador de <b class="nf57"></b>.</p><input id="nome57In" maxlength="16" placeholder="Seu nome" autocomplete="off"><button class="btn go" id="nome57Ok">Pronto</button></div></div>`);
 $('nome57Ok').onclick=()=>{const n=($('nome57In').value||'').trim().slice(0,16);if(!n){toast('Escreva o seu nome primeiro.');$('nome57In').focus();return}S.nome=n;fechar('mNome57');salvar();toast('Que bom te conhecer, '+n+'!')};
 setInterval(()=>{try{
-  /* nome do jogador e do sítio passam direto pela tradução (são nomes próprios) */
-  try{if(typeof DIC43!=='undefined'&&DIC43){let mudou=0;for(const n of [S.nome,S.nomeFazenda])if(n&&!DIC43.has(n)){DIC43.set(n,n);mudou=1}if(mudou&&typeof CACHE43!=='undefined')CACHE43.clear()}}catch(e){}
+  /* nomes próprios passam direto pela tradução */
+  try{if(typeof DIC43!=='undefined'&&DIC43){let mudou=0;for(const n of [S.nome,S.nomeFazenda,S.pet&&S.pet.nome,S.cavalo&&S.cavalo.nome,...(S.animais||[]).map(a=>a.nome),...(S.galinhas||[]).map(a=>a.nome),...nomes163()])if(n&&!DIC43.has(n)){DIC43.set(n,n);mudou=1}if(mudou&&typeof CACHE43!=='undefined')CACHE43.clear()}}catch(e){}
   if(typeof REG32!=='undefined'&&REG32.sitio&&S.nomeFazenda)REG32.sitio.nome=S.nomeFazenda;
   if(!S.nome&&S.nomeFazenda&&S.dia&&!paused()&&!document.body.classList.contains('cine')&&(S.ano>1||S.dia>1||S.min>420)){const e=document.querySelector('#mNome57 .nf57');if(e)e.textContent=S.nomeFazenda;abrir('mNome57');setTimeout(()=>$('nome57In').focus(),300)}
 }catch(e){}},2500);
@@ -135,7 +136,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 const TAGS57={el:$('tags57'),pool:{},vis:{},ctx0:ctx,on:true};
 try{const s=localStorage.getItem('or_tags57');if(s==='0')TAGS57.on=false}catch(e){}
-let TAGF57=new Map();
+let TAGF57=new Map();const FALANDO163=new Set();/* quem está com balão de fala neste quadro */
 {const _dd=drawDoll;drawDoll=function(id,X,Y,st){const r=_dd.apply(this,arguments);try{if(ctx===TAGS57.ctx0&&id!=='eu'){const m=ctx.getTransform();TAGF57.set(id,[m.a*X+m.c*(Y-19*DK)+m.e,m.b*X+m.d*(Y-19*DK)+m.f])}}catch(e){}return r}}
 const nomeNpc57=id=>{const n=NPCS.find(x=>x.id===id);if(!n)return null;const A=S.amigos&&S.amigos[id];if(!A||!A.conheceu)return null;return typeof T43==='function'?T43(n.nome):n.nome};
 function tagsDesenha57(){const T=TAGS57,el=T.el;if(!el)return;
@@ -144,7 +145,7 @@ function tagsDesenha57(){const T=TAGS57,el=T.el;if(!el)return;
   const pos=(id,x,y,txt,eu)=>{if(x<-60||y<-20||x>W+60||y>H+40)return;let t=T.pool[id];if(!t){t=document.createElement('div');t.className='nt57'+(eu?' eu':'');el.appendChild(t);T.pool[id]=t;t._t='';t._x=-1}
     if(t._t!==txt){t.textContent=txt;t._t=txt}const xr=Math.round(x),yr=Math.round(y);if(t._x!==xr||t._y!==yr){t.style.transform=`translate(${xr}px,${yr}px) translate(-50%,-100%)`;t._x=xr;t._y=yr}
     if(t.style.display==='none')t.style.display='';usados.add(id)};
-  for(const[id,[sx,sy]]of TAGF57){const nm=nomeNpc57(id);if(nm)pos(id,sx*k-fx,sy*k-fy,nm)}
+  for(const[id,[sx,sy]]of TAGF57){const nm=FALANDO163.has(id)?null:nomeNpc57(id);if(nm)pos(id,sx*k-fx,sy*k-fy,nm)}
   for(const id in T.pool)if(!usados.has(id)&&T.pool[id].style.display!=='none')T.pool[id].style.display='none';
   TAGF57.clear()}
-{const _dw=drawWorld;drawWorld=function(){TAGF57.clear();const r=_dw.apply(this,arguments);try{tagsDesenha57()}catch(e){}return r}}
+{const _dw=drawWorld;drawWorld=function(){TAGF57.clear();FALANDO163.clear();const r=_dw.apply(this,arguments);try{tagsDesenha57()}catch(e){}return r}}

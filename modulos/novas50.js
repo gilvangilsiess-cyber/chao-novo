@@ -16,6 +16,7 @@ const NOVAS50={
   girassol:{nome:'Girassol',est:[1,2],preco:60,venda:160,dias:10,cor:'#f8c818',luz:'#fff070',forma:'espiga',alto:1},
   batata_doce:{nome:'Batata-doce',est:[2],preco:50,venda:150,dias:10,cor:'#a8405a',luz:'#d87890',forma:'raiz'}};
 for(const k in NOVAS50){const c=CROPS[k]=NOVAS50[k];ITEMS['s_'+k]={nome:'Sementes de '+c.nome,seed:k};ITEMS[k]={nome:c.nome,venda:c.venda};
+  {const s='s_'+k+'_sel',n=c.nome.toLowerCase();ITEMS[s]={nome:'Selecionadas de '+n,seed:k,sel:1};DESC[s]=`Sementes tiradas de uma colheita ouro de ${n}. A planta que nasce delas puxa a qualidade da mãe: muito mais chance de prata e ouro.`}
   ITEMS[k+'_p']={nome:c.nome+' prata',venda:Math.round(c.venda*1.25),base:k,ql:1};ITEMS[k+'_o']={nome:c.nome+' ouro',venda:Math.round(c.venda*1.5),base:k,ql:2}}
 ITEMS.s_batata_doce.nome='Ramas de batata-doce';ITEMS.s_abacaxi.nome='Coroas de abacaxi';ITEMS.s_uva.nome='Mudas de videira';ITEMS.s_maracuja.nome='Mudas de maracujá';
 try{Object.assign(DESC,{alface:'Alface crespa, colhida de manhã com orvalho ainda.',rabanete:'Redondinho e ardido. Fica pronto rapidinho.',beterraba:'Roxa por dentro e por fora. Mancha a mão e a tábua.',

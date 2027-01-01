@@ -78,7 +78,7 @@ const BAT45={leite:['manteiga',480],leite_cabra:['iogurte',720],ovo_pata:['maion
   const m=maq(i),now=tAbs();
   if(m.out&&now>=m.pronto){ORIGEM=[tx*TS+8,ty*TS];if(!addItem(m.out,m.n||1)){toast('Mochila cheia!');return}sfx('moeda');vib(14);burst(tx*TS+8,ty*TS,14,['#ffe066','#ffffff','#f4e8c8'],{sp:.1,up:.08,life:600});xp('coleta',8);S.stats.artes=(S.stats.artes||0)+1;
     toast(`${(m.n||1)>1?m.n+'× ':''}${ITEMS[m.out].nome}!`);delete m.out;delete m.in;delete m.pronto;delete m.n;bar();return}
-  if(m.out){toast(`${ITEMS[m.out].nome} pronto em ${faltaTxt(m)}.`);return}
+  if(m.out){toast(`${ITEMS[m.out].nome} pront${oa163(ITEMS[m.out].nome)} em ${faltaTxt(m)}.`);return}
   const rec=b&&BAT45[b];if(!rec){toast('A batedeira pede leite, leite de cabra ou ovo de pata.');return}
   const n=QNIV(it.id)===2?2:1;it.q--;if(it.q<=0)S.inv[S.sel]=null;m.in=b;m.out=rec[0];m.n=n;m.pronto=tAbs()+rec[1];sfx('pop');vib(10);crouch();
   burst(tx*TS+8,ty*TS+4,8,['#fffaf0','#f4e8c8'],{sp:.05,up:.05,life:450});toast(`Manivela girando... ${ITEMS[m.out].nome} em ${faltaTxt(m)}.`);bar()}}
@@ -101,7 +101,7 @@ RECEITAS.push(
   {id:'acc_pe',q:1,mat:{pe_coelho:1,fibra:2},req:['coleta',2],d:'Acessório de rosto: +4% de colheita em dobro e +3% de crítico.'},
   {id:'amolar',q:1,mat:{dente_minhocao:1,pedra:10},req:['guerreiro',25],d:'Deixa seus golpes 10% mais fortes. Até 3 vezes.'});
 /* adubo de geleia vale como adubo forte */
-{const _a=addItem;addItem=function(id,q){if(id==='adubo_geleia'||id==='adubo_guano'||id==='adubo_rubro')id='adubo2';else if(id==='isca_geleia')id='isca';return _a.call(this,id,q)}}
+{const _a=addItem;addItem=function(id,q){if(id==='adubo_geleia'||id==='adubo_guano'||id==='adubo_rubro')id='adubo2';else if(id==='isca_geleia')id='massa_isca';return _a.call(this,id,q)}}
 
 /* ---------- acessórios fabricados ---------- */
 const AC45={
@@ -128,7 +128,7 @@ for(const id in AC45){const[n,s,e,b,bt]=AC45[id];EQ40[id]={n,s,e,b,bt,ok:r=>[!!(
       if(id==='olhos'){for(const x of lado?[-.8]:[-1.4,0,1.4]){el(x,y,.6,.55,'#f4ecdc');el(x+.08,y,.28,.28,'#a8203a')}}else{el(lado?-.6:0,y+.3,.55,.8,'#e8e0d4');el(lado?-.6:0,y+.95,.28,.2,'#f4c0c8')}}}
   C.restore()}}
 function vestir45(slot){const it=S.inv[slot];if(!it)return;const eq=ITEMS[it.id].eq45;if(!eq)return;S.acc45=S.acc45||{};S.acc45[eq]=1;if(--it.q<=0)S.inv[slot]=null;bar();try{checar40()}catch(e){}
-  sfx('moeda');toast(`${AC45[eq][0]} guardado. Vista em Status › Acessórios.`)}
+  sfx('moeda');toast(`${AC45[eq][0]} guardad${oa163(AC45[eq][0])}. Vista em Status › Acessórios.`)}
 function amolar45(slot){const it=S.inv[slot];if(!it)return;if((S.afia45||0)>=3){toast('A lâmina já está no fio máximo.');return}S.afia45=(S.afia45||0)+1;if(--it.q<=0)S.inv[slot]=null;bar();sfx('moeda');burst(S.px,S.py-10,10,['#ffffff','#f4ead0'],{sp:.08,up:.05,life:400});toast(`Lâmina amolada! Golpes +${S.afia45*10}% (de 30%).`)}
 /* botão na mochila */
 {const _rb=renderBag;renderBag=function(){const r=_rb.apply(this,arguments);try{const s=S.inv[BAGSEL];if(!s||BAGMV>=0)return r;const I=ITEMS[s.id]||{},a=$('bagActs');if(!a)return r;

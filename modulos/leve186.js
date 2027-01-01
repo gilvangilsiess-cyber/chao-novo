@@ -115,6 +115,7 @@ setInterval(()=>{try{if(!S||!MAP||MAP.interior||MAP.mina||CENA||!window.__c176||
 
 /* ---------- agenda dos moradores: o destino só muda com o relógio, não precisa ser perguntado 60 vezes por segundo ---------- */
 {const memo=f=>{const M=new Map();let g=0;return function(n){const t=performance.now(),m=M.get(n.id);if(m&&t<m.t&&m.s===S.min&&m.p===MAP&&m.n===n)return m.v;const v=f.apply(this,arguments);M.set(n.id,{t:t+110+(g++%8)*9,s:S.min,p:MAP,n,v});return v}};
+{const _n=npcTarget;npcTarget=function(n){const r=_n.apply(this,arguments);return Array.isArray(r)&&!n.regiao&&atrasArvore163(r[0],r[1])?[r[0],17.5+(NID5(n.id)%4)*.2]:r}}
 npcTarget=memo(npcTarget);passeioDe=memo(passeioDe)}
 /* ---------- a caneta da cena ----------
    Cada desenho passava por quatro camadas de conferência (tamanho da cena, fora da tela, recorte da água, relevo da luz), e várias delas
@@ -130,6 +131,9 @@ const mul=(a,b,d,e,f,g)=>{const a2=KM[0]*a+KM[2]*b,b2=KM[1]*a+KM[3]*b,c2=KM[0]*d
 {const f=P.translate;c.translate=function(x,y){mul(1,0,0,1,x,y);f.call(c,x,y)}}{const f=P.scale;c.scale=function(x,y){mul(x,0,0,y,0,0);f.call(c,x,y)}}
 {const f=P.rotate;c.rotate=function(r){const s=Math.sin(r),k=Math.cos(r);mul(k,s,-s,k,0,0);f.call(c,r)}}{const f=P.transform;c.transform=function(a,b,d,e,g,h){mul(a,b,d,e,g,h);f.call(c,a,b,d,e,g,h)}}
 {const f=P.resetTransform;c.resetTransform=function(){KM[0]=KM[3]=1/RS;KM[1]=KM[2]=KM[4]=KM[5]=0;c.bs=false;f.call(c)}}
+/* v163: guarda onde a caneta estava e, se um desenho falhar no meio, põe tudo de volta */
+{const visto=new Set();window.remenda163=function(q,e){if(!q)return{n:np,k:Array.from(KM),m:mc.getTransform()};while(np>q.n)c.restore();const k=q.k;c.setTransform(k[0],k[1],k[2],k[3],k[4],k[5]);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.filter='none';c.shadowBlur=0;mc.setTransform(q.m);mc.globalAlpha=1;
+  const t=String(e&&e.message||e);if(!visto.has(t)&&visto.size<20){visto.add(t);console.warn('[objeto]',t,e&&e.stack)}}}
 c.getTransform=function(){return{a:KM[0]*RS,b:KM[1]*RS,c:KM[2]*RS,d:KM[3]*RS,e:KM[4]*RS,f:KM[5]*RS}};
 /* quem cair numa troca de tamanho recomeça do zero, como o navegador faz */
 {const _r=resize;resize=function(){const w=scene.width,h=scene.height,r=_r.apply(this,arguments);np=0;if(scene.width!==w||scene.height!==h||resize.novo!==scene){KM[0]=KM[3]=1/RS;KM[1]=KM[2]=KM[4]=KM[5]=0;c.bs=false;resize.novo=scene}return r}}

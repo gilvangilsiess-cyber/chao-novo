@@ -6,7 +6,7 @@
 DOLLPAL.val={skin:'#f0c8a0',skinS:'#d0a07a',hair:'#1a1a22',hairD:'#0c0c10',hairL:'#3a3a4a',shirt:'#1c1e26',shirtS:'#121318',pants:'#1c1e26',pantsD:'#121318',pantsL:'#2e3140',boot:'#0e0e10',bootD:'#050506',btn:'#c8a030',eye:'#0e0e12'};
 FALA_COR.val=['#f0f0f4','#1c1e26'];NPC_PASSO.val=1.15;MASC14.add('val');
 NPCS.push({id:'val',nome:'Ricardo Valente',prof:'Grupo Valente · Construções e Indústria',casa:{x:2,y:2},sched:[[0,'casa']],regiao:1,visitante:1,
-  ama:[],gosta:['cafe'],odeia:['flor','gosma','minhoca'],intro:['Ricardo Valente. Não vim fazer amizade.'],l0:['...'],l1:['...'],l2:['...'],chuva:'Chuva. Atrasa obra.',inverno:'Frio. Ninguém vende casa no frio.',
+  ama:[],gosta:['cafe'],odeia:['gosma','minhoca'],intro:['Ricardo Valente. Não vim fazer amizade.'],l0:['...'],l1:['...'],l2:['...'],chuva:'Chuva. Atrasa obra.',inverno:'Frio. Ninguém vende casa no frio.',
   amou:'Hum. Presente não muda preço.',gostou:'Café. Pelo menos isso presta aqui.',neutro:'Pode deixar aí.',odiou:'Lixo. Igual essa vila.',repete:'Tempo é dinheiro. O meu vale mais que o seu.',valeu:'Certo.'});
 if(!S.amigos.val)S.amigos.val={pts:0,conheceu:false,falou:false,presente:false,sabe:[]};
 if(!NST.val)NST.val={x:2*TS,y:2*TS,dir:'down',inside:true,anim:0,moving:false,talking:false};
